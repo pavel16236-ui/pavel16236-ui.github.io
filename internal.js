@@ -1,9 +1,11 @@
 (function () {
   var path = location.pathname;
   var body = document.body;
-  ['catalog', 'path', 'bvi', 'prikazy'].forEach(function (name) {
-    if (path.indexOf(name) !== -1) body.classList.add('legacy-' + name);
-  });
+  var page = 'catalog';
+  if (path.indexOf('path') !== -1) page = 'path';
+  else if (path.indexOf('bvi') !== -1) page = 'bvi';
+  else if (path.indexOf('prikazy') !== -1) page = 'prikazy';
+  body.classList.add('legacy-' + page);
 
   var links = [
     ['/catalog.html', 'Подбор'],
@@ -14,10 +16,10 @@
     ['/bvi.html', 'БВИ']
   ];
   var nav = links.map(function (item) {
-    var current = (item[0] === '/catalog.html' && path.indexOf('catalog') !== -1) ||
-      (item[0] === '/path.html' && path.indexOf('path') !== -1) ||
-      (item[0] === '/bvi.html' && path.indexOf('bvi') !== -1) ||
-      (item[0] === '/prikazy/dvgups.html' && path.indexOf('prikazy') !== -1);
+    var current = (page === 'catalog' && item[1] === 'Подбор') ||
+      (page === 'path' && item[1] === 'Мой план') ||
+      (page === 'bvi' && item[1] === 'БВИ') ||
+      (page === 'prikazy' && item[1] === 'Приказы');
     return '<a href="' + item[0] + '"' + (current ? ' aria-current="page"' : '') + '>' + item[1] + '</a>';
   }).join('');
 
@@ -30,7 +32,27 @@
     '</div>';
   body.insertBefore(top, body.firstChild);
 
-  if (body.classList.contains('legacy-prikazy')) {
+  // Бенто-шапка страницы в стиле главной
+  var labels = {
+    catalog: 'Каталог · приём 2026',
+    path: 'План 5×5 · личный маршрут',
+    bvi: 'Олимпиады · БВИ 2026',
+    prikazy: 'Приказы · зачисление 2026'
+  };
+  var h1 = body.querySelector('h1');
+  if (h1) {
+    var sub = h1.nextElementSibling;
+    var isSub = sub && sub.tagName === 'P' && (sub.classList.contains('sub') || sub.classList.contains('lead') || sub.className === '');
+    var hero = document.createElement('section');
+    hero.className = 'pagehero pagehero-' + page;
+    hero.innerHTML = '<span class="pagehero-orb" aria-hidden="true"></span>' +
+      '<span class="pagehero-label">' + labels[page] + '</span>';
+    h1.parentNode.insertBefore(hero, h1);
+    hero.appendChild(h1);
+    if (isSub) hero.appendChild(sub);
+  }
+
+  if (page === 'prikazy') {
     Array.prototype.forEach.call(document.querySelectorAll('table'), function (table) {
       if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
       var wrap = document.createElement('div');
