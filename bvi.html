@@ -74,7 +74,8 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 </style><style id="bento-badges">
 .badge,.stat,.chip,.pill-s{padding:6px 12px;border-radius:999px;border:1px solid #dfe8c8;background:#f3f8e6;color:#3d4d0f}
 .chip span{color:#191914}
-</style></head>
+</style><link rel="stylesheet" href="/internal.css">
+</head>
 <body>
 <div class="pill"><a class="logo" href="index.html">Пять на пять</a>
 <nav><a href="catalog.html">Подбор</a><a href="path.html">Мой план</a><a href="bvi.html">БВИ</a><a href="calendar.html">Календарь</a></nav>
@@ -169,7 +170,8 @@ document.querySelectorAll('th[data-s]').forEach(th=>th.addEventListener('click',
  const body=DATA.map(d=>[d[0],d[1],d[2],d[3],d[5]>=999?'':d[5],d[7]==null?'':d[7],d[4],d[6]].join(';')).join('\r\n');
  document.getElementById('dlcsv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+head+body);})();
 render();
-</script></body></html>
+</script><script src="/internal.js"></script>
+</body></html>
 
 <script>
 (function(){
