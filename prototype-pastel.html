@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пять на пять — поступай спокойно</title>
+<meta name="description" content="Подбор вуза по ЕГЭ, план 5×5 и приказы о зачислении. Тёплый, честный сервис без паники.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Onest:wght@400;500;600;700&family=PT+Mono&display=swap">
+<style>
+:root{
+  --cream:#f4ecd9; --rose:#e7b1b6; --rose2:#f0c9c4; --lav:#cdb8f5; --lav2:#e6dcff;
+  --sky:#b9d9f2; --butter:#f3e3a4; --ink:#120d0c; --wine:#3a1116; --white:#fffdf6;
+  --line:#120d0c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Onest",system-ui,sans-serif;line-height:1.4}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* шапка */
+.top{display:flex;align-items:center;gap:10px;padding:16px 0;flex-wrap:wrap}
+.brand{font-family:"Unbounded",sans-serif;font-weight:900;font-size:22px;letter-spacing:-.05em;display:flex;align-items:center;gap:7px}
+.brand .dot{width:12px;height:12px;background:var(--wine);border-radius:50%}
+.top nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top nav a{font-family:"PT Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:7px 11px;border:1.5px solid var(--ink);border-radius:999px;background:var(--white)}
+.top nav a:hover{background:var(--ink);color:var(--white)}
+.sticker{font-family:"PT Mono",monospace;font-size:10px;text-transform:uppercase;background:var(--butter);border:1.5px solid var(--ink);border-radius:999px;padding:6px 10px;transform:rotate(-3deg)}
+
+/* общее */
+section.block{border-radius:26px;margin:10px 0;padding:22px;position:relative;overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"PT Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--ink);background:var(--white);border-radius:999px;padding:5px 9px}
+.pill b{font-weight:700}
+h1.display{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:.84;letter-spacing:-.055em;text-transform:uppercase}
+h2.display{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(30px,5.4vw,52px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
+.lead{font-size:14px;color:#4a3a38;max-width:360px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:"PT Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--white)}
+.btn.alt{background:var(--white);color:var(--ink)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(18,13,12,.25)}
+
+/* герой */
+.hero{background:var(--rose);display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;min-height:420px}
+.hero .col{display:flex;flex-direction:column;gap:14px;height:100%}
+.hero .col > .pill{align-self:flex-start}
+.hero h1{margin-top:12px}
+.hero h1 .small{display:block;font-size:.34em;letter-spacing:-.02em;line-height:1.05;margin-top:8px;text-transform:none;font-weight:700}
+.hero .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.collage{position:relative;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:8px}
+.card-law{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:14px;transform:rotate(2.2deg);box-shadow:6px 8px 0 rgba(18,13,12,.18);width:100%;position:relative;z-index:2}
+.card-law .cap{font-family:"PT Mono",monospace;font-size:9px;text-transform:uppercase;color:#6b5755}
+.card-law .big{font-family:"Unbounded",sans-serif;font-weight:900;font-size:44px;line-height:.9;letter-spacing:-.05em;margin:4px 0}
+.card-law .row{display:flex;justify-content:space-between;font-size:10.5px;color:#6b5755;margin-top:4px}
+.card-mini{position:relative;background:var(--butter);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;transform:rotate(-3deg);box-shadow:5px 6px 0 rgba(18,13,12,.18);width:210px;align-self:flex-start;z-index:2}
+.card-mini b{font-family:"Unbounded",sans-serif;font-size:20px;display:block;line-height:1}
+.card-mini span{font-family:"PT Mono",monospace;font-size:9px;text-transform:uppercase}
+.flower{position:absolute;right:-4px;top:-6px;width:70px;height:70px;animation:spin 24s linear infinite;z-index:3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card-matrix{background:var(--lav2);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;width:240px;align-self:flex-end;transform:rotate(2deg);box-shadow:4px 5px 0 rgba(18,13,12,.16);z-index:2}
+.card-matrix .cap{font-family:"PT Mono",monospace;font-size:8.5px;text-transform:uppercase;color:#5b4a7a}
+.card-matrix .mm{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:7px 0 5px}
+.card-matrix .mm i{height:16px;border:1px solid rgba(18,13,12,.35);border-radius:3px;background:rgba(255,255,255,.35)}
+.card-matrix .mm i.f{background:var(--wine);border-color:var(--wine)}
+.card-matrix span{font-family:"PT Mono",monospace;font-size:8.5px;text-transform:uppercase}
+.stamp{position:absolute;right:6px;bottom:8px;width:86px;height:86px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"PT Mono",monospace;font-size:8.5px;text-transform:uppercase;line-height:1.15;background:var(--lav);transform:rotate(10deg)}
+
+/* тёмная полоса */
+.band{background:var(--wine);color:var(--white);display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px}
+.band h3{font-family:"Unbounded",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;max-width:430px}
+.band .logos{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.band .logos span{font-family:"PT Mono",monospace;font-size:9.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 10px}
+
+/* блок «что внутри» */
+.inside{background:var(--sky)}
+.inside .head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.inside .head .right{margin-left:auto;font-family:"PT Mono",monospace;font-size:10px;text-transform:uppercase;color:#334a5e;text-align:right}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--ink);border-radius:14px;padding:11px 12px}
+.item .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"PT Mono",monospace;font-size:10px;background:var(--butter)}
+.item b{font-size:13px;display:block;line-height:1.1}
+.item span{font-size:10.5px;color:#6b5755}
+.stat-card{background:var(--lav);border:2px solid var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.stat-card .cap{font-family:"PT Mono",monospace;font-size:9px;text-transform:uppercase}
+.stat-card .big{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(44px,7vw,64px);line-height:.85;letter-spacing:-.05em;margin:8px 0}
+.stat-card .rows{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.stat-card .rows div{display:flex;justify-content:space-between;font-size:11px;border-top:1px solid rgba(18,13,12,.25);padding-top:5px}
+
+/* честность */
+.honest{background:var(--butter)}
+.honest .head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.honest h2{max-width:560px}
+.honest .badge{margin-left:auto;width:80px;height:80px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"PT Mono",monospace;font-size:9px;text-transform:uppercase;background:var(--rose);transform:rotate(8deg)}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.bar{background:var(--white);border:1.5px solid var(--ink);border-radius:16px;padding:12px}
+.bar .lbl{font-family:"PT Mono",monospace;font-size:9px;text-transform:uppercase;color:#6b5755;min-height:24px}
+.bar .v{font-family:"Unbounded",sans-serif;font-weight:900;font-size:32px;letter-spacing:-.04em;line-height:1;margin:6px 0}
+.bar .track{height:8px;background:#eee3cd;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--wine)}
+.bar.p .track i{background:var(--rose)}.bar.l .track i{background:var(--lav)}.bar.s .track i{background:var(--sky)}
+
+/* шаги */
+.steps{background:var(--lav)}
+.steps .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.steps .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{background:var(--white);border:1.5px solid var(--ink);border-radius:16px;padding:10px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.step .k{font-family:"PT Mono",monospace;font-size:9px;background:var(--ink);color:var(--white);border-radius:999px;padding:3px 7px;align-self:flex-start}
+.step h4{font-family:"Unbounded",sans-serif;font-size:12.5px;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.step p{font-size:10px;color:#6b5755;line-height:1.3}
+.step:nth-child(2){background:var(--butter)}.step:nth-child(4){background:var(--rose2)}
+
+/* финал */
+.final{background:var(--rose);display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 22px}
+.final h2{max-width:520px}
+.final .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+.foot{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;font-family:"PT Mono",monospace;font-size:9.5px;text-transform:uppercase;color:#6b5755;padding:16px 4px 40px}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .collage{min-height:0;margin-top:10px;align-items:stretch}
+  .card-matrix{display:none}
+  .grid2{grid-template-columns:1fr}
+  .bars{grid-template-columns:1fr 1fr}
+  .steps .grid{grid-template-columns:1fr 1fr}
+  .final .acts{margin-left:0}
+}
+@media(max-width:520px){
+  section.block{padding:16px;border-radius:20px}
+  .bars{grid-template-columns:1fr}
+  .steps .grid{grid-template-columns:1fr}
+  .band .logos{margin-left:0}
+  .top nav a:nth-child(3),.top nav a:nth-child(4){display:none}
+  .hero h1{font-size:46px}
+  .card-law .big{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><span class="dot"></span>5×5</a>
+    <span class="sticker">приём 2026</span>
+    <nav>
+      <a href="/catalog.html">Подбор</a>
+      <a href="/path.html">План</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+    </nav>
+  </div>
+
+  <section class="block hero">
+    <div class="col">
+      <span class="pill"><b>01</b> спокойное поступление</span>
+      <h1 class="display">Пять<br>на пять<br><span class="small">5 вузов. 5 направлений.<br>Один план — без паники.</span></h1>
+      <p class="lead">Скажи предметы ЕГЭ и баллы — покажем, куда реально проходишь, и соберём план до приказа о зачислении.</p>
+      <div class="cta">
+        <a class="btn" href="/catalog.html">Подобрать вуз →</a>
+        <a class="btn alt" href="/path.html">Собрать план</a>
+      </div>
+    </div>
+    <div class="collage">
+      <svg class="flower" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="#f3e3a4" stroke="#120d0c" stroke-width="1.4">
+          <circle cx="32" cy="12" r="9"/><circle cx="48" cy="22" r="9"/><circle cx="48" cy="42" r="9"/>
+          <circle cx="32" cy="52" r="9"/><circle cx="16" cy="42" r="9"/><circle cx="16" cy="22" r="9"/>
+        </g>
+        <circle cx="32" cy="32" r="8" fill="#e7b1b6" stroke="#120d0c" stroke-width="1.4"/>
+      </svg>
+      <div class="card-law">
+        <div class="cap">приказ ТюмГУ · 2026</div>
+        <div class="big">291</div>
+        <div class="row"><span>закрытие</span><span>открытие 294</span></div>
+        <div class="row"><span>зачислено 4</span><span>медиана 292</span></div>
+      </div>
+      <div class="card-matrix">
+        <div class="cap">как выглядит план</div>
+        <div class="mm"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span>5 вузов × 5 направлений</span>
+      </div>
+      <div class="card-mini">
+        <span>в каталоге</span>
+        <b>27 465</b>
+        <span>программ · 1 104 вуза</span>
+      </div>
+      <div class="stamp">без фейковых прогнозов</div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <h3>Работаем с первоисточниками, а не со слухами</h3>
+    <div class="logos"><span>приказы о зачислении</span><span>перечни ЕГЭ</span><span>БВИ и квоты</span><span>КЦП</span></div>
+  </section>
+
+  <section class="block inside">
+    <div class="head">
+      <h2 class="display">Что<br>внутри</h2>
+      <div class="right">четыре инструмента<br>одного маршрута</div>
+    </div>
+    <div class="grid2">
+      <div class="list">
+        <div class="item"><span class="n">1</span><div><b>Подбор по ЕГЭ</b><span>предметы и баллы → программы, куда проходишь</span></div></div>
+        <div class="item"><span class="n">2</span><div><b>План 5×5</b><span>5 вузов, 5 направлений, приоритеты и проверка</span></div></div>
+        <div class="item"><span class="n">3</span><div><b>Приказы 2026</b><span>кто зачислен и с какими баллами — по программам</span></div></div>
+        <div class="item"><span class="n">4</span><div><b>БВИ и квоты</b><span>сколько мест забрали до общего конкурса</span></div></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="cap">каталог · срез 03.12.2026</div>
+          <div class="big">27 465</div>
+          <div class="cap">программ в базе</div>
+        </div>
+        <div class="rows">
+          <div><span>вузов и филиалов</span><b>1 104</b></div>
+          <div><span>точных наборов ЕГЭ</span><b>7 319</b></div>
+          <div><span>с проходным 2026</span><b>17 709</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block honest">
+    <div class="head">
+      <h2 class="display">Честность важнее красивых цифр</h2>
+      <div class="badge">никаких «87% вероятности»</div>
+    </div>
+    <p class="lead" style="max-width:560px;margin-top:10px">Где данных нет — пишем «уточнить», а не рисуем выдуманный диапазон. Вот из чего на самом деле состоит каталог.</p>
+    <div class="bars">
+      <div class="bar p"><div class="lbl">есть проходной 2026</div><div class="v">65%</div><div class="track"><i style="width:65%"></i></div></div>
+      <div class="bar l"><div class="lbl">без баллов — «уточнить»</div><div class="v">35%</div><div class="track"><i style="width:35%"></i></div></div>
+      <div class="bar s"><div class="lbl">с полными приказами</div><div class="v">1%</div><div class="track"><i style="width:2%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="block steps">
+    <div class="head"><h2 class="display" style="font-size:28px">5 шагов</h2><span class="pill">от 9 класса до приказа</span></div>
+    <div class="grid">
+      <div class="step"><span class="k">01</span><h4>Предметы</h4><p>Выбери ЕГЭ — покажем, куда с ними можно.</p></div>
+      <div class="step"><span class="k">02</span><h4>Баллы</h4><p>Введи сумму — увидишь резерв, цель и мечту.</p></div>
+      <div class="step"><span class="k">03</span><h4>Вузы</h4><p>Сравни программы и города в одном списке.</p></div>
+      <div class="step"><span class="k">04</span><h4>План 5×5</h4><p>5 вузов, 5 направлений, приоритеты.</p></div>
+      <div class="step"><span class="k">05</span><h4>Приказ</h4><p>Сверь с приказом о зачислении. Без гаданий.</p></div>
+    </div>
+  </section>
+
+  <section class="block final">
+    <h2 class="display">Начни<br>с одного шага</h2>
+    <div class="acts">
+      <a class="btn" href="/catalog.html">Подобрать по ЕГЭ →</a>
+      <a class="btn alt" href="/path.html">Мой план</a>
+    </div>
+  </section>
+
+  <div class="foot"><span>5×5 · пять на пять</span><span>без регистрации · данные в браузере</span><span>2026</span></div>
+</div>
+</body>
+</html>

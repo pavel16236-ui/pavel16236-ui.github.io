@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор индивидуальных достижений (ИД) — Пять на пять</title>
+<meta name="description" content="Сколько баллов к ЕГЭ дают ГТО, аттестат с отличием, волонтёрство и олимпиады: диапазоны, лимит 10 баллов и что проверить в правилах приёма.">
+<style>
+:root{--bg:#F4F5F8;--ink:#0C1222;--muted:#4A5266;--card:#fff;--line:#DDE1EA;--blue:#2346F5;--lime:#C6F36B;--pastel:#E6EBFF;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-weight:800;letter-spacing:-.4px;text-decoration:none;color:var(--ink)}
+.logo small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:16px}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.06;letter-spacing:-1.2px;margin:38px 0 10px}
+.sub{color:var(--muted);max-width:680px;margin-bottom:22px}
+.note{background:var(--pastel);border-radius:14px;padding:14px 16px;font-size:13.5px;color:#2f3a55;margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+label.row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:14px}
+label.row:last-child{border-bottom:0}
+input[type=checkbox]{margin-top:4px;width:18px;height:18px;accent-color:var(--blue)}
+.range{color:var(--muted);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.total{background:var(--ink);color:#fff;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.total b{font-size:38px;letter-spacing:-1px}
+.total small{color:#b9c0d4}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap"><style id="pp-shell">
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1{font-family:"Unbounded","Onest",sans-serif;letter-spacing:-.02em;font-weight:800}
+header.pp-head{position:sticky;top:0;z-index:50;margin:0;padding:0;border:0;border-bottom:1px solid #DDE1EA;background:rgba(244,245,248,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#0C1222;font-family:"Onest",system-ui,sans-serif}
+header.pp-head .pp-in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px);min-height:68px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
+header.pp-head a{text-decoration:none}
+header.pp-head .pp-logo{display:inline-flex;align-items:center;gap:10px;color:#0C1222;font:600 17px "Unbounded","Onest",sans-serif;letter-spacing:-.02em;white-space:nowrap;flex:none;min-height:44px}
+header.pp-head .pp-mark{width:30px;height:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px;box-sizing:border-box;background:#0C1222;border-radius:9px}
+header.pp-head .pp-mark i{background:#F4F5F8;border-radius:1px}
+header.pp-head .pp-mark i:nth-child(7),header.pp-head .pp-mark i:nth-child(13),header.pp-head .pp-mark i:nth-child(19){background:#C6F36B}
+header.pp-head .pp-nav{display:flex;gap:6px;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+header.pp-head .pp-nav::-webkit-scrollbar{display:none}
+header.pp-head .pp-nav a{margin:0;padding:8px 12px;border-radius:999px;color:#4A5266;font-size:15px;font-weight:500;white-space:nowrap}
+header.pp-head .pp-nav a:hover{color:#0C1222;background:#E6EBFF}
+header.pp-head .pp-nav a[aria-current=page]{color:#0C1222;background:#E6EBFF}
+header.pp-head .pp-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#2346F5;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+header.pp-head .pp-cta:hover{background:#142FC0;color:#fff}
+@media(max-width:1000px){
+header.pp-head .pp-in{flex-wrap:wrap;gap:0 12px;padding-top:8px}
+header.pp-head .pp-cta{margin-left:auto}
+header.pp-head .pp-nav{order:3;flex:1 0 100%;margin:4px -6px 6px}
+}
+</style><style id="bento-reskin">
+body{background:#f6f4ec!important}
+header{display:none!important}
+.pill{position:sticky;top:12px;z-index:60;margin:14px auto 0;max-width:1040px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid #e6e2d4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:8px 10px;flex-wrap:wrap;font-family:"Onest",system-ui,sans-serif}
+.pill .logo{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;color:#191914;text-decoration:none;display:flex;align-items:center;gap:8px;padding:0 8px}
+.pill nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.pill nav a{padding:8px 12px;border-radius:999px;color:#6f6b5e;font-size:13.5px;font-weight:600;text-decoration:none}
+.pill nav a:hover{color:#191914;background:#f0ecdd}
+.pill .cta{background:#191914;color:#fff;padding:8px 16px;border-radius:999px;font:700 13.5px "Onest",sans-serif;text-decoration:none}
+h1{font-family:"Unbounded","Onest",sans-serif!important;font-weight:900!important;letter-spacing:-.02em!important}
+h2{font-family:"Unbounded","Onest",sans-serif!important;letter-spacing:-.01em!important}
+a{color:inherit}
+</style><style id="bento-tables">
+table{border-collapse:separate!important;border-spacing:0;width:100%;background:#fff;border:1px solid #e6e2d4;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(25,25,20,.05);font-family:"Onest",system-ui,sans-serif}
+th{background:#f0ecdd!important;color:#6f6b5e!important;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px!important}
+td{padding:10px 12px!important;border-top:1px solid #efeadb!important;font-size:13.5px}
+tr:hover td{background:#faf8f0}
+.card,.panel,.box,section>div[style*="background"]{border-radius:16px}
+.btn,button{border-radius:999px}
+h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
+</style></head>
+<body>
+<div class="pill"><a class="logo" href="index.html">Пять на пять</a>
+<nav><a href="catalog.html">Подбор</a><a href="path.html">Мой план</a><a href="bvi.html">БВИ</a><a href="calendar.html">Календарь</a></nav>
+<a class="cta" href="catalog.html">Подобрать вуз</a></div>
+
+<div class="wrap">
+  <h1>Калькулятор ИД: сколько дадут доп. баллы</h1>
+  <p class="sub">Индивидуальные достижения дают до <b>10 баллов</b> к сумме ЕГЭ. Но веса у вузов разные — ниже диапазоны по практике приёмных кампаний и чек-лист, что именно сверить в правилах.</p>
+  <div class="note"><b>Честно:</b> это не официальный калькулятор. В разных вузах за одно и то же дают разные баллы (например, за ГТО — от 2 до 5, за аттестат с отличием — от 3 до 10). Итог — диапазон, а не обещание. Точные значения — в правилах приёма конкретного вуза.</div>
+
+  <div class="card" id="list">
+    <label class="row"><input type="checkbox" data-min="3" data-max="10"><span><b>Аттестат с отличием (медаль)</b><br><span style="color:var(--muted);font-size:12.5px">Красный аттестат / золотая медаль</span></span><span class="range">+3…+10</span></label>
+    <label class="row"><input type="checkbox" data-min="2" data-max="5"><span><b>ГТО</b><br><span style="color:var(--muted);font-size:12.5px">Золотой/серебряный значок, сдача норм</span></span><span class="range">+2…+5</span></label>
+    <label class="row"><input type="checkbox" data-min="1" data-max="4"><span><b>Волонтёрство</b><br><span style="color:var(--muted);font-size:12.5px">Обычно нужен подтверждённый стаж и книжка</span></span><span class="range">+1…+4</span></label>
+    <label class="row"><input type="checkbox" data-min="1" data-max="10"><span><b>Олимпиады и конкурсы</b><br><span style="color:var(--muted);font-size:12.5px">Перечневые — БВИ/100 баллов; вузовские — обычно 3–10</span></span><span class="range">+1…+10</span></label>
+    <label class="row"><input type="checkbox" data-min="1" data-max="3"><span><b>Итоговое сочинение</b><br><span style="color:var(--muted);font-size:12.5px">Учитывают не все вузы</span></span><span class="range">+1…+3</span></label>
+    <label class="row"><input type="checkbox" data-min="1" data-max="5"><span><b>Спортивные достижения</b><br><span style="color:var(--muted);font-size:12.5px">Разряды, победы в соревнованиях</span></span><span class="range">+1…+5</span></label>
+    <label class="row"><input type="checkbox" data-min="1" data-max="3"><span><b>Профессиональный опыт / СПО</b><br><span style="color:var(--muted);font-size:12.5px">Диплом СПО с отличием, стаж по профессии</span></span><span class="range">+1…+3</span></label>
+  </div>
+
+  <div class="total">
+    <div><small>Ваш диапазон ИД</small><br><b id="sum">0</b> <span id="cap" style="font-size:14px;color:#b9c0d4"></span></div>
+    <a class="btn" href="navigator.html">Внести в навигатор</a>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Что сверить в правилах приёма (5 минут)</h3>
+    <table>
+      <tr><th>Вопрос</th><th>Почему важно</th></tr>
+      <tr><td>Какие достижения вуз вообще учитывает?</td><td>Список отличается: сочинение, например, принимают не все</td></tr>
+      <tr><td>Сколько баллов за каждое?</td><td>Вилки 2–10; часто важна «свежесть» достижения</td></tr>
+      <tr><td>Есть ли общий лимит?</td><td>Обычно не больше 10 в сумме, даже если набрали больше</td></tr>
+      <tr><td>Нужны ли подтверждающие документы?</td><td>Дипломы, книжка волонтёра, значок ГТО — сканы/оригиналы</td></tr>
+      <tr><td>Когда учитывают?</td><td>Обычно при подаче; позже добавить нельзя</td></tr>
+    </table>
+  </div>
+
+  <p><a href="navigator.html">Открыть навигатор</a> · <a href="catalog.html">Каталог</a> · <a href="calendar.html">Календарь</a></p>
+</div>
+<footer><div class="wrap">© 2026 «Пять на пять» · диапазоны — ориентир по открытым правилам, не гарантия · проверяйте правила вуза</div></footer>
+
+<script>
+var boxes=document.querySelectorAll('#list input[type=checkbox]');
+function calc(){
+  var mn=0,mx=0;
+  boxes.forEach(function(b){ if(b.checked){ mn+=+b.dataset.min; mx+=+b.dataset.max; } });
+  var cap=10;
+  document.getElementById('sum').textContent=(mx>cap? mn+'–'+cap : mn+(mn!==mx?'–'+mx:''))+' баллов';
+  document.getElementById('cap').textContent=(mx>cap?'(лимит вуза — обычно 10)':'');
+}
+boxes.forEach(function(b){ b.addEventListener('change',calc); });
+calc();
+</script>
+</body>
+</html>

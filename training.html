@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пять на пять — план поступления с 9 класса до приказа</title>
+<link rel="canonical" href="https://pyatnapyat.ru/">
+<meta name="description" content="Цифровой тьютор поступления: профиль, направления, прогноз шансов и план до приказа о зачислении. Бесплатно, без регистрации, данные остаются в вашем браузере.">
+<meta property="og:title" content="Пять на пять — план поступления">
+<meta property="og:description" content="Пять вузов. Пять направлений. Один план. Бесплатно и без регистрации.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/">
+<meta name="theme-color" content="#2346F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+a { color: #2346F5; } a:hover { color: #142FC0; }
+.root {
+  --bg: #F4F5F8; --ink: #0C1222; --muted: #4A5266; --card: #FFFFFF; --line: #DDE1EA;
+  --blue: #2346F5; --onblue: #FFFFFF; --lime: #C6F36B; --pastel: #E6EBFF; --dot: #C9CFDD;
+  background: var(--bg); color: var(--ink);
+  font-family: "Onest", system-ui, sans-serif; overflow-x: clip;
+  transition: background .6s ease, color .6s ease;
+}
+.root.dark {
+  --bg: #0A0D18; --ink: #EEF1F8; --muted: #A3ABC0; --card: #121729; --line: #262D46;
+  --blue: #8FA2FF; --onblue: #0A0D18; --lime: #C6F36B; --pastel: #1A2142; --dot: #2A3150;
+}
+.disp { font-family: "Unbounded", "Onest", sans-serif; letter-spacing: -0.02em; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); box-sizing: border-box; }
+
+/* progress bar */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--lime); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--line); }
+.navlinks a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 4px; }
+.navlinks a:hover { color: var(--ink); }
+.logo { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.logo:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 12px; }
+.logomark { width: 34px; height: 34px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 4px; box-sizing: border-box; background: var(--ink); border-radius: 10px; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.logo:hover .logomark { transform: rotate(-12deg) scale(1.06); }
+.logomark span { background: var(--bg); border-radius: 1px; }
+.logomark span:nth-child(7), .logomark span:nth-child(13), .logomark span:nth-child(19) { background: var(--lime); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 600 16px "Onest", sans-serif; text-decoration: none; cursor: pointer; border: 0; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s ease, background .25s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.btn-primary { background: var(--blue); color: var(--onblue); box-shadow: 0 10px 30px -12px var(--blue); }
+.btn-primary:hover { color: var(--onblue); box-shadow: 0 16px 40px -12px var(--blue); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+.btn-small { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.btn .arr { transition: transform .25s ease; }
+.btn:hover .arr { transform: translateX(4px); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; }
+.dots { position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px); background-size: 26px 26px; opacity: .8; pointer-events: none; }
+.spot { position: absolute; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--lime) 55%, transparent) 0%, transparent 65%); pointer-events: none; transition: left .35s ease-out, top .35s ease-out; filter: blur(6px); }
+.giant { position: absolute; right: -2vw; bottom: -6vw; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(180px, 30vw, 440px); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--line); pointer-events: none; user-select: none; }
+.hero-title { font-size: clamp(38px, 5.4vw, 78px); line-height: .98; margin: 0; font-weight: 800; }
+.hero-title .hl { background: var(--lime); color: #0C1222; padding: 0 .12em; border-radius: .18em; display: inline-block; transform: rotate(-1.5deg); }
+.word { display: inline-block; opacity: 0; transform: translateY(40px) rotate(4deg); animation: wordin .9s cubic-bezier(.2, .9, .2, 1) forwards; }
+@keyframes wordin { to { opacity: 1; transform: none; } }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 500; color: var(--muted); }
+a.chip { text-decoration: none; }
+a.chip.fork:hover { border-color: var(--ink); color: var(--ink); background: #fff; }
+@media (max-width:700px){ #consult .card{grid-template-columns:1fr!important} }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #2EB872; box-shadow: 0 0 0 0 rgba(46, 184, 114, .6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(46, 184, 114, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 184, 114, 0); } }
+.float { animation: float 6s ease-in-out infinite; }
+.float.b { animation-delay: -2s; }
+.float.c { animation-delay: -4s; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+
+/* marquee */
+.marquee { overflow: hidden; background: var(--ink); color: var(--bg); padding: 18px 0; transform: rotate(-1.2deg); margin: 0 -20px; }
+.marquee-track { display: flex; gap: 40px; width: max-content; animation: marq 28s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+.marquee-track span { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: clamp(20px, 2.6vw, 32px); white-space: nowrap; }
+.marquee-track i { font-style: normal; color: var(--lime); }
+
+/* sections */
+.eyebrow { font: 600 13px "Onest", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.h2 { font-size: clamp(30px, 4.6vw, 60px); line-height: 1.02; margin: 12px 0 0; font-weight: 800; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--muted); max-width: 640px; }
+
+/* 5x5 */
+.grid5 { display: grid; grid-template-columns: 70px repeat(5, minmax(0, 1fr)); gap: 10px; align-items: center; }
+.cell { all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1; min-height: 44px; border-radius: 16px; background: var(--card); border: 1.5px dashed var(--line); display: grid; place-items: center; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), background .3s ease, border-color .3s ease; }
+.cell:hover { transform: scale(1.06) rotate(-2deg); border-color: var(--blue); }
+.cell:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.cell.on { background: var(--blue); border: 1.5px solid var(--blue); transform: scale(1); animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+.cell.on.lime { background: var(--lime); border-color: var(--lime); }
+@keyframes pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+.cell svg { opacity: 0; transition: opacity .2s; }
+.cell.on svg { opacity: 1; }
+.glabel { font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+.glabel.row { text-align: left; }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-sizing: border-box; position: relative; overflow: hidden; transition: transform .4s cubic-bezier(.2, .9, .2, 1), box-shadow .4s ease, border-color .3s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(12, 18, 34, .35); border-color: var(--blue); }
+.card h3 { font-family: "Unbounded", sans-serif; font-size: 20px; line-height: 1.2; margin: 18px 0 10px; font-weight: 600; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 16px; }
+.ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--pastel); color: var(--blue); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.card:hover .ico { transform: rotate(-10deg) scale(1.1); }
+.span2 { grid-column: span 2; }
+.row2 { grid-row: span 2; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 28px; }
+.bars span { flex: 1; border-radius: 10px 10px 4px 4px; background: var(--pastel); transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2, .9, .2, 1) both; }
+.bars span.me { background: var(--blue); }
+.bars span.pass { background: var(--lime); }
+@keyframes grow { from { transform: scaleY(0); } }
+
+/* horizontal timeline */
+.hwrap { position: relative; }
+.hsticky { overflow-x: auto; padding: 8px 0 24px; scroll-snap-type: x mandatory; }
+.htrack { display: flex; gap: 20px; width: max-content; padding: 0 clamp(16px, 4vw, 48px); }
+.station { width: min(340px, 78vw); flex: none; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; }
+.station .when { font: 600 14px "Onest", sans-serif; color: var(--blue); }
+.station h3 { font-family: "Unbounded", sans-serif; font-size: 22px; line-height: 1.2; margin: 0; font-weight: 600; }
+.station p { margin: 0; color: var(--muted); line-height: 1.55; }
+.station .num { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 64px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+.station.final { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.station.final p { color: color-mix(in srgb, var(--bg) 75%, transparent); }
+.station.final .num { -webkit-text-stroke-color: var(--lime); }
+.station.final .when { color: var(--lime); }
+
+/* calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.field { display: flex; flex-direction: column; gap: 10px; }
+.field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; }
+.field label b { font-family: "Unbounded", sans-serif; color: var(--blue); }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: var(--pastel); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: var(--blue); border: 4px solid var(--card); box-shadow: 0 4px 14px rgba(35, 70, 245, .45); transition: transform .2s; }
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.2); }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 99px; background: var(--pastel); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); border: 4px solid var(--card); }
+input[type=range]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+.meter { position: relative; height: 18px; border-radius: 99px; background: var(--pastel); margin: 34px 0 14px; }
+.meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; transition: width .5s cubic-bezier(.2, .9, .2, 1), background .4s ease; }
+.meter .passmark { position: absolute; top: -12px; bottom: -12px; width: 3px; border-radius: 3px; background: var(--ink); transition: left .5s cubic-bezier(.2, .9, .2, 1); }
+.meter .passmark span { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+.verdict { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; margin: 0; transition: color .4s; }
+.root .lvl-high { color: #138A55; } .root .lvl-mid { color: #B45F06; } .root .lvl-low { color: #C2312B; }
+.dark .lvl-high { color: #5CDB95; } .dark .lvl-mid { color: #FFB454; } .dark .lvl-low { color: #FF7A72; }
+.fill.lvl-high { background: #2EB872; } .fill.lvl-mid { background: #F2A23A; } .fill.lvl-low { background: #E5534B; }
+
+/* trust */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stat { border-radius: 28px; padding: 28px; background: var(--card); border: 1px solid var(--line); }
+.stat .n { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(44px, 5.4vw, 72px); line-height: 1; }
+.stat .t { margin-top: 10px; color: var(--muted); line-height: 1.45; }
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.vsbar { height: 14px; border-radius: 99px; background: var(--pastel); overflow: hidden; }
+.vsbar span { display: block; height: 100%; border-radius: 99px; }
+
+/* pricing */
+.prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.price { border-radius: 32px; padding: 32px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; transition: transform .4s cubic-bezier(.2, .9, .2, 1); }
+.price:hover { transform: translateY(-6px) rotate(-.4deg); }
+.price.hot { background: var(--blue); color: var(--onblue); border-color: var(--blue); }
+.price.hot p, .price.hot li { color: color-mix(in srgb, var(--onblue) 85%, transparent); }
+.price .amt { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 44px; line-height: 1; }
+.price ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.price li { display: flex; gap: 10px; color: var(--muted); line-height: 1.4; }
+.tag { align-self: flex-start; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--pastel); color: var(--blue); }
+.price.hot .tag { background: var(--lime); color: #0C1222; }
+
+/* faq */
+.faqq { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 4px; min-height: 44px; font-family: "Unbounded", sans-serif; font-weight: 600; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.3; }
+.faqq:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 12px; }
+.plus { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pastel); color: var(--blue); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), background .3s; }
+.plus.open { transform: rotate(135deg); background: var(--lime); color: #0C1222; }
+.faqa { padding: 0 4px 24px; color: var(--muted); line-height: 1.6; font-size: 17px; max-width: 820px; animation: fadein .4s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(-6px); } }
+
+/* cta */
+.cta { border-radius: 40px; background: var(--ink); color: var(--bg); padding: clamp(32px, 6vw, 80px); position: relative; overflow: hidden; }
+.cta .dots { opacity: .18; }
+.cta .btn-primary { background: var(--lime); color: #0C1222; box-shadow: none; }
+.cta .btn-primary:hover { color: #0C1222; }
+
+/* toast + confetti */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--bg); padding: 14px 20px; border-radius: 18px; font-weight: 600; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .5); max-width: calc(100% - 32px); box-sizing: border-box; display: flex; gap: 12px; align-items: center; animation: toastin .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 30px) scale(.9); } }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 65; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: fall 2.8s cubic-bezier(.3, .6, .5, 1) forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .9; } }
+
+/* scroll-driven effects (2026: CSS scroll timelines, no JS) */
+@supports (animation-timeline: view()) {
+  .progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+  @keyframes grow-x { to { transform: scaleX(1); } }
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(60px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  .reveal-l { animation: reveal-l linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal-l { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+  .hero-out { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0px 700px; }
+  @keyframes hero-out { to { transform: translateY(-80px) scale(.94); opacity: .2; filter: blur(4px); } }
+  .giant { animation: giant linear both; animation-timeline: scroll(root); animation-range: 0px 900px; }
+  @keyframes giant { to { transform: translateX(-18vw) rotate(-8deg); } }
+  .hwrap { height: 2300px; }
+  .hsticky { position: sticky; top: 90px; overflow: visible; scroll-snap-type: none; }
+  .htrack { animation: slide linear both; animation-timeline: --ht; animation-range: contain 0% contain 100%; }
+  .hwrap { view-timeline-name: --ht; }
+  @keyframes slide { to { transform: translateX(calc(-100% + 100vw)); } }
+  .tlbar { animation: grow-x linear both; animation-timeline: --ht; animation-range: contain 0% contain 100%; transform-origin: 0 50%; transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .word { opacity: 1; transform: none; }
+  .hwrap { height: auto !important; }
+  .hsticky { position: static !important; overflow-x: auto !important; }
+}
+
+/* responsive */
+@media (max-width: 1000px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  .heroGrid { grid-template-columns: minmax(0, 1fr) !important; }
+  .heroSide { display: none !important; }
+}
+@media (max-width: 720px) {
+  .navlinks { display: none !important; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .span2 { grid-column: auto; }
+  .row2 { grid-row: auto; }
+  .calc, .vs, .twocol { grid-template-columns: minmax(0, 1fr) !important; }
+  .grid5 { grid-template-columns: 44px repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .cell { border-radius: 10px; }
+  .glabel { font-size: 11px; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+[hidden] { display: none !important; }
+.card .verdict { font-size: clamp(28px, 3.6vw, 44px); margin: 0; }
+.navlinks a, .logo, .btn { white-space: nowrap; }
+.tools { scroll-margin-top: 90px; }
+@media (max-width: 1100px) { .navlinks { display: none !important; } }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; }
+.skip:focus { left: 16px; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 16px; }
+.tool { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); }
+.tool:hover { color: var(--ink); }
+@media (max-width: 720px) { .tools { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- квиз-подбор (тренировочная) ---------- */
+.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(16,24,60,.10);min-height:452px;display:flex;flex-direction:column;position:relative}
+.qz-head{display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
+.qz-count{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.qz-bar{height:6px;background:var(--pastel);border-radius:99px;overflow:hidden}
+.qz-bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .28s ease}
+.qz-body{flex:1;padding:20px 0 8px;min-height:300px}
+.qz-q{font-family:Unbounded,system-ui,sans-serif;font-size:clamp(20px,2.2vw,25px);line-height:1.15;letter-spacing:-.5px;margin:0 0 18px;font-weight:600}
+.qz-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;margin-bottom:8px;transition:.14s}
+.qz-opt:hover{border-color:var(--blue);background:#FAFBFF}
+.qz-opt.on{border-color:var(--blue);background:#EEF2FF}
+.qz-opt .ic{width:34px;height:34px;border-radius:10px;background:var(--pastel);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.qz-opt .ch{margin-left:auto;color:var(--muted);font-size:18px}
+.qz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.qz-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;transition:.14s}
+.qz-chip:hover{border-color:var(--blue)}
+.qz-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.qz-score{text-align:center;padding:4px 0 0}
+.qz-score .num{font-family:Unbounded,system-ui,sans-serif;font-size:58px;font-weight:600;letter-spacing:-2px;line-height:1}
+.qz-score .lbl{font-size:12.5px;color:var(--muted);margin-top:6px}
+.qz-range{width:100%;margin-top:22px;accent-color:var(--blue);height:6px}
+.qz-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}
+.qz-foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.qz-spacer{flex:1}
+.qz-back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+.qz-back:hover{border-color:var(--blue)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.qz-res-group{margin-bottom:14px}
+.qz-res-title{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.qz-res-title.g{color:#0F7B4F}.qz-res-title.a{color:#9A5B00}.qz-res-title.b{color:var(--blue)}
+.qz-res-row{display:block;text-decoration:none;color:inherit;padding:9px 0;border-top:1px dashed var(--line)}
+.qz-res-row:first-of-type{border-top:0}
+.qz-res-row b{display:block;font-size:13.5px;line-height:1.3}
+.qz-res-row span{font-size:12px;color:var(--muted)}
+.qz-res-row .d{display:block;width:max-content;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:5px}
+.qz-res-row .d.g{background:#E7F6EF;color:#0F7B4F}
+.qz-res-row .d.a{background:#FFF4E0;color:#9A5B00}
+.qz-res-row .d.b{background:#E8F0FF;color:var(--blue)}
+.qz-res-note{font-size:11.5px;color:var(--muted);margin-top:10px}
+.qz-res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qz-res-actions .btn{font-size:13px;padding:10px 14px}
+@media (max-width:900px){ .heroGrid{grid-template-columns:1fr!important} .quiz-card{min-height:0} }
+@media (max-width:1000px) and (min-width:901px){ .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,400px)!important} }
+.hero .hero-title{font-size:clamp(30px,3.6vw,46px)!important}
+
+</style>
+<style id="bento-reskin">
+body{background:#f6f4ec!important}
+header{display:none!important}
+.pill{position:sticky;top:12px;z-index:60;margin:14px auto 0;max-width:1040px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid #e6e2d4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:8px 10px;flex-wrap:wrap;font-family:"Onest",system-ui,sans-serif}
+.pill .logo{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;color:#191914;text-decoration:none;display:flex;align-items:center;gap:8px;padding:0 8px}
+.pill nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.pill nav a{padding:8px 12px;border-radius:999px;color:#6f6b5e;font-size:13.5px;font-weight:600;text-decoration:none}
+.pill nav a:hover{color:#191914;background:#f0ecdd}
+.pill .cta{background:#191914;color:#fff;padding:8px 16px;border-radius:999px;font:700 13.5px "Onest",sans-serif;text-decoration:none}
+h1{font-family:"Unbounded","Onest",sans-serif!important;font-weight:900!important;letter-spacing:-.02em!important}
+h2{font-family:"Unbounded","Onest",sans-serif!important;letter-spacing:-.01em!important}
+a{color:inherit}
+</style><style id="bento-tables">
+table{border-collapse:separate!important;border-spacing:0;width:100%;background:#fff;border:1px solid #e6e2d4;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(25,25,20,.05);font-family:"Onest",system-ui,sans-serif}
+th{background:#f0ecdd!important;color:#6f6b5e!important;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px!important}
+td{padding:10px 12px!important;border-top:1px solid #efeadb!important;font-size:13.5px}
+tr:hover td{background:#faf8f0}
+.card,.panel,.box,section>div[style*="background"]{border-radius:16px}
+.btn,button{border-radius:999px}
+h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
+</style></head>
+<body>
+<div style="background:#0C1222;color:#fff;text-align:center;font-size:12.5px;padding:8px 14px;letter-spacing:.2px">Тренировочная страница · только для просмотра правок · основной сайт не изменён</div>
+<div class="root" id="root">
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true" hidden></div>
+  <div class="toast" id="toast" role="status" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.9L22 10l-5.5 4.8L18 22l-6-3.6L6 22l1.5-7.2L2 10l7.1-1.1z"/></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <div class="pill"><a class="logo" href="index.html">Пять на пять</a>
+<nav><a href="catalog.html">Подбор</a><a href="path.html">Мой план</a><a href="bvi.html">БВИ</a><a href="calendar.html">Календарь</a></nav>
+<a class="cta" href="catalog.html">Подобрать вуз</a></div>
+
+  <main id="main">
+  <section class="hero" id="hero">
+    <div class="dots" aria-hidden="true"></div>
+    <div class="spot" id="spot" style="left:300px;top:260px" aria-hidden="true"></div>
+    <div class="giant" aria-hidden="true">5×5</div>
+    <div class="wrap hero-out" style="position:relative;padding-top:clamp(20px,3vw,48px);padding-bottom:clamp(48px,7vw,96px)">
+      <div class="heroGrid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(28px,5vw,64px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:22px;padding-top:clamp(6px,2.5vw,34px)">
+          <span class="chip" style="align-self:flex-start"><span class="pulse" aria-hidden="true"></span>Работает без регистрации</span>
+          <h1 class="hero-title disp">
+            <span class="word" style="animation-delay:.05s">Пять</span> <span class="word" style="animation-delay:.12s">вузов.</span><br>
+            <span class="word" style="animation-delay:.2s">Пять</span> <span class="word" style="animation-delay:.28s">направлений.</span><br>
+            <span class="word" style="animation-delay:.4s"><span class="hl">Один план.</span></span>
+          </h1>
+          <p class="lead" style="margin:0;max-width:520px">Ответьте на четыре вопроса — покажем вузы, где вы проходите, где борьба, а где резерв. Без регистрации и звонков.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--muted)">
+            <span>27 420 программ</span><span>1 104 вуза</span><span>каждая цифра — со ссылкой</span>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="qz-head">
+            <div class="qz-count" id="qzCount">Шаг 1 из 4</div>
+            <div class="qz-bar"><i id="qzBar" style="width:25%"></i></div>
+          </div>
+          <div class="qz-body" id="qzBody"></div>
+          <div class="qz-foot">
+            <button class="qz-back" id="qzBack" type="button" onclick="qzPrev()" aria-label="Назад" hidden>←</button>
+            <div class="qz-spacer"></div>
+            <button class="btn btn-primary" id="qzNext" type="button" onclick="qzNext()">Далее <span class="arr" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Профиль <i>✦</i> Направления <i>✦</i> ЕГЭ <i>✦</i> Вузы <i>✦</i> Шансы <i>✦</i> Доп. баллы <i>✦</i> Согласие <i>✦</i> Приказ <i>✦</i></span>
+      <span>Профиль <i>✦</i> Направления <i>✦</i> ЕГЭ <i>✦</i> Вузы <i>✦</i> Шансы <i>✦</i> Доп. баллы <i>✦</i> Согласие <i>✦</i> Приказ <i>✦</i></span>
+    </div>
+  </div>
+
+  <section id="how" class="wrap" style="padding-top:clamp(80px,10vw,140px);padding-bottom:40px">
+    <div class="twocol" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center">
+      <div class="reveal-l" style="display:flex;flex-direction:column;gap:18px">
+        <span class="eyebrow">Откуда название</span>
+        <h2 class="h2 disp">25 попыток. Ни одной впустую.</h2>
+        <p class="lead" style="margin:0">По правилам приёма можно подать заявления в пять вузов и в каждом — на пять направлений. Мы помогаем распределить эти 25 шансов: где мечта, где цель, а где надёжный вариант.</p>
+        <p style="margin:0;color:var(--muted);font-size:15px">Нажимайте на клетки — так выглядит ваша стратегия подачи.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-primary btn-small" id="example">Показать пример плана</button>
+          <button type="button" class="btn btn-ghost btn-small" id="clear">Очистить</button>
+          <span class="disp" style="font-weight:600;font-size:18px" aria-live="polite"><span id="count">0</span> / 25</span>
+        </div>
+      </div>
+      <div class="reveal card" style="padding:clamp(16px,2.4vw,28px)">
+        <div class="grid5" id="grid5" role="group" aria-label="Сетка заявлений: 5 вузов на 5 направлений">
+          <span></span><span class="glabel">Напр. 1</span><span class="glabel">Напр. 2</span><span class="glabel">Напр. 3</span><span class="glabel">Напр. 4</span><span class="glabel">Напр. 5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="wrap" style="padding-top:clamp(80px,10vw,140px)">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;margin-bottom:40px">
+      <span class="eyebrow">Возможности</span>
+      <h2 class="h2 disp">Всё для поступления — в одной вкладке</h2>
+    </div>
+    <div class="bento">
+      <article class="card span2 row2 reveal" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">
+        <span class="ico" style="background:var(--lime);color:#0C1222"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+        <h3 style="font-size:clamp(24px,2.6vw,32px)">Прогноз шансов с запасом</h3>
+        <p style="color:color-mix(in srgb,var(--bg) 75%,transparent);max-width:460px">Ваши баллы против проходных прошлых лет. Каждый вуз попадает в одну из трёх корзин: мечта, цель или надёжный. Это ориентир, а не обещание.</p>
+        <div class="bars" aria-hidden="true"><span style="height:52%;animation-delay:.1s"></span><span style="height:68%;animation-delay:.2s"></span><span class="pass" style="height:74%;animation-delay:.3s"></span><span class="me" style="height:82%;animation-delay:.4s"></span><span style="height:60%;animation-delay:.5s"></span><span style="height:90%;animation-delay:.6s"></span></div>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <h3>Свой скрининг</h3>
+        <p>Опросники по Голланду и Климову своими словами: становится понятно, куда смотреть. Скрининг, не диагноз.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>
+        <h3>Дедлайн-коуч</h3>
+        <p>Все станции до приказа. На экране — то, что важно именно сейчас.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <h3>Доп. баллы</h3>
+        <p>ГТО, аттестат с отличием, олимпиады, волонтёрство — те баллы, что часто решают.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+        <h3>Июль без паники</h3>
+        <p>Как читать конкурсные списки, считать «пустышки» и куда нести согласие.</p>
+      </article>
+      <article class="card span2 reveal" style="background:var(--pastel)">
+        <span class="ico" style="background:var(--card)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <h3>Взгляд комиссии</h3>
+        <p>Как ваш профиль выглядит глазами приёмной комиссии и где его можно усилить за оставшееся время.</p>
+      </article>
+      <article class="card span2 reveal">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
+        <h3>План до ЕГЭ и карта знаний</h3>
+        <p>Что подтянуть и к какому сроку — по месяцам, от 9 класса до экзамена.</p>
+      </article>
+    </div>
+    <div class="tools" id="tools"><a class="card tool reveal" href="catalog.html"><span><span class="disp" style="font-weight:600;font-size:20px">Каталог вузов</span><br><span style="color:var(--muted)">Проходные и ссылки на вузы</span></span><span class="plus" aria-hidden="true">→</span></a><a class="card tool reveal" href="combinations.html"><span><span class="disp" style="font-weight:600;font-size:20px">Комбинации ЕГЭ</span><br><span style="color:var(--muted)">Какие предметы — какие двери</span></span><span class="plus" aria-hidden="true">→</span></a><a class="card tool reveal" href="plan-9.html"><span><span class="disp" style="font-weight:600;font-size:20px">План 9-классника</span><br><span style="color:var(--muted)">Что делать с 9 класса до ЕГЭ</span></span><span class="plus" aria-hidden="true">→</span></a><a class="card tool reveal" href="calendar.html"><span><span class="disp" style="font-weight:600;font-size:20px">Календарь кампании</span><br><span style="color:var(--muted)">Даты приёма: от подачи до приказа</span></span><span class="plus" aria-hidden="true">→</span></a><a class="card tool reveal" href="id.html"><span><span class="disp" style="font-weight:600;font-size:20px">Калькулятор ИД</span><br><span style="color:var(--muted)">Сколько дадут доп. баллы</span></span><span class="plus" aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section id="timeline" style="padding-top:clamp(80px,10vw,140px)">
+    <div class="wrap reveal" style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
+      <span class="eyebrow">Дорожная карта</span>
+      <h2 class="h2 disp">От 9 класса до приказа</h2>
+      <p class="lead" style="margin:0">Листайте вниз — карта едет вбок.</p>
+    </div>
+    <div class="hwrap">
+      <div class="hsticky">
+        <div class="wrap" style="margin-bottom:24px"><div style="height:4px;border-radius:4px;background:var(--line);overflow:hidden"><div class="tlbar" style="height:100%;background:var(--blue)"></div></div></div>
+        <div class="htrack">
+          <article class="station"><span class="num">01</span><span class="when">9 класс</span><h3>Профиль и предметы</h3><p>Скрининг интересов, выбор профиля и будущих предметов ЕГЭ. ОГЭ — первая проверка.</p></article>
+          <article class="station"><span class="num">02</span><span class="when">10 класс</span><h3>Олимпиады и доп. баллы</h3><p>Копим то, что даёт баллы сверху: олимпиады, ГТО, проекты, волонтёрство.</p></article>
+          <article class="station"><span class="num">03</span><span class="when">11 класс, осень</span><h3>Список вузов</h3><p>Прогноз шансов, три корзины, первая версия сетки 5 × 5.</p></article>
+          <article class="station"><span class="num">04</span><span class="when">До 1 февраля</span><h3>Заявление на ЕГЭ</h3><p>Финальный набор предметов. Дальше менять уже нельзя.</p></article>
+          <article class="station"><span class="num">05</span><span class="when">С 20 июня</span><h3>Подача документов</h3><p>Распределяем 25 заявлений и расставляем приоритеты.</p></article>
+          <article class="station"><span class="num">06</span><span class="when">Конец июля</span><h3>Списки и КП</h3><p>Читаем конкурсные списки, считаем «пустышки», решаем, куда нести согласие.</p></article>
+          <article class="station final"><span class="num">07</span><span class="when">Август</span><h3>Приказ</h3><p>Зачислен. План выполнен.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chances" class="wrap" style="padding-top:clamp(60px,8vw,120px)">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px">
+      <span class="eyebrow">Попробуйте прямо здесь</span>
+      <h2 class="h2 disp">Есть ли шанс?</h2>
+      <p class="lead" style="margin:0">Упрощённая версия калькулятора из навигатора. Двигайте ползунки.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="card" style="display:flex;flex-direction:column;gap:22px">
+        <div class="field"><label for="sc">Сумма трёх ЕГЭ <b id="scV">238</b></label><input id="sc" type="range" min="120" max="300" step="1" value="238"></div>
+        <div class="field"><label for="idp">Доп. баллы <b id="idpV">+4</b></label><input id="idp" type="range" min="0" max="10" step="1" value="4"></div>
+        <div class="field"><label for="ps">Проходной прошлого года <b id="psV">252</b></label><input id="ps" type="range" min="150" max="310" step="1" value="252"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <span style="font-size:14px;font-weight:600;color:var(--muted)" id="sum">Ваш итог: 242 · разница −10</span>
+        <p class="verdict" id="verdict" aria-live="polite" style="margin-top:10px">—</p>
+        <div class="meter" aria-hidden="true"><div class="fill" id="fill"></div><div class="passmark" id="passmark"><span>проходной</span></div></div>
+        <p style="margin:0;color:var(--muted);line-height:1.55" id="advice"></p>
+        <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">Ориентир по прошлому году, не гарантия: проходные меняются каждый год.</p>
+      </div>
+    </div>
+    <div class="reveal" id="chances-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--card)">
+      <div>
+        <div style="font-weight:700;font-size:17px">Хотите разобрать свою ситуацию?</div>
+        <div style="color:var(--muted);font-size:14px;margin-top:2px">60 минут: стратегия 5×5, приоритеты и план до приказа.</div>
+      </div>
+      <a class="btn btn-primary" href="#consult">Разобрать стратегию <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section id="consult" class="wrap" style="padding-top:clamp(44px,6vw,80px)">
+    <div class="card" style="padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,40px);align-items:center">
+      <div>
+        <span class="eyebrow">Разбор стратегии</span>
+        <h2 class="h2 disp" style="margin:14px 0 10px">Убрать хаос за 60 минут</h2>
+        <p style="color:var(--muted);margin:0;max-width:460px">Разберём баллы, соберём сетку 5×5 и план до приказа. Напишем в Telegram в течение часа и пришлём короткую анкету.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)">
+          <span>✓ 27 420 программ</span><span>✓ источники и дата</span><span>✓ без гарантий</span>
+        </div>
+      </div>
+      <form onsubmit="return demoSubmit(event)" style="display:flex;flex-direction:column;gap:10px">
+        <input required placeholder="Как вас зовут" style="padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff">
+        <input required placeholder="Telegram или телефон" style="padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff">
+        <select style="padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff">
+          <option>Кто обращается: родитель</option>
+          <option>Кто обращается: абитуриент</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Записаться</button>
+        <div id="consultOk" hidden style="background:#E7F6EF;color:#0F7B4F;border-radius:12px;padding:12px 14px;font-size:14px">Заявка принята. Напишем в Telegram в течение часа.</div>
+        <div style="font-size:11.5px;color:var(--muted);text-align:center">Тренировочная форма: данные никуда не отправляются.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:clamp(80px,10vw,140px)">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px">
+      <span class="eyebrow">Честно о данных</span>
+      <h2 class="h2 disp">Мы не следим. Совсем.</h2>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="n disp">0</div><div class="t">трекеров и рекламных пикселей</div></div>
+      <div class="stat reveal"><div class="n disp">0</div><div class="t">cookies — нечего принимать</div></div>
+      <div class="stat reveal" style="background:var(--lime);border-color:var(--lime);color:#0C1222"><div class="n disp">52</div><div class="t" style="color:#2B3346">КБ — вся страница вместе с анимациями</div></div>
+      <div class="stat reveal"><div class="n disp">0</div><div class="t">регистраций: данные живут в вашем браузере</div></div>
+    </div>
+    <div class="card reveal" style="margin-top:16px">
+      <p style="margin:0 0 18px;font-weight:600">Скриптов на главной странице — наш замер 26.10.2026</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="vs" style="align-items:center"><span style="color:var(--muted)">Сайт с платным сопровождением — 303</span><div class="vsbar"><span style="width:100%;background:#E5534B"></span></div></div>
+        <div class="vs" style="align-items:center"><span style="color:var(--muted)">Онлайн-школа с курсами ЕГЭ — 102</span><div class="vsbar"><span style="width:34%;background:#F2A23A"></span></div></div>
+        <div class="vs" style="align-items:center"><span style="font-weight:600">Пять на пять — 1, и тот наш</span><div class="vsbar"><span style="width:6px;background:#2EB872"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" class="wrap" style="padding-top:clamp(80px,10vw,140px)">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;margin-bottom:36px">
+      <span class="eyebrow">Цены</span>
+      <h2 class="h2 disp">Главное — бесплатно</h2>
+    </div>
+    <div class="prices">
+      <div class="price hot reveal">
+        <span class="tag">Доступно сейчас</span>
+        <div class="disp" style="font-size:22px;font-weight:600">Для семьи</div>
+        <div class="amt">0 ₽</div>
+        <ul><li><span aria-hidden="true">✓</span>Профиль, скрининг, направления</li><li><span aria-hidden="true">✓</span>Прогноз шансов и сетка 5 × 5</li><li><span aria-hidden="true">✓</span>Дедлайн-коуч до приказа</li></ul>
+        <a class="btn" href="path.html" style="background:var(--lime);color:#0C1222;margin-top:auto">Начать <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="price reveal">
+        <span class="tag">Скоро</span>
+        <div class="disp" style="font-size:22px;font-weight:600">Подписка</div>
+        <div class="amt">490 ₽<span style="font-size:18px;font-weight:600"> / год</span></div>
+        <ul><li><span aria-hidden="true">✓</span>Напоминания о сроках</li><li><span aria-hidden="true">✓</span>PDF-отчёт для семьи — отдельно 290 ₽</li><li><span aria-hidden="true">✓</span>Обновления проходных каждый сезон</li></ul>
+      </div>
+      <div class="price reveal">
+        <span class="tag">В разработке</span>
+        <div class="disp" style="font-size:22px;font-weight:600">Консультантам</div>
+        <div class="amt" style="font-size:30px">По запросу</div>
+        <ul><li><span aria-hidden="true">✓</span>Все ученики в одном окне</li><li><span aria-hidden="true">✓</span>План и дедлайны для каждого</li><li><span aria-hidden="true">✓</span>Выгрузка плана для родителей</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap" style="padding-top:clamp(80px,10vw,140px)">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px">
+      <span class="eyebrow">Вопросы</span>
+      <h2 class="h2 disp">Коротко о важном</h2>
+    </div>
+    <div id="faqList" style="border-top:1px solid var(--line)"></div>
+  </section>
+
+  <section class="wrap" style="padding-top:clamp(80px,10vw,140px);padding-bottom:40px">
+    <div class="cta reveal">
+      <div class="dots" aria-hidden="true"></div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+        <h2 class="disp" style="margin:0;font-size:clamp(34px,5.6vw,76px);line-height:1;font-weight:800">Начните план <span style="color:var(--lime)">сегодня</span>.<br>Спокойнее будет в июле.</h2>
+        <p style="margin:0;font-size:18px;color:color-mix(in srgb,var(--bg) 75%,transparent);max-width:560px">Пять минут на профиль — и видно, куда двигаться до самого приказа.</p>
+        <a class="btn btn-primary" href="path.html">Открыть навигатор <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="wrap" style="padding-top:24px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px">
+    <span>© 2026 «Пять на пять» · <a href="rating.html" style="color:inherit;text-decoration:underline">Рейтинг по среднему баллу ЕГЭ</a> · <a href="regions.html" style="color:inherit;text-decoration:underline">Приём по регионам</a> · <a href="parent-child.html" style="color:inherit;text-decoration:underline">Тест «Родитель и ребёнок»</a> · <a href="methodology.html" style="color:inherit;text-decoration:underline">Методология и источники</a> · не гарантия поступления</span>
+    <span>Пасхалок найдено: <b style="color:var(--ink)" id="eggs">0 / 3</b></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('root');
+
+  /* пасхалки */
+  var eggs = {}, toastT;
+  function egg(key, msg) {
+    if (eggs[key]) return;
+    eggs[key] = true;
+    var n = Object.keys(eggs).length;
+    $('eggs').textContent = n + ' / 3';
+    $('toastText').textContent = 'Пасхалка ' + n + '/3: ' + msg;
+    var t = $('toast'); t.hidden = false;
+    t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+  function party() {
+    var c = $('confetti'), colors = ['#C6F36B', '#2346F5', '#8FA2FF', '#F2A23A', '#2EB872', '#E6EBFF'], h = '';
+    for (var k = 0; k < 48; k++) {
+      h += '<i style="left:' + ((k * 37) % 100) + '%;animation-delay:' + (((k * 13) % 20) / 20) + 's;background:' + colors[k % 6] + ';transform:rotate(' + ((k * 47) % 360) + 'deg)"></i>';
+    }
+    c.innerHTML = h; c.hidden = false;
+    setTimeout(function () { c.hidden = true; c.innerHTML = ''; }, 3400);
+  }
+
+  /* ночная тема: 5 кликов по логотипу */
+  var clicks = 0;
+  $('logo').addEventListener('click', function () {
+    clicks++;
+    if (clicks >= 5) {
+      clicks = 0;
+      root.classList.toggle('dark');
+      egg('night', 'ночной режим подготовки. Пять кликов по логотипу — и обратно.');
+    }
+  });
+
+  /* световое пятно за курсором */
+  var hero = $('hero'), spot = $('spot'), raf;
+  if (window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { spot.style.left = x + 'px'; spot.style.top = y + 'px'; });
+    });
+  }
+
+  /* сетка 5 × 5 */
+  var grid = $('grid5'), names = ['Вуз А', 'Вуз Б', 'Вуз В', 'Вуз Г', 'Вуз Д'], cells = [];
+  var tick = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  names.forEach(function (name, r) {
+    var l = document.createElement('span'); l.className = 'glabel row'; l.textContent = name; grid.appendChild(l);
+    for (var c = 0; c < 5; c++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cell'; b.innerHTML = tick;
+      b.dataset.lime = ((r + c) % 3 === 0) ? '1' : '';
+      b.dataset.label = name + ', направление ' + (c + 1);
+      b.style.color = b.dataset.lime ? '#0C1222' : '#FFFFFF';
+      b.addEventListener('click', (function (btn) { return function () { set(btn, !btn.classList.contains('on')); check(); }; })(b));
+      grid.appendChild(b); cells.push(b);
+    }
+  });
+  function set(btn, on) {
+    btn.classList.toggle('on', on);
+    btn.classList.toggle('lime', on && !!btn.dataset.lime);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', btn.dataset.label + (on ? ' — выбрано' : ''));
+  }
+  function check() {
+    var n = cells.filter(function (b) { return b.classList.contains('on'); }).length;
+    $('count').textContent = n;
+    if (n === 25) { party(); egg('grid', 'все 25 заявлений. Комиссия аплодирует стоя.'); }
+  }
+  cells.forEach(function (b) { set(b, false); });
+  $('example').addEventListener('click', function () {
+    var p = [1,1,1,0,0, 1,1,0,0,0, 1,1,1,0,0, 1,0,0,0,0, 1,1,1,1,0];
+    cells.forEach(function (b, i) { set(b, p[i] === 1); }); check();
+  });
+  $('clear').addEventListener('click', function () { cells.forEach(function (b) { set(b, false); }); check(); });
+
+  /* калькулятор */
+  var sc = $('sc'), idp = $('idp'), ps = $('ps');
+  function pct(v) { return Math.max(0, Math.min(100, (v - 150) / 160 * 100)); }
+  function calc() {
+    var s = +sc.value, i = +idp.value, p = +ps.value, total = s + i, d = total - p, lvl, v, a;
+    if (d >= 10) { lvl = 'lvl-high'; v = 'Высокий шанс'; a = 'Хороший запас. Этот вуз можно ставить в «надёжные», а «мечту» поискать выше.'; }
+    else if (d >= -5) { lvl = 'lvl-mid'; v = 'На грани'; a = 'Это «цель»: шанс есть, но нужен план Б. Доп. баллы здесь могут всё решить.'; }
+    else { lvl = 'lvl-low'; v = 'Нужен запас'; a = 'Пока это «мечта». Оставьте её в списке, но добавьте пару надёжных вариантов.'; }
+    $('scV').textContent = s; $('idpV').textContent = '+' + i; $('psV').textContent = p;
+    $('sum').textContent = 'Ваш итог: ' + total + ' · разница ' + (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d);
+    $('verdict').textContent = v; $('verdict').className = 'verdict ' + lvl;
+    $('fill').className = 'fill ' + lvl; $('fill').style.width = pct(total) + '%';
+    $('passmark').style.left = pct(p) + '%';
+    $('advice').textContent = a;
+    if (s === 300 && i === 10) egg('max', '300 + 10. Стобалльник трижды — но план всё равно пригодится.');
+  }
+  [sc, idp, ps].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+
+  /* вопросы */
+  var qa = [
+    ['Это правда бесплатно?', 'Да. Профиль, скрининг, прогноз шансов и дедлайн-коуч работают бесплатно и без регистрации. Платные функции — напоминания и PDF-отчёт — появятся позже, основное останется бесплатным.'],
+    ['Где хранятся мои данные?', 'Только в вашем браузере. Сервера с профилями нет: мы не видим ни баллов, ни имени. Сменили устройство — перенесите данные сами.'],
+    ['Насколько точен прогноз?', 'Это ориентир по проходным прошлых лет, а не гарантия. Проходные меняются каждый год, поэтому план строится с запасом: мечта, цель, надёжный.'],
+    ['Почему начинать с 9 класса?', 'В 9 классе выбирают профиль и предметы, а от них зависит, на какие направления вообще можно подать. В 11 классе менять уже поздно.'],
+    ['Что значит «пять на пять»?', 'По правилам приёма можно подать заявления в пять вузов и в каждом — на пять направлений. Итого 25 шансов, и каждый стоит потратить с умом.'],
+    ['Это замена консультанту?', 'Нет, это инструмент. Консультант с ним тратит меньше времени на подбор вузов и планы. Отдельный режим для консультантов — в разработке.']
+  ];
+  var list = $('faqList'), items = [];
+  qa.forEach(function (p, i) {
+    var w = document.createElement('div'); w.style.borderBottom = '1px solid var(--line)';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'faqq'; b.id = 'q' + i;
+    b.setAttribute('aria-controls', 'a' + i);
+    var t = document.createElement('span'); t.textContent = p[0];
+    var pl = document.createElement('span'); pl.className = 'plus'; pl.setAttribute('aria-hidden', 'true');
+    pl.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+    b.appendChild(t); b.appendChild(pl);
+    var a = document.createElement('div'); a.className = 'faqa'; a.id = 'a' + i; a.textContent = p[1];
+    w.appendChild(b); w.appendChild(a); list.appendChild(w);
+    items.push({ b: b, a: a, pl: pl });
+    b.addEventListener('click', function () { open(items[i].a.hidden ? i : -1); });
+  });
+  function open(k) {
+    items.forEach(function (it, j) {
+      var on = j === k; it.a.hidden = !on; it.pl.classList.toggle('open', on);
+      it.b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  }
+  open(0);
+})();
+</script>
+<script>
+function demoSubmit(e){
+  e.preventDefault();
+  var ok = document.getElementById('consultOk');
+  if (ok) ok.hidden = false;
+  e.target.querySelectorAll('input').forEach(function(i){ i.value = ''; });
+  return false;
+}
+</script>
+
+<script>
+/* Тренировочный квиз-подбор на главной (аналог get-started у Preply) */
+var QZ = {
+  step: 0,
+  goal: null,
+  subject: null,
+  score: 240,
+  city: '',
+  steps: ['goal','subject','score','city']
+};
+var QZ_GOALS = [
+  {t:'Технологии и инженерия', ic:'⌘', tags:['it','eng']},
+  {t:'Экономика и бизнес', ic:'₽', tag:'econ'},
+  {t:'Медицина и здоровье', ic:'✚', tag:'med'},
+  {t:'Право и управление', ic:'⚖', tag:'law'},
+  {t:'Дизайн и медиа', ic:'◐', tag:'design'},
+  {t:'Пока не знаю', ic:'?', tag:'any'}
+];
+var QZ_SUBJECTS = [
+  {t:'Математика', tags:['it','econ','eng']},
+  {t:'Информатика', tags:['it']},
+  {t:'Физика', tags:['eng','it']},
+  {t:'Химия и биология', tags:['med']},
+  {t:'История и общество', tags:['law']},
+  {t:'Литература и языки', tags:['hum','design']}
+];
+var QZ_CITIES = ['Москва','Санкт-Петербург','Крупный город','Не важно'];
+var QZ_CODES = {
+  it:['01','02','09','10','27'],
+  econ:['38'],
+  med:['31','33','34','36'],
+  law:['40','41','46'],
+  design:['42','54'],
+  eng:['13','15','20','21','22','23','24','25','26','29'],
+  hum:['39','44','45','47','51']
+};
+var QZ_CATALOG = null;
+
+function qzEl(id){ return document.getElementById(id); }
+function qzRender(){
+  var s = QZ.step, key = QZ.steps[s];
+  qzEl('qzCount').textContent = 'Шаг ' + (s+1) + ' из 4';
+  qzEl('qzBar').style.width = ((s+1)/4*100) + '%';
+  qzEl('qzBack').hidden = s === 0;
+  var body = qzEl('qzBody'), html = '', next = qzEl('qzNext');
+  next.style.display = '';
+
+  if (key === 'goal') {
+    html = '<div class="qz-q">Что вам интереснее?</div>';
+    QZ_GOALS.forEach(function(o,i){
+      html += '<button type="button" class="qz-opt" data-i="'+i+'" onclick="qzGoal('+i+')">'
+            + '<span class="ic">'+o.ic+'</span><span>'+o.t+'</span><span class="ch">›</span></button>';
+    });
+    next.style.display = 'none';
+  } else if (key === 'subject') {
+    html = '<div class="qz-q">Какой предмет даётся легче?</div><div class="qz-chips">';
+    QZ_SUBJECTS.forEach(function(o,i){
+      html += '<button type="button" class="qz-chip'+(QZ.subject===i?' on':'')+'" onclick="qzSubject('+i+')">'+o.t+'</button>';
+    });
+    html += '</div>';
+    next.disabled = QZ.subject === null;
+  } else if (key === 'score') {
+    html = '<div class="qz-q">Сколько баллов уже есть?</div>'
+         + '<div class="qz-score"><div class="num" id="qzScoreNum">'+QZ.score+'</div>'
+         + '<div class="lbl">сумма трёх ЕГЭ + доп. баллы</div>'
+         + '<input class="qz-range" id="qzRange" type="range" min="120" max="310" step="1" value="'+QZ.score+'" oninput="qzScore(this.value)">'
+         + '<div class="qz-scale"><span>120</span><span>310</span></div></div>';
+    next.disabled = false;
+  } else if (key === 'city') {
+    html = '<div class="qz-q">Где хотите учиться?</div><div class="qz-chips">';
+    QZ_CITIES.forEach(function(c){
+      html += '<button type="button" class="qz-chip'+(QZ.city===c?' on':'')+'" onclick="qzCity(\''+c+'\')">'+c+'</button>';
+    });
+    html += '</div>';
+    next.disabled = !QZ.city;
+  }
+  body.innerHTML = html;
+  if (key === 'score') {
+    var r = qzEl('qzRange');
+    if (r) r.addEventListener('input', function(){ qzScore(this.value); });
+  }
+}
+function qzGoal(i){
+  QZ.goal = i;
+  var opts = document.querySelectorAll('.qz-opt');
+  for (var k=0;k<opts.length;k++) opts[k].classList.toggle('on', +opts[k].dataset.i === i);
+  setTimeout(function(){ QZ.step = 1; qzRender(); }, 180);
+}
+function qzSubject(i){ QZ.subject = i; qzRender(); }
+function qzScore(v){
+  QZ.score = Math.max(120, Math.min(310, +v));
+  var n = qzEl('qzScoreNum'); if (n) n.textContent = QZ.score;
+}
+function qzCity(c){ QZ.city = c; qzRender(); }
+function qzPrev(){ if (QZ.step > 0){ QZ.step--; qzRender(); } }
+function qzNext(){
+  if (QZ.step < 3){ QZ.step++; qzRender(); return; }
+  qzShowResult();
+}
+function qzReset(){
+  QZ.step = 0; QZ.goal = null; QZ.subject = null; QZ.score = 240; QZ.city = '';
+  qzRender();
+}
+
+function qzTags(){
+  var tags = {};
+  if (QZ.goal !== null){
+    var g = QZ_GOALS[QZ.goal];
+    if (g.tag === 'any'){ ['it','econ','med','law','design','eng'].forEach(function(x){ tags[x]=1; }); }
+    else if (g.tags){ g.tags.forEach(function(x){ tags[x] = (tags[x]||0) + 2; }); }
+    else { tags[g.tag] = (tags[g.tag]||0) + 2; }
+  }
+  if (QZ.subject !== null){
+    QZ_SUBJECTS[QZ.subject].tags.forEach(function(x){ tags[x] = (tags[x]||0) + 1; });
+  }
+  return tags;
+}
+function qzPrefix(code, list){
+  var p = (code||'').slice(0,2);
+  return list.indexOf(p) >= 0;
+}
+async function qzLoad(){
+  if (QZ_CATALOG) return QZ_CATALOG;
+  var r = await fetch('catalog.json', {cache:'no-store'});
+  if (!r.ok) throw new Error('catalog');
+  QZ_CATALOG = await r.json();
+  return QZ_CATALOG;
+}
+async function qzShowResult(){
+  qzEl('qzCount').textContent = 'Готово';
+  qzEl('qzBar').style.width = '100%';
+  qzEl('qzBack').hidden = false;
+  qzEl('qzNext').style.display = 'none';
+  qzEl('qzBody').innerHTML = '<div class="qz-q">Подбираем вузы…</div><div style="color:var(--muted);font-size:14px">Смотрим 27 420 программ и ваши баллы.</div>';
+
+  var rows = [];
+  try {
+    var cat = await qzLoad();
+    rows = qzPick(cat);
+  } catch(e) {
+    rows = qzFallback();
+  }
+  if (!rows.length) rows = qzFallback();
+
+  var groups = [
+    {k:'s', title:'Проходите с запасом', cls:'g'},
+    {k:'t', title:'Борьба за место', cls:'a'},
+    {k:'r', title:'Мечта — нужно подтянуть', cls:'b'}
+  ];
+  var html = '<div class="qz-q" style="margin-bottom:6px">Вот что вам подходит</div>'
+           + '<div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">Балл '+QZ.score+' · '+QZ.city+' · подбор по каталогу</div>';
+  groups.forEach(function(g){
+    var list = rows.filter(function(x){ return x.b === g.k; });
+    if (!list.length) return;
+    html += '<div class="qz-res-group"><div class="qz-res-title '+g.cls+'">'+g.title+'</div>';
+    list.forEach(function(x){
+      var d = x.b==='s' ? 'запас +'+(QZ.score-x.min) : x.b==='t' ? 'в пределах' : 'не хватает '+(x.min-QZ.score);
+      html += '<a class="qz-res-row" href="catalog.html"><b>'+x.v+'</b>'
+            + '<span>'+x.p+' · '+x.code+' · '+x.min+' · '+x.places+' мест</span>'
+            + '<span class="d '+g.cls+'">'+d+'</span></a>';
+    });
+    html += '</div>';
+  });
+  html += '<div class="qz-res-note">Показали 6 из 27 420. <a href="catalog.html" style="color:var(--blue)">Открыть каталог</a></div>'
+        + '<div class="qz-res-actions"><a class="btn btn-primary" href="#consult">Разобрать стратегию</a>'
+        + '<button class="btn btn-ghost" type="button" onclick="qzReset()">Пройти заново</button></div>';
+  qzEl('qzBody').innerHTML = html;
+}
+function qzPick(cat){
+  var tags = qzTags();
+  var active = Object.keys(tags);
+  var wantCity = QZ.city && QZ.city !== 'Не важно' && QZ.city !== 'Крупный город' ? QZ.city : '';
+  var rows = cat.filter(function(r){
+    var code = (r.code||'').trim();
+    if (!code || !r.y26 || !r.places) return false;
+    var lvl = code.split('.')[1];
+    if (lvl !== '03' && lvl !== '05') return false;
+    var ok = active.some(function(t){ return qzPrefix(code, QZ_CODES[t]||[]); });
+    if (!ok) return false;
+    if (wantCity && (r.c||'').indexOf(wantCity) < 0) return false;
+    return true;
+  });
+  if (rows.length < 40 && wantCity){
+    rows = cat.filter(function(r){
+      var code=(r.code||'').trim(); if(!code || !r.y26 || !r.places) return false;
+      var lvl=code.split('.')[1]; if(lvl!=='03' && lvl!=='05') return false;
+      return active.some(function(t){ return qzPrefix(code, QZ_CODES[t]||[]); });
+    });
+  }
+  rows.forEach(function(r){ r._min = parseInt(r.y26,10)||0; });
+  var safe = rows.filter(function(r){ return r._min <= QZ.score-10; }).sort(function(a,b){ return b._min-a._min; });
+  var targ = rows.filter(function(r){ return r._min > QZ.score-10 && r._min <= QZ.score+10; })
+                 .sort(function(a,b){ return Math.abs(a._min-QZ.score)-Math.abs(b._min-QZ.score); });
+  var reach = rows.filter(function(r){ return r._min > QZ.score+10; }).sort(function(a,b){ return a._min-b._min; });
+  var picked = [], used = {};
+  function take(list, n, b){
+    for (var i=0;i<list.length && n>0;i++){
+      var r=list[i]; if (used[r.v]) continue;
+      used[r.v]=1; picked.push({v:r.v,p:r.p,code:r.code,min:r._min,places:r.places,b:b}); n--;
+    }
+  }
+  take(safe,2,'s'); take(targ,2,'t'); take(reach,2,'r');
+  if (picked.length < 6){
+    rows.sort(function(a,b){ return Math.abs(a._min-QZ.score)-Math.abs(b._min-QZ.score); });
+    take(rows, 6-picked.length, 't');
+  }
+  return picked.slice(0,6);
+}
+function qzFallback(){
+  var d = [
+    ['РЭУ им. Г.В. Плеханова','Государственное и муниципальное управление','38.03.04',160,16],
+    ['МГТУ им. Н.Э. Баумана','Биотехнические системы и технологии','12.03.04',200,139],
+    ['РАНХиГС','Бизнес-информатика','38.03.05',214,13],
+    ['ЮФУ','Юриспруденция','40.03.01',256,104],
+    ['Финуниверситет','Бизнес-информатика','38.03.05',296,20],
+    ['МФТИ','Программная инженерия','09.03.04',299,79]
+  ];
+  return d.map(function(x){
+    var b = x[3] <= QZ.score-10 ? 's' : x[3] <= QZ.score+10 ? 't' : 'r';
+    return {v:x[0],p:x[1],code:x[2],min:x[3],places:x[4],b:b};
+  });
+}
+qzRender();
+</script>
+
+</body>
+</html>

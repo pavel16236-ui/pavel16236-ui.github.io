@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пять на пять — тёмный прототип главной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  --bg:#0b0b12;--card:#14141f;--line:#26263a;--text:#f4f4fa;--muted:#9b9bb4;
+  --orange:#ff7a1a;--purple:#8b3dff;--lime:#c6f36b;--pink:#ff5e8a;--violet:#6a5cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{font-family:"Unbounded",sans-serif;font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{width:28px;height:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px;background:#fff;border-radius:8px;box-sizing:border-box}
+.mark i{background:#0b0b12;border-radius:1px}
+.mark i:nth-child(7),.mark i:nth-child(13),.mark i:nth-child(19){background:var(--lime)}
+nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:8px 13px;border-radius:999px;color:var(--muted);font-size:14.5px;font-weight:600;white-space:nowrap}
+nav a:hover{color:#fff;background:#1d1d2c}
+.cta{background:var(--orange);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;white-space:nowrap;font-size:14.5px}
+.cta:hover{filter:brightness(1.1)}
+.hero{padding:64px 0 40px;position:relative}
+.hero h1{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(38px,7vw,84px);line-height:1.02;letter-spacing:-.02em}
+.grad-o{background:linear-gradient(92deg,#ffb347,#ff5e8a 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-p{background:linear-gradient(92deg,#c6f36b,#6a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:640px;font-size:17px;margin:20px 0 26px}
+.sub b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-size:13.5px;color:var(--muted)}
+.chip b{color:#fff;font-weight:800}
+.hero-card{margin-top:38px;display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+@media(max-width:900px){.hero-card{grid-template-columns:1fr}}
+.big{background:linear-gradient(135deg,var(--purple),#5a2bd9);border-radius:28px;padding:30px;color:#fff;min-height:250px;display:flex;flex-direction:column}
+.big .n{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1}
+.big .t{font-family:"Unbounded",sans-serif;font-weight:700;font-size:20px;margin-top:auto;line-height:1.25}
+.big p{opacity:.85;font-size:14.5px;margin-top:8px}
+.side{display:flex;flex-direction:column;gap:14px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;flex:1}
+.stat-card .v{font-family:"Unbounded",sans-serif;font-weight:900;font-size:30px}
+.stat-card .l{color:var(--muted);font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px 0 56px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{border-radius:24px;padding:26px;display:flex;flex-direction:column;min-height:230px}
+.card h3{font-family:"Unbounded",sans-serif;font-size:19px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.card p{font-size:14.5px;opacity:.92}
+.card .go{margin-top:auto;padding-top:16px;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.c-purple{background:#1a1033;border:1px solid #3c2470}
+.c-purple h3{color:#c9a6ff}
+.c-lime{background:#17200c;border:1px solid #3a4d1a}
+.c-lime h3{color:var(--lime)}
+.c-orange{background:#241307;border:1px solid #5c3413}
+.c-orange h3{color:#ffb347}
+.c-pink{background:#26101a;border:1px solid #5c2338}
+.c-pink h3{color:#ff8ab0}
+.c-dark{background:var(--card);border:1px solid var(--line)}
+.c-dark h3{color:#fff}
+.c-violet{background:#0f0f2e;border:1px solid #2c2c66}
+.c-violet h3{color:#a5a0ff}
+.emoji{font-size:34px;margin-bottom:14px;display:block}
+.band{background:linear-gradient(90deg,var(--orange),var(--pink));border-radius:26px;padding:28px 30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 60px}
+.band .b-t{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(18px,3vw,26px);color:#fff}
+.band .b-sub{color:rgba(255,255,255,.9);font-size:14.5px;width:100%}
+.band a{margin-left:auto;background:#fff;color:#111;padding:13px 24px;border-radius:999px;font-weight:800;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;color:var(--muted);font-size:13px}
+footer a{color:var(--muted);text-decoration:underline}
+.note{background:#14141f;border:1px dashed #3a3a55;border-radius:14px;padding:10px 16px;display:inline-block;font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.pricing{padding:8px 0 70px}
+.p-title{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(30px,5vw,54px);letter-spacing:-.02em;margin-bottom:10px}
+.p-sub{color:var(--muted);max-width:620px;font-size:15px;margin-bottom:26px}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.p-grid{grid-template-columns:1fr}}
+.plan{border-radius:24px;padding:26px;display:flex;flex-direction:column;min-height:340px;position:relative}
+.p-light{background:var(--card);border:1px solid var(--line)}
+.plan h3{font-family:"Unbounded",sans-serif;font-size:17px;font-weight:700;margin-bottom:16px}
+.p-violet{background:linear-gradient(160deg,#7a36f2,#5a2bd9);border:0;color:#fff;box-shadow:0 20px 60px rgba(122,54,242,.35)}
+.p-violet h3{color:#fff}
+.soon{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:11.5px;color:#fff}
+.price{margin-bottom:18px}
+.price b{font-family:"Unbounded",sans-serif;font-weight:900;font-size:30px}
+.price span{color:var(--muted);font-size:13px}
+.p-violet .price span{color:rgba(255,255,255,.75)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted);margin-bottom:auto}
+.plan ul li::before{content:"✓";color:var(--lime);font-weight:800;margin-right:8px}
+.p-violet ul li::before{color:#fff}
+.p-btn{display:block;text-align:center;margin-top:20px;padding:12px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;border:0}
+.p-btn.ghost{background:transparent;border:1px solid #3a3a55;color:#fff}
+.p-btn.ghost:hover{border-color:#fff}
+.p-btn.solid{background:var(--orange);color:#fff}
+.p-btn.solid:hover{filter:brightness(1.1)}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Пять на пять</a>
+  <nav>
+    <a href="catalog.html">Подбор по ЕГЭ</a>
+    <a href="path.html">Мой план</a>
+    <a href="navigator.html">Инструменты</a>
+    <a href="calendar.html">Календарь</a>
+  </nav>
+  <a class="cta" href="catalog.html">Подобрать вуз</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="note">Прототип тёмной главной · светлая версия остаётся на index.html</div>
+    <h1>Поступай <span class="grad-o">быстрее.</span><br>Поступай <span class="grad-p">увереннее.</span></h1>
+    <p class="sub">Подбери вузы по предметам ЕГЭ, сравни с проходными из <b>приказов о зачислении</b> и собери план поступления — <b>пять вузов, пять направлений, один план</b>.</p>
+    <div class="chips">
+      <span class="chip"><b>27 465</b> программ</span>
+      <span class="chip"><b>1 104</b> вуза</span>
+      <span class="chip"><b>7 319</b> сверенных наборов ЕГЭ</span>
+      <span class="chip"><b>261</b> программа с итогами конкурса</span>
+      <span class="chip">срез 27.11.2026</span>
+    </div>
+    <div class="hero-card">
+      <div class="big">
+        <div class="n">02</div>
+        <div class="t">ЕГЭ · город<br>— и варианты готовы</div>
+        <p>Три предмета и город. Баллы не обязательны: сначала сохраняй варианты, сравнивай потом.</p>
+        <a class="cta" style="align-self:flex-start;margin-top:18px" href="catalog.html">Подобрать по предметам →</a>
+      </div>
+      <div class="side">
+        <div class="stat-card"><div class="v">5×5</div><div class="l">Матрица поступления: до 5 вузов и 5 направлений в каждом — по Порядку приёма № 821</div></div>
+        <div class="stat-card"><div class="v">БВИ</div><div class="l">Отдельно видно, куда зачислили олимпиадников и где мест для общего конкурса не осталось</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="card c-purple" href="catalog.html"><span class="emoji">🎯</span><h3>Подбор по ЕГЭ</h3><p>Все варианты группами по вузам. Вкладки: бюджет, платное, целевые, «с другим ЕГЭ» и «уточнить условия».</p><span class="go">Открыть подбор →</span></a>
+    <a class="card c-lime" href="path.html"><span class="emoji">🧩</span><h3>Мой план 5×5</h3><p>Матрица, приоритеты «выше/ниже», проверка стратегии и сводка для родителей одним текстом.</p><span class="go">Собрать план →</span></a>
+    <a class="card c-orange" href="bvi.html"><span class="emoji">🏅</span><h3>БВИ и олимпиады</h3><p>Кто зачислен без экзаменов, сколько мест осталось обычным абитуриентам — по приказам вузов.</p><span class="go">Смотреть →</span></a>
+    <a class="card c-pink" href="porogi.html"><span class="emoji">📊</span><h3>Проходные и пороги</h3><p>Минимальные баллы для подачи и проходные зачисленных за 2023–2026 — с годом и источником.</p><span class="go">Сравнить →</span></a>
+    <a class="card c-violet" href="navigator.html"><span class="emoji">🧭</span><h3>Быстрый подбор</h3><p>За 4 шага: класс, сфера, предметы, баллы. Если сферу не выбрал — есть тест по интересам.</p><span class="go">Начать →</span></a>
+    <a class="card c-dark" href="calendar.html"><span class="emoji">📅</span><h3>Календарь кампании</h3><p>Сроки ЕГЭ, подачи документов, списков и согласий — по классу, с проверкой дат.</p><span class="go">Проверить сроки →</span></a>
+  </section>
+
+  <section class="band">
+    <div>
+      <div class="b-t">Честные данные вместо «покажем всё подряд»</div>
+      <div class="b-sub">Точные совпадения по предметам, приказы вместо анонсов, источники у каждой цифры. Непроверенное помечено, а не выдано за факт.</div>
+    </div>
+    <a href="catalog.html">Попробовать подбор</a>
+  </section>
+
+  <section class="pricing">
+    <h2 class="p-title">Выбери <span class="grad-p">свой план</span></h2>
+    <div class="p-sub">Матрица 5×5, проверка стратегии и сводка для родителей — бесплатные и без регистрации. Оплата нигде не требуется, чтобы собрать план.</div>
+    <div class="p-grid">
+      <div class="plan p-light">
+        <h3>Каталог и подбор</h3>
+        <div class="price"><b>Бесплатно</b><span> навсегда</span></div>
+        <ul>
+          <li>Подбор по ЕГЭ и городу — весь каталог</li>
+          <li>Проходные 2023–2026 с источниками</li>
+          <li>«Уточнить условия» и платные варианты</li>
+          <li>Сохранение программ в браузере</li>
+        </ul>
+        <a class="p-btn ghost" href="catalog.html">Открыть каталог</a>
+      </div>
+      <div class="plan p-light">
+        <h3>План 5×5</h3>
+        <div class="price"><b>Бесплатно</b><span> без регистрации</span></div>
+        <ul>
+          <li>Матрица: 5 вузов × 5 направлений</li>
+          <li>Приоритеты и проверка стратегии</li>
+          <li>Сравнение программ и «Мои баллы»</li>
+          <li>Сводка для родителей одним текстом</li>
+        </ul>
+        <a class="p-btn ghost" href="path.html">Собрать план</a>
+      </div>
+      <div class="plan p-violet">
+        <span class="soon">скоро · оплата не подключена</span>
+        <h3>PRO</h3>
+        <div class="price"><b>990 ₽</b><span> разово · до конца кампании</span></div>
+        <ul>
+          <li>Сравнение нескольких сценариев плана</li>
+          <li>Расширенная проверка приоритетов</li>
+          <li>PDF-карта поступления</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <button class="p-btn solid" type="button" onclick="this.textContent='Оплата обсуждается — напишите нам'">Записаться в лист ожидания</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 «Пять на пять» · <a href="catalog.html">Каталог</a> · <a href="methodology.html">Методология</a> · <a href="market.html">Сколько стоит помощь</a> · прототип тёмной темы: <a href="index.html">светлая версия</a></div></footer>
+</body>
+</html>

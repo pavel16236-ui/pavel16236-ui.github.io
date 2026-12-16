@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /index-predclaude
+Disallow: /functions/
+
+Sitemap: https://pyatnapyat.ru/sitemap.xml
