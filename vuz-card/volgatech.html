@@ -3,213 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>ВолгГТУ — карточка вуза 2026 · Пять на пять</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;800&display=swap">
-<style>
-:root{
-  --bg:#0b0b12;--panel:#14141f;--card:#181824;--line:#26263a;--ink:#f4f4fa;--muted:#9b9bb4;
-  --yellow:#ffd76b;--lime:#c6f36b;--violet:#8b3dff;--orange:#ff7a1a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:hidden}
-body{background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.5}
-a{color:inherit;text-decoration:none}
-.backbar{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.backbar a{color:var(--muted);font-size:13.5px}
-.backbar a:hover{color:#fff}
-.backbar .src{font-size:12.5px;color:var(--muted);margin-left:auto}
-.dash{max-width:1180px;margin:0 auto;padding:0 16px 60px}
-.top{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
-.ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--orange));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
-.hi{font-size:21px;font-weight:800}
-.hi span{color:var(--muted);font-weight:500;font-size:13.5px;display:block}
-.spacer{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.pillchip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}
-.pillchip b{color:#fff}
-.grid{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
-@media(max-width:880px){.grid{grid-template-columns:1fr}}
-.col{display:flex;flex-direction:column;gap:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.mini{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--muted);display:inline-flex;gap:8px;margin-bottom:16px}
-.mini b{color:#fff}
-.big-pct{font-family:"Unbounded",sans-serif;font-weight:900;font-size:58px;line-height:1}
-.big-l{color:var(--muted);font-size:13px;margin-top:6px}
-.stat-y{background:var(--yellow);color:#1c1c1e;border-radius:16px;padding:16px;margin-top:16px}
-.stat-y .h{font-size:12.5px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.stat-y .h i{font-style:normal;background:rgba(255,255,255,.75);border-radius:999px;padding:2px 9px;font-size:10.5px}
-.stat-y .row{display:flex;gap:10px}
-.stat-y .s{flex:1}
-.stat-y .s b{font-family:"Unbounded",sans-serif;font-weight:700;font-size:19px;display:block}
-.stat-y .s span{font-size:11px;color:#6d5a1c}
-.note-f{font-size:12px;color:var(--muted);margin-top:10px}
-.sec-title{font-size:15.5px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sec-title .badge{background:var(--lime);color:#0b0b12;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800}
-.tools{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:10px;margin-bottom:12px}
-@media(max-width:760px){.tools{grid-template-columns:1fr}}
-.inp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;color:inherit;outline:none;width:100%}
-.inp:focus{border-color:var(--violet)}
-.chips2{font-size:12.5px;color:var(--muted);margin-bottom:10px}
-.prog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.prog .head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.prog .name{font-weight:800;font-size:15px}
-.flag{border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:800}
-.f-top{background:#e6f5d9;color:#2e6b1f}
-.f-mid2{background:#e8f0fe;color:#0b59d6}
-.f-mid{background:#fff3d6;color:#7a5a09}
-.f-bvi{background:#fde7e2;color:#8a2a15}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-@media(max-width:640px){.meta{grid-template-columns:repeat(2,1fr)}}
-.meta .m{background:var(--panel);border-radius:12px;padding:10px 12px}
-.meta .m span{font-size:10.5px;color:var(--muted);display:block}
-.meta .m b{font-size:16px;font-family:"Unbounded",sans-serif;font-weight:700}
-.meta .m small{font-size:10.5px;color:var(--muted)}
-.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.foot .src{font-size:11.5px;color:var(--muted)}
-.foot .add{margin-left:auto;background:#fff;color:#0b0b12;border:0;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer}
-.foot .add:hover{background:var(--lime)}
-.voice{background:linear-gradient(160deg,#1c1c2a,#2a2a44);border:1px solid var(--line);color:#fff;border-radius:16px;padding:18px}
-.voice .vt{font-size:12.5px;opacity:.8;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.voice .vt i{font-style:normal;background:rgba(255,255,255,.15);border-radius:999px;padding:3px 10px;font-size:10.5px}
-.voice b{font-size:18px}
-.wave{display:flex;gap:3px;align-items:center;height:30px;margin-top:10px}
-.wave i{width:3px;border-radius:2px;background:var(--violet);display:block}
-.voice p{font-size:12px;opacity:.8;margin-top:8px}
-.qi{display:flex;gap:10px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line)}
-.qi:last-child{border-bottom:0}
-.qi .ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:15px;background:var(--panel)}
-.qi p{font-size:12.5px;color:var(--muted)}
-.qi p b{color:#fff;display:block;font-size:13px}
-.qi .arr{margin-left:auto;color:var(--muted);align-self:center}
-.more{display:block;margin:14px auto 6px;background:var(--panel);border:1px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;width:100%}
-.more:hover{border-color:#fff}
-
-.fitpill{border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.fit-ok{background:#e3f6d8;color:#256b1f}
-.fit-risk{background:#fff1c9;color:#7a5300}
-.fit-no{background:#ffe3dc;color:#8a2414}
-.fitnote{font-size:11.5px;color:var(--muted)}
-
-.refuse-box{margin:0 0 12px}
-.refuse-toggle{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.refuse-toggle:hover{color:var(--ink)}
-.refuse-panel{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
-.rchips{display:flex;gap:5px;flex-wrap:wrap}
-.rchip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 9px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
-.rchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-</style>
-
-<style id="pband">
-.pband{position:relative;display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:12px;background:#26263a}
-.pz{height:100%}
-.pz:first-child{background:#4a2a20}
-.pz.inr{background:#2c3a22}
-.pz:last-child{background:#22314a}
-.pm{position:absolute;top:-4px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #fff;transform:translateX(-6px)}
-.plab{font-size:11.5px;color:var(--muted);margin-top:5px}
-</style>
-
-<style id="kscale">
-.kscale{display:flex;gap:3px;margin-top:12px}
-.kscale i{flex:1;height:10px;border-radius:3px;background:#26263a}
-.kscale i.f{background:var(--lime)}
-.klab{font-size:11.5px;color:var(--muted);margin-top:4px}
-</style>
-
-<style id="sim-css">
-.sim-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;margin-top:10px}
-.prog>.src{display:block;margin:8px 0 0;font-size:11px;color:var(--muted)}
-a.src:hover{color:var(--ink);text-decoration:underline}
-.prog>.add{margin-top:10px;background:#fff;color:#0b0b12;border:0;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer}
-.prog>.add:hover{background:var(--lime)}
-.sim-btn:hover{color:#fff;border-color:#fff}
-.sim-box{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
-.sim-row{padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
-.sim-row:last-of-type{border-bottom:0}
-.sim-row span{color:var(--muted);display:block;font-size:11.5px}
-.sim-note{font-size:10.5px;color:var(--muted);margin-top:6px}
-.sim-box i{font-size:12px;color:var(--muted)}
-</style>
+<meta name="description" content="ВолгГТУ: 64 программы с проходными из приказов о зачислении 2026. Минимум, медиана, максимум и зачисленные. Сравнение с приказом, а не гарантия поступления.">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/student-tools.css">
+<link rel="stylesheet" href="/vuz-card.css">
 </head>
-<body>
-<div class="backbar">
-  <a href="prototype-dark.html">← тёмная главная</a>
-  карточки вузов: <a href="finuniver.html">Финуниверситет</a> · <a href="tyumgu.html">ТюмГУ</a> · <a href="dvgups.html">ДВГУПС</a> · <a href="vguit.html">ВГУИТ</a> · <a href="hse.html">НИУ ВШЭ</a> · <a href="bmstu.html">МГТУ им. Баумана</a> · <a href="spbgu.html">СПбГУ</a> · <a href="itmo.html">ИТМО</a> · <a href="rudn.html">РУДН</a> · <a href="susu.html">ЮУрГУ</a> · <a href="uust.html">УУНиТ</a> · <a href="kubgu.html">КубГУ</a> · <a href="yufu.html">ЮФУ</a> · <a href="isu.html">ИГУ</a> · <a href="dgtu.html">ДГТУ</a> · <a href="dvfu.html">ДВФУ</a> · <a href="tulgu.html">ТулГУ</a> · <a href="pguti.html">ПГУТИ</a> · <a href="omgmu.html">ОмГМУ</a> · <a href="vaganova.html">Академия Русского балета</a> · <a href="kniitu-chf.html">ЧФ КНИТУ-КАИ</a> · <a href="angtu.html">АнГТУ</a> · <a href="urfu.html">УрФУ</a> · <a href="sechenov.html">Сеченовский университет</a> · <a href="vgu.html">ВГУ</a> · <a href="spbftu.html">СПбГЛТУ</a> · <a href="tiu.html">ТИУ</a> · <a href="altgpu.html">АлтГПУ</a> · <a href="mgsu.html">НИУ МГСУ</a> · <a href="vgspu.html">ВГСПУ</a> · <a href="gubkin.html">Губкин</a> · <a href="chgpu.html">ЧГПУ</a> · <a href="tgasu.html">ТГАСУ</a> · <a href="mgavmib.html">МГАВМиБ</a> · <a href="smolgsa.html">Смоленская ГСХА</a> · <a href="kgu.html">КГУ</a> · <a href="ggntu.html">ГГНТУ</a> · <a href="polytech.html">ПОЛИТЕХ</a> · <a href="mirea.html">РТУ МИРЭА</a> · <a href="mai.html">МАИ</a> · <a href="svfu.html">СВФУ</a> · <a href="sibsau.html">СибГУ им. Решетнева</a> · <a href="cfuv.html">КФУ им. Вернадского</a> · <a href="timacad.html">РГАУ-МСХА</a> · <a href="omgtu.html">ОмГТУ</a> · <a href="altgu.html">АлтГУ</a> · <a href="kgeu.html">КГЭУ</a> · <a href="herzen.html">РГПУ им. Герцена</a> · <a href="bif-kemgu.html">КемГУ</a> · <a href="puschinskiy-filial-rosbioteh.html">РОСБИОТЕХ</a> · <a href="hersonskiy-gosudarstvennyy-pedagogichesk.html">Херсонский ГПУ</a> · <a href="kgpu-im-v-p-astafeva.html">КГПУ</a> · <a href="agpu.html">АГПУ</a> · <a href="sibirskiy-gosudarstvennyy-universitet-vo.html">СибГУВТ</a> · <a href="sogu.html">СОГУ</a> · <a href="buryatskaya-gsha-im-v-r-filippova-ulan-u.html">Бурятская ГСХА</a> · <a href="brgu.html">БрГУ</a> · <a href="rostovskiy-filial-gmu-im-adm-f-f-ushakov.html">РФ ГМУ Ушакова</a> · <a href="ngieu.html">НГИЭУ</a> · <a href="ivgpu.html">ИВГПУ</a> · <a href="rghpu-im-s-g-stroganova.html">РГХПУ Строганова</a> · <a href="nglu.html">НГЛУ</a> · <a href="stavropolskiy-gau.html">Ставропольский ГАУ</a> · <a href="dalnevostochnaya-gosudarstvennaya-akadem.html">ДВГАФК</a> · <a href="sgii-imeni-d-hvorostovskogo.html">СГИИ Хворостовского</a>
-  <span class="src">данные: dod.volgatech.net приказы · срез 2026</span>
-</div>
-<div class="dash">
-  <div class="top">
-    <div class="ava">ВГ</div>
-    <div class="hi">Привет! Смотри: ВолгГТУ<span>проходные из приказов о зачислении 2026, а не анонсов</span></div>
-    <div class="spacer">
-      <span class="pillchip">План: <b>2 из 5</b> вузов</span>
-      <span class="pillchip">направлений: <b>3</b></span>
-      <a class="pillchip" href="path.html"><b>Мой план →</b></a>
-    </div>
+<body class="vuz-light">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/">5×5 · Пять на пять</a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
   </div>
+</header>
+<main class="vwrap" id="vuzContent">
+  <section class="vhero">
+    <div class="vava" aria-hidden="true">ВГ</div>
+    <div class="vhero-main">
+      <div class="vkick">карточка вуза · приём 2026</div>
+      <h1>ВолгГТУ</h1>
+      <p class="vsub">Проходные из приказов о зачислении 2026, а не анонсов: <b>64 программы</b> с приказными проходными. Данные: dod.volgatech.net приказы.</p>
+      <div class="vchips">
+        <span class="vchip">Направлений: <b>64</b></span>
+        <span class="vchip">Проходной 2026: <b>123–381</b></span>
+        <span class="vchip">Зачислено: <b>6–101</b></span>
+        <a class="vchip link" href="#vuzListPanel">Смотреть направления ↓</a>
+        <a class="src-badge hero-src" href="https://dod.volgatech.net/order/bachelor.html" target="_blank" rel="noopener noreferrer">Источник: приказ № не указан ↗</a>
+      </div>
+    </div>
+  </section>
 
-  <div class="grid">
-    <div class="col">
-      <div class="panel">
-        <div class="mini"><b>ВолгГТУ</b> · 64 программ с приказными проходными</div>
-        <div class="big-pct">60%</div>
-        <div class="big-l">План готов на 60%: цель есть, программы сохранены, чек-лист 2 из 4</div>
-        <div class="stat-y">
-          <div class="h">Сводка по приказам 2026 <i>статистика</i></div>
-          <div class="row">
-            <div class="s"><b>6–101</b><span>зачислено на программу</span></div>
-            <div class="s"><b>123+</b><span>мин. проходной в вузе</span></div>
-            <div class="s"><b>2</b><span>вида квот учтены</span></div>
+  <div class="vgrid">
+    <aside class="vside">
+      <section class="vpanel score-panel">
+        <div class="vsec-k">Мои баллы <span>пробник</span></div>
+        <b id="myScoreLabel">введи баллы</b>
+        <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:28px"></i></div>
+        <p class="vnote">Введи баллы в поле «Мои баллы» справа — категории пересчитаются во всех карточках направлений.</p>
+        <a class="vbtn" href="/route.html">Собрать маршрут 5×5 →</a>
+      </section>
+
+      <section class="vpanel">
+        <h2 class="vsec-title">Что уточнить <span class="vbadge">4 шага</span></h2>
+        <div class="vcheck"><span class="vcheck-n">01</span><p><b>Приоритет — черновик</b><small>Подтверди порядок в матрице</small></p><span class="vcheck-arrow">→</span></div>
+        <div class="vcheck"><span class="vcheck-n">02</span><p><b>Стоимость платного</b><small>Сверь цену года на сайте вуза</small></p><span class="vcheck-arrow">→</span></div>
+        <div class="vcheck"><span class="vcheck-n">03</span><p><b>Общежитие</b><small>Фильтр в каталоге</small></p><span class="vcheck-arrow">→</span></div>
+        <div class="vcheck"><span class="vcheck-n">04</span><p><b>Доп. баллы ИД</b><small>До 10 к сумме — калькулятор</small></p><span class="vcheck-arrow">→</span></div>
+      </section>
+
+      <section class="vpanel">
+        <h2 class="vsec-title">Сводка по приказам 2026</h2>
+        <div class="stat-grid">
+          <div class="stat-item"><span>Направлений в карточке</span><b>64</b></div>
+          <div class="stat-item"><span>Проходной 2026</span><b>123–381</b></div>
+          <div class="stat-item"><span>Зачислено на программу</span><b>6–101</b></div>
+        </div>
+        <p class="vnote">Источники: dod.volgatech.net приказы · сведение 2026 · перед подачей сверяй с приказом вуза.</p>
+      </section>
+      <p class="vsrc">Источники: dod.volgatech.net приказы · сведение 2026 · перед подачей сверяй с приказом на сайте вуза.</p>
+    </aside>
+
+    <div class="vmain">
+      <section class="vpanel mock-panel">
+        <h2 class="vsec-title">Мок-заявление <span class="vbadge">оценка по приказу 2026</span></h2>
+        <p class="vnote" style="margin-top:0">Введи баллы по предметам и выбери программу — покажем твою позицию в приказе о зачислении 2026 (интерполяция по медиане, не гарантия).</p>
+        <div class="vtools mock-tools">
+          <input id="sRu" class="inp" type="number" min="0" max="100" placeholder="Русский язык" aria-label="Русский язык">
+          <input id="sM" class="inp" type="number" min="0" max="100" placeholder="Математика" aria-label="Математика">
+          <input id="sX" class="inp" type="number" min="0" max="100" placeholder="Третий предмет" aria-label="Третий предмет">
+          <select id="mProg" class="inp" aria-label="Программа"></select>
+        </div>
+        <div id="mockOut" class="vmock">Введи баллы и выбери программу.</div>
+      </section>
+
+      <section class="vpanel list-panel" id="vuzListPanel">
+        <div class="list-head">
+          <h2 class="vsec-title">Все 64 программы <span class="vbadge">проверено по приказам</span></h2>
+          <p class="vnote">Сравнение с приказом 2026 — ориентир, а не гарантия поступления. Баллы и категории пересчитываются по полю «Мои баллы».</p>
+        </div>
+        <div class="vtools">
+          <input id="q" class="inp" type="search" placeholder="Поиск по программе" aria-label="Поиск по программе">
+          <select id="sort" class="inp" aria-label="Сортировка направлений">
+            <option value="min">по проходному ↓</option>
+            <option value="cnt">по зачисленным ↓</option>
+            <option value="name">по названию А–Я</option>
+          </select>
+          <input id="mys" class="inp" type="number" min="0" max="300" placeholder="Мои баллы" title="Например, 280" aria-label="Мои баллы">
+        </div>
+        <div class="refuse-box">
+          <button type="button" class="refuse-toggle" id="refuseToggle" aria-expanded="false">А если часть зачисленных уйдёт в другой вуз? <span aria-hidden="true">▾</span></button>
+          <div class="refuse-panel" id="refusePanel" hidden>
+            <p class="small muted">Сколько зачисленных, по вашей гипотезе, выберут другой вуз. Проходной может снизиться. Это сценарий, а не прогноз.</p>
+            <div class="rchips" role="group" aria-label="Сценарий отказов">
+              <button type="button" class="rchip active" data-pct="0">не учитывать</button>
+              <button type="button" class="rchip" data-pct="5">немного · 5%</button>
+              <button type="button" class="rchip" data-pct="10">заметно · 10%</button>
+              <button type="button" class="rchip" data-pct="20">много · 20%</button>
+            </div>
           </div>
         </div>
-        <p class="note-f">Источники: dod.volgatech.net приказы · сведение 2026 · перед подачей сверяй с приказом вуза.</p>
-      </div>
-      <div class="voice">
-        <div class="vt">Мои баллы <i>пробник</i></div>
-        <b id="myScoreLabel">введи баллы</b>
-        <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:16px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:20px"></i></div>
-        <p>Введи баллы в поле справа — категории пересчитаются во всех карточках.</p>
-      </div>
-      <div class="panel">
-        <div class="sec-title" style="margin-bottom:4px">Что уточнить <span class="badge" style="background:#fde7e2">4 шага</span></div>
-        <div class="qi"><span class="ic">🎯</span><p><b>Приоритет — черновик</b>Подтверди порядок в матрице</p><span style="margin-left:auto">→</span></div>
-        <div class="qi"><span class="ic">💰</span><p><b>Стоимость платного</b>Сверь цену года на сайте вуза</p><span style="margin-left:auto">→</span></div>
-        <div class="qi"><span class="ic">🛏</span><p><b>Общежитие</b>Фильтр в каталоге</p><span style="margin-left:auto">→</span></div>
-        <div class="qi"><span class="ic">⚡</span><p><b>Доп. баллы ИД</b>До 10 к сумме — калькулятор</p><span style="margin-left:auto">→</span></div>
-      </div>
-    </div>
-
-    <div class="col">
-      <div class="panel" style="margin-bottom:16px">
-        <div class="sec-title">Мок-заявление <span class="badge" style="background:#e9e6ff;color:#3a2fb0">оценка по приказу 2026</span></div>
-        <p class="note-f" style="margin:0 0 12px">Введи баллы по предметам и выбери программу — покажем твою позицию в приказе о зачислении 2026 (интерполяция по медиане, не гарантия).</p>
-        <div class="tools" style="grid-template-columns:1fr 1fr 1fr 1.2fr">
-          <input id="sRu" class="inp" type="number" min="0" max="100" placeholder="Русский язык">
-          <input id="sM" class="inp" type="number" min="0" max="100" placeholder="Математика">
-          <input id="sX" class="inp" type="number" min="0" max="100" placeholder="Третий предмет">
-          <select id="mProg" class="inp"></select>
-        </div>
-        <div id="mockOut" class="chips2" style="font-size:13.5px;color:var(--ink);margin-top:10px">Введи баллы и выбери программу.</div>
-      </div>
-      <div class="sec-title">Все 64 программ <span class="badge">проверено по приказам</span></div>
-      <div class="tools">
-        <input id="q" class="inp" type="search" placeholder="Поиск по программе">
-        <select id="sort" class="inp">
-          <option value="min">по проходному ↓</option>
-          <option value="cnt">по зачисленным ↓</option>
-          <option value="name">по названию А–Я</option>
-        </select>
-        <input id="mys" class="inp" type="number" min="0" max="300" placeholder="Мои баллы" title="Например, 280">
-        <div class="refuse-box"><button type="button" class="refuse-toggle" id="refuseToggle" aria-expanded="false">А если часть зачисленных уйдёт в другой вуз? <span aria-hidden="true">▾</span></button><div class="refuse-panel" id="refusePanel" hidden><p class="small muted" style="margin:0 0 8px">Сколько зачисленных, по вашей гипотезе, выберут другой вуз. Проходной может снизиться. Это сценарий, а не прогноз.</p><div class="rchips" role="group" aria-label="Сценарий отказов"><button type="button" class="rchip active" data-pct="0">не учитывать</button><button type="button" class="rchip" data-pct="5">немного · 5%</button><button type="button" class="rchip" data-pct="10">заметно · 10%</button><button type="button" class="rchip" data-pct="20">много · 20%</button></div></div></div>
-      </div>
-      <div class="chips2" id="cnt"></div>
-      <div id="list"></div>
-      <button class="more" id="more">Показать ещё 20 программ</button>
-      <p class="note-f">«+ В мой план» — тот же pp_plan, что и в подборе: сохранённое не теряется. Перед подачей сверяй с приказом на сайте вуза.</p>
+        <div class="chips2" id="cnt"></div>
+        <div id="list" class="plist"></div>
+        <button class="more" id="more">Показать ещё 20 программ</button>
+        <p class="vnote">«+ В мой план» — тот же <code>pp_plan</code>, что и в подборе: сохранённое не теряется. Перед подачей сверяй с приказом на сайте вуза.</p>
+      </section>
     </div>
   </div>
-</div>
+</main>
+<footer class="vfoot">
+  © 2026 «Пять на пять» · <a href="/">Главная</a> · <a href="/catalog.html">Каталог</a> · <a href="/methodology.html">Методология и источники</a>
+</footer>
 <script>
 const DATA=[{"n": "Архитектура", "f": "очная", "min": 299, "med": 336.5, "cnt": 12, "max": 381, "bvi": 0, "kv": 5, "ph": "Платное: 8 чел., min 215"}, {"n": "Государственное и муниципальное управление", "f": "очно-заочная", "min": 248, "med": 259, "cnt": 6, "max": 294, "bvi": 0, "kv": 3, "ph": "Платное: 25 чел., min 150"}, {"n": "Менеджмент", "f": "очная", "min": 240, "med": 244.5, "cnt": 6, "max": 260, "bvi": 0, "kv": 2, "ph": "Платное: 7 чел., min 169"}, {"n": "Государственное и муниципальное управление", "f": "очная", "min": 232, "med": 253, "cnt": 8, "max": 268, "bvi": 0, "kv": 1, "ph": "Платное: 13 чел., min 162"}, {"n": "Экономика", "f": "очно-заочная", "min": 220, "med": 221, "cnt": 7, "max": 236, "bvi": 0, "kv": 3, "ph": "Платное: 30 чел., min 170"}, {"n": "Туризм", "f": "очная", "min": 220, "med": 247, "cnt": 16, "max": 260, "bvi": 0, "kv": 6, "ph": "Платное: 11 чел., min 148"}, {"n": "Мехатроника и робототехника", "f": "заочная", "min": 209, "med": 212.5, "cnt": 8, "max": 240, "bvi": 0, "kv": 4, "ph": "Платное: 5 чел., min 147; Имя из приказа; нет в catalog.json"}, {"n": "Строительство уникальных зданий и сооружений", "f": "очная", "min": 206, "med": 227, "cnt": 21, "max": 288, "bvi": 0, "kv": 0, "ph": "Платное: 1 чел., min 201"}, {"n": "Экономическая безопасность", "f": "очная", "min": 205, "med": 222, "cnt": 48, "max": 266, "bvi": 0, "kv": 9, "ph": "Платное: 6 чел., min 195"}, {"n": "Машиностроение", "f": "заочная", "min": 204, "med": 208.5, "cnt": 6, "max": 223, "bvi": 0, "kv": 6, "ph": "Платное: 12 чел., min 136"}, {"n": "Землеустройство и кадастры", "f": "заочная", "min": 200, "med": 210, "cnt": 8, "max": 218, "bvi": 1, "kv": 5, "ph": "Платное: 5 чел., min 180"}, {"n": "Управление качеством", "f": "заочная", "min": 197, "med": 205.5, "cnt": 22, "max": 244, "bvi": 0, "kv": 3, "ph": "Платное: 7 чел., min 130"}, {"n": "Инфокоммуникационные технологии и системы связи", "f": "заочная", "min": 196, "med": 211, "cnt": 19, "max": 246, "bvi": 0, "kv": 5, "ph": "Платное: 2 чел., min 156"}, {"n": "Технологические машины и оборудование", "f": "заочная", "min": 196, "med": 204, "cnt": 9, "max": 267, "bvi": 1, "kv": 3, "ph": "Платное: 2 чел., min 178"}, {"n": "Нефтегазовое дело", "f": "очно-заочная", "min": 193, "med": 210, "cnt": 11, "max": 241, "bvi": 0, "kv": 1, "ph": "Платное: 5 чел., min 176"}, {"n": "Туризм", "f": "заочная", "min": 191, "med": 208, "cnt": 26, "max": 245, "bvi": 0, "kv": 0, "ph": "Платное: 9 чел., min 136"}, {"n": "Машиностроение", "f": "очная", "min": 189, "med": 210.5, "cnt": 20, "max": 232, "bvi": 0, "kv": 5, "ph": ""}, {"n": "Теплоэнергетика и теплотехника", "f": "очно-заочная", "min": 188, "med": 201, "cnt": 13, "max": 236, "bvi": 0, "kv": 2, "ph": "Платное: 5 чел., min 146"}, {"n": "Инноватика", "f": "очно-заочная", "min": 188, "med": 199, "cnt": 19, "max": 233, "bvi": 0, "kv": 3, "ph": "Платное: 8 чел., min 144"}, {"n": "Агроинженерия", "f": "очно-заочная", "min": 186, "med": 192, "cnt": 10, "max": 229, "bvi": 0, "kv": 5, "ph": "Платное: 1 чел., min 177"}, {"n": "Ландшафтная архитектура", "f": "очная", "min": 183, "med": 200, "cnt": 19, "max": 263, "bvi": 0, "kv": 1, "ph": "Платное: 1 чел., min 165"}, {"n": "Информатика и вычислительная техника", "f": "очная", "min": 182, "med": 207, "cnt": 43, "max": 288, "bvi": 0, "kv": 7, "ph": ""}, {"n": "Управление качеством", "f": "очная", "min": 182, "med": 203, "cnt": 15, "max": 235, "bvi": 0, "kv": 1, "ph": ""}, {"n": "Инфокоммуникационные технологии и системы связи", "f": "очно-заочная", "min": 179, "med": 190, "cnt": 19, "max": 208, "bvi": 0, "kv": 1, "ph": ""}, {"n": "Технологические машины и оборудование", "f": "очная", "min": 178, "med": 186, "cnt": 24, "max": 240, "bvi": 0, "kv": 1, "ph": ""}, {"n": "Нефтегазовое дело", "f": "очная", "min": 175, "med": 205, "cnt": 20, "max": 249, "bvi": 0, "kv": 4, "ph": ""}, {"n": "Конструкторско-технологическое обеспечение машиностроительных производств", "f": "очная", "min": 174, "med": 188, "cnt": 23, "max": 258, "bvi": 0, "kv": 2, "ph": ""}, {"n": "Инноватика", "f": "очная", "min": 174, "med": 202, "cnt": 14, "max": 225, "bvi": 0, "kv": 3, "ph": "Платное: 1 чел., min 157"}, {"n": "Социальная работа", "f": "очная", "min": 172, "med": 190.5, "cnt": 24, "max": 272, "bvi": 0, "kv": 2, "ph": "Платное: 5 чел., min 160"}, {"n": "Мехатроника и робототехника", "f": "очная", "min": 170, "med": 195, "cnt": 20, "max": 245, "bvi": 1, "kv": 2, "ph": "Платное: 1 чел., min 143; Имя из приказа; нет в catalog.json"}, {"n": "Конструирование и технология электронных средств", "f": "очно-заочная", "min": 169, "med": 179, "cnt": 22, "max": 236, "bvi": 0, "kv": 2, "ph": "Платное: 6 чел., min 146"}, {"n": "Педагогическое образование (с двумя профилями)", "f": "очная", "min": 168, "med": 186, "cnt": 18, "max": 203, "bvi": 0, "kv": 1, "ph": "Платное: 3 чел., min 154"}, {"n": "Теплоэнергетика и теплотехника", "f": "очная", "min": 166, "med": 186.5, "cnt": 24, "max": 241, "bvi": 0, "kv": 1, "ph": "Платное: 1 чел., min 137"}, {"n": "Биотехнология", "f": "очная", "min": 166, "med": 207.5, "cnt": 22, "max": 269, "bvi": 0, "kv": 1, "ph": ""}, {"n": "Эксплуатация транспортно-технологических машин и комплексов", "f": "очная", "min": 166, "med": 185.5, "cnt": 18, "max": 218, "bvi": 0, "kv": 2, "ph": "Платное: 1 чел., min 149"}, {"n": "Программная инженерия", "f": "очная", "min": 164, "med": 213, "cnt": 101, "max": 279, "bvi": 0, "kv": 4, "ph": ""}, {"n": "Информационная безопасность автоматизированных систем", "f": "очная", "min": 163, "med": 191, "cnt": 67, "max": 259, "bvi": 0, "kv": 8, "ph": ""}, {"n": "Экология и природопользование", "f": "очная", "min": 160, "med": 174, "cnt": 18, "max": 220, "bvi": 0, "kv": 2, "ph": "Платное: 1 чел., min 155"}, {"n": "Наземные транспортно-технологические средства", "f": "очная", "min": 160, "med": 182, "cnt": 17, "max": 236, "bvi": 0, "kv": 3, "ph": "Платное: 1 чел., min 143"}, {"n": "Агроинженерия", "f": "очная", "min": 158, "med": 170, "cnt": 18, "max": 218, "bvi": 0, "kv": 2, "ph": ""}, {"n": "Прикладная информатика", "f": "очная", "min": 155, "med": 183, "cnt": 48, "max": 226, "bvi": 0, "kv": 1, "ph": "Платное: 2 чел., min 148"}, {"n": "Землеустройство и кадастры", "f": "очная", "min": 155, "med": 179, "cnt": 21, "max": 229, "bvi": 0, "kv": 2, "ph": "Платное: 1 чел., min 126"}, {"n": "Строительство", "f": "очная", "min": 152, "med": 184, "cnt": 83, "max": 234, "bvi": 0, "kv": 3, "ph": ""}, {"n": "Химическая технология", "f": "очно-заочная", "min": 150, "med": 226.5, "cnt": 24, "max": 271, "bvi": 0, "kv": 1, "ph": "Платное: 1 чел., min 168; включает приказ(ы) доп. набора"}, {"n": "Конструирование и технология электронных средств", "f": "очная", "min": 148, "med": 177.5, "cnt": 24, "max": 245, "bvi": 0, "kv": 1, "ph": "включает приказ(ы) доп. набора"}, {"n": "Химическая технология", "f": "очная", "min": 148, "med": 197, "cnt": 17, "max": 284, "bvi": 0, "kv": 3, "ph": "включает приказ(ы) доп. набора"}, {"n": "Радиоэлектронные системы и комплексы", "f": "очная", "min": 144, "med": 187, "cnt": 22, "max": 273, "bvi": 0, "kv": 3, "ph": ""}, {"n": "Стандартизация и метрология", "f": "очно-заочная", "min": 144, "med": 184, "cnt": 23, "max": 228, "bvi": 0, "kv": 0, "ph": "Платное: 1 чел., min 158; Имя из приказа; нет в catalog.json; включает приказ(ы) доп. набора"}, {"n": "Лесное дело", "f": "очно-заочная", "min": 141, "med": 190, "cnt": 36, "max": 258, "bvi": 0, "kv": 4, "ph": "Платное: 1 чел., min 172; включает приказ(ы) доп. набора"}, {"n": "Инфокоммуникационные технологии и системы связи", "f": "очная", "min": 140, "med": 177, "cnt": 26, "max": 219, "bvi": 0, "kv": 4, "ph": "включает приказ(ы) доп. набора"}, {"n": "Технология лесозаготовительных и деревоперерабатывающих производств", "f": "очная", "min": 140, "med": 167, "cnt": 29, "max": 216, "bvi": 0, "kv": 1, "ph": "включает приказ(ы) доп. набора"}, {"n": "Технология лесозаготовительных и деревоперерабатывающих производств", "f": "очно-заочная", "min": 140, "med": 187, "cnt": 19, "max": 250, "bvi": 0, "kv": 1, "ph": "Платное: 1 чел., min 156"}, {"n": "Холодильная, криогенная техника и системы жизнеобеспечения", "f": "очная", "min": 137, "med": 176, "cnt": 20, "max": 226, "bvi": 0, "kv": 0, "ph": "Платное: 1 чел., min 189; включает приказ(ы) доп. набора"}, {"n": "Техносферная безопасность", "f": "очная", "min": 137, "med": 172, "cnt": 25, "max": 222, "bvi": 0, "kv": 0, "ph": ""}, {"n": "Приборостроение", "f": "очная", "min": 135, "med": 167, "cnt": 17, "max": 200, "bvi": 0, "kv": 1, "ph": "включает приказ(ы) доп. набора"}, {"n": "Лесное дело", "f": "очная", "min": 134, "med": 168.5, "cnt": 32, "max": 227, "bvi": 0, "kv": 0, "ph": "Платное: 2 чел., min 145; включает приказ(ы) доп. набора"}, {"n": "Социальная работа", "f": "заочная", "min": 133, "med": 206.5, "cnt": 32, "max": 268, "bvi": 0, "kv": 1, "ph": "Платное: 2 чел., min 176; включает приказ(ы) доп. набора"}, {"n": "Информационные системы и технологии", "f": "очная", "min": 132, "med": 191.5, "cnt": 62, "max": 286, "bvi": 1, "kv": 8, "ph": "Платное: 11 чел., min 160; включает приказ(ы) доп. набора"}, {"n": "Проектирование технологических машин и комплексов", "f": "очная", "min": 132, "med": 165, "cnt": 20, "max": 202, "bvi": 0, "kv": 0, "ph": ""}, {"n": "Технология лесозаготовительных и деревоперерабатывающих производств", "f": "заочная", "min": 132, "med": 183, "cnt": 40, "max": 236, "bvi": 0, "kv": 5, "ph": "Платное: 5 чел., min 170; включает приказ(ы) доп. набора"}, {"n": "Электроника и наноэлектроника", "f": "очная", "min": 131, "med": 189, "cnt": 23, "max": 279, "bvi": 0, "kv": 2, "ph": "включает приказ(ы) доп. набора"}, {"n": "Материаловедение и технологии материалов", "f": "очная", "min": 131, "med": 156.5, "cnt": 18, "max": 225, "bvi": 0, "kv": 1, "ph": "включает приказ(ы) доп. набора"}, {"n": "Управление в технических системах", "f": "очная", "min": 125, "med": 183.5, "cnt": 14, "max": 227, "bvi": 0, "kv": 2, "ph": "включает приказ(ы) доп. набора"}, {"n": "Стандартизация и метрология", "f": "очная", "min": 123, "med": 198, "cnt": 15, "max": 224, "bvi": 0, "kv": 0, "ph": "Имя из приказа; нет в catalog.json; включает приказ(ы) доп. набора"}];
 ;
@@ -317,5 +230,6 @@ render();
 <script src="/vuz-loss.js"></script>
 <script src="/chance.js"></script>
 <script src="/sources.js"></script>
+<script src="/ui.js"></script>
 </body>
 </html>

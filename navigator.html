@@ -81,12 +81,26 @@ tr:hover td{background:#faf8f0}
 .card,.panel,.box,section>div[style*="background"]{border-radius:16px}
 .btn,button{border-radius:999px}
 h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
-</style></head>
-<body>
-
-<div class="pill"><a class="logo" href="index.html">Пять на пять</a>
-<nav><a href="catalog.html">Подбор</a><a href="path.html">Мой план</a><a href="bvi.html">БВИ</a><a href="calendar.html">Календарь</a></nav>
-<a class="cta" href="catalog.html">Подобрать вуз</a></div>
+</style><link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/internal.css">
+<link rel="stylesheet" href="/legacy-pages.css">
+</head>
+<body class="legacy-page legacy-navigator">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/">5×5 · Пять на пять</a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
 
 <div class="stages" id="stages"></div>
 <nav>
@@ -160,13 +174,13 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   </div>
   <div class="card">
     <h2>На что ориентируемся по тестовым баллам</h2>
-    <table>
+    <div class="scroll"><table>
       <tr><th>Уровень</th><th>балл</th><th>Что это значит</th></tr>
       <tr><td>Порог вуза</td><td>40–55</td><td>Минимум, который вузы ставят сами (реальный порог часто выше)</td></tr>
       <tr><td>Регион</td><td>60–70</td><td>Средние вузы, платное в Москве</td></tr>
       <tr><td>Сильный</td><td>70–85</td><td>Большинство вузов, включая сильные инженерные</td></tr>
       <tr><td>Топ</td><td>85–90+</td><td>МГУ, ВШЭ, МФТИ, ИТМО — граница реальная ~92+ на IT/экономику</td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -260,7 +274,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     <div class="grid2">
       <div>
         <h3>Интересы</h3>
-        <table>
+        <div class="scroll"><table>
           <tr><td><span class="ok">РИСК</span></td><td>7.3</td></tr>
           <tr><td><span class="ok">БИЗНЕС</span></td><td>7.1</td></tr>
           <tr><td>ТЕХНИКА</td><td>5.6</td></tr>
@@ -269,28 +283,28 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
           <tr><td>НАУКА</td><td>3.7</td></tr>
           <tr><td><span class="low">ПРИРОДА</span></td><td>2.6</td></tr>
           <tr><td><span class="low">ИНФОРМАЦИЯ</span></td><td>2.6</td></tr>
-        </table>
+        </table></div>
         <h3>Способности</h3>
-        <table>
+        <div class="scroll"><table>
           <tr><td><span class="ok">ВНИМАНИЕ</span></td><td>6.6</td></tr>
           <tr><td>ВЫЧИСЛЕНИЯ</td><td>6.2</td></tr>
           <tr><td>ЛЕКСИКА</td><td>6.2</td></tr>
           <tr><td>ЗРИТ. ЛОГИКА</td><td>6.1</td></tr>
           <tr><td>АБСТР. ЛОГИКА</td><td>4.5</td></tr>
           <tr><td><span class="mid">ЭРУДИЦИЯ</span></td><td>3.9</td></tr>
-        </table>
+        </table></div>
         <h3>Личность</h3>
-        <table>
+        <div class="scroll"><table>
           <tr><td><span class="ok">АКТИВНОСТЬ</span></td><td>7.2</td></tr>
           <tr><td><span class="low">ЭМОЦ. СТАБ.</span></td><td>4.2</td></tr>
           <tr><td>НОВАТОРСТВО</td><td>2.7 (консервативный тип)</td></tr>
           <tr><td><span class="low">СОГЛАСИЕ</span></td><td>2.0 (независима)</td></tr>
           <tr><td><span class="low">САМОКОНТРОЛЬ</span></td><td>1.0 (импульсивность)</td></tr>
-        </table>
+        </table></div>
       </div>
       <div>
         <h3>Направления обучения (тест)</h3>
-        <table>
+        <div class="scroll"><table>
           <tr><td>Информ.-технологич.</td><td>5.6</td></tr>
           <tr><td>Социальный</td><td>5.6</td></tr>
           <tr><td>Финанс.-экономич.</td><td>5.5</td></tr>
@@ -300,9 +314,9 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
           <tr><td>Физико-матем.</td><td>4.2</td></tr>
           <tr><td>Производ.-технолог.</td><td>4.1</td></tr>
           <tr><td>Естественно-науч.</td><td>3.2</td></tr>
-        </table>
+        </table></div>
         <h3>Профессии «по всем блокам» (сходство)</h3>
-        <table>
+        <div class="scroll"><table>
           <tr><td>Риелтор</td><td>0.71</td></tr>
           <tr><td>Таможенник</td><td>0.67</td></tr>
           <tr><td>Менеджер по продажам</td><td>0.67</td></tr>
@@ -310,7 +324,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
           <tr><td>Экспертиза и управление недвижимостью</td><td>0.63</td></tr>
           <tr><td>Спецназ / спасатель МЧС</td><td>0.64</td></tr>
           <tr><td>Управление жилищным фондом</td><td>0.62</td></tr>
-        </table>
+        </table></div>
       </div>
     </div>
   </div>
@@ -331,7 +345,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 
   <div class="card">
     <h2>План 9-классника: 2026 → 2028</h2>
-    <table>
+    <div class="scroll"><table>
       <tr><th>Когда</th><th>Что</th></tr>
       <tr><td>До весны 2027</td><td>Пробные ОГЭ + свернуть наш «Билет в будущее»-курс — bgColor профпробы (бизнес, логистика, недвижимость). Олимпиада по обществознанию/экономике (муниципальный, потом регион).</td></tr>
       <tr><td>ОГЭ: май–июнь 2027</td><td>Готовиться по классике: рус + матем + 2 по выбору (общ + гео/инф).</td></tr>
@@ -339,7 +353,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <tr><td>10 класс</td><td>ЕГЭ-кандидаты: рус, матем (п), общество (+ информатика). Пробные ЕГЭ со второй половины 10 класса. Школа юного предпринимателя/экономиста (Реа, Финуниверситет). Финальный список ЕГЭ к февралю 2028.</td></tr>
       <tr><td>ЕГЭ: май–июнь 2028</td><td>Профориентационные indifferent: аудит → Финуниверситет/Реа/Финанс; недвижимость/таможня: ГУУ, МИИТ, МГТУ(?), Финуниверситет.</td></tr>
       <tr><td>Приёмная кампания: июнь–июль 2028</td><td>5 вузов × 5 направлений, модуль «Вузы» здесь уточняем ближе к делу.</td></tr>
-    </table>
+    </table></div>
     <p class="muted" style="margin-top:8px">Сравнивающий отчёт потолка: «38.00.00: Рус.яз, матем (п), инф, ист, общ, ин.яз» — вуз выбирает 3 из них сам. Базовая тройка ЕГЭ для неё: <b>рус + матем (п) + общество</b>; информатика и история — кандидаты 4-м.</p>
   </div>
 </section>
@@ -409,7 +423,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   </div>
   <div class="card">
     <h3>Каталог достижений</h3>
-    <table>
+    <div class="scroll"><table>
       <tr><th>Достижение</th><th>Обычный вес</th><th>Где оформить / примечание</th></tr>
       <tr><td>Медаль «За особые успехи в учении» (аттестат с отличием)</td><td>3–6</td><td>Оценки за 10–11 класс + ЕГЭ 70+ на русский и матем; самый надёжный источник</td></tr>
       <tr><td>Золотой знак ГТО</td><td>2–5</td><td>Все ступени, лицензированные центры тестирования; нужен номер знака</td></tr>
@@ -422,7 +436,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <tr><td>Обучение в профильных классах (соц-эк, инженер. и т.п.)</td><td>1–3</td><td>Указывается профиль классных часов, подтверждение школы</td></tr>
       <tr><td>Военная служба (для поступающих после армии)</td><td>1–3</td><td>Не наш вариант, готовность к документу</td></tr>
       <tr><td>Победы в интеллектуальных играх регионального уровня</td><td>1–2</td><td>Формулируется по правилам конкретного вуза</td></tr>
-    </table>
+    </table></div>
   </div>
   <div class="card">
     <h3>План достижений для Марии (по профилю: бизнес + активность)</h3>
@@ -960,11 +974,11 @@ function renderVuz(){
   $('#vuz_list').innerHTML = list.map(v=>`
     <div class="card">
       <h2>${v.name} <span class="pill">${v.city}</span></h2>
-      <table>
+      <div class="scroll"><table>
         <tr><td style="width:130px;color:var(--muted)">Балл (бюджет)</td><td>${v.score}</td></tr>
         <tr><td style="color:var(--muted)">Стоимость платного</td><td>${v.cost}</td></tr>
         <tr><td style="color:var(--muted)">Особенно/подготовка</td><td>${v.extra}</td></tr>
-      </table>
+      </table></div>
       <p style="margin-top:8px"><a href="${v.url}" target="_blank">Страница приёмной комиссии →</a></p>
     </div>`).join('');
 }
