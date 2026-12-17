@@ -265,3 +265,29 @@ button.more:hover{background:var(--wine)}
   .vf-chip{flex:0 0 auto;padding:6px 9px;font-size:11.5px}
   .vf-hint{font-size:10.5px}
 }
+
+/* ---------- ползунок баллов на карточке вуза ---------- */
+.vsl-wrap{grid-column:1/-1;background:var(--white);border:1.5px solid rgba(18,13,12,.22);border-radius:14px;padding:10px 12px 9px;margin-top:2px;min-width:0}
+.vsl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.vsl-label{font-family:var(--mono);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#4f4168;line-height:1.25}
+.vsl-label span{font-weight:600;color:#6f6259;margin-left:4px}
+.vsl-val{font-family:'Unbounded','Arial Black',sans-serif;font-size:12px;font-weight:800;color:#120d0c;background:var(--butter);border:1.5px solid #120d0c;border-radius:999px;padding:2px 9px;min-width:44px;text-align:center;line-height:1.3}
+.vsl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;padding:0;background:transparent;cursor:pointer;accent-color:#120d0c}
+.vsl-range:focus-visible{outline:none}
+.vsl-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.5px #120d0c,0 0 0 5px rgba(205,184,245,.85)}
+.vsl-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#cdb8f5 0%,#e6dcff 48%,#f3e3a4 100%);border:1.5px solid #120d0c}
+.vsl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:#120d0c;border:3px solid var(--white);box-shadow:0 0 0 1.5px #120d0c;cursor:grab}
+.vsl-range:active::-webkit-slider-thumb{cursor:grabbing;background:#3a1116}
+.vsl-range::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#cdb8f5 0%,#e6dcff 48%,#f3e3a4 100%);border:1.5px solid #120d0c}
+.vsl-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#120d0c;border:3px solid var(--white);box-shadow:0 0 0 1.5px #120d0c;cursor:grab}
+.vsl-summary{font-size:11.5px;line-height:1.4;font-weight:600;color:#3a332d;margin-top:3px}
+.vsl-summary.is-empty{color:#6f6259;font-weight:500}
+@media(max-width:560px){
+  .vsl-wrap{padding:11px 11px 10px}
+  .vsl-range{height:40px}
+  .vsl-range::-webkit-slider-runnable-track{height:10px}
+  .vsl-range::-webkit-slider-thumb{width:36px;height:36px;margin-top:-14.5px;border-width:3.5px}
+  .vsl-range::-moz-range-track{height:10px}
+  .vsl-range::-moz-range-thumb{width:36px;height:36px}
+  .vsl-summary{font-size:12px}
+}
