@@ -178,3 +178,35 @@
 .field .chips .chip{cursor:pointer}
 @media(max-width:900px){.traj-steps{grid-template-columns:1fr}.traj-step{display:grid;grid-template-columns:1fr;}.traj-step h3{font-size:16px}.traj-status{min-height:0}}
 @media(max-width:560px){.traj-card{padding:14px!important;border-radius:18px!important}.traj-card h2{font-size:19px}.traj-now{white-space:normal}.traj-ask{padding:9px 10px}.traj-class-opts{margin-left:0}.traj-card .traj-btn{width:100%}}
+
+/* ---------- «Твой тип абитуриента» (кабинет, маршрут, карточка вуза) ---------- */
+.type-block{margin:14px 0 16px!important;background:linear-gradient(135deg,#fffdf6 0%,#f7edc9 55%,#e6dcff 100%)!important;border:1.5px solid #120d0c!important;border-radius:22px!important;padding:18px!important;box-shadow:0 8px 24px rgba(58,32,22,.06)}
+.type-block.route-type{margin:14px 0 16px!important;background:linear-gradient(135deg,#e6dcff 0%,#fffdf6 48%,#f7edc9 100%)!important}
+.type-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.type-kicker{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4f4168;font-weight:700}
+.type-block h2,.type-card.vtype h3{font-family:'Unbounded','Arial Black',sans-serif!important;font-size:21px;line-height:1.12;letter-spacing:-.02em;margin:4px 0 5px;color:#120d0c}
+.type-sub{font-size:13px;line-height:1.45;color:#3a332d;margin:0;max-width:650px}
+.type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+article.type-card{background:#fffdf6;border:1.5px solid rgba(18,13,12,.35);border-radius:18px;padding:14px;min-width:0;display:flex;flex-direction:column}
+article.type-card.type-fit{background:linear-gradient(145deg,#fffdf6,#dcefe0)}
+article.type-card.type-need4{background:linear-gradient(145deg,#fffdf6,#f7edc9)}
+article.type-card.type-id{background:linear-gradient(145deg,#fffdf6,#e6dcff)}
+article.type-card.type-id-far,article.type-card.type-planb{background:linear-gradient(145deg,#fffdf6,#f7d7d7)}
+article.type-card.type-olymp{background:linear-gradient(145deg,#fffdf6,#e6dcff)}
+article.type-card.type-paid{background:linear-gradient(145deg,#fffdf6,#f3d2cf)}
+.type-card h3{font-family:'Unbounded','Arial Black',sans-serif!important;font-size:15px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;color:#120d0c}
+.type-card p{font-size:12.8px;line-height:1.45;color:#3a332d;margin:0 0 10px}
+.type-card p b{color:#120d0c;font-weight:800}
+.type-action{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:auto}
+.type-btn{display:inline-flex;align-items:center;justify-content:center;width:auto!important;background:#120d0c!important;color:#fff!important;border:1.5px solid #120d0c!important;border-radius:999px!important;padding:8px 12px!important;font-family:'PT Mono',monospace!important;font-size:10px!important;font-weight:700!important;text-decoration:none!important;line-height:1.2!important;cursor:pointer;text-align:center}
+.type-btn:hover{background:#3a1116!important}
+.type-btn.light{background:#fffdf6!important;color:#120d0c!important;border-color:rgba(18,13,12,.4)!important}
+.type-small{font-family:'PT Mono',monospace;font-size:10px;color:#6f6259}
+.type-note{font-size:11px;line-height:1.45;color:#6f6259;margin:11px 0 0}
+.vtype{margin:0 0 14px;background:#fffdf6;border:1.5px solid #120d0c;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(58,32,22,.05)}
+.vtype .type-kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4f4168;font-weight:700}
+.vtype h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:18px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px;color:#120d0c}
+.vtype-list{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.5;color:#3a332d}
+.vtype-list li{margin:3px 0}
+.vtype-list b{color:#120d0c}
+@media(max-width:760px){.type-grid{grid-template-columns:1fr}.type-block{padding:14px!important;border-radius:18px!important}.type-block h2{font-size:19px}.vtype{padding:13px}}

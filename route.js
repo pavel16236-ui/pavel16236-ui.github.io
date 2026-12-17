@@ -127,6 +127,7 @@ function renderRoute(){
   if(!r.top5.length){
     list.innerHTML = `<div class="empty-state"><div class="state-icon" aria-hidden="true">${window.PPUI ? PPUI.icon('info') : ''}</div><strong>Под эти условия ничего не подошло</strong><span>Попробуй стратегию «Амбициозно», добавь города или выбери форму «Любая».</span><button type="button" class="btn dark" onclick="document.getElementById('editBtn').click()">Изменить условия</button><div id="routeAlternatives"></div></div>`;
     try { window.dispatchEvent(new CustomEvent('pp:route-empty', {detail:{score:r.score, route:r}})); } catch(e) {}
+    window.dispatchEvent(new CustomEvent('pp:route-rendered', {detail:{route:r}}));
     res.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
@@ -154,6 +155,7 @@ function renderRoute(){
       }).join('')}
     </article>`;
   }).join('');
+  window.dispatchEvent(new CustomEvent('pp:route-rendered', {detail:{route:r}}));
   res.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
