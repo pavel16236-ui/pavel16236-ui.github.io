@@ -99,6 +99,54 @@
     Object.keys(missing).forEach(function (c) { if (missing[c] > topMissingN) { topMissingN = missing[c]; topMissing = c; } });
     return { empty: false, fit: fit, fitVuzs: Object.keys(fitVuz).length, total: total, need4: need4, topMissing: topMissing, topMissingN: topMissingN, paidOnly: paidOnly, paidVuzs: Object.keys(paidVuz).length };
   }
+  function findAlternatives(data, codes, score, cityList) {
+    if (!data || !data.catalog || !codes.length || score == null) return { budget: [], paid: [], cityUsed: '', fallback: false };
+    var chosen = bitMask(codes, data.subjects);
+    if (!chosen) return { budget: [], paid: [], cityUsed: '', fallback: false };
+    var names = data.vuzs || [], slugs = data.vuz_slugs || [], cities = data.vuz_cities || [];
+    var cityWords = (cityList || []).map(function (x) { return String(x || '').trim().toLowerCase().replace(/ё/g, 'е'); }).filter(Boolean);
+    var budget = [], paid = [];
+    data.catalog.forEach(function (row) {
+      var vi = row[0], masks = row[2] || [], ok = false;
+      for (var i = 0; i < masks.length; i++) if ((masks[i] & ~chosen) === 0) { ok = true; break; }
+      if (!ok) return;
+      var city = String(cities[vi] || '').trim();
+      var cl = city.toLowerCase().replace(/ё/g, 'е');
+      var cityOk = !cityWords.length || cityWords.some(function (w) { return cl && (cl.indexOf(w) !== -1 || w.indexOf(cl) !== -1); });
+      var item = { vi: vi, vuz: names[vi] || '', city: city, slug: slugs[vi] || '', prog: row[1] || '', budget: row[3], paid: row[4], cityOk: cityOk };
+      if (row[3] != null && score >= row[3]) budget.push(item);
+      if (row[4] != null && score >= row[4] && (row[3] == null || score < row[3])) paid.push(item);
+    });
+    function pick(arr) {
+      var useCity = cityWords.length && arr.some(function (x) { return x.cityOk; });
+      var src = useCity ? arr.filter(function (x) { return x.cityOk; }) : arr;
+      var seen = {}, out = [];
+      src.sort(function (a, b) {
+        var da = a.budget != null ? score - a.budget : (a.paid != null ? score - a.paid : 0);
+        var db = b.budget != null ? score - b.budget : (b.paid != null ? score - b.paid : 0);
+        return db - da || a.vuz.localeCompare(b.vuz, 'ru');
+      });
+      src.forEach(function (x) {
+        var key = x.slug || x.vuz;
+        if (seen[key]) return;
+        seen[key] = 1; out.push(x);
+      });
+      return { list: out.slice(0, 3), usedCity: useCity, fallback: !!(cityWords.length && !useCity && arr.length) };
+    }
+    var b = pick(budget), p = pick(paid);
+    return { budget: b.list, paid: p.list, cityUsed: b.usedCity ? (cityList || []).join(', ') : '', fallback: !!(b.fallback || p.fallback) };
+  }
+  function altList(title, arr, kind) {
+    if (!arr || !arr.length) return '';
+    var items = arr.map(function (x) {
+      var href = x.slug ? '/vuz/' + encodeURIComponent(x.slug) + '.html' : '/catalog.html';
+      var price = kind === 'paid'
+        ? ('платно ≤ ' + x.paid + (x.city ? ' · ' + esc(x.city) : ''))
+        : ('бюджет ≥ ' + x.budget + (x.city ? ' · ' + esc(x.city) : ''));
+      return '<li><a href="' + href + '">' + esc(x.vuz) + '</a><span> · ' + esc(String(x.prog).slice(0, 58)) + ' · ' + price + '</span></li>';
+    }).join('');
+    return '<div class="type-alts"><b>' + esc(title) + '</b><ul>' + items + '</ul></div>';
+  }
   function gapStats(rows, score) {
     // rows: [[vi, name, mn, md, ...]] либо route top5 programs {mn,md,n}
     var out = { above: 0, between: 0, below: 0, idPossible: [], idFar: [], minMedianCount: 0 };
@@ -134,6 +182,16 @@
     var p = profile(), codes = chosenCodes(p), score = p.score ? Number(p.score) : null;
     var data = opts.data || TYPE_DATA;
     var cat = fitCatalog(data, codes, score, opts.vuzFilter);
+    var cityList = [];
+    if (mode === 'route' && routeDetail && Array.isArray(routeDetail.cities)) cityList = routeDetail.cities.slice();
+    if (!cityList.length && p.city) cityList = [p.city];
+    var alts = findAlternatives(data, codes, score, cityList);
+    function altsBlock(title) {
+      if (!alts.budget.length && !alts.paid.length) return '';
+      return (alts.budget.length ? altList(title + ' на бюджет' + (alts.cityUsed ? ' · ' + alts.cityUsed : ''), alts.budget, 'budget') : '') +
+        (alts.paid.length ? altList(title + ' платно' + (alts.cityUsed ? ' · ' + alts.cityUsed : ''), alts.paid, 'paid') : '') +
+        (alts.fallback ? '<p class="type-small">В выбранном городе подходящих не нашлось — показаны варианты по России.</p>' : '');
+    }
     var cards = [];
     var scope = mode === 'route' ? 'В твоём маршруте' : 'По 68 проверенным вузам';
     if (!codes.length) {
@@ -155,8 +213,8 @@
       if (cat.need4 > 0) {
         var missTxt = cat.topMissing ? ' Чаще всего не хватает: <b>' + esc(SUBJ_LABEL[cat.topMissing] || cat.topMissing) + '</b>.' : '';
         cards.push({
-          cls: 'need4', title: 'Нужен 4-й предмет',
-          text: 'Для <b>' + cat.need4 + '</b> ' + plural(cat.need4, ['направления', 'направлений', 'направлений']) + ' нужен ещё один предмет.' + missTxt + ' Это не приговор — просто проверь, готов ли ты его добавить.',
+          cls: 'need4', title: 'Нужен 4-й предмет', draft: true,
+          text: 'По текущим наборам ЕГЭ в каталоге дополнительный предмет открывает ещё <b>' + cat.need4 + '</b> ' + plural(cat.need4, ['направление', 'направления', 'направлений']) + '.' + missTxt + ' Важно: 4-й предмет в проекте приказа ещё не введён — это не действующее требование; проверяй правила приёма 2027 года.',
           action: '<a class="btn dark type-btn" href="/catalog.html">Посмотреть в каталоге</a>'
         });
       }
@@ -193,6 +251,15 @@
         action: '<a class="btn dark type-btn" href="/route.html">Пересобрать маршрут</a>'
       });
     }
+    if (gs.below > 0 && cards.length < 4) {
+      var altHtml = altsBlock('Подходит');
+      cards.push({
+        cls: 'planb', title: 'Ниже минимума — нужен план Б',
+        text: gapScope + ': ниже минимума <b>' + gs.below + '</b> ' + plural(gs.below, ['направление', 'направления', 'направлений']) + '. Подобрали варианты по твоим предметам и баллу' + (alts.cityUsed ? ' в городе ' + esc(alts.cityUsed) : (alts.fallback ? ' (в выбранном городе не нашлось — по России)' : '')) + ': бюджет и платные места. Это ориентир, не гарантия.' + (altHtml ? '' : ' Подходящих альтернатив в каталоге не нашлось — попробуй изменить предметы или посмотреть другой город.'),
+        extra: altHtml,
+        action: '<a class="btn dark type-btn" href="/plan-b.html">План Б: платные места</a><a class="btn light type-btn" href="/catalog.html">Весь каталог</a>'
+      });
+    }
     if (gs.minMedianCount > 0 && cards.length < 4) {
       cards.push({
         cls: 'middle', title: 'Проходишь по минимуму, но не по медиане',
@@ -200,18 +267,12 @@
         action: '<a class="btn dark type-btn" href="' + (mode === 'route' ? '#vuzList' : '/catalog.html') + '">' + (mode === 'route' ? 'К направлениям' : 'Смотреть каталог') + '</a>'
       });
     }
-    if (gs.below > 0 && cards.length < 4) {
-      cards.push({
-        cls: 'planb', title: 'Ниже минимума — нужен план Б',
-        text: gapScope + ': ниже минимума <b>' + gs.below + '</b> ' + plural(gs.below, ['направление', 'направления', 'направлений']) + '. Посмотри другие вузы или платные места — без давления и без выдуманных шансов.',
-        action: '<a class="btn dark type-btn" href="/plan-b.html">План Б: платные места</a><a class="btn light type-btn" href="/catalog.html">Другие вузы</a>'
-      });
-    }
     if (cat && cat.paidOnly > 0 && cards.length < 4) {
       cards.push({
         cls: 'paid', title: 'Подходит только платно',
         text: 'По каталогу с твоими предметами и баллом <b>' + cat.paidOnly + '</b> ' + plural(cat.paidOnly, ['программа', 'программы', 'программ']) + ' в <b>' + cat.paidVuzs + '</b> ' + plural(cat.paidVuzs, ['вузе', 'вузах', 'вузах']) + ' — проходишь по платному проходному, но не по бюджету. Стоимость уточняй в вузе.',
-        action: '<a class="btn dark type-btn" href="/plan-b.html">План Б</a>'
+        extra: alts.paid.length ? altList('Платные варианты' + (alts.cityUsed ? ' · ' + alts.cityUsed : ''), alts.paid, 'paid') : '',
+        action: '<a class="btn dark type-btn" href="/plan-b.html">План Б</a><a class="btn light type-btn" href="/catalog.html">Платные места в каталоге</a>'
       });
     }
     if (Array.isArray(p.olympiads) && p.olympiads.length) {
@@ -225,7 +286,7 @@
     var metaNote = (data && data.meta) ? '<p class="type-note">Расчёт по каталогу «Пять на пять»: ' + data.meta.catalog_programs + ' программ с наборами ЕГЭ и ' + data.meta.verified_programs + ' направлений 68 проверенных вузов. Это ориентир, а не гарантия поступления; ИД и льготы уточняй в правилах вуза.</p>' : '';
     return '<div class="type-head"><div><div class="type-kicker">твой тип абитуриента · 2026</div><h2>Твой тип абитуриента</h2><p class="type-sub">Что именно следует из твоих предметов, баллов и олимпиад — без давления и без обещаний.</p></div></div>' +
       '<div class="type-grid">' + cards.map(function (c) {
-        return '<article class="type-card type-' + c.cls + '"><h3>' + esc(c.title) + '</h3><p>' + c.text + '</p><div class="type-action">' + (c.action || '') + '</div></article>';
+        return '<article class="type-card type-' + c.cls + '"><h3>' + esc(c.title) + (c.draft ? ' <span class="type-draft">проект приказа · не введён</span>' : '') + '</h3><p>' + c.text + '</p>' + (c.extra || '') + '<div class="type-action">' + (c.action || '') + '</div></article>';
       }).join('') + '</div>' + metaNote;
   }
   function renderCabinet() {
@@ -295,10 +356,18 @@
         lines.push('Выбери предметы ЕГЭ в профиле — покажем, сколько программ этого вуза подходит по набору предметов.');
       } else if (cat && cat.total) {
         if (cat.fit) lines.push('Твоим предметам подходит <b>' + cat.fit + '</b> ' + plural(cat.fit, ['программа', 'программы', 'программ']) + ' этого вуза.');
-        if (cat.need4) lines.push('Для <b>' + cat.need4 + '</b> нужен ещё один предмет' + (cat.topMissing ? ' — чаще <b>' + esc(SUBJ_LABEL[cat.topMissing] || cat.topMissing) + '</b>' : '') + '.');
+        if (cat.need4) lines.push('Дополнительный предмет открывает ещё <b>' + cat.need4 + '</b> ' + plural(cat.need4, ['программу', 'программы', 'программ']) + (cat.topMissing ? ' — чаще <b>' + esc(SUBJ_LABEL[cat.topMissing] || cat.topMissing) + '</b>' : '') + '. <span class="type-draft-inline">4-й предмет пока только в проекте приказа — не введён</span>.');
         if (!cat.fit && !cat.need4) lines.push('С такими предметами программ этого вуза с известным набором ЕГЭ не нашлось.');
       } else {
         lines.push('Наборы ЕГЭ этого вуза в подборке не указаны — сверься с карточками направлений.');
+      }
+      var cardAlts = findAlternatives(data, codes, my, p.city ? [p.city] : []);
+      function inlineAlts(arr, kind) {
+        if (!arr.length) return '';
+        return arr.slice(0, 2).map(function (x) {
+          var href = x.slug ? '/vuz/' + encodeURIComponent(x.slug) + '.html' : '/catalog.html';
+          return '<a class="type-inline-link" href="' + href + '">' + esc(x.vuz) + '</a>';
+        }).join(' · ');
       }
       if (my != null) {
         if (gap.idPossible.length) {
@@ -312,6 +381,12 @@
         }
       } else {
         lines.push('Укажи балл в поле «Мои баллы» — оценим разрыв до минимума и медианы.');
+      }
+      if (gap.below > 0 || gap.idFar.length) {
+        var altParts = [];
+        if (cardAlts.budget.length) altParts.push('другие вузы на бюджет: ' + inlineAlts(cardAlts.budget, 'budget'));
+        if (cardAlts.paid.length) altParts.push('платно: ' + inlineAlts(cardAlts.paid, 'paid'));
+        if (altParts.length) lines.push('Куда ещё можно подать с твоими предметами и баллом' + (cardAlts.cityUsed ? ' (' + esc(cardAlts.cityUsed) + ')' : '') + ' — ' + altParts.join('; ') + '.');
       }
       if (Array.isArray(p.olympiads) && p.olympiads.length) lines.push('Отмечены олимпиады — проверь, даёт ли диплом БВИ или 100 баллов в этом вузе.');
       var block = $('#vuzType');
