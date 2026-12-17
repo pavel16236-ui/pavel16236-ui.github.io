@@ -106,7 +106,7 @@ function renderRoute(){
   const intsTxt = r.interests.length ? r.interests.map(k => INTERESTS[k].label).join(', ') : 'Любые';
   $('#planSub').textContent = `${r.score} баллов · ${citiesTxt} · ${intsTxt} · ${FORMS[r.form]} · ${STRAT_LABEL[r.strategy]}`;
   $('#routeBig').textContent = r.top5.length ? `${vuzTxt(r.top5.length)} · ${progTxt(r.n)}` : 'Пока пусто';
-  $('#routeHint').textContent = r.top5.length ? `В маршруте ${r.top5.length} вузов. Ниже — сравнение балла ${r.score} с минимумом и медианой зачисленных 2026.` : 'Пока не хватает вариантов — попробуй другую стратегию или расширь города/интересы.';
+  $('#routeHint').textContent = r.top5.length ? `В маршруте ${r.top5.length} вузов. Первый вуз открыт целиком бесплатно, остальные — в тарифе «До приказа». Ниже — сравнение балла ${r.score} с минимумом и медианой зачисленных 2026.` : 'Пока не хватает вариантов — попробуй другую стратегию или расширь города/интересы.';
   const rule = r.strategy === 'надежно'
     ? `балл не ниже медианы зачисленных 2026`
     : r.strategy === 'баланс'
@@ -131,30 +131,80 @@ function renderRoute(){
     res.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
-  list.innerHTML = r.top5.map((g, i) => {
+  const LOCK_ICON = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false" style="vertical-align:-1px"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10H7Zm2 0h6V7a3 3 0 0 0-6 0v3Z" fill="currentColor"/></svg>';
+  const offerHtml = `<div class="pw-offer" role="note">
+    <div class="pw-offer-main">
+      <span class="pw-badge pw-badge-free">1 вуз бесплатно целиком</span>
+      <span class="pw-badge pw-badge-lock">${LOCK_ICON} Все 5 вузов — 990 ₽ до приказа</span>
+      <p>Первый вуз маршрута — полный разбор: все направления, баллы зачисленных 2026 и сравнение с твоим баллом. Остальные 4 вуза, PDF, «что если» и полная карта — в тарифе «До приказа».</p>
+      <span class="pw-note">Оплата скоро — пока доступ открыт без ограничений.</span>
+    </div>
+    <button type="button" class="pw-btn-dark" data-pw-open="offer">Что входит</button>
+  </div>`;
+  const progRow = (p, hidden) => {
+    const pname = p.name || p.n || '';
+    const pcode = p.code || p.c || '';
+    const pform = p.form || p.f || '';
+    const hasMN = p.mn !== null && p.mn !== undefined;
+    const st = hasMN ? statusOf(r.score, p.mn, p.md) : {k:'', t:'Нет данных', d:'медиана не указана'};
+    const detail = `${pcode ? escapeHtml(pcode) + ' · ' : ''}${escapeHtml(pform || '—')} · минимум ${hasMN ? p.mn : '—'} · медиана ${p.md != null ? p.md : '—'} · максимум ${p.mx != null ? p.mx : '—'}${p.k ? ' · зачислено ' + p.k : ''}`;
+    return `<div class="prog${hidden ? ' pw-extra' : ''}"${hidden ? ' hidden' : ''}>
+      <div><div class="n">${escapeHtml(pname)}</div>
+        <div class="d">${detail}</div></div>
+      <div class="r"><span class="pill ${st.k}">${st.t}</span><div class="meta" style="margin-top:4px">${st.d}</div></div>
+    </div>`;
+  };
+  const cards = r.top5.map((g, i) => {
     const top = statusOf(r.score, g.programs[0].mn, g.programs[0].md);
-    return `
-    <article class="vuz">
+    if(i === 0){
+      const all = (g.vuz.programs || []).filter(p => programMatches(p, g.vuz));
+      const freeItems = (all.length ? all : g.programs).slice().sort((a,b) => marginTo(r.score, b) - marginTo(r.score, a) || (b.md || 0) - (a.md || 0));
+      const previewN = 12;
+      const moreBtn = freeItems.length > previewN
+        ? `<button type="button" class="pw-expand" data-pw-expand="free" aria-expanded="false" data-more="Показать все ${freeItems.length} ${plural(freeItems.length, ['направление','направления','направлений'])}">Показать все ${freeItems.length} ${plural(freeItems.length, ['направление','направления','направлений'])}</button>`
+        : '';
+      return `<article class="vuz pw-free-wrap">
+        <div class="vh">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div class="pr">1</div>
+            <div>
+              <h3>${escapeHtml(g.vuz.vuz)}</h3>
+              <div class="meta">${escapeHtml(g.vuz.city || '—')} · приоритет 1 · лучший выбор</div>
+              <div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">Все направления вуза: ${freeItems.length} · сравнение с баллом ${r.score}</span></div>
+            </div>
+          </div>
+          <div style="text-align:right"><span class="pill ${top.k}">${top.t}</span><div class="meta" style="margin-top:4px">${top.d}</div></div>
+        </div>
+        ${freeItems.map((p, idx) => progRow(p, idx >= previewN)).join('')}
+        ${moreBtn}
+      </article>`;
+    }
+    const matchingCount = (g.vuz.programs || []).filter(p => programMatches(p, g.vuz)).length;
+    const restCount = Math.max(0, matchingCount - g.programs.length);
+    return `<article class="vuz pw-locked-wrap">
       <div class="vh">
         <div style="display:flex;gap:10px;align-items:flex-start">
           <div class="pr">${i+1}</div>
           <div>
             <h3>${escapeHtml(g.vuz.vuz)}</h3>
-            <div class="meta">${escapeHtml(g.vuz.city || '—')} · приоритет ${i+1}${i===0?' · лучший выбор':''}</div>
+            <div class="meta">${escapeHtml(g.vuz.city || '—')} · приоритет ${i+1}</div>
+            <div class="pw-free-head" style="background:#fdf7e4"><span class="pw-badge pw-badge-lock">${LOCK_ICON} Платно · 990 ₽ до приказа</span><span class="pw-free-count">Бесплатно — только первый вуз маршрута</span></div>
           </div>
         </div>
         <div style="text-align:right"><span class="pill ${top.k}">${top.t}</span><div class="meta" style="margin-top:4px">${top.d}</div></div>
       </div>
-      ${g.programs.map(p => {
-        const st = statusOf(r.score, p.mn, p.md);
-        return `<div class="prog">
-          <div><div class="n">${escapeHtml(p.name)}</div>
-            <div class="d">${p.code ? escapeHtml(p.code) + ' · ' : ''}${escapeHtml(p.form)} · минимум ${p.mn} · медиана ${p.md} · максимум ${p.mx}${p.k ? ' · зачислено ' + p.k : ''}</div></div>
-          <div class="r"><span class="pill ${st.k}">${st.t}</span><div class="meta" style="margin-top:4px">${st.d}</div></div>
-        </div>`;
-      }).join('')}
+      ${g.programs.map(p => progRow(p, false)).join('')}
+      <div class="pw-lockbar">
+        <div>
+          <b>${restCount ? 'Ещё ' + restCount + ' ' + plural(restCount, ['направление','направления','направлений']) + ' и полный разбор этого вуза' : 'Полный разбор этого вуза'}</b>
+          <span>Остальные 4 вуза маршрута, все направления, PDF и «что если» — в тарифе «До приказа».</span>
+          <em>Оплата скоро — пока доступ открыт, смотри карточку ниже без ограничений.</em>
+        </div>
+        <button type="button" class="pw-btn-dark" data-pw-open="lockbar">Открыть все 5 вузов — 990 ₽ до приказа</button>
+      </div>
     </article>`;
   }).join('');
+  list.innerHTML = offerHtml + cards;
   window.dispatchEvent(new CustomEvent('pp:route-rendered', {detail:{route:r}}));
   res.scrollIntoView({behavior:'smooth',block:'start'});
 }

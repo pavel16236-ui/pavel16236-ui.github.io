@@ -79,7 +79,7 @@ function renderPlan(){
   $('#routeProgressLabel').textContent = pct + '%';
   $('#routeSummary').textContent = has ? `Балл ${route.score} · ${(route.cities||[]).length ? route.cities.join(', ') : 'Вся Россия'} · ${STRAT[route.strategy]||'Баланс'}` : 'Маршрут ещё не собран. Это займёт пару минут: баллы, города, интересы, форма и стратегия.';
   $('#planActions').hidden = !has;
-  $('#planVuzList').innerHTML = has ? route.top5.map((g,i) => { const st = topStatus(g); return `<div class="prog"><div><div class="n">${i+1}. ${esc(g.vuz.vuz)}</div><div class="d">${esc(g.vuz.city||'—')} · направлений: ${g.programs.length}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('') : '';
+  $('#planVuzList').innerHTML = has ? route.top5.map((g,i) => { const st = topStatus(g); const pw = i===0 ? '<span class="pw-badge pw-badge-free">Бесплатно · открыт целиком</span>' : '<span class="pw-badge pw-badge-lock">До приказа · 990 ₽</span>'; return `<div class="prog"><div><div class="n">${i+1}. ${esc(g.vuz.vuz)}</div><div class="d">${esc(g.vuz.city||'—')} · направлений: ${g.programs.length}</div><div style="margin-top:5px">${pw}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('') + `<div class="pw-cab-note"><span class="pw-badge pw-badge-free">1 вуз бесплатно</span><span class="pw-badge pw-badge-lock">Все 5 вузов — 990 ₽ до приказа</span><span class="pw-note" style="margin:0;flex:1 1 100%">Оплата скоро — пока доступ открыт. Остальные 4 вуза, PDF и «что если» войдут в тариф «До приказа».</span><button type="button" class="pw-link-btn" data-pw-open="cabinet">Что входит →</button></div>` : '';
 }
 
 function renderRoute(){
@@ -93,13 +93,18 @@ function renderRoute(){
   $('#routeChips').innerHTML = (ints.length ? ints : ['Любые интересы']).map(x => `<span class="chip on">${esc(x)}</span>`).join('');
   $('#vuzList').innerHTML = route.top5.map((g,i) => {
     const top = topStatus(g);
+    const pwHead = i===0
+      ? '<div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">все направления — на странице маршрута</span></div>'
+      : '<div class="pw-free-head" style="background:#fdf7e4"><span class="pw-badge pw-badge-lock">Платно · 990 ₽ до приказа</span><span class="pw-free-count">бесплатно — только первый вуз</span></div>';
+    const pwFoot = i===0 ? '' : `<div class="pw-lockbar"><div><b>Полный разбор этого вуза — в «До приказа»</b><span>Остальные 4 вуза маршрута, все направления, PDF и «что если».</span><em>Оплата скоро — пока доступ открыт.</em></div><button type="button" class="pw-btn-dark" data-pw-open="cabinet">Открыть все 5 вузов — 990 ₽ до приказа</button></div>`;
     return `
     <article class="vuz">
       <div class="vh">
-        <div><h4>${i+1}. ${esc(g.vuz.vuz)}</h4><div class="meta">${esc(g.vuz.city||'—')} · приоритет ${i+1}${i===0?' · лучший выбор':''}</div></div>
+        <div><h4>${i+1}. ${esc(g.vuz.vuz)}</h4><div class="meta">${esc(g.vuz.city||'—')} · приоритет ${i+1}${i===0?' · лучший выбор':''}</div>${pwHead}</div>
         <div style="text-align:right"><span class="status ${top.cls}">${top.label}</span><div class="meta" style="margin-top:3px">${top.delta}</div></div>
       </div>
       ${(g.programs||[]).map(p => { const st = statusFor(route.score, p.mn, p.md); return `<div class="prog"><div><div class="n">${esc(p.name)}</div><div class="d">${p.code ? esc(p.code) + ' · ' : ''}${esc(p.form)} · минимум ${p.mn} · медиана ${p.md}${p.k ? ' · зачислено ' + p.k : ''}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('')}
+      ${pwFoot}
     </article>`;
   }).join('');
 }

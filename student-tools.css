@@ -220,3 +220,76 @@ article.type-card.type-paid{background:linear-gradient(145deg,#fffdf6,#f3d2cf)}
 .type-alts li{margin:3px 0}
 .type-alts a,.type-inline-link{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .type-alts span{color:#6f6259}
+
+/* ---------- «Один институт бесплатно + 990 ₽ до приказа» ---------- */
+.pw-badge{display:inline-flex;align-items:center;gap:5px;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:4px 9px;line-height:1.25;border:1.5px solid #120d0c;vertical-align:middle}
+.pw-badge-free{background:#dcefe0;color:#120d0c}
+.pw-badge-lock{background:#f3e3a4;color:#120d0c}
+.pw-badge-lock svg{width:11px;height:11px;flex:0 0 auto}
+.pw-note{display:block;font-size:11px;line-height:1.35;color:#6f6259;margin-top:4px}
+.pw-btn-dark{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-family:'PT Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.3;background:#120d0c;color:#fff!important;border:1.5px solid #120d0c;border-radius:999px;padding:10px 15px;cursor:pointer;text-decoration:none;white-space:normal}
+.pw-btn-dark:hover{background:#3a1116;border-color:#3a1116}
+.pw-offer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#fffdf6 0%,#f7edc9 100%);border:1.5px solid #120d0c;border-radius:20px;padding:14px 16px;margin:12px 0}
+.pw-offer-main{flex:1 1 280px;min-width:0}
+.pw-offer-main .pw-badge{margin-right:5px;margin-bottom:4px}
+.pw-offer-main p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#3a332d}
+.pw-offer .pw-btn-dark{flex:0 0 auto}
+.pw-free-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:8px 10px;background:#f4f8f4;border:1px dashed rgba(18,13,12,.3);border-radius:12px}
+.pw-free-count{font-size:12px;color:#6f6259}
+.pw-free-wrap .prog:first-of-type{border-top:1px dashed #e6e2d4}
+.pw-expand{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c;border-radius:999px;padding:8px 13px;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.pw-expand:hover{background:#f7edc9}
+.pw-lockbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:11px 12px;border:1px dashed rgba(18,13,12,.35);border-radius:14px;background:#fffaf0}
+.pw-lockbar>div{flex:1 1 220px;min-width:0}
+.pw-lockbar b{display:block;font-size:13px;color:#120d0c}
+.pw-lockbar span{display:block;font-size:12px;line-height:1.4;color:#6f6259;margin-top:2px}
+.pw-lockbar em{display:block;font-style:normal;font-size:11px;line-height:1.35;color:#6f6259;margin-top:4px}
+.pw-cab-note{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding:10px 11px;border:1px dashed rgba(18,13,12,.3);border-radius:12px;background:#fffaf0}
+.pw-link-btn{border:0;background:none;padding:2px 0;font:inherit;font-size:12px;font-weight:700;color:#120d0c;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.pw-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1.5px solid #120d0c;border-radius:18px;padding:13px 15px;margin:14px 0 0;background:#fffdf6}
+.pw-banner-free{background:linear-gradient(135deg,#dcefe0 0%,#fffdf6 70%)}
+.pw-banner-lock{background:linear-gradient(135deg,#f7edc9 0%,#fffdf6 70%)}
+.pw-banner-main{flex:1 1 280px;min-width:0}
+.pw-banner-main b{display:block;font-family:'Unbounded','Arial Black',sans-serif;font-size:14px;line-height:1.3;margin:5px 0 0;color:#120d0c}
+.pw-banner-main p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#3a332d}
+.pw-banner-link{font-family:'PT Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#120d0c;text-decoration:none;border-bottom:1.5px solid #120d0c;padding-bottom:2px;white-space:nowrap}
+.pw-banner-actions{flex:0 0 auto}
+.pw-banner-actions .pw-btn-dark{max-width:300px}
+
+/* модальное окно тарифа */
+.pw-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(18,13,12,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.pw-modal-backdrop[hidden]{display:none!important}
+.pw-modal{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fffdf6;border:1.5px solid #120d0c;border-radius:22px;padding:20px;color:#120d0c;box-shadow:0 24px 60px rgba(18,13,12,.3)}
+.pw-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pw-tag{display:inline-block;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#f3e3a4;border:1px solid rgba(18,13,12,.25);border-radius:999px;padding:4px 9px}
+.pw-modal-close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.pw-modal-close:hover{background:#f3d2cf}
+.pw-modal h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:22px;line-height:1.2;margin:10px 0 6px;color:#120d0c}
+.pw-modal-sub{margin:0 0 14px;font-size:13.5px;line-height:1.45;color:#6f6259}
+.pw-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pw-plan{border:1.5px solid #120d0c;border-radius:16px;padding:13px}
+.pw-plan-free{background:#eef7ef}
+.pw-plan-pro{background:#f7edc9}
+.pw-plan-tag{font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6f6259}
+.pw-plan b{display:block;font-size:14px;margin:4px 0 7px;color:#120d0c}
+.pw-plan ul{margin:0;padding-left:17px;font-size:12.5px;line-height:1.45;color:#2e2822}
+.pw-plan li{margin:3px 0}
+.pw-modal-note{margin-top:13px;padding:11px 12px;border:1px dashed rgba(18,13,12,.4);border-radius:14px;background:#fffaf0;font-size:12.5px;line-height:1.45;color:#3a332d}
+.pw-modal-actions{display:flex;justify-content:flex-end;margin-top:14px}
+body.pw-modal-open{overflow:hidden}
+
+@media(max-width:700px){
+  .pw-plans{grid-template-columns:1fr}
+  .pw-modal{padding:16px;border-radius:18px}
+  .pw-modal h3{font-size:19px}
+  .pw-offer{padding:12px;border-radius:16px}
+  .pw-offer .pw-btn-dark{width:100%}
+  .pw-lockbar .pw-btn-dark{width:100%}
+  .pw-banner{padding:12px;border-radius:16px;margin-top:12px}
+  .pw-banner-actions{width:100%}
+  .pw-banner-actions .pw-btn-dark{width:100%;max-width:none}
+  .pw-banner-link{white-space:normal}
+}
+@media print{
+  .pw-offer,.pw-lockbar,.pw-banner,.pw-expand,.pw-modal-backdrop{display:none!important}
+}
