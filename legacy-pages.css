@@ -112,3 +112,7 @@ body.legacy-page footer .wrap,body.legacy-vuz footer .wrap,body.legacy-bally foo
 
 /* длинные названия вузов в /vuz не должны переполнять строку на узком экране */
 .legacy-vuz h1,.legacy-vuz .wrap h1{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+
+/* бейдж открытости на коротких страницах /vuz */
+.op-badge-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:8px 0 4px}
+.op-badge-row small{font-family:'PT Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.02em}

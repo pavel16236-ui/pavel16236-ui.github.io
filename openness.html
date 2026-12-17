@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Индекс открытости приёма-2026 — Пять на пять</title>
+<meta name="description" content="Индекс открытости приёма-2026: 1 104 вуза, 27 465 программ. Показываем, где есть проверенный приказ с баллами по программам, где только проходной, а где данных нет. Это не рейтинг честности, а полнота открытых данных.">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/vuz-card.css">
+<style>
+.open-hero{position:relative;overflow:hidden;border:1.5px solid var(--ink);border-radius:24px;padding:24px;margin:16px 0;background:linear-gradient(135deg,#cdb8f5 0%,#e6dcff 38%,#f3d2cf 72%,#f7edc9 100%);isolation:isolate}
+.open-hero::after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;border-radius:50%;border:1.5px solid rgba(18,13,12,.2);background:radial-gradient(circle at 35% 35%,rgba(243,227,164,.9),rgba(231,177,182,.5) 60%,rgba(205,184,245,.3));z-index:-1}
+.open-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#2c241e}
+.open-hero h1{font-family:'Unbounded','Arial Black',sans-serif;font-size:clamp(28px,4.4vw,46px);line-height:1.04;letter-spacing:-.03em;font-weight:900;margin:7px 0 9px;color:var(--ink)}
+.open-hero p{font-size:15px;line-height:1.5;color:#2c241e;margin:0;max-width:790px}
+.open-hero .open-hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.open-hero .open-btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff!important;border:1.5px solid var(--ink);border-radius:999px;padding:9px 14px;font-family:var(--mono);font-size:10.5px;font-weight:700;text-decoration:none}
+.open-hero .open-btn.light{background:rgba(255,253,246,.72);color:var(--ink)!important;border-color:rgba(18,13,12,.35)}
+.open-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+.open-stat{border:1.5px solid var(--ink);border-radius:17px;padding:13px 14px;background:var(--white);min-width:0}
+.open-stat span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#3a332d;margin-bottom:5px;line-height:1.3}
+.open-stat b{display:block;font-family:'Unbounded','Arial Black',sans-serif;font-size:26px;line-height:1.05;font-weight:900;color:var(--ink)}
+.open-stat small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3}
+.open-stat.a{background:#dcefe0} .open-stat.b{background:#f7edc9} .open-stat.c{background:#f7d7d7} .open-stat.d{background:#e6dcff}
+.open-note{background:#f7edc9;border:1.5px dashed rgba(18,13,12,.35);border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:#3d3320;margin:0 0 16px}
+.open-panel{background:var(--white);border:1.5px solid var(--ink);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(58,32,22,.06)}
+.open-panel h2{font-family:'Unbounded','Arial Black',sans-serif;font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+.open-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
+.open-toolbar input,.open-toolbar select{height:42px;border:1.5px solid rgba(18,13,12,.3);border-radius:12px;background:var(--white);color:var(--ink);padding:8px 11px;font:inherit;font-size:13px;min-width:0}
+.open-toolbar input{flex:1 1 240px}
+.open-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.open-chip{border:1.5px solid rgba(18,13,12,.3);border-radius:999px;background:var(--white);padding:7px 11px;font-family:var(--mono);font-size:10.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.open-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.open-count{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:2px 0 10px}
+.open-table-wrap{overflow-x:auto;border:1px solid rgba(18,13,12,.18);border-radius:16px;background:#fffaf0}
+table.open-table{width:100%;border-collapse:collapse;min-width:880px;font-size:12.5px}
+.open-table th{position:sticky;top:0;background:#f7edc9;text-align:left;padding:10px 10px;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:#3a332d;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.open-table td{padding:10px 10px;border-bottom:1px solid rgba(18,13,12,.12);vertical-align:top;line-height:1.35}
+.open-table tr:last-child td{border-bottom:0}
+.open-table tr:target{background:#f7edc9!important}
+.open-table .vname a{font-family:'Unbounded','Arial Black',sans-serif;font-size:11px;font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+.open-table .vname a:hover{text-decoration:underline}
+.open-table .vname small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.cat-pill{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px;border:1px solid rgba(18,13,12,.3);font-family:'Unbounded','Arial Black',sans-serif;font-size:11px;font-weight:800}
+.cat-A{background:#dcefe0;color:#214a2e} .cat-B{background:#f7edc9;color:#5b4614} .cat-C{background:#f7d7d7;color:#5b2228} .cat-D{background:#e6dcff;color:#3a2f58}
+.score-cell{font-family:'Unbounded','Arial Black',sans-serif;font-weight:800;font-size:14px}
+.score-bar{height:5px;border-radius:99px;background:#ece3d0;margin-top:4px;overflow:hidden;min-width:64px}
+.score-bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.open-table .muted{color:var(--muted);font-size:11px}
+.open-more{display:inline-flex;align-items:center;justify-content:center;margin:12px auto 0;background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-size:10.5px;font-weight:700;cursor:pointer}
+.open-more-box{text-align:center}
+.open-method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.open-method .mcard{border:1px solid rgba(18,13,12,.18);border-radius:15px;padding:12px 13px;background:#fffaf0}
+.open-method .mcard h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:13px;margin:0 0 5px;color:var(--ink)}
+.open-method .mcard p,.open-method .mcard li{font-size:12px;line-height:1.45;color:#3a332d;margin:0}
+.open-method .mcard ul{margin:4px 0 0;padding-left:17px}
+.open-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.open-cat-def{border:1px solid rgba(18,13,12,.2);border-radius:14px;padding:11px;background:#fffaf0}
+.open-cat-def b{display:block;font-family:'Unbounded','Arial Black',sans-serif;font-size:12px;margin-bottom:3px}
+.open-cat-def p{font-size:11.5px;line-height:1.4;color:#3a332d;margin:0}
+.open-feedback{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f3d2cf,#f7edc9);border:1.5px solid var(--ink);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:12.5px;line-height:1.45}
+.open-feedback a{display:inline-flex;background:var(--ink);color:#fff;border-radius:999px;padding:8px 13px;font-family:var(--mono);font-size:10.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.open-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.open-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.open-method{grid-template-columns:1fr}}
+@media(max-width:560px){.open-hero{padding:16px;border-radius:20px}.open-stats{gap:7px}.open-stat{padding:11px}.open-stat b{font-size:22px}.open-panel{padding:14px;border-radius:18px}.open-cats{grid-template-columns:1fr}}
+.open-legend{font-size:11.5px;line-height:1.45;color:var(--muted);margin:8px 0 0}
+.open-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.open-info-card{display:block;border:1px solid rgba(18,13,12,.18);border-radius:16px;overflow:hidden;background:#fffaf0;text-decoration:none;color:var(--ink)}
+.open-info-card img{display:block;width:100%;height:auto}
+.open-info-card span{display:block;padding:9px 11px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:700px){.open-info-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="vuz-light openness-page">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/">5×5 · Пять на пять</a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
+<main class="vwrap">
+  <section class="open-hero">
+    <div class="open-kicker">индекс открытости приёма · пилот · проверено 17.12.2026</div>
+    <h1>Индекс открытости приёма-2026</h1>
+    <p>Мы посмотрели <b>1 104 вузов</b> и <b>27 465</b> программ и показываем, что вуз реально публикует по приёму. Это <b>не рейтинг честности</b> и не оценка качества образования — а полнота и проверяемость открытых данных: есть ли проверенный приказ с баллами по программам, только проходной или данных нет.</p>
+    <div class="open-hero-actions">
+      <a class="open-btn" href="/openness.csv" download>Скачать CSV индекса</a>
+      <a class="open-btn light" href="#method">Методика и критерии</a>
+      <a class="open-btn light" href="#feedback">Сообщить об ошибке</a>
+    </div>
+  </section>
+
+  <div class="open-stats">
+    <div class="open-stat"><span>Вузов в пилоте</span><b>1 104</b><small>каталог «Пять на пять»</small></div>
+    <div class="open-stat"><span>Программ всего</span><b>27 465</b><small>строк каталога</small></div>
+    <div class="open-stat"><span>С проходным 2026</span><b>17 786</b><small>программа-level балл</small></div>
+    <div class="open-stat"><span>С рабочей ссылкой</span><b>18 136</b><small>на первоисточник</small></div>
+    <div class="open-stat a"><span>Проверенных приказов</span><b>68</b><small>вузов · 2 981 направлений</small></div>
+  </div>
+
+  <div class="open-stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="open-stat a"><span>A · Полные данные</span><b>68</b><small>есть проверенный приказ по программам</small></div>
+    <div class="open-stat b"><span>B · Частично</span><b>697</b><small>есть проходной 2026, приказа нет</small></div>
+    <div class="open-stat c"><span>C · Закрыто</span><b>339</b><small>программа-level данных 2026 нет</small></div>
+    <div class="open-stat d"><span>D · Расхождение</span><b>0</b><small>два официальных источника спорят</small></div>
+  </div>
+
+  <div class="open-note"><b>Как читать.</b> «Открыто» — это про наличие проверяемых данных, а не про качество вуза. Формулировки только фактические: «данных не нашли», «ссылка недоступна», «источник указывает X, другой — Y». Никаких обвинений и юридических ярлыков. Если вуз пришлёт уточнение или рабочую ссылку — обновим запись и журнал правок.</div>
+
+  <section class="open-panel" id="table">
+    <h2>Все вузы</h2>
+    <p class="open-legend">A — проверенный приказ/список с баллами зачисленных по программам (минимум, медиана, максимум, число зачисленных). B — есть проходной 2026 в каталоге, но проверенного приказа с программой-разбивкой нет. C — программа-level данных 2026 нет. D — зафиксировано расхождение двух официальных источников (пока 0). Подробная методика — ниже.</p>
+    <div class="open-toolbar">
+      <input id="openSearch" type="search" placeholder="Поиск по вузу или городу" aria-label="Поиск по вузу или городу">
+      <select id="openSort" aria-label="Сортировка">
+        <option value="score">Сначала высокий индекс</option>
+        <option value="low">Сначала низкий индекс</option>
+        <option value="programs">Сначала крупные вузы</option>
+        <option value="y26">Сначала доля проходного 2026</option>
+      </select>
+    </div>
+    <div class="open-chips" id="openChips" role="group" aria-label="Фильтр по категории">
+      <button type="button" class="open-chip on" data-cat="all">Все · 1 104</button>
+      <button type="button" class="open-chip" data-cat="A">A · 68</button>
+      <button type="button" class="open-chip" data-cat="B">B · 697</button>
+      <button type="button" class="open-chip" data-cat="C">C · 339</button>
+      <button type="button" class="open-chip" data-cat="D">D · 0</button>
+    </div>
+    <div class="open-count" id="openCount">Загрузка…</div>
+    <div class="open-table-wrap">
+      <table class="open-table">
+        <thead><tr><th>Вуз</th><th>Категория</th><th>Индекс</th><th>2026 программы</th><th>Проверенный приказ</th><th>Что есть</th></tr></thead>
+        <tbody id="openRows"><tr><td colspan="6">Загрузка таблицы…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="open-more-box"><button type="button" class="open-more" id="openMore">Показать ещё 100</button></div>
+  </section>
+
+  <section class="open-panel" id="media">
+    <h2>Инфографики для СМИ и Telegram</h2>
+    <p class="open-legend">Три готовые карточки по пилоту индекса. Скачивайте и используйте со ссылкой на «Пять на пять» и датой проверки 17.12.2026.</p>
+    <div class="open-info-grid">
+      <a class="open-info-card" href="/openness-1.svg" target="_blank" rel="noopener"><img src="/openness-1.svg" alt="Инфографика: 1 104 вуза, 27 465 программ, 17 786 с проходным 2026" loading="lazy"><span>1 · Общая картина</span></a>
+      <a class="open-info-card" href="/openness-2.svg" target="_blank" rel="noopener"><img src="/openness-2.svg" alt="Инфографика: категории A/B/C/D" loading="lazy"><span>2 · Категории A/B/C/D</span></a>
+      <a class="open-info-card" href="/openness-3.svg" target="_blank" rel="noopener"><img src="/openness-3.svg" alt="Инфографика: топ-10 вузов по индексу открытости" loading="lazy"><span>3 · Топ-10 по индексу</span></a>
+    </div>
+  </section>
+
+  <section class="open-panel" id="method">
+    <h2>Методика «Индекса открытости приёма-2026»</h2>
+    <p class="open-legend">Проверка: 17.12.2026. Пилот считается автоматически по <code>catalog.json</code> и проверенным приказам; выборка — 1104 вузов каталога «Пять на пять». Это измерение полноты публикации данных, не рейтинг качества образования и не утверждение о намерениях вуза.</p>
+    <div class="open-cats">
+      <div class="open-cat-def"><b><span class="cat-pill cat-A">A</span> Полные данные</b><p>Есть проверенный приказ или список зачисленных с баллами по программам: минимум, медиана, максимум, число зачисленных. В пилоте — 68 вузов, 2,981 направлений.</p></div>
+      <div class="open-cat-def"><b><span class="cat-pill cat-B">B</span> Частично</b><p>Есть проходной балл 2026 в каталоге, но нет проверенной программы-разбивки с минимумом/медианой/максимумом. В пилоте — 697 вузов.</p></div>
+      <div class="open-cat-def"><b><span class="cat-pill cat-C">C</span> Закрыто</b><p>Программа-level данных 2026 нет: только общая страница, PDF-скан, битая ссылка или «смотрите на сайте вуза». В пилоте — 339 вузов.</p></div>
+      <div class="open-cat-def"><b><span class="cat-pill cat-D">D</span> Расхождение</b><p>Два официальных источника вуза дают разные цифры. Показываем оба факта, даты и ссылки без обвинений. В пилоте — 0.</p></div>
+    </div>
+    <div class="open-method">
+      <div class="mcard"><h3>Из чего считается балл (0–100)</h3><ul>
+        <li><b>40</b> — доля программ 2026, покрытых проверенным приказом с min/median/max/count;</li>
+        <li><b>25</b> — доля программ с проходным 2026 в каталоге;</li>
+        <li><b>15</b> — доля программ с рабочей ссылкой на первоисточник;</li>
+        <li><b>10</b> — указан номер и дата приказа (или есть ссылка на приказ);</li>
+        <li><b>10</b> — есть проверенная разбивка БВИ/квоты или планов мест/заявлений.</li>
+      </ul></div>
+      <div class="mcard"><h3>Что не делаем</h3><ul>
+        <li>Не пишем «врёт», «скрывает», «коррупция» — только проверяемые факты и даты;</li>
+        <li>не используем старую непроверенную базу и агрегаторы как источник цифр;</li>
+        <li>не выдумываем данные: если поля нет — «данных не нашли» или «уточнить»;</li>
+        <li>не считаем индекс оценкой качества образования или прогнозом поступления.</li>
+      </ul></div>
+      <div class="mcard"><h3>Откуда цифры</h3><p>Каталог «Пять на пять» (проходные 2023–2026, ссылки на первоисточники), проверенные приказы и списки зачисленных вузов, официальные страницы приёмных комиссий. Сырые данные: <a href="/openness.csv" download>openness.csv</a> · <a href="/openness.json">openness.json</a>. Формулы и категории зафиксированы в пилоте.</p></div>
+      <div class="mcard"><h3>Право на уточнение</h3><p>Если вуз или абитуриент видит неточность: пришлите ссылку на официальный документ. Мы проверим, исправим запись и сохраним дату правки; история изменений будет публиковаться.</p></div>
+    </div>
+    <div class="open-feedback" id="feedback">
+      <span><b>Нашли ошибку или вы вуз?</b> Пришлите ссылку на официальный приказ/список — обновим категорию и балл.</span>
+      <a href="mailto:pavel16236@gmail.com?subject=Индекс%20открытости%20приёма-2026">Сообщить об ошибке / уточнение</a>
+    </div>
+  </section>
+</main>
+<footer class="vfoot">© 2026 «Пять на пять» · <a href="/">Главная</a> · <a href="/catalog.html">Каталог</a> · <a href="/bvi.html">БВИ-2026</a> · <a href="/openness.csv" download>CSV индекса</a></footer>
+<script>
+(function(){
+  var META = {"checked_at": "17.12.2026", "vuzs": 1104, "programs": 27465, "programs_y26": 17786, "programs_with_source_url": 18136, "categories": {"A": 68, "B": 697, "C": 339, "D": 0}, "programs_by_category": {"A": 5775, "B": 19738, "C": 1952, "D": 0}, "verified_vuzs_matched": 68, "verified_vuzs_unmapped": [], "verified_programs_total": 2981, "verified_programs_full": 2981, "weights": {"verified_order_cover": 40, "y26_cover": 25, "source_url_cover": 15, "order_number": 10, "bvi_or_verified_extra": 10}};
+  var items = [], shown = 100, cat = 'all', q = '', sort = 'score';
+  var rows = document.getElementById('openRows'), cnt = document.getElementById('openCount'), more = document.getElementById('openMore');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function filtered(){
+    var out = items.filter(function(x){
+      if(cat !== 'all' && x.category !== cat) return false;
+      if(q && (x.vuz + ' ' + (x.city||'')).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    out.sort(function(a,b){
+      if(sort === 'low') return a.score - b.score || b.programs_total - a.programs_total;
+      if(sort === 'programs') return b.programs_total - a.programs_total || b.score - a.score;
+      if(sort === 'y26') return (b.y26_share||0) - (a.y26_share||0) || b.score - a.score;
+      return b.score - a.score || b.programs_total - a.programs_total || a.vuz.localeCompare(b.vuz,'ru');
+    });
+    return out;
+  }
+  function render(reset){
+    var arr = filtered();
+    if(reset) shown = 100;
+    cnt.textContent = 'Найдено: ' + arr.length + ' вузов · показано: ' + Math.min(shown, arr.length);
+    var part = arr.slice(0, shown);
+    if(!part.length){ rows.innerHTML = '<tr><td colspan="6">Ничего не найдено. Сбросьте фильтры.</td></tr>'; more.hidden = true; return; }
+    rows.innerHTML = part.map(function(x){
+      var slug = x.slug || '';
+      var name = slug ? '<a href="/vuz/' + esc(slug) + '.html">' + esc(x.vuz) + '</a>' : '<b>' + esc(x.vuz) + '</b>';
+      var order = x.order_no ? ('№ ' + esc(x.order_no) + (x.order_date ? ' от ' + esc(x.order_date) : '')) : (x.category === 'A' ? 'приказ есть, № не указан' : '—');
+      var has = [];
+      if(x.programs_y26) has.push('проходной 2026: ' + x.programs_y26);
+      if(x.category === 'A') has.push('приказ: ' + x.verified_programs + ' напр.');
+      if(x.has_bvi_or_verified_extra) has.push('БВИ/квоты или планы');
+      var rowsId = slug ? ('vuz-' + slug) : '';
+      return '<tr id="' + (rowsId ? esc(rowsId) : '') + '" data-slug="' + esc(slug) + '">' +
+        '<td class="vname">' + name + (x.city ? '<small>' + esc(x.city) + '</small>' : '') + '</td>' +
+        '<td><span class="cat-pill cat-' + esc(x.category) + '">' + esc(x.category) + '</span></td>' +
+        '<td><span class="score-cell">' + x.score + '</span><div class="score-bar"><i style="width:' + Math.max(0, Math.min(100, x.score)) + '%"></i></div></td>' +
+        '<td>' + (x.programs_y26 || 0) + ' из ' + x.programs_total + '<div class="muted">' + (x.y26_share || 0) + '% · ссылка ' + (x.src_url_share || 0) + '%</div></td>' +
+        '<td>' + order + (x.category === 'A' && x.verified_coverage_pct != null ? '<div class="muted">покрытие ' + x.verified_coverage_pct + '% программ 2026</div>' : '') + '</td>' +
+        '<td>' + esc(has.join(' · ')) + '</td>' +
+      '</tr>';
+    }).join('');
+    more.hidden = arr.length <= shown;
+  }
+  document.getElementById('openSearch').addEventListener('input', function(e){ q = e.target.value.trim().toLowerCase(); render(true); });
+  document.getElementById('openSort').addEventListener('change', function(e){ sort = e.target.value; render(true); });
+  document.getElementById('openChips').addEventListener('click', function(e){
+    var b = e.target.closest('.open-chip'); if(!b) return;
+    cat = b.getAttribute('data-cat');
+    document.querySelectorAll('.open-chip').forEach(function(x){ x.classList.toggle('on', x === b); });
+    render(true);
+  });
+  more.addEventListener('click', function(){ shown += 100; render(false); });
+  fetch('/openness.json').then(function(r){ return r.json(); }).then(function(d){
+    items = d.vuzs || [];
+    var hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if(hash.indexOf('vuz-') === 0){
+      var slug = hash.slice(4);
+      var hit = items.filter(function(x){ return x.slug === slug; })[0];
+      if(hit){ cat = 'all'; q = hit.vuz.toLowerCase(); document.getElementById('openSearch').value = hit.vuz; }
+    }
+    render(true);
+    if(hash.indexOf('vuz-') === 0){
+      var tr = document.getElementById(hash);
+      if(tr){ setTimeout(function(){ tr.scrollIntoView({behavior:'smooth', block:'center'}); }, 80); }
+    }
+  }).catch(function(){ rows.innerHTML = '<tr><td colspan="6">Не удалось загрузить openness.json — обновите страницу.</td></tr>'; });
+})();
+</script>
+</body>
+</html>

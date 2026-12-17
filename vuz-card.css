@@ -226,3 +226,13 @@ button.more:hover{background:var(--wine)}
 @media(max-width:600px){.vwrap{padding:0 12px}.vpanel{padding:14px}.vhero{margin:12px 0}.vgrid{gap:0}}
 
 @media(max-width:560px){.vuz-light .chance-row{flex-direction:column;gap:4px}.vuz-light .chance-row .cg{text-align:left;white-space:normal}.vuz-light .chance-path{padding:10px}.vuz-light .vloss{padding:13px}.vuz-light .vloss-row{flex-direction:column;gap:4px}.vuz-light .vloss-row .vg{text-align:left}}
+
+/* ---------- бейдж «Индекс открытости приёма» ---------- */
+.op-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1.5px solid rgba(18,13,12,.45);border-radius:999px;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;line-height:1.25;text-decoration:none;color:#120d0c!important;background:#fffdf6;white-space:normal;max-width:100%}
+.op-badge:hover{border-color:#120d0c;text-decoration:underline}
+.op-badge b{font-family:'Unbounded','Arial Black',sans-serif;font-size:10.5px;font-weight:900}
+.op-badge.op-A{background:#dcefe0;color:#214a2e!important}
+.op-badge.op-B{background:#f7edc9;color:#5b4614!important}
+.op-badge.op-C{background:#f7d7d7;color:#5b2228!important}
+.op-badge.op-D{background:#e6dcff;color:#3a2f58!important}
+.vchips .op-badge{margin-top:0}
