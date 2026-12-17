@@ -139,3 +139,42 @@
 /* БВИ/квоты в «Проверке шанса» */
 .chance-bvi{display:inline-block;margin-top:4px;padding:3px 7px;border:1px solid rgba(18,13,12,.18);border-radius:8px;background:#f7edc9;color:#4f3a12!important;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;line-height:1.3;white-space:normal}
 .vuz-light .chance-bvi{color:#4f3a12!important}
+
+/* ---------- «Твоя траектория 8→11 класс» (кабинет) ---------- */
+.traj-card{background:linear-gradient(135deg,#e6dcff 0%,#fffdf6 45%,#f7edc9 100%)!important;border:1.5px solid #120d0c!important;border-radius:22px!important;padding:18px!important;margin-bottom:14px!important;box-shadow:0 8px 24px rgba(58,32,22,.07)}
+.traj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.traj-kicker{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4f4168;font-weight:700}
+.traj-card h2{font-family:'Unbounded','Arial Black',sans-serif!important;font-size:22px;line-height:1.1;letter-spacing:-.02em;margin:4px 0 5px;color:#120d0c}
+.traj-sub{font-size:13px;line-height:1.45;color:#3a332d;margin:0;max-width:640px}
+.traj-now{background:#fffdf6;border:1.5px solid #120d0c;border-radius:999px;padding:6px 11px;font-family:'PT Mono',monospace;font-size:10.5px;line-height:1.3;white-space:nowrap;color:#120d0c}
+.traj-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border:1.5px dashed rgba(18,13,12,.4);border-radius:14px;background:rgba(255,253,246,.6);font-size:13px;color:#2c241e}
+.traj-ask.set{border-style:solid;border-color:rgba(18,13,12,.25);background:rgba(255,253,246,.42);padding:7px 10px}
+.traj-ask-label{font-family:'PT Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:#4f4168}
+.traj-class-opts{display:inline-flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.traj-ask:not(.set) .traj-class-opts{margin-left:0}
+.traj-class-btn{appearance:none;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c;border-radius:999px;min-width:38px;padding:6px 11px;font-family:'Unbounded','Arial Black',sans-serif;font-size:12px;font-weight:800;cursor:pointer;line-height:1.2}
+.traj-class-btn:hover{background:#f3d2cf}
+.traj-class-btn.on{background:#120d0c;color:#fff}
+.traj-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.traj-step{position:relative;display:flex;flex-direction:column;border:1.5px solid rgba(18,13,12,.28);border-radius:18px;padding:13px;background:#fffdf6;min-width:0;opacity:.82;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+.traj-step.done{border-color:rgba(18,13,12,.5);background:#f8f7ec;opacity:.95}
+.traj-step.active{border:2px solid #120d0c;background:linear-gradient(160deg,#fffdf6 0%,#f7edc9 100%);box-shadow:5px 5px 0 rgba(18,13,12,.14);opacity:1;transform:translateY(-2px)}
+.traj-step:nth-child(1).active{background:linear-gradient(160deg,#fffdf6 0%,#f3d2cf 100%)}
+.traj-step:nth-child(2).active{background:linear-gradient(160deg,#fffdf6 0%,#e6dcff 100%)}
+.traj-step:nth-child(3).active{background:linear-gradient(160deg,#fffdf6 0%,#f7edc9 100%)}
+.traj-step-top{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.traj-step-cls{font-family:'PT Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:#4f4168;background:#fffdf6;border:1px solid rgba(18,13,12,.22);border-radius:999px;padding:3px 8px}
+.traj-done{font-family:'PT Mono',monospace;font-size:9.5px;font-weight:700;color:#214a2e;background:#dcefe0;border:1px solid rgba(33,74,46,.35);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.traj-here{font-family:'PT Mono',monospace;font-size:9.5px;font-weight:700;color:#5b4614;background:#f3e3a4;border:1px solid rgba(18,13,12,.3);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.traj-todo{font-family:'PT Mono',monospace;font-size:9.5px;color:#6f6259;border:1px dashed rgba(18,13,12,.25);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.traj-step h3{font-family:'Unbounded','Arial Black',sans-serif!important;font-size:15px;line-height:1.2;letter-spacing:-.01em;margin:0 0 5px;color:#120d0c}
+.traj-desc{font-size:12.5px;line-height:1.4;color:#3a332d;margin:0 0 6px}
+.traj-status{font-family:'PT Mono',monospace;font-size:10px;line-height:1.45;color:#5b5248;margin:0 0 10px;min-height:2.6em}
+.traj-action{margin-top:auto}
+.traj-card .traj-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;max-width:100%;background:#120d0c!important;color:#fff!important;border:1.5px solid #120d0c!important;border-radius:999px!important;padding:8px 12px!important;font-family:'PT Mono',monospace!important;font-size:10px!important;font-weight:700!important;line-height:1.2!important;text-decoration:none!important;cursor:pointer;text-align:center}
+.traj-card .traj-btn:hover{background:#3a1116!important}
+.traj-note{font-size:11px;line-height:1.45;color:#6f6259;margin:11px 0 0}
+.traj-note a{color:#3a1116;text-decoration:underline;text-underline-offset:2px}
+.field .chips .chip{cursor:pointer}
+@media(max-width:900px){.traj-steps{grid-template-columns:1fr}.traj-step{display:grid;grid-template-columns:1fr;}.traj-step h3{font-size:16px}.traj-status{min-height:0}}
+@media(max-width:560px){.traj-card{padding:14px!important;border-radius:18px!important}.traj-card h2{font-size:19px}.traj-now{white-space:normal}.traj-ask{padding:9px 10px}.traj-class-opts{margin-left:0}.traj-card .traj-btn{width:100%}}

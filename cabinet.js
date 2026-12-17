@@ -6,6 +6,12 @@ const progTxt = n => `${fmt(n)} ${plural(n, ['направление','напр�
 const FORMS = {any:'Любая', 'очная':'Очная', 'очно-заочная':'Очно-заочная', 'заочная':'Заочная'};
 const STRAT = {'надежно':'Надёжно','баланс':'Баланс','амбициозно':'Амбициозно'};
 const INTERESTS = {it:'IT и цифра',engineering:'Инженерия',medicine:'Медицина',economics:'Экономика и право',pedagogy:'Педагогика',science:'Наука',creative:'Творчество и медиа',sport:'Спорт и сервис'};
+const EGE_SUBJECTS = [
+  ['russian','Русский язык'],['math','Математика (профиль)'],['physics','Физика'],['chemistry','Химия'],['biology','Биология'],['informatics','Информатика'],['history','История'],['social','Обществознание'],['foreign','Иностранный язык'],['literature','Литература'],['geography','География']
+];
+const OLYMPIADS = [
+  ['vsosh','ВсОШ'],['vysshaya-proba','Высшая проба'],['lomonosov','Ломоносов'],['fizteh','Физтех'],['itmo','Олимпиада ИТМО'],['kutafina','Кутафинская'],['vsevolimp','Всесибирская'],['other','Другая / своя']
+];
 const QUESTS = [
   {id:'profile', t:'Кто я', s:'класс, город, цель'},
   {id:'scores', t:'ЕГЭ и баллы', s:'сумма баллов'},
@@ -28,7 +34,7 @@ function topStatus(g){
 }
 
 const route = load('pp_route_v1', null);
-let profile = load('pp_profile_v1', {name:'', cls:'', score:'', city:'', goal:'бюджет'});
+let profile = Object.assign({name:'', cls:'', score:'', city:'', goal:'бюджет', egeSubjects:[], olympiads:[]}, load('pp_profile_v1', {}) || {});
 let quest = load('pp_quest_v1', {});
 if(route && !profile.score) profile.score = route.score || '';
 
@@ -98,18 +104,46 @@ function renderRoute(){
   }).join('');
 }
 
+function chipList(container, items, selected){
+  if(!container) return;
+  var sel = Array.isArray(selected) ? selected : [];
+  container.innerHTML = items.map(function(it){
+    var on = sel.indexOf(it[0]) !== -1;
+    return `<button type="button" class="chip${on?' on':''}" data-chip-value="${esc(it[0])}" aria-pressed="${on?'true':'false'}">${esc(it[1])}</button>`;
+  }).join('');
+}
+function selectedChips(container){
+  return container ? Array.prototype.slice.call(container.querySelectorAll('.chip.on')).map(function(b){ return b.dataset.chipValue; }) : [];
+}
+function renderProfileChips(){
+  chipList($('#pEgeSubjects'), EGE_SUBJECTS, profile.egeSubjects || []);
+  chipList($('#pOlympiads'), OLYMPIADS, profile.olympiads || []);
+  [['#pEgeSubjects'], ['#pOlympiads']].forEach(function(pair){
+    var c = $(pair[0]);
+    if(c && !c.dataset.bound){
+      c.dataset.bound = '1';
+      c.addEventListener('click', function(e){
+        var b = e.target.closest('.chip'); if(!b) return;
+        b.classList.toggle('on');
+        b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+      });
+    }
+  });
+}
 function renderProfile(){
   $('#pName').value = profile.name || '';
   $('#pClass').value = profile.cls || '';
   $('#pScore').value = profile.score || '';
   $('#pCity').value = profile.city || '';
   $('#pGoal').value = profile.goal || 'бюджет';
+  renderProfileChips();
 }
 
 function showPanel(id){
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + id));
   document.querySelectorAll('aside.menu a[data-panel]').forEach(a => a.classList.toggle('on', a.dataset.panel === id));
   document.querySelectorAll('[data-goto]').forEach(b => { if(b.dataset.goto === id) b.classList.add('on'); });
+  if(id === 'profile') renderProfile();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -123,12 +157,25 @@ document.querySelectorAll('[data-goto]').forEach(b => {
   };
 });
 $('#saveProfile').onclick = () => {
-  profile = {name:$('#pName').value.trim(), cls:$('#pClass').value, score:$('#pScore').value ? Math.max(100, Math.min(310, +$('#pScore').value)) : '', city:$('#pCity').value.trim(), goal:$('#pGoal').value};
+  profile = {
+    name:$('#pName').value.trim(),
+    cls:$('#pClass').value,
+    score:$('#pScore').value ? Math.max(100, Math.min(310, +$('#pScore').value)) : '',
+    city:$('#pCity').value.trim(),
+    goal:$('#pGoal').value,
+    egeSubjects: selectedChips($('#pEgeSubjects')),
+    olympiads: selectedChips($('#pOlympiads'))
+  };
   save('pp_profile_v1', profile);
   $('#profileMsg').textContent = 'Сохранено ✓';
-  renderPlan(); renderQuest();
+  renderPlan(); renderQuest(); renderProfile();
+  window.dispatchEvent(new CustomEvent('pp:profile-updated'));
   setTimeout(() => { $('#profileMsg').textContent = ''; }, 2500);
 };
+window.addEventListener('pp:profile-updated', function(){
+  profile = Object.assign({name:'', cls:'', score:'', city:'', goal:'бюджет', egeSubjects:[], olympiads:[]}, load('pp_profile_v1', {}) || {});
+  renderProfile(); renderPlan(); renderQuest();
+});
 if(window.PPHints) window.PPHints.bind($('#hintChips'), $('#hintAnswer'), () => route);
 renderProfile(); renderPlan(); renderRoute(); renderQuest();
 if(location.hash){ const id = location.hash.slice(1); if(document.getElementById('panel-' + id)) showPanel(id); }
