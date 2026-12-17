@@ -231,3 +231,10 @@ footer a:hover{color:#120d0c}
 .src-badge{display:inline-block;padding:3px 8px;border:1px solid currentColor;border-radius:999px;font-family:'PT Mono',ui-monospace,monospace;font-size:10.5px;line-height:1.25;color:inherit;opacity:.82;text-decoration:none;white-space:normal;vertical-align:baseline;max-width:100%}
 .src-badge:hover{opacity:1;text-decoration:underline}
 .src-badge:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Логотип: на широком экране расшифровка 5×5, на узком — короткая версия */
+.pp-logo-mob{display:none}
+@media(max-width:900px){
+  .pp-logo-ext{display:none!important}
+  .pp-logo-mob{display:inline!important}
+}
