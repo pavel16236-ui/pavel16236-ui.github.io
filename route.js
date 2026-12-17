@@ -132,11 +132,12 @@ function renderRoute(){
     return;
   }
   const LOCK_ICON = '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false" style="vertical-align:-1px"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10H7Zm2 0h6V7a3 3 0 0 0-6 0v3Z" fill="currentColor"/></svg>';
+  const pw = (window.PPPaywall && window.PPPaywall.term) ? window.PPPaywall.term() : { cls:'11', known:true, year:2027, years:1, perYear:false, yearsTxt:'1 год', planTag:'До приказа · 990 ₽ разово', badgePro:'Все 5 вузов — 990 ₽ до приказа', cta:'Открыть все 5 вузов — 990 ₽ до приказа', shortPrice:'990 ₽' };
   const offerHtml = `<div class="pw-offer" role="note">
     <div class="pw-offer-main">
       <span class="pw-badge pw-badge-free">1 вуз бесплатно целиком</span>
-      <span class="pw-badge pw-badge-lock">${LOCK_ICON} Все 5 вузов — 990 ₽ до приказа</span>
-      <p>Первый вуз маршрута — полный разбор: все направления, баллы зачисленных 2026 и сравнение с твоим баллом. Остальные 4 вуза, PDF, «что если» и полная карта — в тарифе «До приказа».</p>
+      <span class="pw-badge pw-badge-lock">${LOCK_ICON} ${pw.badgePro}</span>
+      <p>Первый вуз маршрута — полный разбор: все направления, баллы зачисленных 2026 и сравнение с твоим баллом. Остальные 4 вуза, PDF, «что если» и полная карта — в тарифе «До приказа».${pw.perYear ? ' Для ' + pw.cls + ' класса: 990 ₽ в год, доступ до приказа-' + pw.year + ' (' + pw.yearsTxt + ').' : ''}</p>
       <span class="pw-note">Оплата скоро — пока доступ открыт без ограничений.</span>
     </div>
     <button type="button" class="pw-btn-dark" data-pw-open="offer">Что входит</button>
@@ -190,7 +191,7 @@ function renderRoute(){
           <div>
             <h3>${escapeHtml(g.vuz.vuz)}</h3>
             <div class="meta">${escapeHtml(g.vuz.city || '—')} · приоритет ${i+1}</div>
-            <div class="pw-free-head" style="background:#fdf7e4"><span class="pw-badge pw-badge-lock">${LOCK_ICON} Платно · 990 ₽ до приказа</span><span class="pw-free-count">Бесплатно — только первый вуз маршрута</span></div>
+            <div class="pw-free-head" style="background:#fdf7e4"><span class="pw-badge pw-badge-lock">${LOCK_ICON} Платно · ${pw.planTag}</span><span class="pw-free-count">Бесплатно — только первый вуз маршрута</span></div>
           </div>
         </div>
         <div style="text-align:right"><span class="pill ${top.k}">${top.t}</span><div class="meta" style="margin-top:4px">${top.d}</div></div>
@@ -200,9 +201,9 @@ function renderRoute(){
         <div>
           <b>${restCount ? 'Ещё ' + restCount + ' ' + plural(restCount, ['направление','направления','направлений']) + ' и полный разбор этого вуза' : 'Полный разбор этого вуза'}</b>
           <span>Остальные 4 вуза маршрута, все направления, PDF и «что если» — в тарифе «До приказа».</span>
-          <em>Оплата скоро — пока доступ открыт, смотри карточку ниже без ограничений.</em>
+          <em>Оплата скоро — пока доступ открыт, смотри карточку ниже без ограничений.${pw.perYear ? ' Для ' + pw.cls + ' класса: 990 ₽ в год до приказа-' + pw.year + ' (' + pw.yearsTxt + ').' : ''}</em>
         </div>
-        <button type="button" class="pw-btn-dark" data-pw-open="lockbar">Открыть все 5 вузов — 990 ₽ до приказа</button>
+        <button type="button" class="pw-btn-dark" data-pw-open="lockbar">${pw.cta}</button>
       </div>
     </article>`;
   }).join('');

@@ -67,6 +67,11 @@ function renderQuest(){
   return pct;
 }
 
+function pwTerm(){
+  if (window.PPPaywall && window.PPPaywall.term) return window.PPPaywall.term();
+  return { cls:'11', known:true, year:2027, years:1, perYear:false, yearsTxt:'1 год', planTag:'До приказа · 990 ₽ разово', badgePro:'Все 5 вузов — 990 ₽ до приказа', cta:'Открыть все 5 вузов — 990 ₽ до приказа' };
+}
+
 function renderPlan(){
   const has = !!(route && route.top5 && route.top5.length);
   $('#planStatus').textContent = has ? 'Маршрут собран' : 'Маршрут не собран';
@@ -79,7 +84,10 @@ function renderPlan(){
   $('#routeProgressLabel').textContent = pct + '%';
   $('#routeSummary').textContent = has ? `Балл ${route.score} · ${(route.cities||[]).length ? route.cities.join(', ') : 'Вся Россия'} · ${STRAT[route.strategy]||'Баланс'}` : 'Маршрут ещё не собран. Это займёт пару минут: баллы, города, интересы, форма и стратегия.';
   $('#planActions').hidden = !has;
-  $('#planVuzList').innerHTML = has ? route.top5.map((g,i) => { const st = topStatus(g); const pw = i===0 ? '<span class="pw-badge pw-badge-free">Бесплатно · открыт целиком</span>' : '<span class="pw-badge pw-badge-lock">До приказа · 990 ₽</span>'; return `<div class="prog"><div><div class="n">${i+1}. ${esc(g.vuz.vuz)}</div><div class="d">${esc(g.vuz.city||'—')} · направлений: ${g.programs.length}</div><div style="margin-top:5px">${pw}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('') + `<div class="pw-cab-note"><span class="pw-badge pw-badge-free">1 вуз бесплатно</span><span class="pw-badge pw-badge-lock">Все 5 вузов — 990 ₽ до приказа</span><span class="pw-note" style="margin:0;flex:1 1 100%">Оплата скоро — пока доступ открыт. Остальные 4 вуза, PDF и «что если» войдут в тариф «До приказа».</span><button type="button" class="pw-link-btn" data-pw-open="cabinet">Что входит →</button></div>` : '';
+  const pwt = pwTerm();
+  const planPwLock = `<span class="pw-badge pw-badge-lock">${pwt.planTag}</span>`;
+  const planNote = `Оплата скоро — пока доступ открыт. Остальные 4 вуза, PDF и «что если» войдут в тариф «До приказа»${pwt.perYear ? ': 990 ₽ в год до приказа-' + pwt.year + ' (' + pwt.yearsTxt + ')' : ''}.`;
+  $('#planVuzList').innerHTML = has ? route.top5.map((g,i) => { const st = topStatus(g); const pw = i===0 ? '<span class="pw-badge pw-badge-free">Бесплатно · открыт целиком</span>' : planPwLock; return `<div class="prog"><div><div class="n">${i+1}. ${esc(g.vuz.vuz)}</div><div class="d">${esc(g.vuz.city||'—')} · направлений: ${g.programs.length}</div><div style="margin-top:5px">${pw}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('') + `<div class="pw-cab-note"><span class="pw-badge pw-badge-free">1 вуз бесплатно</span><span class="pw-badge pw-badge-lock">${pwt.badgePro}</span><span class="pw-note" style="margin:0;flex:1 1 100%">${planNote}</span><button type="button" class="pw-link-btn" data-pw-open="cabinet">Что входит →</button></div>` : '';
 }
 
 function renderRoute(){
@@ -91,12 +99,15 @@ function renderRoute(){
   $('#routeSub').textContent = `${route.score} баллов · ${(route.cities||[]).length ? route.cities.join(', ') : 'Вся Россия'} · ${FORMS[route.form]||'Любая'} · ${STRAT[route.strategy]||'Баланс'}`;
   const ints = (route.interests||[]).map(k => INTERESTS[k] || k);
   $('#routeChips').innerHTML = (ints.length ? ints : ['Любые интересы']).map(x => `<span class="chip on">${esc(x)}</span>`).join('');
+  const pwt = pwTerm();
+  const lockedBadge = `<span class="pw-badge pw-badge-lock">Платно · ${pwt.planTag}</span>`;
+  const freeBadge = '<div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">все направления — на странице маршрута</span></div>';
+  const lockedHead = `<div class="pw-free-head" style="background:#fdf7e4">${lockedBadge}<span class="pw-free-count">бесплатно — только первый вуз</span></div>`;
+  const lockEm = `Оплата скоро — пока доступ открыт${pwt.perYear ? ' · для ' + pwt.cls + ' класса 990 ₽ в год до приказа-' + pwt.year + ' (' + pwt.yearsTxt + ')' : ''}.`;
   $('#vuzList').innerHTML = route.top5.map((g,i) => {
     const top = topStatus(g);
-    const pwHead = i===0
-      ? '<div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">все направления — на странице маршрута</span></div>'
-      : '<div class="pw-free-head" style="background:#fdf7e4"><span class="pw-badge pw-badge-lock">Платно · 990 ₽ до приказа</span><span class="pw-free-count">бесплатно — только первый вуз</span></div>';
-    const pwFoot = i===0 ? '' : `<div class="pw-lockbar"><div><b>Полный разбор этого вуза — в «До приказа»</b><span>Остальные 4 вуза маршрута, все направления, PDF и «что если».</span><em>Оплата скоро — пока доступ открыт.</em></div><button type="button" class="pw-btn-dark" data-pw-open="cabinet">Открыть все 5 вузов — 990 ₽ до приказа</button></div>`;
+    const pwHead = i===0 ? freeBadge : lockedHead;
+    const pwFoot = i===0 ? '' : `<div class="pw-lockbar"><div><b>Полный разбор этого вуза — в «До приказа»</b><span>Остальные 4 вуза маршрута, все направления, PDF и «что если».</span><em>${lockEm}</em></div><button type="button" class="pw-btn-dark" data-pw-open="cabinet">${pwt.cta}</button></div>`;
     return `
     <article class="vuz">
       <div class="vh">
@@ -179,7 +190,7 @@ $('#saveProfile').onclick = () => {
 };
 window.addEventListener('pp:profile-updated', function(){
   profile = Object.assign({name:'', cls:'', score:'', city:'', goal:'бюджет', egeSubjects:[], olympiads:[]}, load('pp_profile_v1', {}) || {});
-  renderProfile(); renderPlan(); renderQuest();
+  renderProfile(); renderPlan(); renderRoute(); renderQuest();
 });
 if(window.PPHints) window.PPHints.bind($('#hintChips'), $('#hintAnswer'), () => route);
 renderProfile(); renderPlan(); renderRoute(); renderQuest();
