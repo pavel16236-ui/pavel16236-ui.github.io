@@ -94,6 +94,7 @@ function buildRoute(){
     top5, n, gain10: Math.max(0, countEligibleAt(score + 10) - now), gain15: Math.max(0, countEligibleAt(score + 15) - now),
     now, matching: pool.length, savedAt: Date.now()};
   state.route = route;
+  window.PP_LAST_ROUTE = route;
   return route;
 }
 

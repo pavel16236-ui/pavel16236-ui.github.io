@@ -96,11 +96,6 @@ html{overscroll-behavior-x:none}
 @keyframes pp-toast-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes pp-toast-out{to{opacity:0;transform:translateY(8px) scale(.98)}}
 @keyframes pp-page-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes pp-route-fade-out{to{opacity:0}}
-@keyframes pp-route-fade-in{from{opacity:0}}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:pp-route-fade-out .14s ease both}
-::view-transition-new(root){animation:pp-route-fade-in .2s ease both}
 
 /* ---------- мобильные мелочи ---------- */
 @media(max-width:720px){
@@ -112,7 +107,6 @@ html{overscroll-behavior-x:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  @view-transition{navigation:none}
 }
 @media print{
   .newtop,.pp-toasts,.skip-link{display:none!important}
@@ -181,3 +175,32 @@ footer a:hover{color:#120d0c}
 /* блок данных на главной */
 .bar3 .cap2{font-family:'Onest',system-ui,sans-serif;font-size:11.5px;line-height:1.4;color:#4f4168;margin-top:4px;text-transform:none;letter-spacing:0}
 @media(max-width:760px){.bar3 .v{font-size:24px}.honestbox .head .note{text-align:left;margin-left:0}}
+
+/* ---------- серия «5 шагов до приказа» ---------- */
+.streak-card{background:linear-gradient(135deg,#f7edc9 0%,#fffdf6 58%,#f3d2cf 100%)!important;border:1.5px solid #120d0c!important;border-radius:22px!important;padding:18px!important;margin-bottom:12px;box-shadow:0 8px 24px rgba(58,32,22,.06)}
+.streak-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.streak-kicker{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4f4168;font-weight:700}
+.streak-card h2{font-family:'Unbounded','Arial Black',sans-serif!important;font-size:22px;margin:4px 0 0;letter-spacing:-.02em}
+.streak-flame{width:44px;height:44px;flex:0 0 auto;border:1.5px solid #120d0c;border-radius:14px;background:#f3e3a4;display:grid;place-items:center;color:#120d0c}
+.streak-flame svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.streak-step{margin:12px 0;background:rgba(255,253,246,.78);border:1px solid rgba(18,13,12,.25);border-radius:16px;padding:12px 13px}
+.streak-day{display:block;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6f6259;margin-bottom:4px}
+.streak-step b{display:block;font-family:'Unbounded','Arial Black',sans-serif;font-size:15px;line-height:1.25;margin-bottom:4px}
+.streak-step p{margin:0;font-size:13px;line-height:1.4;color:#6f6259}
+.streak-dots{display:flex;gap:6px;margin-top:12px}
+.streak-dots i{flex:1;height:8px;border-radius:999px;border:1px solid rgba(18,13,12,.4);background:#fffdf6;transition:background-color .2s ease}
+.streak-dots i.done{background:#120d0c}
+.streak-dots i.active{background:#cdb8f5}
+.streak-card .row{margin-top:12px}
+@media(max-width:520px){.streak-card .row .btn{flex:1 1 auto;justify-content:center}.streak-card h2{font-size:19px}}
+
+/* ---------- диалог шаримой карточки ---------- */
+.share-dialog{width:min(92vw,560px);max-height:92vh;margin:auto;border:1.5px solid #120d0c;border-radius:24px;background:#f4ecd9;color:#120d0c;padding:16px;box-shadow:0 24px 70px rgba(18,13,12,.35);overflow:auto}
+.share-dialog::backdrop{background:rgba(18,13,12,.55);backdrop-filter:blur(2px)}
+.share-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.share-head h2{font-family:'Unbounded','Arial Black',sans-serif;font-size:17px;margin:0;letter-spacing:-.02em}
+.share-close{width:36px;height:36px;flex:0 0 auto;border:1.5px solid #120d0c;border-radius:50%;background:#fffdf6;display:grid;place-items:center;cursor:pointer;color:#120d0c}
+.share-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.share-preview{display:block;width:100%;max-height:62vh;object-fit:contain;border:1.5px solid #120d0c;border-radius:18px;background:#fffdf6}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share-dialog .hint{font-size:12px;line-height:1.4;color:#6f6259;margin:8px 0 0}
