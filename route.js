@@ -104,7 +104,7 @@ function renderRoute(){
   const citiesTxt = r.cities.length ? r.cities.join(', ') : 'Вся Россия';
   const intsTxt = r.interests.length ? r.interests.map(k => INTERESTS[k].label).join(', ') : 'Любые';
   $('#planSub').textContent = `${r.score} баллов · ${citiesTxt} · ${intsTxt} · ${FORMS[r.form]} · ${STRAT_LABEL[r.strategy]}`;
-  $('#routeBig').textContent = `${vuzTxt(r.top5.length)} · ${progTxt(r.n)}`;
+  $('#routeBig').textContent = r.top5.length ? `${vuzTxt(r.top5.length)} · ${progTxt(r.n)}` : 'Пока пусто';
   $('#routeHint').textContent = r.top5.length ? `В маршруте ${r.top5.length} вузов. Ниже — сравнение балла ${r.score} с минимумом и медианой зачисленных 2026.` : 'Пока не хватает вариантов — попробуй другую стратегию или расширь города/интересы.';
   const rule = r.strategy === 'надежно'
     ? `балл не ниже медианы зачисленных 2026`
@@ -123,7 +123,11 @@ function renderRoute(){
     gains.innerHTML = g;
   } else gains.innerHTML = '';
   const list = $('#vuzList');
-  if(!r.top5.length){ list.innerHTML = ''; res.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if(!r.top5.length){
+    list.innerHTML = `<div class="empty-state"><div class="state-icon" aria-hidden="true">${window.PPUI ? PPUI.icon('info') : ''}</div><strong>Под эти условия ничего не подошло</strong><span>Попробуй стратегию «Амбициозно», добавь города или выбери форму «Любая».</span><button type="button" class="btn dark" onclick="document.getElementById('editBtn').click()">Изменить условия</button></div>`;
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
   list.innerHTML = r.top5.map((g, i) => {
     const top = statusOf(r.score, g.programs[0].mn, g.programs[0].md);
     return `
@@ -200,6 +204,10 @@ function makeChips(container, items, onPick, isOn){
 const ROUTE_DATA_URL = 'https://gist.githubusercontent.com/pavel16236-ui/0c847c24e8d4820794bda9a0c313bd75/raw/route_data.json';
 
 async function init(){
+  const qbox = $('#queryBox'), wiz = $('#wizard'), nbtn = $('#nextBtn');
+  if(qbox) qbox.innerHTML = '<div class="state-line" role="status"><span class="spinner" aria-hidden="true"></span> Загружаем данные приказов…</div>';
+  if(wiz) wiz.setAttribute('aria-busy', 'true');
+  if(nbtn) nbtn.disabled = true;
   try {
     let data = null, lastErr = null;
     for(let attempt = 0; attempt < 2; attempt++){
@@ -214,10 +222,17 @@ async function init(){
     if(!data) throw lastErr || new Error('Нет данных');
     state.data = data;
   } catch(e) {
-    $('#nextBtn').disabled = true;
-    $('#stepHint').textContent = 'Не удалось загрузить данные. Обнови страницу.';
+    if(wiz) wiz.setAttribute('aria-busy', 'false');
+    const box = $('#queryBox');
+    if(box) box.innerHTML = '<div class="state-error" role="alert"><b>Не удалось загрузить данные</b><span>Проверь соединение с интернетом и попробуй ещё раз.</span><button type="button" class="btn light" id="retryData">Повторить</button></div>';
+    const retry = $('#retryData');
+    if(retry) retry.onclick = () => location.reload();
+    if(nbtn) nbtn.disabled = true;
+    $('#stepHint').textContent = 'Данные приказов не загрузились. Нажми «Повторить» слева.';
     return;
   }
+  if(wiz) wiz.setAttribute('aria-busy', 'false');
+  if(nbtn) nbtn.disabled = false;
   const saved = (() => { try { return JSON.parse(localStorage.getItem('pp_route_v1') || 'null'); } catch(e){ return null; } })();
   const cities = [...new Set(state.data.vuzs.map(v => v.city).filter(Boolean))].sort((a,b) => a.localeCompare(b,'ru'));
   if(saved){
@@ -243,11 +258,21 @@ async function init(){
   });
   $('#prevBtn').onclick = () => showStep(state.step - 1);
   $('#nextBtn').onclick = () => showStep(state.step + 1);
-  $('#buildBtn').onclick = () => { buildRoute(); renderRoute(); };
+  $('#buildBtn').onclick = () => {
+    const b = $('#buildBtn');
+    if(!b || b.classList.contains('is-busy')) return;
+    b.dataset.idleText = b.textContent;
+    b.disabled = true; b.classList.add('is-busy'); b.textContent = 'Собираем маршрут…';
+    requestAnimationFrame(() => setTimeout(() => {
+      buildRoute(); renderRoute();
+      b.disabled = false; b.classList.remove('is-busy'); b.textContent = b.dataset.idleText || 'Собрать маршрут';
+    }, 90));
+  };
   $('#editBtn').onclick = () => { showStep(0); $('#wizard').scrollIntoView({behavior:'smooth'}); };
   $('#saveBtn').onclick = () => {
     if(!state.route) buildRoute();
-    localStorage.setItem('pp_route_v1', JSON.stringify(state.route));
+    try { localStorage.setItem('pp_route_v1', JSON.stringify(state.route)); }
+    catch(e) { if(window.PPUI) PPUI.toast('Не удалось сохранить в этом браузере', 'error'); return; }
     location.href = '/cabinet.html';
   };
   $('#pdfBtn').onclick = () => window.print();
