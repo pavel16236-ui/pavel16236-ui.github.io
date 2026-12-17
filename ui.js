@@ -109,6 +109,14 @@
     window.addEventListener('offline', function () { toast('Нет соединения с интернетом', 'error'); });
     window.addEventListener('online', function () { toast('Соединение восстановлено'); });
 
+    // Каталог: пока данные считаются, не показываем ложный «0 программ»
+    var countEl = document.getElementById('count');
+    if (countEl && /^\s*0\b/.test(countEl.textContent || '')) {
+      countEl.textContent = 'Загружаем каталог…';
+      countEl.classList.add('is-loading');
+      setTimeout(function () { countEl.classList.remove('is-loading'); }, 1500);
+    }
+
     // Сохранение профиля в кабинете
     var saveProfile = document.getElementById('saveProfile');
     if (saveProfile) {
