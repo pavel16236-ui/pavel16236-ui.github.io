@@ -196,6 +196,9 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .card h3{font-size:15px}
 </style>
 <link rel="stylesheet" href="/internal.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
 </head>
 <body>
 <div class="pillwrap"><div class="pill">
@@ -210,10 +213,10 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 
   <div class="panel">
     <div class="field"><label>Поиск</label><input id="q" placeholder="Вуз, город или программа"></div>
-    <div class="field"><label>Город</label><select id="city"></select></div>
-    <div class="field"><label>Направление</label><select id="dir"></select></div>
+    <div class="field"><label>Город</label><select id="city" aria-label="Город"></select></div>
+    <div class="field"><label>Направление</label><select id="dir" aria-label="Направление"></select></div>
     <div class="field"><label>Мои баллы</label><input id="score" type="number" min="0" max="400" placeholder="например 260"></div>
-    <div class="field"><label>Основа</label><select id="basis"><option value="all">Любая</option><option value="b">Бюджет</option><option value="p">Платно</option></select></div>
+    <div class="field"><label>Основа</label><select id="basis" aria-label="Основа обучения"><option value="all">Любая</option><option value="b">Бюджет</option><option value="p">Платно</option></select></div>
   </div>
   <div class="stats"><span class="pill" id="count">—</span><span>проходной по годам; 2026 — текущая кампания</span><label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="onlyTop"> только мои 5 вузов</label>
   <button class="btn ghost" id="reset" style="padding:6px 14px;font-size:12.5px">Сбросить</button></div>
@@ -289,8 +292,8 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   <p class="muted" style="font-size:11.5px;margin-top:8px">Данные проверены 26.10.2026. Перед подачей сверяйте с приказом на сайте вуза.</p>
 </div>
 
-<div class="card" style="margin-bottom:16px;border-color:#fed7aa;background:#fff7ed">
-  <h3>🟡 ВШЭ, 2026: порог по конкурсным спискам</h3>
+<div class="card" style="margin-bottom:16px;border-color:#120d0c;background:#f7edc9">
+  <h3><span class="dot-yellow" aria-hidden="true"></span> ВШЭ, 2026: порог по конкурсным спискам</h3>
   <p class="muted" style="font-size:12.5px">Источник: открытый API конкурсных списков ВШЭ (<a href="https://pk.hse.ru/admissions/bakia/KS" target="_blank" rel="noopener">pk.hse.ru</a>). Это <b>не приказ</b>, а нижняя граница среди участников конкурса — ориентир «докуда реально бороться».</p>
   <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
     <tr style="text-align:left;color:#6b7280"><th>Программа</th><th>Мин. балл</th><th>Медиана</th><th>Участников</th></tr>
@@ -915,5 +918,6 @@ fetch('catalog_ege.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.j
 })();
 </script>
 <script src="/internal.js"></script>
+<script src="/ui.js"></script>
 </body>
 </html>
