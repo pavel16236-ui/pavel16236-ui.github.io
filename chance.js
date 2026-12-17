@@ -28,6 +28,48 @@
     window.__ppPaidPromise = fetch('/vuz-paid.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(function () { window.__ppPaidPromise = null; throw new Error('paid data'); });
     return window.__ppPaidPromise;
   }
+  var bviStore = null;
+  function getBviData() {
+    if (bviStore) return Promise.resolve(bviStore);
+    if (window.__ppBviPromise) return window.__ppBviPromise;
+    window.__ppBviPromise = fetch('/vuz-bvi.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { bviStore = d || { cards: {}, vuzs: {} }; return bviStore; })
+      .catch(function () { bviStore = { cards: {}, vuzs: {} }; return bviStore; });
+    return window.__ppBviPromise;
+  }
+  function infoForCard(slug) {
+    if (!bviStore || !slug) return null;
+    var key = bviStore.cards && bviStore.cards[slug];
+    return key && bviStore.vuzs ? (bviStore.vuzs[key] || null) : null;
+  }
+  function infoForVuzName(name) {
+    if (!bviStore || !bviStore.vuzs) return null;
+    var want = norm(name), hit = null;
+    Object.keys(bviStore.vuzs).forEach(function (k) {
+      var info = bviStore.vuzs[k];
+      if (!info) return;
+      var iv = norm(info.vuz);
+      if (iv === want || iv.split(' ').indexOf(want) !== -1) hit = info;
+    });
+    return hit;
+  }
+  function bviForProgram(info, name) {
+    if (!info || !info.programs) return null;
+    if (!info.__map) {
+      info.__map = {};
+      info.programs.forEach(function (p) { info.__map[norm(p.n)] = p; });
+    }
+    return info.__map[norm(name)] || null;
+  }
+  function bviLabel(obj) {
+    if (!obj) return '';
+    var b = Number(obj.bvi) || 0, k = Number(obj.kv) || 0;
+    if (!b && !k) return '';
+    var parts = [];
+    if (b) parts.push('БВИ ' + b);
+    if (k) parts.push('квоты ' + k);
+    return parts.join(' · ');
+  }
   function findVuz(all, name) {
     var want = norm(name);
     if (!want || !all || !all.vuzs) return null;
@@ -97,7 +139,9 @@
     if (budget.length) {
       budgetHtml = '<div class="chance-list">' + budget.map(function (x) {
         var d = score - x.p.mn;
-        return '<div class="chance-row"><div class="cn"><b>' + esc(x.name) + '</b>' + (x.city && x.name.indexOf(x.city) === -1 ? ' · ' + esc(x.city) : '') + '<small>' + esc(shortName(x.p.n)) + ' · проходной 2026: ' + x.p.mn + '</small></div><div class="cg ok">' + (d > 0 ? '+' + d : 'на уровне') + '<small>к проходному 2026</small></div></div>';
+        var info = infoForVuzName(x.name);
+        var bvi = info && info.totals ? bviLabel(info.totals) : '';
+        return '<div class="chance-row"><div class="cn"><b>' + esc(x.name) + '</b>' + (x.city && x.name.indexOf(x.city) === -1 ? ' · ' + esc(x.city) : '') + '<small>' + esc(shortName(x.p.n)) + ' · проходной 2026: ' + x.p.mn + '</small>' + (bvi ? '<small class="chance-bvi">В вузе: ' + esc(bvi) + '</small>' : '') + '</div><div class="cg ok">' + (d > 0 ? '+' + d : 'на уровне') + '<small>к проходному 2026</small></div></div>';
       }).join('') + '</div>';
     } else {
       budgetHtml = '<div class="chance-note">Среди 815 вузов с проверенными баллами 2026 бюджетных направлений для этого балла не нашлось. Можно подтянуть баллы или посмотреть платные варианты ниже.</div>';
@@ -110,12 +154,13 @@
       '<div class="chance-path"><h4>Другие вузы на бюджет</h4>' + budgetHtml + '</div>' +
       '<div class="chance-path"><h4>Этот же вуз, платно</h4>' + sameVuzHtml + '</div>' +
       '<div class="chance-path"><h4>Другие вузы, платно</h4>' + paidOtherHtml + '</div>' +
-      '</div><p class="chance-note">Проверили 1 104 вуза каталога; баллы 2026 есть у 815. Это не продажа курса и не paywall: сравнение с приказами 2026 — ориентир, а не гарантия.</p>';
+      '</div><p class="chance-note">Проверили 1 104 вуза каталога; баллы 2026 есть у 815. БВИ и квоты показаны там, где есть проверенные данные. Это не продажа курса и не paywall: сравнение с приказами 2026 — ориентир, а не гарантия.</p>';
   }
 
   async function renderVuzChance() {
     var block = ensureVuzBlock();
     if (!block) return;
+    if (!bviStore && !block.__bviWait) { block.__bviWait = true; getBviData().then(function () { renderVuzChance(); }); }
     var scoreInput = document.getElementById('mys');
     var score = parseFloat(scoreInput && scoreInput.value);
     if (!isFinite(score) || score < 100) {
@@ -134,13 +179,23 @@
     data.forEach(function (d) { if (d.min == null) return; (score >= d.min ? fit : below).push(d); });
     fit.sort(function (a, b) { return (b.med || b.min) - (a.med || a.min); });
     below.sort(function (a, b) { return (a.min - score) - (b.min - score); });
+    var bviInfo = infoForCard(block.dataset.slug);
+    function bviFor(d) {
+      var local = (d.bvi || d.kv) ? { bvi: d.bvi, kv: d.kv } : null;
+      return local || bviForProgram(bviInfo, d.n);
+    }
     if (fit.length) {
       verdict.textContent = 'На бюджет: есть варианты'; verdict.className = 'chance-badge ok';
+      var fitBvi = 0;
       var fitHtml = fit.slice(0, 3).map(function (d) {
         var med = d.med != null ? d.med : d.min, st = statusFor(score, d.min, med);
-        return '<div class="chance-row"><div class="cn">' + esc(shortName(d.n)) + '<small>минимум ' + d.min + ' · медиана ' + med + '</small></div><div class="cg ' + st.cls + '">' + esc(st.label) + '<small>' + esc(st.delta) + '</small></div></div>';
+        var bv = bviFor(d), bviTxt = bviLabel(bv);
+        if (bviTxt) fitBvi++;
+        return '<div class="chance-row"><div class="cn">' + esc(shortName(d.n)) + '<small>минимум ' + d.min + ' · медиана ' + med + '</small>' + (bviTxt ? '<small class="chance-bvi">' + esc(bviTxt) + ' · общий конкурс: ' + (d.cnt != null ? d.cnt : '—') + '</small>' : '') + '</div><div class="cg ' + st.cls + '">' + esc(st.label) + '<small>' + esc(st.delta) + '</small></div></div>';
       }).join('');
-      body.innerHTML = '<div class="chance-lead">С баллом <b>' + score + '</b> на бюджет 2026: <b>' + fit.length + '</b> ' + plural(fit.length, ['направление', 'направления', 'направлений']) + ' с баллом не ниже минимума зачисленных.' + (below.length ? ' Ещё ' + below.length + ' — ниже минимума.' : '') + '</div><div class="chance-list">' + fitHtml + '</div>' + (fit.length > 3 ? '<div class="chance-note">Показаны 3 из ' + fit.length + ' — все направления ниже на странице.</div>' : '') + '<div class="chance-note">Сравнение с приказом 2026, не гарантия поступления. Без paywall и без курсов.</div>';
+      var fitBviAll = fit.filter(function (d) { return !!bviLabel(bviFor(d)); }).length;
+      var totalsTxt = bviInfo && bviInfo.totals ? bviLabel(bviInfo.totals) : '';
+      body.innerHTML = '<div class="chance-lead">С баллом <b>' + score + '</b> на бюджет 2026: <b>' + fit.length + '</b> ' + plural(fit.length, ['направление', 'направления', 'направлений']) + ' с баллом не ниже минимума зачисленных.' + (below.length ? ' Ещё ' + below.length + ' — ниже минимума.' : '') + (totalsTxt ? ' В вузе по нашим приказам: <b>' + esc(totalsTxt) + '</b>.' : '') + (fitBviAll ? ' У <b>' + fitBviAll + '</b> ' + plural(fitBviAll, ['программы', 'программ', 'программ']) + ' есть зачисленные по БВИ или квотам — смотри пометки.' : '') + '</div><div class="chance-list">' + fitHtml + '</div>' + (fit.length > 3 ? '<div class="chance-note">Показаны 3 из ' + fit.length + ' — все направления на странице ниже.</div>' : '') + '<div class="chance-note">Сравнение с приказом 2026, не гарантия поступления. БВИ и квоты занимают места внутри бюджета; проходной и медиана — по общему конкурсу. Без paywall и без курсов.</div>';
       return;
     }
     verdict.textContent = 'На бюджет пока не проходишь'; verdict.className = 'chance-badge bad';
@@ -150,6 +205,7 @@
     var paid = null, all = null;
     try { paid = await getPaidData(); } catch (e) {}
     try { all = await getAllData(); } catch (e) {}
+    try { await getBviData(); } catch (e) {}
     if (block.__token !== token) return;
     var vuzName = document.title.split(' — ')[0].trim();
     var budget = all ? budgetAlternatives(all, score, vuzName) : [];
@@ -194,7 +250,8 @@
     slot.innerHTML = '<div class="chance route-chance"><div class="chance-loading" role="status"><span class="spinner" aria-hidden="true"></span> Подбираем честные альтернативы по 1 104 вузам…</div></div>';
     Promise.all([
       getAllData().catch(function () { return null; }),
-      getPaidData().catch(function () { return null; })
+      getPaidData().catch(function () { return null; }),
+      getBviData().catch(function () { return {}; })
     ]).then(function (res) {
       var all = res[0];
       if (!all) {
