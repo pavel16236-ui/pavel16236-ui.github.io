@@ -236,3 +236,32 @@ button.more:hover{background:var(--wine)}
 .op-badge.op-C{background:#f7d7d7;color:#5b2228!important}
 .op-badge.op-D{background:#e6dcff;color:#3a2f58!important}
 .vchips .op-badge{margin-top:0}
+
+/* ---------- фильтры карточки вуза: Бюджет/Платно/Все · Форма · Шанс ---------- */
+.vf-panel{background:#fffaf0;border:1px solid rgba(18,13,12,.22);border-radius:14px;padding:10px 11px;margin:10px 0 0}
+.vf-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.vf-label{font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:#4f4168;min-width:50px}
+.vf-chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid rgba(18,13,12,.3);background:#fffdf6;border-radius:999px;padding:6px 10px;font-family:'Onest',system-ui,sans-serif;font-size:12px;font-weight:600;line-height:1.2;color:#120d0c;cursor:pointer;white-space:nowrap}
+.vf-chip b{font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;background:rgba(18,13,12,.08);border-radius:999px;padding:1px 5px}
+.vf-chip:hover{border-color:#120d0c}
+.vf-chip.on{background:#120d0c;color:#fff;border-color:#120d0c}
+.vf-chip.on b{background:rgba(255,255,255,.2)}
+.vf-chip:disabled{opacity:.45;cursor:not-allowed}
+.vf-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.vf-hint{font-size:11px;line-height:1.35;color:#6f6259;flex:1 1 200px}
+.vf-reset{border:1px solid rgba(18,13,12,.35);border-radius:999px;background:#fffdf6;padding:5px 9px;font-family:'PT Mono',monospace;font-size:9.5px;font-weight:700;cursor:pointer;color:#120d0c;white-space:nowrap}
+.vf-reset:hover{border-color:#120d0c;background:#f7edc9}
+.vf-empty{border:1.5px dashed rgba(18,13,12,.35);border-radius:14px;padding:18px 14px;text-align:center;color:#3a332d;font-size:13px;line-height:1.45;background:#fffaf0}
+.vf-empty b{display:block;font-family:'Unbounded','Arial Black',sans-serif;font-size:14px;margin-bottom:4px;color:#120d0c}
+.vf-empty p{margin:0 0 10px}
+.prog-paid{background:linear-gradient(145deg,#fffdf6 0%,#fff4ef 100%)}
+.src-pay{display:inline-block;margin:10px 0 0;font-size:10.5px;font-family:'PT Mono',ui-monospace,monospace;border:1px solid currentColor;border-radius:999px;padding:3px 8px;color:#6f6259;text-decoration:none}
+.vf-paid-note{font-size:11px;line-height:1.35;color:#6f6259;margin-top:6px}
+@media(max-width:560px){
+  .vf-panel{padding:9px 8px;border-radius:12px;margin-left:-2px;margin-right:-2px}
+  .vf-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin:5px 0;align-items:center}
+  .vf-row::-webkit-scrollbar{display:none}
+  .vf-label{flex:0 0 auto;min-width:0;padding-right:2px}
+  .vf-chip{flex:0 0 auto;padding:6px 9px;font-size:11.5px}
+  .vf-hint{font-size:10.5px}
+}
