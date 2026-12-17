@@ -126,3 +126,12 @@
 .chance-note a{color:inherit;text-decoration:underline}
 .empty-state #routeAlternatives{width:100%;text-align:left}
 @media(max-width:800px){.chance-paths{grid-template-columns:1fr}.chance{padding:14px}.chance h3{font-size:19px}}
+
+/* ---------- Единый бейдж источника у цифр ---------- */
+.src-badge{display:inline-block;padding:3px 8px;border:1px solid currentColor;border-radius:999px;font-family:'PT Mono',ui-monospace,monospace;font-size:10.5px;line-height:1.25;letter-spacing:.01em;color:inherit;opacity:.82;text-decoration:none;white-space:normal;vertical-align:baseline;max-width:100%}
+.src-badge:hover{opacity:1;text-decoration:underline}
+.src-badge:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.d>.src-badge{margin-left:6px;opacity:.9}
+.prog>.src.src-badge{display:inline-block;margin:8px 0 0;font-size:10.5px;color:var(--muted,#6f6259)}
+.hint-note>.src-badge{margin-top:6px}
+.route-chance .src-badge,.chance .src-badge{opacity:.9}

@@ -73,16 +73,18 @@
   function init() {
     if (!document.body) return;
     // Ссылка «к содержанию» для клавиатуры
-    var skip = document.createElement('a');
-    skip.className = 'skip-link';
-    skip.href = '#ppMain';
-    skip.textContent = 'К содержанию';
-    document.body.insertBefore(skip, document.body.firstChild);
     var main = document.querySelector('main') || document.querySelector('.grid') || document.querySelector('.wrap.hero') || document.querySelector('.wrap') || document.querySelector('section.wrap');
+    var mainId = 'ppMain';
     if (main) {
       if (main.tagName !== 'MAIN' && !document.querySelector('main')) main.setAttribute('role', 'main');
-      if (!document.getElementById('ppMain')) main.id = 'ppMain';
+      if (main.id) mainId = main.id;
+      else if (!document.getElementById('ppMain')) main.id = 'ppMain';
     }
+    var skip = document.createElement('a');
+    skip.className = 'skip-link';
+    skip.href = '#' + mainId;
+    skip.textContent = 'К содержанию';
+    document.body.insertBefore(skip, document.body.firstChild);
 
     // Единая шапка: Подбор / Маршрут / Кабинет / Мой план / Приказы / БВИ + «Подобрать вуз»
     var here = location.pathname.replace(/\.html$/, '') || '/';
