@@ -157,8 +157,10 @@ function renderRoute(){
   const cards = r.top5.map((g, i) => {
     const top = statusOf(r.score, g.programs[0].mn, g.programs[0].md);
     if(i === 0){
+      const totalAtVuz = (g.vuz.programs || []).length;
       const all = (g.vuz.programs || []).filter(p => programMatches(p, g.vuz));
       const freeItems = (all.length ? all : g.programs).slice().sort((a,b) => marginTo(r.score, b) - marginTo(r.score, a) || (b.md || 0) - (a.md || 0));
+      const scopeTxt = freeItems.length === totalAtVuz ? 'Все направления вуза' : 'Направления под выбранные условия';
       const previewN = 12;
       const moreBtn = freeItems.length > previewN
         ? `<button type="button" class="pw-expand" data-pw-expand="free" aria-expanded="false" data-more="Показать все ${freeItems.length} ${plural(freeItems.length, ['направление','направления','направлений'])}">Показать все ${freeItems.length} ${plural(freeItems.length, ['направление','направления','направлений'])}</button>`
@@ -170,7 +172,7 @@ function renderRoute(){
             <div>
               <h3>${escapeHtml(g.vuz.vuz)}</h3>
               <div class="meta">${escapeHtml(g.vuz.city || '—')} · приоритет 1 · лучший выбор</div>
-              <div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">Все направления вуза: ${freeItems.length} · сравнение с баллом ${r.score}</span></div>
+              <div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">${scopeTxt}: ${freeItems.length} · сравнение с баллом ${r.score}</span></div>
             </div>
           </div>
           <div style="text-align:right"><span class="pill ${top.k}">${top.t}</span><div class="meta" style="margin-top:4px">${top.d}</div></div>
