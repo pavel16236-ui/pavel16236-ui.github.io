@@ -109,3 +109,6 @@ body.legacy-page footer .wrap,body.legacy-vuz footer .wrap,body.legacy-bally foo
 .bvi-note{font-size:11.5px;line-height:1.5;color:var(--muted);margin:11px 0 0}
 .bvi-note a{color:var(--wine);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px){.bvi-block{padding:14px;border-radius:18px}.bvi-stats{grid-template-columns:1fr}.bvi-stat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.bvi-stat span{flex:1 1 100%;margin-bottom:0}.bvi-stat b{font-size:21px}.bvi-stat small{margin-top:0}}
+
+/* длинные названия вузов в /vuz не должны переполнять строку на узком экране */
+.legacy-vuz h1,.legacy-vuz .wrap h1{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
