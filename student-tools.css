@@ -92,3 +92,37 @@
 .vloss-subres li{margin:2px 0}
 .vloss-subres li b{color:var(--ink,#f4f4fa);font-weight:600}
 @media(max-width:700px){.vloss{padding:14px}.vloss-grid{grid-template-columns:1fr}.vloss-row{flex-direction:column;gap:4px}.vloss-row .vg{text-align:left}.vloss h3{font-size:19px}}
+
+/* ---------- «Проверка шанса»: тёмная карточка вуза и светлый результат маршрута ---------- */
+.chance{margin:16px 0 20px;padding:18px;border-radius:20px;background:var(--panel,#14141f);border:1px solid var(--line,#26263a);color:var(--ink,#f4f4fa)}
+.chance.route-chance{margin:16px 0 0;background:#fffdf6;border:1.5px solid #120d0c;color:#120d0c;text-align:left;width:100%}
+.chance-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.chance-kicker{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#6f6259);font-weight:600}
+.chance h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:21px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 0;color:inherit}
+.chance-badge{border-radius:999px;padding:6px 11px;font-family:'Unbounded','Arial Black',sans-serif;font-size:11px;font-weight:800;border:1px solid rgba(18,13,12,.4);background:#f7edc9;color:#3a332d;white-space:nowrap;align-self:flex-start}
+.chance-badge.ok{background:#dcefe0;color:#214a2e}
+.chance-badge.bad{background:#f7d7d7;color:#5b2228}
+.chance-lead{font-size:13.5px;line-height:1.45;margin:0 0 10px}
+.chance-lead b{font-weight:800;color:inherit}
+.chance-loading{display:flex;align-items:center;gap:8px;font-size:13px;color:inherit;opacity:.85}
+.chance-list{display:flex;flex-direction:column;gap:6px}
+.chance-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--card,#181824);border:1px solid var(--line,#26263a);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.35}
+.route-chance .chance-row{background:#fffdf6;border-color:rgba(18,13,12,.22)}
+.chance-row .cn{min-width:0;color:inherit}
+.chance-row .cn b{font-family:'Unbounded','Arial Black',sans-serif;font-size:12.5px}
+.chance-row .cn small{display:block;color:var(--muted,#6f6259);font-size:11px;margin-top:2px;line-height:1.35}
+.chance-row .cg{flex:0 0 auto;text-align:right;font-family:'Unbounded','Arial Black',sans-serif;font-weight:800;font-size:12.5px;white-space:nowrap;color:#c6f36b}
+.route-chance .chance-row .cg{color:#214a2e}
+.chance-row .cg.mid{color:#ffd76b}
+.route-chance .chance-row .cg.mid{color:#6b4d12}
+.chance-row .cg.bad{color:#ff7a1a}
+.route-chance .chance-row .cg.bad{color:#7a2a1a}
+.chance-row .cg small{display:block;font-family:'Onest',system-ui,sans-serif;font-weight:400;font-size:10.5px;color:var(--muted,#9b9bb4);margin-top:2px;white-space:normal}
+.chance-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.chance-path{background:var(--card,#181824);border:1px solid var(--line,#26263a);border-radius:16px;padding:12px;min-width:0}
+.route-chance .chance-path{background:#f7f0e2;border-color:rgba(18,13,12,.3)}
+.chance-path h4{font-family:'Unbounded','Arial Black',sans-serif;font-size:13px;line-height:1.25;margin:0 0 8px;color:inherit}
+.chance-note{font-size:11.5px;line-height:1.4;color:var(--muted,#6f6259);margin:8px 0 0}
+.chance-note a{color:inherit;text-decoration:underline}
+.empty-state #routeAlternatives{width:100%;text-align:left}
+@media(max-width:800px){.chance-paths{grid-template-columns:1fr}.chance{padding:14px}.chance h3{font-size:19px}}

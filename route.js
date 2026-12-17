@@ -125,7 +125,8 @@ function renderRoute(){
   } else gains.innerHTML = '';
   const list = $('#vuzList');
   if(!r.top5.length){
-    list.innerHTML = `<div class="empty-state"><div class="state-icon" aria-hidden="true">${window.PPUI ? PPUI.icon('info') : ''}</div><strong>Под эти условия ничего не подошло</strong><span>Попробуй стратегию «Амбициозно», добавь города или выбери форму «Любая».</span><button type="button" class="btn dark" onclick="document.getElementById('editBtn').click()">Изменить условия</button></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="state-icon" aria-hidden="true">${window.PPUI ? PPUI.icon('info') : ''}</div><strong>Под эти условия ничего не подошло</strong><span>Попробуй стратегию «Амбициозно», добавь города или выбери форму «Любая».</span><button type="button" class="btn dark" onclick="document.getElementById('editBtn').click()">Изменить условия</button><div id="routeAlternatives"></div></div>`;
+    try { window.dispatchEvent(new CustomEvent('pp:route-empty', {detail:{score:r.score, route:r}})); } catch(e) {}
     res.scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
@@ -222,6 +223,7 @@ async function init(){
     }
     if(!data) throw lastErr || new Error('Нет данных');
     state.data = data;
+    window.PP_ROUTE_DATA = data;
   } catch(e) {
     if(wiz) wiz.setAttribute('aria-busy', 'false');
     const box = $('#queryBox');
