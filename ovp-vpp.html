@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОВП или ВПП? Как читать пометки в конкурсном списке — Пять на пять</title>
+<meta name="description" content="Мини-тренажёр: что значат ОВП (основной высший приоритет) и ВПП (высший проходной приоритет) в конкурсном списке вуза. Нажми на строку — объясним простыми словами.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/student-tools.css">
+<style>
+.ovp-wrap{max-width:1060px;margin:0 auto;padding:0 18px 46px}
+.ovp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto 0;max-width:1060px;padding:0 18px}
+.ovp-logo{font-family:'Unbounded','Arial Black',sans-serif;font-weight:900;font-size:14px;letter-spacing:-.02em;background:#120d0c;color:#fff!important;border-radius:999px;padding:9px 15px;text-decoration:none;white-space:nowrap}
+.ovp-top nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.ovp-top nav a{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:8px 10px;border-radius:999px;text-decoration:none;color:#120d0c;white-space:nowrap}
+.ovp-top nav a:hover{background:#f3d2cf}
+.ovp-top .ovp-cta{background:#f3e3a4;border:1.5px solid #120d0c;border-radius:999px;padding:8px 13px;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:#120d0c;white-space:nowrap}
+.ovp-hero{padding:22px 0 6px}
+.ovp-kicker{display:inline-block;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#b9d9f2;border:1.5px solid #120d0c;border-radius:999px;padding:4px 10px}
+.ovp-hero h1{font-family:'Unbounded','Arial Black',sans-serif;font-size:clamp(28px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 8px;color:#120d0c}
+.ovp-hero p{margin:0;max-width:760px;font-size:15px;line-height:1.5;color:#3a332d}
+.ovp-note{margin:14px 0 0;padding:11px 13px;border:1px dashed rgba(18,13,12,.35);border-radius:14px;background:#fffaf0;font-size:12.5px;line-height:1.45;color:#3a332d}
+.ovp-defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ovp-def{background:#fffdf6;border:1.5px solid #120d0c;border-radius:18px;padding:14px 15px}
+.ovp-def .tag{display:inline-block;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid #120d0c;border-radius:999px;padding:3px 8px;background:#f3e3a4}
+.ovp-def.blue .tag{background:#b9d9f2}
+.ovp-def.pink .tag{background:#f3d2cf}
+.ovp-def h2{font-family:'Unbounded','Arial Black',sans-serif;font-size:14px;line-height:1.25;margin:8px 0 4px;color:#120d0c}
+.ovp-def p{margin:0;font-size:12.5px;line-height:1.45;color:#2e2822}
+.ovp-sim{margin-top:16px;background:#fffdf6;border:1.5px solid #120d0c;border-radius:20px;padding:15px 16px}
+.ovp-sim h2{font-family:'Unbounded','Arial Black',sans-serif;font-size:17px;line-height:1.25;margin:0 0 4px;color:#120d0c}
+.ovp-sim .hint{margin:0 0 10px;font-size:12.5px;line-height:1.45;color:#6f6259}
+.ovp-twrap{position:relative;border:1.5px solid #120d0c;border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ovp-table{width:100%;min-width:650px;border-collapse:collapse;font-size:12px;line-height:1.35;background:#fffdf6}
+.ovp-table th{background:#f3e3a4;color:#120d0c;font-family:'PT Mono',ui-monospace,monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:8px 8px;border-bottom:1.5px solid #120d0c;white-space:nowrap}
+.ovp-table td{padding:8px 8px;border-bottom:1px dashed rgba(18,13,12,.18);color:#2e2822;vertical-align:top}
+.ovp-table tr:last-child td{border-bottom:0}
+.ovp-table tbody tr{cursor:pointer}
+.ovp-table tbody tr:hover{background:#fff6df}
+.ovp-table tbody tr.sel{background:#f7edc9;box-shadow:inset 4px 0 0 #120d0c}
+.ovp-table tbody tr:focus-visible{outline:2px solid #6b2c3a;outline-offset:-2px}
+.ovp-mono{font-family:'PT Mono',ui-monospace,monospace;font-size:11px}
+.ovp-yes{display:inline-block;background:#dcefe0;border:1px solid rgba(18,13,12,.25);border-radius:999px;padding:2px 7px;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700}
+.ovp-no{display:inline-block;background:#f7d7d7;border:1px solid rgba(18,13,12,.25);border-radius:999px;padding:2px 7px;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700}
+.ovp-dash{color:#8a7c70}
+.ovp-legend{display:flex;gap:12px 18px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;line-height:1.4;color:#6f6259}
+.ovp-explain{margin-top:12px;min-height:88px;background:#fffaf0;border:1.5px dashed rgba(18,13,12,.35);border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.5;color:#2e2822}
+.ovp-explain b{display:block;font-family:'Unbounded','Arial Black',sans-serif;font-size:13px;line-height:1.3;color:#120d0c;margin-bottom:4px}
+.ovp-actions{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ovp-act{background:#fffdf6;border:1.5px solid #120d0c;border-radius:16px;padding:13px 14px}
+.ovp-act h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:13px;line-height:1.3;margin:0 0 5px;color:#120d0c}
+.ovp-act p{margin:0;font-size:12.5px;line-height:1.45;color:#2e2822}
+.ovp-act.ok{background:#eef7ef}
+.ovp-act.mid{background:#fffaf0}
+.ovp-act.bad{background:#fdf0f0}
+.ovp-foot{margin-top:14px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.ovp-foot a,.ovp-note a{color:#120d0c}
+@media(max-width:800px){
+  .ovp-top nav{display:none}
+  .ovp-top .ovp-cta{margin-left:auto}
+  .ovp-defs,.ovp-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="ovp-top">
+  <a class="ovp-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+  <nav>
+    <a href="/catalog.html">Подбор</a>
+    <a href="/path.html">Мой план</a>
+    <a href="/route.html">Маршрут</a>
+    <a href="/calendar.html">Календарь</a>
+    <a href="/rules-2027.html">Правила-2027</a>
+  </nav>
+  <a class="ovp-cta" href="/route.html">Собрать маршрут</a>
+</div>
+<div class="ovp-wrap">
+  <header class="ovp-hero">
+    <span class="ovp-kicker">Конкурсные списки · мини-тренажёр</span>
+    <h1>ОВП или ВПП?</h1>
+    <p>Пометки в конкурсном списке пугают, но всё проще, чем кажется: <b>ОВП</b> — проходишь даже при худшем раскладе по согласиям, <b>ВПП</b> — проходишь прямо сейчас с поданным согласием. Нажми на строку в примере — объясним, что она значит.</p>
+    <div class="ovp-note"><b>Учебный пример:</b> коды, баллы и абитуриенты вымышлены, мест на бюджете — 3. В реальных списках названия колонок и оформление зависят от вуза, а пометки — это оценка на текущий момент, а не гарантия зачисления: окончательно всё решает приказ.</div>
+  </header>
+
+  <div class="ovp-defs">
+    <section class="ovp-def">
+      <span class="tag">ОВП</span>
+      <h2>Основной высший приоритет</h2>
+      <p>Лучший твой приоритет, по которому ты проходишь по конкурсу, <b>даже если все, кто выше, подадут согласие</b>. Показывают независимо от твоего согласия.</p>
+    </section>
+    <section class="ovp-def blue">
+      <span class="tag">ВПП</span>
+      <h2>Высший проходной приоритет</h2>
+      <p>Лучший приоритет, по которому ты проходишь <b>с учётом уже поданного согласия</b>: если бы зачисление закончилось сейчас, тебя зачислили бы сюда.</p>
+    </section>
+    <section class="ovp-def pink">
+      <span class="tag">Согласие</span>
+      <h2>Без него в приказ не попасть</h2>
+      <p>На бюджет зачисляют только тех, кто подал согласие в этот вуз. Даже высокое место в списке без согласия не занимает место в приказе.</p>
+    </section>
+  </div>
+
+  <section class="ovp-sim" aria-labelledby="ovpSimTitle">
+    <h2 id="ovpSimTitle">Как читать строку: пример на 3 бюджетных места</h2>
+    <p class="hint">Нажми на любую строку — покажем расшифровку.</p>
+    <div class="ovp-twrap">
+      <table class="ovp-table">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Код</th>
+            <th>Сумма</th>
+            <th>ЕГЭ / ИД</th>
+            <th>Согласие</th>
+            <th>Приоритет</th>
+            <th>ОВП</th>
+            <th>ВПП</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr tabindex="0" data-row="1111111" aria-selected="false">
+            <td>1</td><td class="ovp-mono">1111111</td><td><b>281</b></td><td>275 / 6</td>
+            <td><span class="ovp-no">нет</span></td><td>2</td><td class="ovp-dash">—</td><td class="ovp-dash">—</td>
+          </tr>
+          <tr tabindex="0" data-row="2222222" aria-selected="false">
+            <td>2</td><td class="ovp-mono">2222222</td><td><b>270</b></td><td>266 / 4</td>
+            <td><span class="ovp-yes">да</span></td><td>1</td><td>1</td><td>1</td>
+          </tr>
+          <tr tabindex="0" data-row="3333333" aria-selected="false">
+            <td>3</td><td class="ovp-mono">3333333</td><td><b>262</b></td><td>262 / 0</td>
+            <td><span class="ovp-yes">да</span></td><td>3</td><td>3</td><td>3</td>
+          </tr>
+          <tr tabindex="0" data-row="4444444" aria-selected="false">
+            <td>4</td><td class="ovp-mono">4444444</td><td><b>262</b></td><td>260 / 2</td>
+            <td><span class="ovp-yes">да</span></td><td>1</td><td>1</td><td>1</td>
+          </tr>
+          <tr tabindex="0" data-row="5555555" aria-selected="false">
+            <td>5</td><td class="ovp-mono">5555555</td><td><b>255</b></td><td>250 / 5</td>
+            <td><span class="ovp-yes">да</span></td><td>1</td><td class="ovp-dash">—</td><td class="ovp-dash">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ovp-legend">
+      <span><b>ОВП</b> — номер приоритета, по которому проходишь без учёта согласия</span>
+      <span><b>ВПП</b> — номер приоритета, по которому проходишь с согласием</span>
+      <span><b>—</b> — сейчас не проходишь по этому условию</span>
+    </div>
+    <div class="ovp-explain" id="ovpExplain" aria-live="polite"><b>Выбери строку выше</b>Нажми на строку с кодом — здесь появится объяснение простыми словами.</div>
+  </section>
+
+  <div class="ovp-actions">
+    <section class="ovp-act ok">
+      <h3>Есть ВПП</h3>
+      <p>Согласие подано, и сейчас ты в пределах мест. Следи за списками: позиция может измениться, если выше подадут согласия или кто-то отзовёт своё.</p>
+    </section>
+    <section class="ovp-act mid">
+      <h3>Есть ОВП, но нет ВПП</h3>
+      <p>Ты проходишь даже при худшем раскладе по согласиям, но своё согласие ещё не подал. Если этот вуз в приоритете — подай согласие до дедлайна.</p>
+    </section>
+    <section class="ovp-act bad">
+      <h3>Пусто и в ОВП, и в ВПП</h3>
+      <p>Сейчас не проходишь. Жди движения списков (кто-то уйдёт по другому приоритету или отзовёт согласие) и держи запасной вариант.</p>
+    </section>
+  </div>
+
+  <p class="ovp-foot">Пометки ОВП/ВПП — по Порядку приёма (приказ № 821 в действующей редакции). В разных вузах колонки могут называться по-разному; окончательное зачисление — по приказу вуза. <a href="/rules-2027.html">Правила приёма-2027 →</a></p>
+  <footer class="ovp-foot" style="border-top:1px solid rgba(18,13,12,.12);margin-top:20px;padding-top:14px">© 2026 «Пять на пять» · Учебный пример · Не гарантия поступления</footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var TXT = {
+    '1111111': '<b>Код 1111111 · сумма 281, согласие не подано</b>Первый по баллам, но согласия нет — поэтому ОВП и ВПП пустые: без согласия в приказ на бюджет не попадает. Если он подаст согласие в этот вуз, то пройдёт по своему 2-му приоритету и место для нижних станет меньше.',
+    '2222222': '<b>Код 2222222 · сумма 270, согласие подано</b>Идёт по 1-му приоритету. <b>ОВП 1</b> — проходил бы, даже если все выше подадут согласия. <b>ВПП 1</b> — прямо сейчас проходит по 1-му приоритету и занимает одно из 3 мест.',
+    '3333333': '<b>Код 3333333 · сумма 262, согласие подано</b>Идёт по 3-му приоритету. <b>ОВП 3</b> и <b>ВПП 3</b> — на текущий момент проходит по своему 3-му приоритету и занимает одно из 3 мест. При равной сумме 262 он выше строки 4444444, потому что баллы ЕГЭ без ИД выше: 262 против 260.',
+    '4444444': '<b>Код 4444444 · сумма 262, согласие подано</b>Идёт по 1-му приоритету. <b>ОВП 1</b> и <b>ВПП 1</b> — проходит по 1-му приоритету и занимает одно из 3 мест. По сумме 262 он ниже строки 3333333: при равенстве сравнивают баллы ЕГЭ (260 против 262), потом предметы и ИД.',
+    '5555555': '<b>Код 5555555 · сумма 255, согласие подано</b>Согласие есть, но сумма 255 ниже трёх проходящих — поэтому ОВП и ВПП пустые: сейчас не проходит. Шанс появится, если кто-то выше отзовёт согласие, уйдёт по более высокому приоритету или в другой вуз.'
+  };
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.ovp-table tbody tr'));
+  var out = document.getElementById('ovpExplain');
+  function pick(tr){
+    rows.forEach(function(r){ r.classList.remove('sel'); r.setAttribute('aria-selected','false'); });
+    tr.classList.add('sel'); tr.setAttribute('aria-selected','true');
+    var id = tr.getAttribute('data-row');
+    if (TXT[id]) out.innerHTML = TXT[id];
+  }
+  rows.forEach(function(tr){
+    tr.addEventListener('click', function(){ pick(tr); });
+    tr.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(tr); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
