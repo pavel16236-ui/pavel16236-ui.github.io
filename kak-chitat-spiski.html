@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как читать конкурсные списки: ОВП, ВПП, согласие и приоритеты — Пять на пять</title>
+<meta name="description" content="Понятный разбор конкурсных списков вуза: где смотреть, что значат колонки, ОВП и ВПП, как понять, проходишь ли ты, и что делать с согласием. Интерактивный пример внутри.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/student-tools.css">
+<style>
+.ks-wrap{max-width:1060px;margin:0 auto;padding:0 18px 46px}
+.ks-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto 0;max-width:1060px;padding:0 18px}
+.ks-logo{font-family:'Unbounded','Arial Black',sans-serif;font-weight:900;font-size:14px;letter-spacing:-.02em;background:#120d0c;color:#fff!important;border-radius:999px;padding:9px 15px;text-decoration:none;white-space:nowrap}
+.ks-top nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.ks-top nav a{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:8px 10px;border-radius:999px;text-decoration:none;color:#120d0c;white-space:nowrap}
+.ks-top nav a:hover{background:#f3d2cf}
+.ks-top .ks-cta{background:#f3e3a4;border:1.5px solid #120d0c;border-radius:999px;padding:8px 13px;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:#120d0c;white-space:nowrap}
+.ks-hero{padding:22px 0 6px}
+.ks-kicker{display:inline-block;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#cdb8f5;border:1.5px solid #120d0c;border-radius:999px;padding:4px 10px}
+.ks-hero h1{font-family:'Unbounded','Arial Black',sans-serif;font-size:clamp(28px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 8px;color:#120d0c}
+.ks-hero p{margin:0;max-width:780px;font-size:15px;line-height:1.5;color:#3a332d}
+.ks-toc{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.ks-toc a{font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1.5px solid rgba(18,13,12,.35);border-radius:999px;padding:5px 9px;text-decoration:none;color:#120d0c;background:#fffdf6}
+.ks-toc a:hover{background:#f7edc9;border-color:#120d0c}
+.ks-card{margin-top:16px;background:#fffdf6;border:1.5px solid #120d0c;border-radius:20px;padding:15px 16px}
+.ks-card h2{font-family:'Unbounded','Arial Black',sans-serif;font-size:18px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;color:#120d0c}
+.ks-card h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:14px;line-height:1.3;margin:12px 0 5px;color:#120d0c}
+.ks-card p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#2e2822}
+.ks-card p:last-child{margin-bottom:0}
+.ks-card ul,.ks-card ol{margin:4px 0 8px;padding-left:19px;font-size:13.5px;line-height:1.55;color:#2e2822}
+.ks-card li{margin:3px 0}
+.ks-card b{color:#120d0c}
+.ks-lead{background:linear-gradient(135deg,#fffdf6 0%,#f7edc9 100%)}
+.ks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.ks-grid .ks-card{margin-top:0}
+.ks-two{background:#fffdf6;border:1.5px solid #120d0c;border-radius:16px;padding:13px 14px}
+.ks-two .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 7px;border-radius:999px;background:#f3e3a4;border:1.5px solid #120d0c;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;margin-bottom:6px}
+.ks-two h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:13.5px;line-height:1.3;margin:0 0 5px;color:#120d0c}
+.ks-two p{margin:0;font-size:12.5px;line-height:1.48;color:#2e2822}
+.ks-two.blue{background:#f1f7fc}
+.ks-two.green{background:#eef7ef}
+.ks-two.pink{background:#fdf2f2}
+.ks-note{margin-top:14px;padding:11px 13px;border:1px dashed rgba(18,13,12,.35);border-radius:14px;background:#fffaf0;font-size:12.5px;line-height:1.45;color:#3a332d}
+.ks-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;background:linear-gradient(135deg,#dcebf6 0%,#fffdf6 70%);border:1.5px solid #120d0c;border-radius:20px;padding:15px 16px}
+.ks-cta-row b{font-family:'Unbounded','Arial Black',sans-serif;font-size:15px;line-height:1.3;color:#120d0c}
+.ks-cta-row span{display:block;font-size:12.5px;line-height:1.45;color:#3a332d;margin-top:3px}
+.ks-btn{display:inline-flex;align-items:center;justify-content:center;font-family:'PT Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid #120d0c;border-radius:999px;padding:11px 15px;text-decoration:none;white-space:nowrap}
+.ks-btn-dark{background:#120d0c;color:#fff!important}
+.ks-btn-light{background:#fffdf6;color:#120d0c!important}
+.ks-btn-light:hover{background:#f7edc9}
+.ks-print{font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid #120d0c;border-radius:999px;padding:9px 14px;background:#fffdf6;color:#120d0c;cursor:pointer}
+.ks-print:hover{background:#f7edc9}
+.ks-foot{margin-top:14px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.ks-foot a{color:#120d0c}
+@media(max-width:800px){
+  .ks-top nav{display:none}
+  .ks-top .ks-cta{margin-left:auto}
+  .ks-grid{grid-template-columns:1fr}
+  .ks-cta-row .ks-btn{width:100%}
+}
+@media print{
+  .ks-top,.ks-toc,.ks-print,.ks-cta-row{display:none!important}
+  .ks-wrap{max-width:none;padding:0}
+  body{background:#fff!important}
+  .ks-card,.ks-two{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="ks-top">
+  <a class="ks-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+  <nav>
+    <a href="/catalog.html">Подбор</a>
+    <a href="/path.html">Мой план</a>
+    <a href="/route.html">Маршрут</a>
+    <a href="/calendar.html">Календарь</a>
+    <a href="/rules-2027.html">Правила-2027</a>
+  </nav>
+  <a class="ks-cta" href="/route.html">Собрать маршрут</a>
+</div>
+<div class="ks-wrap">
+  <header class="ks-hero">
+    <span class="ks-kicker">Микроурок · конкурсные списки</span>
+    <h1>Как читать конкурсные списки</h1>
+    <p>Коротко и без паники: где смотреть списки, что значат колонки, чем отличаются ОВП и ВПП, как понять, проходишь ли ты сейчас, и что делать с согласием.</p>
+    <div class="ks-toc">
+      <a href="#two-lists">Два списка</a>
+      <a href="#columns">Колонки</a>
+      <a href="#ovp-vpp">ОВП и ВПП</a>
+      <a href="#rank">Ранжирование</a>
+      <a href="#consent">Согласие</a>
+      <a href="#errors">Ошибки</a>
+      <a href="#checklist">Чек-лист</a>
+    </div>
+  </header>
+
+  <section class="ks-card ks-lead" id="two-lists">
+    <h2>Сначала главное: списков два, и путать их нельзя</h2>
+    <div class="ks-grid">
+      <div class="ks-two">
+        <span class="num">до 27 июля</span>
+        <h3>Список подавших заявление</h3>
+        <p>В нём все, кто подал документы. Он показывает, кто участвует, но <b>не кто проходит</b>. Делать выводы о шансах по нему рано.</p>
+      </div>
+      <div class="ks-two blue">
+        <span class="num">с 27 июля</span>
+        <h3>Конкурсный список</h3>
+        <p>В него попадают допущенные: баллы не ниже минимальных или поступление без экзаменов. Именно по нему видно, кто проходит и кто нет.</p>
+      </div>
+    </div>
+    <p style="margin-top:10px">В конкурсном списке абитуриенты идут по убыванию суммы конкурсных баллов. При равенстве баллов вуз сравнивает баллы ЕГЭ без индивидуальных достижений, затем баллы за отдельные предметы в порядке приоритетности, потом индивидуальные достижения и преимущественное право. Поэтому «у нас одинаковые баллы, почему он выше» — частая, но нормальная ситуация: смотри правила вуза.</p>
+  </section>
+
+  <section class="ks-card" id="columns">
+    <h2>Что означает строка в списке</h2>
+    <ul>
+      <li><b>Уникальный код</b> — вместо фамилии. Себя ищешь по коду, который выдал вуз или Госуслуги.</li>
+      <li><b>Сумма конкурсных баллов</b> — ЕГЭ (или экзамены вуза) плюс индивидуальные достижения.</li>
+      <li><b>Баллы за ЕГЭ / испытания</b> — без индивидуальных достижений.</li>
+      <li><b>Баллы за индивидуальные достижения (ИД)</b> — обычно не больше 10; в некоторых вузах учитывают целевые ИД отдельно.</li>
+      <li><b>Преимущественное право</b> — есть или нет (например, у сирот, инвалидов I и II групп и других категорий).</li>
+      <li><b>Согласие на зачисление</b> — подано или нет. Без согласия в приказ на бюджет не попадают.</li>
+      <li><b>Приоритет</b> — номер направления в твоём заявлении: 1 — самое желанное.</li>
+      <li><b>ОВП</b> — основной высший приоритет, <b>ВПП</b> — высший проходной приоритет.</li>
+    </ul>
+    <p>Оформление у вузов разное: где-то пишут «да/нет», где-то номер приоритета или пустую клетку. Легенду смотри в списке на сайте вуза.</p>
+  </section>
+
+  <section class="ks-card" id="ovp-vpp">
+    <h2>ОВП и ВПП — главное, что нужно понять</h2>
+    <div class="ks-grid">
+      <div class="ks-two green">
+        <span class="num">ОВП</span>
+        <h3>Основной высший приоритет</h3>
+        <p>Лучший приоритет, по которому ты проходишь по конкурсу, <b>даже если все, кто выше, подадут согласие</b>. Показывают независимо от твоего согласия.</p>
+      </div>
+      <div class="ks-two blue">
+        <span class="num">ВПП</span>
+        <h3>Высший проходной приоритет</h3>
+        <p>Лучший приоритет, по которому ты проходишь <b>с учётом уже поданного согласия</b>: если бы зачисление закончилось сейчас, тебя зачислили бы сюда.</p>
+      </div>
+    </div>
+    <p style="margin-top:10px"><b>Есть ВПП</b> — согласие подано, сейчас ты в пределах мест.<br><b>Есть ОВП, но ВПП пусто</b> — проходишь даже при худшем раскладе, но согласие ещё не подано: если вуз в приоритете, подавай до дедлайна.<br><b>Пусто и там, и там</b> — сейчас не проходишь: жди движения списков или смотри запасной вариант.</p>
+    <div class="ks-note">Пометки ОВП и ВПП — оценка вуза на текущий момент. Они зависят от поданных согласий, приоритетов и обновлений списков; окончательно всё решает приказ о зачислении.</div>
+  </section>
+
+  <div class="ks-cta-row">
+    <div><b>ОВП или ВПП? Проверь свою строку</b><span>Интерактивный пример: нажми на строку списка и посмотри, что она значит.</span></div>
+    <a class="ks-btn ks-btn-dark" href="/ovp-vpp.html">Открыть тренажёр →</a>
+  </div>
+
+  <section class="ks-card" id="rank">
+    <h2>Как понять, проходишь ли ты</h2>
+    <p>Смотри не только на своё место, а на <b>ВПП</b> (если согласие подано) или <b>ОВП</b> (если ещё не подано).</p>
+    <ul>
+      <li>Если у тебя есть ВПП — сейчас ты в пределах мест. Следи за обновлениями: позиция может измениться.</li>
+      <li>Если есть ОВП, но нет ВПП — проходишь при худшем раскладе по согласиям, но без согласия в приказ не попадёшь.</li>
+      <li>Если пусто — сейчас не проходишь. Шанс появится, если кто-то выше отзовёт согласие или уйдёт по другому приоритету.</li>
+      <li>Смотри также на количество мест, число согласий выше тебя и на то, какие приоритеты у тех, кто выше.</li>
+    </ul>
+    <p>Место в списке — это точка наблюдения, а не приговор. Конкурсные списки обновляются: по Порядку приёма — не реже 5 раз в сутки при изменениях до дня приказа.</p>
+  </section>
+
+  <section class="ks-card" id="consent">
+    <h2>Согласие и приоритеты</h2>
+    <ul>
+      <li><b>Согласие</b> подаётся в один из вузов, а не на конкретную программу. Распределение внутри вуза идёт по твоим приоритетам.</li>
+      <li>На бюджет без согласия не зачисляют. На платное согласие не нужно — там работает договор.</li>
+      <li>Подать или переложить согласие можно до дедлайна; после дедлайна согласий и до окончания дня приказа его не отзывают — точные даты смотри в правилах вуза и на Госуслугах.</li>
+      <li><b>Приоритет</b> — порядок направлений в заявлении. Если ты проходишь на несколько, вуз смотрит, куда ты хочешь больше: первый приоритет — самое желанное направление.</li>
+      <li>Не ставь первым вуз/направление, куда не готов идти: если пройдёшь туда и подашь согласие, могут зачислить именно туда.</li>
+    </ul>
+  </section>
+
+  <section class="ks-card" id="errors">
+    <h2>Частые ошибки</h2>
+    <ul>
+      <li><b>Искать себя по фамилии.</b> В списке — уникальный код; по фамилии себя не найдёшь.</li>
+      <li><b>Смотреть только на место.</b> Люди выше могут уйти по другому приоритету или в другой вуз, а без согласия место не занимают.</li>
+      <li><b>Не подать согласие.</b> Даже с высоким местом и ОВП без согласия в приказ не включат.</li>
+      <li><b>Паниковать из-за отсутствия в списке.</b> Проверь, ту ли конкурсную группу открыл: бюджет, платное и каждая квота — разные списки.</li>
+      <li><b>Верить слухам и скриншотам из чатов.</b> Смотри только официальный список на сайте вуза или на Госуслугах.</li>
+    </ul>
+  </section>
+
+  <section class="ks-card" id="checklist">
+    <h2>Чек-лист: что сделать после публикации списков</h2>
+    <ol>
+      <li>Найди свой уникальный код в списке на сайте вуза или на Госуслугах.</li>
+      <li>Проверь конкурсную группу: бюджет / платное / квота — списки разные.</li>
+      <li>Сверь баллы, индивидуальные достижения, преимущественное право и приоритет.</li>
+      <li>Посмотри, подано ли согласие и что стоит в колонках ОВП и ВПП.</li>
+      <li>Запиши свой приоритет и проверь, куда именно ты проходишь.</li>
+      <li>Следи за обновлениями до приказа и не тяни с согласием до последнего часа.</li>
+      <li>Если данные расходятся или ошибка — сразу пиши в приёмную комиссию вуза.</li>
+    </ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <a class="ks-btn ks-btn-dark" href="/ovp-vpp.html">Потренироваться на примере →</a>
+      <a class="ks-btn ks-btn-light" href="/rules-2027.html">Правила приёма-2027 →</a>
+      <button type="button" class="ks-print" onclick="window.print()">Распечатать</button>
+    </div>
+    <p class="ks-foot">Разбор основан на Порядке приёма (приказ № 821 в действующей редакции) и изменениях 2027 года. Правила конкретного вуза имеют приоритет; оформление списков и названия колонок могут отличаться. Это не гарантия поступления. <a href="/calendar.html">Календарь приёмной кампании →</a></p>
+  </section>
+
+  <footer class="ks-foot" style="border-top:1px solid rgba(18,13,12,.12);margin-top:20px;padding-top:14px">© 2026 «Пять на пять» · Данные — приказы и списки 2026–2027 · Без регистрации</footer>
+</div>
+</body>
+</html>
