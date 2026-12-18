@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конкурсные списки: поиск по уникальному коду — пилот | Пять на пять</title>
+  <meta name="description" content="Пилот поиска по уникальному коду в официальных конкурсных списках вузов: где ты в списке, баллы, согласие, приоритет, ОВП и ВПП. Честные данные со ссылкой на первоисточник.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/spiski.css">
+</head>
+<body>
+  <div class="sp-top">
+    <a class="sp-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/calendar.html">Календарь</a>
+      <a href="/rules-2027.html">Правила-2027</a>
+    </nav>
+    <a class="sp-cta" href="/route.html">Собрать маршрут</a>
+  </div>
+
+  <main class="sp-wrap">
+    <header class="sp-hero">
+      <span class="sp-kicker">Пилот · конкурсные списки</span>
+      <h1>Найди свой код в списке</h1>
+      <p class="sp-lead">Введи уникальный код из конкурсного списка — покажем, в каких группах он есть, сколько баллов, есть ли согласие и пометки ОВП/ВПП. Сейчас в пилоте <b id="sp-uni-count">…</b>.</p>
+
+      <form id="sp-search-form" class="sp-search" autocomplete="off" role="search" novalidate>
+        <label class="sp-label" for="sp-code">Уникальный код из списка вуза</label>
+        <div class="sp-search-row">
+          <input id="sp-code" name="code" type="text" inputmode="numeric" placeholder="Введи код из списка" maxlength="32" autocapitalize="off" spellcheck="false" aria-describedby="sp-code-hint" required>
+          <button type="submit" id="sp-submit" class="sp-btn sp-btn-dark">Найти</button>
+        </div>
+        <p id="sp-code-hint" class="sp-hint">Код — из колонки «Уникальный код» (в некоторых вузах она называется «ID поступающего»). Код действует только внутри своего вуза: одинаковые коды в разных вузах — разные люди.</p>
+      </form>
+
+      <div class="sp-hero-notice" role="note">
+        <b>Это пилот, а не официальный сервис.</b> Собраны публичные обезличенные списки приёма-2026 по <span id="sp-uni-count-2">…</span> вузам, а не по всем вузам России. Данные — на момент сбора, вуз мог их обновить. Никаких ФИО, СНИЛС и паспортов мы не собираем и не показываем.
+      </div>
+
+      <div id="sp-stats" class="sp-stat-row" aria-label="Статистика пилота">
+        <div class="sp-stat"><span class="num">…</span><span class="lbl">вузов в пилоте</span></div>
+        <div class="sp-stat"><span class="num">…</span><span class="lbl">конкурсных групп</span></div>
+        <div class="sp-stat"><span class="num">…</span><span class="lbl">строк в списках</span></div>
+        <div class="sp-stat"><span class="num">…</span><span class="lbl">групп с местами</span></div>
+      </div>
+    </header>
+
+    <section id="sp-result-section" class="sp-section" hidden aria-labelledby="sp-result-title">
+      <div class="sp-section-head">
+        <h2 id="sp-result-title">Результат поиска</h2>
+        <button type="button" id="sp-clear" class="sp-link-btn">Сбросить поиск</button>
+      </div>
+      <div id="sp-result-status" class="sp-status" role="status" aria-live="polite"></div>
+      <div id="sp-results" class="sp-results"></div>
+    </section>
+
+    <section class="sp-notes-grid" aria-label="Что важно знать о списках">
+      <article class="sp-note">
+        <span class="sp-note-tag">01 · без ПДн</span>
+        <h3>Только уникальные коды</h3>
+        <p>Мы берём обезличенные строки официальных списков: код, баллы, согласие, приоритет и пометки. ФИО, СНИЛС и паспортов здесь нет.</p>
+      </article>
+      <article class="sp-note">
+        <span class="sp-note-tag">02 · пометки вуза</span>
+        <h3>ОВП и ВПП — не одно и то же</h3>
+        <p>ОВП — «основной высший приоритет», ВПП — «высший проходной приоритет». Если вуз не публикует эти колонки, мы ставим «—». <a href="/ovp-vpp.html">Тренажёр →</a></p>
+      </article>
+      <article class="sp-note">
+        <span class="sp-note-tag">03 · честный ориентир</span>
+        <h3>Граница мест — не проходной балл</h3>
+        <p>Если вуз указал число мест, показываем балл строки на границе этих мест. Это ориентир по списку: вуз может учитывать согласия, приоритеты и право на зачисление.</p>
+      </article>
+      <article class="sp-note">
+        <span class="sp-note-tag">04 · как читать</span>
+        <h3>Сначала разберись в колонках</h3>
+        <p>Что значит «Рекомендован к зачислению», почему важны согласие и приоритет — в коротком уроке. <a href="/kak-chitat-spiski.html">Как читать списки →</a></p>
+      </article>
+    </section>
+
+    <section id="sp-universities" class="sp-section" aria-labelledby="sp-vuz-list-title">
+      <div class="sp-section-head">
+        <h2 id="sp-vuz-list-title">Вузы в пилоте</h2>
+        <span id="sp-universities-meta" class="sp-meta">загрузка…</span>
+      </div>
+      <div id="sp-vuz-list" class="sp-vuz-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="sp-vuz-detail" class="sp-section" hidden aria-labelledby="sp-vuz-title">
+      <div class="sp-section-head">
+        <h2 id="sp-vuz-title">Вуз</h2>
+        <button type="button" id="sp-vuz-close" class="sp-link-btn">Закрыть группы</button>
+      </div>
+      <div id="sp-vuz-body"></div>
+    </section>
+
+    <section class="sp-about" aria-labelledby="sp-about-title">
+      <h2 id="sp-about-title">Как устроен пилот</h2>
+      <p>Мы собираем данные только с официальных страниц вузов: конкурсные списки приёма-2026, которые вузы сами опубликовали в открытом доступе. Каждая карточка ведёт на первоисточник. Пилот показывает <b>не все вузы России</b> и не заменяет официальный список или приёмную комиссию.</p>
+      <p>Уникальный код ищем точно по тексту. Коды разных вузов не связаны между собой; внутри одного вуза один код может встречаться в нескольких группах и приоритетах. Если код не нашёлся — возможно, вуз ещё не в пилоте или список обновился после сбора.</p>
+      <div class="sp-actions">
+        <a class="sp-btn sp-btn-light" href="/spiski/index.json" download>Скачать index.json</a>
+        <a class="sp-btn sp-btn-light" href="/spiski/search-index.json" download>Поисковый индекс</a>
+        <a class="sp-btn sp-btn-light" href="/kak-chitat-spiski.html">Как читать списки →</a>
+        <a class="sp-btn sp-btn-light" href="/rules-2027.html">Правила-2027 →</a>
+      </div>
+      <p class="sp-foot-note">Статус «пилот»: список вузов и набор колонок будут расширяться. Если вуз сменил формат страницы и данные не собрались — он не попал в выдачу, а не показывает пустую таблицу.</p>
+    </section>
+
+    <footer class="sp-foot">
+      © 2026 «Пять на пять» · Данные — официальные конкурсные списки приёмной кампании-2026 · Без регистрации · <a class="sp-src-link" href="/">На главную</a>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="sp-wrap">
+      <div class="sp-error" style="margin-top:18px">
+        <h3>Для поиска нужен JavaScript</h3>
+        <p>Данные пилота лежат в <a href="/spiski/index.json">/spiski/index.json</a> и <a href="/spiski/vuz/">/spiski/vuz/</a>; поиск по коду работает в браузере. Включи JavaScript и обнови страницу.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script src="/spiski.js"></script>
+</body>
+</html>
