@@ -16,6 +16,7 @@
   var history = [];
   var aiContext = null;
   var CONTEXT_KEY = 'pp_ai_context_v1';
+  var ALT_CONTEXT_KEY = '5x5_ai_context';
 
   function scrollBottom() {
     if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -165,7 +166,7 @@
     var rm = document.getElementById('ai-context-remove');
     if (rm) rm.addEventListener('click', function () {
       aiContext = null;
-      try { sessionStorage.removeItem(CONTEXT_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(CONTEXT_KEY); sessionStorage.removeItem(ALT_CONTEXT_KEY); } catch (e) {}
       showContext();
     });
   }
@@ -177,17 +178,30 @@
       return;
     }
     var rows = normalizeCatalogRows(data.catalog_rows);
-    if (!data.context && !rows.length) {
+    var totalFound = (typeof data.total_found_before_limit === 'number' && isFinite(data.total_found_before_limit)) ? data.total_found_before_limit : null;
+    var userScore = (typeof data.user_score === 'number' && isFinite(data.user_score)) ? data.user_score : null;
+    var summary = String(data.context || '').trim().slice(0, 700);
+    if (!summary && rows.length) {
+      var scoreText = userScore !== null ? ('баллы: ' + userScore) : 'баллы не указаны';
+      if (rows.length === 1) {
+        var r0 = rows[0];
+        summary = 'Контекст из каталога: ' + [r0.university, r0.code, r0.program_name ? ('«' + r0.program_name + '»') : ''].filter(Boolean).join(' — ') + ' · ' + scoreText;
+      } else {
+        summary = 'Выбрано программ: ' + rows.length + (totalFound !== null && totalFound > rows.length ? ' (из ' + totalFound + ' найденных)' : '') + ' · ' + scoreText;
+      }
+    }
+    if (!summary && !rows.length) {
       aiContext = null;
       showContext();
       return;
     }
     aiContext = {
       source: String(data.source || ''),
-      context: String(data.context || '').slice(0, 700),
-      question: String(data.question || '').slice(0, 280),
+      context: summary.slice(0, 700),
+      question: String(data.question || data.default_prompt || '').slice(0, 280),
       catalog_rows: rows,
-      user_score: (typeof data.user_score === 'number' && isFinite(data.user_score)) ? data.user_score : null
+      user_score: userScore,
+      total_found_before_limit: totalFound
     };
     showContext();
     if (input && aiContext.question) {
@@ -199,16 +213,16 @@
 
   function loadHandoff() {
     try {
-      var raw = sessionStorage.getItem(CONTEXT_KEY);
+      var raw = sessionStorage.getItem(CONTEXT_KEY) || sessionStorage.getItem(ALT_CONTEXT_KEY);
       if (!raw) return;
       var data = JSON.parse(raw);
-      if (data && (data.context || (data.catalog_rows && data.catalog_rows.length))) setAiContext(data);
+      if (data && (data.context || data.default_prompt || (data.catalog_rows && data.catalog_rows.length))) setAiContext(data);
     } catch (e) {}
   }
 
   function clearAiContextStorage() {
     aiContext = null;
-    try { sessionStorage.removeItem(CONTEXT_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(CONTEXT_KEY); sessionStorage.removeItem(ALT_CONTEXT_KEY); } catch (e) {}
     showContext();
   }
 
@@ -230,11 +244,13 @@
       var parts = [];
       if (aiContext.context) parts.push('[КОНТЕКСТ ИНСТРУМЕНТА]\n' + aiContext.context);
       if (aiContext.catalog_rows && aiContext.catalog_rows.length) {
-        parts.push('[КОНТЕКСТ КАТАЛОГА]\n' + JSON.stringify({
+        var catPayload = {
           source: aiContext.source || 'catalog_search',
           user_score: (typeof aiContext.user_score === 'number' ? aiContext.user_score : null),
           catalog_rows: aiContext.catalog_rows
-        }));
+        };
+        if (typeof aiContext.total_found_before_limit === 'number') catPayload.total_found_before_limit = aiContext.total_found_before_limit;
+        parts.push('[КОНТЕКСТ КАТАЛОГА]\n' + JSON.stringify(catPayload));
       }
       var prefix = parts.join('\n\n');
       var maxPrefix = Math.min(4200, 5400 - text.length);
