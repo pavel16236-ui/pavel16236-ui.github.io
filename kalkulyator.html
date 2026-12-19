@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/ui.css">
   <link rel="stylesheet" href="/ai.css">
   <link rel="stylesheet" href="/kalkulyator.css">
+  <link rel="stylesheet" href="/hook-poll.css">
 </head>
 <body>
   <div class="ai-top">
@@ -34,6 +35,21 @@
         <b>Это ориентир, а не гарантия поступления.</b> Баллы и места — из каталога и официальных данных приёма-2026; в 2027 году цифры изменятся, а конкурс, согласия и приоритеты решают вуз и приёмная комиссия. Стоимость платного обучения в этих данных не собрана — её уточняй в вузе.
       </div>
     </header>
+
+    <section class="hook-poll" data-poll-id="poll-paid-backup" aria-label="Быстрый выбор: как вы используете платное обучение">
+  <div class="hook-header">
+    <span class="hook-badge">Запасной план</span>
+    <h2 class="hook-title">Как вы используете платное обучение в своей стратегии?</h2>
+  </div>
+  <div class="hook-options">
+    <button type="button" class="hook-btn" data-target="one">Держу один запасной договор на случай, если не пройду на бюджет</button>
+    <button type="button" class="hook-btn" data-target="multi">Подал(а) на платное сразу в 2–3 вуза, чтобы выбрать</button>
+    <button type="button" class="hook-btn" data-target="none">Платное не рассматриваю — только бюджет или целевое</button>
+  </div>
+  <div class="hook-response" data-for="one" hidden><p><strong>На что обратить внимание:</strong> заранее уточни в приёмной комиссии крайний срок заключения договора и оплаты, а также порядок возврата средств, если позже пройдёшь на бюджет.</p><a href="/spiski.html" class="hook-link">Сверить свои баллы со списками →</a></div>
+  <div class="hook-response" data-for="multi" hidden><p><strong>На что обратить внимание:</strong> подать заявление на платное можно в несколько вузов, но внимательно следи за датами заключения договоров и дедлайнами скидок по баллам ЕГЭ.</p><a href="/soglasie.html" class="hook-link">Сверить даты в чек-листе согласия →</a></div>
+  <div class="hook-response" data-for="none" hidden><p><strong>На что обратить внимание:</strong> если бюджет — единственный сценарий, держи 2–3 запасных направления с уверенным запасом баллов на нижних приоритетах.</p><a href="/strategiya.html" class="hook-link">Собрать стратегию за 5 вопросов →</a></div>
+</section>
 
     <section class="kl-card" aria-labelledby="kl-form-title">
       <h2 id="kl-form-title">Посчитать три варианта</h2>
@@ -452,5 +468,6 @@
     }
   })();
   </script>
+  <script src="/hook-poll.js"></script>
 </body>
 </html>

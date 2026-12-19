@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/student-tools.css">
+  <link rel="stylesheet" href="/hook-poll.css">
 <style>
 .ovp-wrap{max-width:1060px;margin:0 auto;padding:0 18px 46px}
 .ovp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px auto 0;max-width:1060px;padding:0 18px}
@@ -176,6 +177,21 @@
     <p>Сначала потренируйся на примере из 5 строк — нажми на любую и посмотри, как работают ОВП, ВПП и согласие при разных приоритетах. А ниже собери свою строку из трёх переключателей и нажми «Расшифровать».</p>
     <div class="ovp-note"><b>Это тренажёр.</b> Баллы и абитуриенты в примере вымышлены, а пометки ОВП/ВПП — оценка на текущую минуту, а не гарантия зачисления: окончательно всё решает приказ вуза. <b>Слепые зоны ВПП:</b> отметка не учитывает тех, кто ещё не подал согласие, и тех, кто пока проходит по более высокому приоритету в другом конкурсе, но может спуститься в этот список.</div>
   </header>
+
+  <section class="hook-poll" data-poll-id="poll-consent-status" aria-label="Быстрый выбор: что сейчас с согласием на зачисление">
+  <div class="hook-header">
+    <span class="hook-badge">Навигатор действий</span>
+    <h2 class="hook-title">Что сейчас с вашим согласием на зачисление?</h2>
+  </div>
+  <div class="hook-options">
+    <button type="button" class="hook-btn" data-target="sent">Уже подал(а) в основной вуз</button>
+    <button type="button" class="hook-btn" data-target="waiting">Ещё не подавал(а) — жду движения списков</button>
+    <button type="button" class="hook-btn" data-target="move">Думаю переложить согласие в другой вуз</button>
+  </div>
+  <div class="hook-response" data-for="sent" hidden><p><strong>Что проверить:</strong> убедись, что согласие отображается не только на Госуслугах, но и в списке или личном кабинете вуза, а в твоей строке стоит ВПП на нужном приоритете.</p><a href="/soglasie.html" class="hook-link">Пройти чек-лист контроля за 48 часов →</a></div>
+  <div class="hook-response" data-for="waiting" hidden><p><strong>Что проверить:</strong> ориентируйся на ОВП и смотри, кто из абитуриентов выше уже подал согласие. Не откладывай подачу на последний час: дедлайн — 12:00 мск.</p><a href="/soglasie.html" class="hook-link">Открыть таймлайн подачи согласия →</a></div>
+  <div class="hook-response" data-for="move" hidden><p><strong>Осторожно:</strong> не отзывай согласие из запасного вуза, пока не убедишься, что в новом месте проходишь по баллам или есть ОВП и успеваешь до дедлайна 12:00 мск.</p><a href="/soglasie.html" class="hook-link">Проверить чек-лист перед перекладыванием →</a></div>
+</section>
 
   <section class="ovp-block" id="example" aria-labelledby="ovpExampleTitle">
     <div class="ovp-block-head">
@@ -498,5 +514,6 @@
   updatePreview();
 })();
 </script>
+  <script src="/hook-poll.js"></script>
 </body>
 </html>

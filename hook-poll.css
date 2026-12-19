@@ -1,0 +1,25 @@
+/* Честные опросы-крючки: один выбор + персональный короткий план, без статистики */
+.hook-poll{margin:16px 0;background:linear-gradient(135deg,#f3e3a4 0%,#fffdf6 70%);border:1.5px solid #120d0c;border-radius:24px;padding:15px 17px;font-family:'Onest',system-ui,sans-serif;color:#120d0c;box-shadow:0 8px 24px rgba(58,32,22,.06)}
+.hook-header{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.hook-badge{align-self:flex-start;display:inline-block;font-family:'PT Mono',ui-monospace,monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid #120d0c;border-radius:999px;padding:3px 9px;background:#cdb8f5;color:#120d0c}
+.hook-title{font-family:'Unbounded','Arial Black',sans-serif;font-size:clamp(16px,2vw,20px);line-height:1.18;letter-spacing:-.01em;margin:0;color:#120d0c;text-wrap:balance}
+.hook-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hook-btn{display:flex;align-items:flex-start;text-align:left;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #120d0c;border-radius:16px;background:#fffdf6;color:#120d0c;font:600 12.5px/1.35 'Onest',system-ui,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.hook-btn:hover{background:#fff;transform:translateY(-1px)}
+.hook-btn.is-selected{background:#120d0c;color:#fffdf6;border-color:#120d0c}
+.hook-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.hook-response{margin-top:10px;padding:11px 13px;border:1.5px dashed rgba(18,13,12,.4);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.5;color:#2e2822}
+.hook-response[hidden]{display:none}
+.hook-response p{margin:0 0 8px}
+.hook-response p:last-child{margin-bottom:0}
+.hook-link{display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border-radius:999px;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c!important;font:700 11.5px/1.25 'Onest',system-ui,sans-serif;text-decoration:none}
+.hook-link:hover{background:#f3e3a4}
+.hook-link:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.grid > .hook-poll{grid-column:span 12;margin:0;max-width:none}
+@media(max-width:760px){
+  .hook-poll{padding:12px;border-radius:20px}
+  .hook-options{grid-template-columns:1fr}
+  .hook-btn{min-height:42px}
+  .hook-link{display:inline-flex;width:auto}
+}
+@media (prefers-reduced-motion:reduce){.hook-btn{transition:none}.hook-btn:hover{transform:none}}
