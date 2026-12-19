@@ -154,7 +154,13 @@
     contextEl.hidden = false;
     var title = hasRows ? 'Контекст из каталога' : 'Контекст из инструмента';
     var text = hasText ? aiContext.context : ('Передано строк каталога: ' + aiContext.catalog_rows.length);
-    contextEl.innerHTML = '<div><b>' + escHtml(title) + '</b><span>' + escHtml(text) + '</span></div>' +
+    var payLine = '';
+    if (hasRows && aiContext.catalog_rows.length > 1) {
+      var extra = aiContext.catalog_rows.length - 1;
+      payLine = '<span class="ai-context-pay">Сравнение ' + aiContext.catalog_rows.length +
+        ' программ: 1 — бесплатно, ещё ' + extra + ' — платный доступ (990 ₽, оплата скоро; сейчас MVP открыт).</span>';
+    }
+    contextEl.innerHTML = '<div><b>' + escHtml(title) + '</b><span>' + escHtml(text) + '</span>' + payLine + '</div>' +
       '<button type="button" id="ai-context-remove">Убрать</button>';
     var rm = document.getElementById('ai-context-remove');
     if (rm) rm.addEventListener('click', function () {

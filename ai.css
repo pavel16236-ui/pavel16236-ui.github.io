@@ -107,3 +107,5 @@
 .ai-context span{display:block;overflow-wrap:anywhere}
 .ai-context button{flex:0 0 auto;border:0;background:transparent;color:#120d0c;font:700 10.5px/1.2 'Onest',system-ui,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:2px 0 2px 6px;white-space:nowrap}
 @media(max-width:680px){.ai-context{padding:8px 10px;font-size:11px}}
+
+.ai-context-pay{display:block;margin-top:4px;font-size:10px;line-height:1.4;color:#6f6259}

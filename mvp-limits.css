@@ -1,0 +1,4 @@
+/* Единая мягкая пометка про модель «1 бесплатно / остальные 4 — платно» (MVP: всё открыто) */
+.mvp-note{margin:18px 0 4px;padding:10px 13px;border:1.5px dashed rgba(18,13,12,.38);border-radius:14px;background:#fffaf0;font-family:'Onest',system-ui,sans-serif;font-size:11.5px;line-height:1.5;color:#3a332d}
+.mvp-note b{color:#120d0c}
+.mvp-note span{display:block;margin-top:2px;font-family:'PT Mono',ui-monospace,monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.03em;color:#6f6259}

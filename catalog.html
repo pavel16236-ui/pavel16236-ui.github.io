@@ -216,6 +216,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/mvp-limits.css">
 </head>
 <body>
 <div class="pillwrap"><div class="pill">
@@ -733,7 +734,7 @@ function togglePlan(key,btn){
     b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
     b.textContent=on?'В плане ✓':'+ В мой план';
   });
-  toast(added?'Программа добавлена в план':'Программа убрана из плана');
+  toast(added?(planList().length>1?'1 программа бесплатно; остальные 4 — в платном плане (990 ₽, оплата скоро). MVP: открыто.':'Программа добавлена в план'):'Программа убрана из плана');
 }
 const AI_PICK_STORAGE='pp_catalog_ai_picks_v1';
 function keyOfProgram(p){return p.vuz+'|'+p.name+'|'+p.city;}
@@ -770,7 +771,7 @@ function updateAiBar(){
   if(!rows.length){bar.hidden=true;bar.innerHTML='';return;}
   bar.hidden=false;
   const names=rows.map(p=>p.vuz+' — '+p.name).join('; ');
-  const payNote=rows.length>1?'1 программа — бесплатно, ещё '+(rows.length-1)+' — платный доступ (оплата скоро)':'1 программа — бесплатно';
+  const payNote=rows.length>1?'1 программа — бесплатно, ещё '+(rows.length-1)+' — платный доступ (990 ₽, оплата скоро)':'1 программа — бесплатно';
   bar.innerHTML='<div class="pp-ai-bar-info"><b>Для ИИ выбрано: '+rows.length+' из 5 · '+payNote+'</b><span>'+esc(names)+'</span></div>'+
     '<div class="pp-ai-bar-actions"><button type="button" class="pp-ai-go" id="ppAiGo">Спросить ИИ →</button><button type="button" class="pp-ai-clear" id="ppAiClear">Очистить</button></div>';
 }
@@ -780,7 +781,7 @@ function toggleAiPick(key){
   else{
     if(aiPicked.length>=5){toast('Можно выбрать не больше 5 программ для ИИ');return;}
     aiPicked.push(key);
-    if(aiPicked.length===2)toast('1 программа бесплатно; остальные 4 — в платном доступе. Пока оплата не подключена — открыто.');
+    if(aiPicked.length===2)toast('1 программа бесплатно; остальные 4 — в платном доступе (990 ₽). Пока оплата не подключена — открыто.');
   }
   saveAiPicks();updateAiPickButtons();updateAiBar();
 }
@@ -1035,5 +1036,6 @@ fetch('catalog_ege.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.j
 </script>
 <script src="/internal.js"></script>
 <script src="/ui.js?v=20261219ai"></script>
+  <script src="/mvp-limits.js"></script>
 </body>
 </html>
