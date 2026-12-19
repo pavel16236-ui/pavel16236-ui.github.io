@@ -126,6 +126,7 @@
 
     var KEY = 'pp_strategy_answers_v1';
     var FIELDS = ['budget', 'target', 'pay', 'demand', 'priority'];
+    var currentAiContext = '';
 
     var SCENARIOS = {
       A: {
@@ -246,6 +247,33 @@
       if (!s) return;
       var bullets = tailored(a).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
       var todo = s.todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      var LABELS = {
+        budget_confident: 'стоит ОВП/ВПП на 1-м приоритете',
+        budget_borderline: 'стою на грани проходного балла',
+        budget_low: 'до проходного не хватает 15+ баллов',
+        target_yes: 'есть конкретный заказчик и квота',
+        target_no: 'целевое не рассматриваю',
+        pay_yes: 'семья готова платить за обучение',
+        pay_discount: 'платное — только если дадут скидку по баллам',
+        pay_no: 'платить не готовы',
+        demand_hot: 'востребованное направление (топовый вуз / ИТ / медицина)',
+        demand_normal: 'обычный набор',
+        priority_this_vuz: 'важно попасть именно в этот вуз',
+        priority_free: 'важнее учиться бесплатно'
+      };
+      var ctx = 'Инструмент: навигатор «Платное, целевое или бюджет: 5 вопросов до подачи». Ответы: ' +
+        [a.budget, a.target, a.pay, a.demand, a.priority].map(function (v) {
+          return LABELS[a.budget === v && v === a.budget ? 'budget_' + v : ''] || '';
+        }).join('');
+      // Собираем подписи точно по каждому полю (надёжнее без угадывания префиксов)
+      ctx = 'Инструмент: навигатор «Платное, целевое или бюджет: 5 вопросов до подачи». Ответы: ' +
+        'бюджет — ' + (LABELS['budget_' + a.budget] || a.budget) + '; ' +
+        'целевое — ' + (LABELS['target_' + a.target] || a.target) + '; ' +
+        'оплата — ' + (LABELS['pay_' + a.pay] || a.pay) + '; ' +
+        'востребованность — ' + (LABELS['demand_' + a.demand] || a.demand) + '; ' +
+        'приоритет при неудаче — ' + (LABELS['priority_' + a.priority] || a.priority) + '. ' +
+        'Итоговый сценарий: ' + s.tag + ' — ' + s.title + '. Рекомендация: ' + s.text;
+      currentAiContext = ctx.slice(0, 650);
       resultBox.hidden = false;
       resultBox.innerHTML =
         '<article class="st-verdict ' + s.tone + '">' +
@@ -263,6 +291,7 @@
             '<a class="st-cta-light" href="/soglasie.html">Чек-лист согласия →</a>' +
             '<a class="st-cta-light" href="/ovp-vpp.html#simulator">Проверить строку ОВП/ВПП →</a>' +
             '<a class="st-cta-light" href="/spiski.html">Найти код в списках →</a>' +
+            '<button type="button" class="st-cta-ai" id="stAskAi">Спросить ИИ, что делать дальше →</button>' +
           '</div>' +
           '<p class="st-disclaimer">Это ориентир по стратегии, а не гарантия поступления и не юридическая консультация. Окончательные условия — в правилах вуза и договоре.</p>' +
         '</div>';
@@ -274,6 +303,19 @@
       errorBox.hidden = false;
       errorBox.textContent = text;
     }
+
+    resultBox.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('#stAskAi') : null;
+      if (!btn) return;
+      try {
+        sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+          source: 'strategiya',
+          context: currentAiContext,
+          question: 'Объясни простыми словами, почему мне выпал этот сценарий и что делать дальше.'
+        }));
+      } catch (err) {}
+      window.location.href = '/ai.html';
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

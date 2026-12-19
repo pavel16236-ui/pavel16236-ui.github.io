@@ -150,6 +150,7 @@
         </div>
 
         <div class="sg-status" id="chkStatus" role="status" aria-live="polite">⚠️ Пока ты в зоне риска. Отмечай пункты, которые уже закрыл, и не тяни до последнего часа.</div>
+        <div class="sg-ai-row"><button type="button" class="sg-ai-btn" id="sgAskAi">Спросить ИИ, что проверить дальше →</button></div>
       </div>
     </section>
 
@@ -268,6 +269,8 @@
     update();
 
     // Мини-рефлексия «Как ты сейчас?»: без статистики и чужих голосов, только личная подсказка
+    var SELF_LABELS = { submitted: 'уже подал(а) согласие', lastday: 'буду подавать в последний день', move: 'думаю переложить согласие' };
+    var currentSelfState = '';
     var selfBox = document.getElementById('consentSelf');
     if (selfBox) {
       var stateBtns = Array.prototype.slice.call(selfBox.querySelectorAll('.sg-state-btn'));
@@ -291,6 +294,7 @@
         }
       };
       function renderState(key) {
+        currentSelfState = key;
         var s = STATES[key];
         stateBtns.forEach(function (b) {
           var on = b.getAttribute('data-state') === key;
@@ -316,6 +320,24 @@
         var saved = localStorage.getItem(STATE_KEY);
         if (saved && STATES[saved]) renderState(saved);
       } catch (e) {}
+    }
+
+    var askBtn = document.getElementById('sgAskAi');
+    if (askBtn) {
+      askBtn.addEventListener('click', function () {
+        var n = 0;
+        boxes.forEach(function (b) { if (b.checked) n++; });
+        var ctx = 'Инструмент: чек-лист «Согласие: 5 ошибок за 48 часов до дедлайна». Закрыто пунктов чек-листа: ' + n + ' из ' + boxes.length +
+          '. Мой статус: ' + (SELF_LABELS[currentSelfState] || 'ещё не выбрал(а)') + '.';
+        try {
+          sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+            source: 'soglasie',
+            context: ctx,
+            question: 'Объясни простыми словами, что мне проверить дальше с согласием на зачисление.'
+          }));
+        } catch (e) {}
+        window.location.href = '/ai.html';
+      });
     }
   })();
   </script>

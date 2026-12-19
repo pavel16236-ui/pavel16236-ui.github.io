@@ -150,6 +150,10 @@
   .sim-result h3{font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){.sim-opt span,.sim-btn{transition:none}.sim-opt span:hover,.sim-btn:hover{transform:none}}
+.sim-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border-radius:999px;border:1.5px solid #120d0c;background:#e4d7ff;color:#120d0c;font:700 12.5px/1.25 'Onest',system-ui,sans-serif;cursor:pointer;text-align:center;transition:background-color .15s ease}
+.sim-ai-btn:hover{background:#d8c6fb}
+.sim-ai-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+@media(max-width:680px){.sim-cta .sim-ai-btn{width:100%}}
 </style>
 </head>
 <body>
@@ -364,7 +368,9 @@
   var CTA = '<div class="sim-cta">' +
     '<a class="main" href="/soglasie.html">Проверить себя по чек-листу за 48 часов до дедлайна →</a>' +
     '<a class="light" href="/spiski.html">Найти свой код в списках →</a>' +
+    '<button type="button" class="sim-ai-btn" id="simAskAi">Спросить ИИ, что делать с этой строкой →</button>' +
     '</div>';
+  var lastAiContext = '';
 
   var SCENARIOS = {
     vpp_yes_1: {
@@ -453,10 +459,29 @@
     }
     var s = pickScenario(mark, consent, prio);
     if (!s) return;
+    var markLabel = mark === 'ovp' ? 'ОВП' : mark === 'vpp' ? 'ВПП' : mark === 'none' ? 'пусто (нет отметок)' : '—';
+    var consentLabel = consent === 'yes' ? 'подано в этот вуз' : 'не подано / в другом вузе';
+    var prioLabel = prio === '1' ? '1-й (самый желанный)' : '2-й или ниже';
+    lastAiContext = ('Инструмент: тренажёр «ОВП или ВПП? Проверь свою строку». Моя строка: отметка — ' + markLabel +
+      '; согласие — ' + consentLabel + '; приоритет — ' + prioLabel + '. Результат тренажёра: ' + s.title +
+      '. Что значит: ' + s.what + ' Что делать: ' + s.todo).slice(0, 650);
     render(s);
     if (result.scrollIntoView) {
       try { result.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {}
     }
+  });
+
+  result.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('#simAskAi') : null;
+    if (!btn || !lastAiContext) return;
+    try {
+      sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+        source: 'ovp-vpp',
+        context: lastAiContext,
+        question: 'Объясни простыми словами, что значит моя строка и что делать дальше.'
+      }));
+    } catch (err) {}
+    window.location.href = '/ai.html';
   });
 
   if (resetBtn) {

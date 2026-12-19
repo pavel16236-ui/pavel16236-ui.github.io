@@ -115,6 +115,7 @@
     var chosen = null;
     var debounce = null;
     var querySeq = 0;
+    var lastAiContext = '';
 
     function esc(v) {
       return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (ch) {
@@ -363,6 +364,13 @@
       var source = row.src && /^https?:\/\//i.test(row.src)
         ? '<a class="kl-source" href="' + esc(row.src) + '" target="_blank" rel="noopener noreferrer">Официальный список / источник вуза ↗</a>'
         : '';
+      var ctx = 'Инструмент: калькулятор «Платное, целевое или бюджет?». Программа: ' +
+        [row.v, row.c, row.p, row.code ? ('код ' + row.code) : ''].filter(Boolean).join(', ') +
+        '. Баллы ЕГЭ + ИД: ' + score +
+        '. Ответы: целевое — ' + (readyTarget === 'yes' ? 'готов(а) к договору и отработке' : 'не готов(а)') +
+        '; платное — ' + (readyPay === 'yes' ? 'готов(а) платить' : 'не готов(а) платить') +
+        '. Краткий итог: ' + lead.join(' ');
+      lastAiContext = ctx.slice(0, 650);
 
       return '<div class="kl-verdict"><span class="kl-kicker">твой расклад</span><h2>Что показывает ориентир</h2>' +
           '<p>' + esc(lead.join(' ')) + '</p></div>' +
@@ -377,10 +385,24 @@
             '<a class="kl-cta-main" href="/spiski.html">Найти свой код в списках →</a>' +
             '<a class="kl-cta-light" href="/ovp-vpp.html#simulator">Проверить строку ОВП/ВПП →</a>' +
             '<a class="kl-cta-light" href="/soglasie.html">Чек-лист согласия →</a>' +
+          '<button type="button" class="kl-cta-ai" id="klAskAi">Спросить ИИ, что это значит →</button>' +
           '</div>' +
           '<p class="kl-disclaimer">Ориентиры — из данных приёма-2026; в 2027 году баллы, места и правила изменятся. Стоимость платного обучения уточняй в вузе.</p>' +
         '</div>';
     }
+
+    resultBox.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('#klAskAi') : null;
+      if (!btn) return;
+      try {
+        sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+          source: 'kalkulyator',
+          context: lastAiContext,
+          question: 'Объясни простыми словами, что значит мой результат и что делать дальше.'
+        }));
+      } catch (err) {}
+      window.location.href = '/ai.html';
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

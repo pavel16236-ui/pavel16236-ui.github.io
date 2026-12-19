@@ -113,3 +113,6 @@
   .kl-result-cta a{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.kl-opt span,.kl-btn{transition:none}.kl-opt span:hover,.kl-btn:hover{transform:none}}
+.kl-cta-ai{background:#e4d7ff;color:#120d0c;cursor:pointer;font-family:'Onest',system-ui,sans-serif}
+.kl-cta-ai:hover{background:#d8c6fb}
+.kl-cta-ai:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}

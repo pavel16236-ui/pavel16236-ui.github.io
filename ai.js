@@ -11,8 +11,11 @@
   var clearBtn = document.getElementById('ai-clear');
   var countEl = document.getElementById('ai-count');
   var chipsEl = document.getElementById('ai-chips');
+  var contextEl = document.getElementById('ai-context');
   var busy = false;
   var history = [];
+  var aiContext = null;
+  var CONTEXT_KEY = 'pp_ai_context_v1';
 
   function scrollBottom() {
     if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -115,6 +118,58 @@
     input.style.height = Math.min(180, Math.max(54, input.scrollHeight)) + 'px';
   }
 
+  function showContext() {
+    if (!contextEl) return;
+    if (!aiContext || !aiContext.context) {
+      contextEl.hidden = true;
+      contextEl.innerHTML = '';
+      return;
+    }
+    contextEl.hidden = false;
+    contextEl.innerHTML = '<div><b>Контекст из инструмента</b><span>' + escHtml(aiContext.context) + '</span></div>' +
+      '<button type="button" id="ai-context-remove">Убрать</button>';
+    var rm = document.getElementById('ai-context-remove');
+    if (rm) rm.addEventListener('click', function () {
+      aiContext = null;
+      try { sessionStorage.removeItem(CONTEXT_KEY); } catch (e) {}
+      showContext();
+    });
+  }
+
+  function setAiContext(data) {
+    if (!data || typeof data !== 'object' || !data.context) {
+      aiContext = null;
+      showContext();
+      return;
+    }
+    aiContext = {
+      source: String(data.source || ''),
+      context: String(data.context).slice(0, 700),
+      question: String(data.question || '').slice(0, 280)
+    };
+    showContext();
+    if (input && aiContext.question) {
+      input.value = aiContext.question;
+      updateCount();
+      try { input.focus(); } catch (e) {}
+    }
+  }
+
+  function loadHandoff() {
+    try {
+      var raw = sessionStorage.getItem(CONTEXT_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (data && data.context) setAiContext(data);
+    } catch (e) {}
+  }
+
+  function clearAiContextStorage() {
+    aiContext = null;
+    try { sessionStorage.removeItem(CONTEXT_KEY); } catch (e) {}
+    showContext();
+  }
+
   function send(text) {
     text = String(text || '').trim();
     if (!text || busy) return;
@@ -128,7 +183,17 @@
     var pending = addMessage('assistant', '', { typing: true });
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 65000) : null;
-    var reqBody = { message: text, history: history.slice(-HISTORY_LIMIT) };
+    var outgoing = text;
+    if (aiContext && aiContext.context) {
+      var room = 1650 - text.length;
+      if (room > 80) {
+        var ctx = aiContext.context.slice(0, room);
+        outgoing = 'Контекст из инструмента сайта (обезличенный): ' + ctx +
+          '\n\nВопрос пользователя: ' + text +
+          '\n\nИспользуй контекст как факты о расчёте; не придумывай новые цифры, сроки и гарантии. Если вопрос не про этот контекст — ответь по общим правилам сайта.';
+      }
+    }
+    var reqBody = { message: outgoing, history: history.slice(-HISTORY_LIMIT) };
 
     fetch(API, {
       method: 'POST',
@@ -180,6 +245,7 @@
   function clearDialog() {
     if (busy) return;
     history = [];
+    clearAiContextStorage();
     if (messagesEl) messagesEl.innerHTML = '';
     addMessage('assistant', 'Диалог очищен. Спроси что-нибудь про поступление — личные данные не отправляй.');
     if (input) { input.value = ''; updateCount(); input.focus(); }
@@ -209,4 +275,5 @@
       send(q);
     });
   }
+  loadHandoff();
 })();

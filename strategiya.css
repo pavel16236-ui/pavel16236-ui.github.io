@@ -90,3 +90,6 @@
   .st-result-links a{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.st-opt span,.st-btn{transition:none}.st-opt span:hover,.st-btn:hover{transform:none}}
+.st-cta-ai{background:#e4d7ff;color:#120d0c;cursor:pointer;font-family:'Onest',system-ui,sans-serif}
+.st-cta-ai:hover{background:#d8c6fb}
+.st-cta-ai:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}

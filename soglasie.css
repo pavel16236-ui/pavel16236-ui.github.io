@@ -111,3 +111,10 @@
 .sg-state-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c!important;font:700 11.5px/1.2 'Onest',system-ui,sans-serif;text-decoration:none}
 .sg-state-links a:hover{background:#fff;transform:translateY(-1px)}
 @media(max-width:680px){.sg-self{padding:12px;border-radius:18px}.sg-state-btns{flex-direction:column}.sg-state-btn{justify-content:center;text-align:center}.sg-state-links{flex-direction:column}.sg-state-links a{justify-content:center;text-align:center}}
+
+/* Кнопка «Спросить ИИ» под чек-листом */
+.sg-ai-row{display:flex;justify-content:flex-start;margin-top:10px}
+.sg-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid #120d0c;background:#e4d7ff;color:#120d0c;font:700 12.5px/1.25 'Onest',system-ui,sans-serif;cursor:pointer;text-align:center;transition:background-color .15s ease,transform .15s ease}
+.sg-ai-btn:hover{background:#d8c6fb;transform:translateY(-1px)}
+.sg-ai-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+@media(max-width:680px){.sg-ai-row{flex-direction:column}.sg-ai-btn{width:100%}}
