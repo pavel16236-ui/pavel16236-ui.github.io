@@ -18,6 +18,61 @@
     if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
+  function escHtml(value) {
+    return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+
+  // В ответах ИИ делаем кликабельными только безопасные внутренние ссылки вида [текст](/page.html)
+  function renderAssistantText(text) {
+    return escHtml(text).replace(/\[([^\]\n]{1,80})\]\((\/[a-z0-9][a-z0-9-]*\.html(?:#[a-z0-9-]+)?)\)/gi, function (m, label, url) {
+      return '<a class="ai-inline-link" href="' + url + '">' + label + '</a>';
+    });
+  }
+
+  var LINK_RULES = [
+    [/(овп|впп|ввп|приоритет|согласи|рекомендован|зачислен)/i, '/ovp-vpp.html', 'ОВП и ВВП — что значат'],
+    [/(конкурсн|список|код|строк|место в списке)/i, '/spiski.html', 'Найти код в списках'],
+    [/(как читать|колонк|статус в списке)/i, '/kak-chitat-spiski.html', 'Как читать списки'],
+    [/(правил|приказ|поступлен|документ)/i, '/rules-2027.html', 'Правила-2027'],
+    [/(срок|дата|календар|когда подавать|этап)/i, '/calendar.html', 'Календарь приёма'],
+    [/(подбор|подобрать|вуз|направлен|программ|специальност)/i, '/catalog.html', 'Подобрать вуз'],
+    [/(егэ|экзамен|минимальн|предмет)/i, '/rules-2027.html#min-bally', 'Минимальные баллы ЕГЭ-2027'],
+    [/(шанс|проходн|проверить|балл)/i, '/route.html', 'Проверить шанс'],
+    [/(мой план|кабинет|сохран)/i, '/path.html', 'Мой план 5×5']
+  ];
+
+  function addAnswerLinks(wrap, text) {
+    if (!wrap) return;
+    var seen = {};
+    var picked = [];
+    for (var i = 0; i < LINK_RULES.length && picked.length < 4; i++) {
+      var r = LINK_RULES[i];
+      if (r[0].test(text) && !seen[r[1]]) {
+        seen[r[1]] = true;
+        picked.push(r);
+      }
+    }
+    if (!picked.length) {
+      picked = [
+        [null, '/spiski.html', 'Найти код в списках'],
+        [null, '/catalog.html', 'Подобрать вуз']
+      ];
+    }
+    var box = document.createElement('div');
+    box.className = 'ai-answer-links';
+    picked.forEach(function (r) {
+      var a = document.createElement('a');
+      a.href = r[1];
+      a.className = 'ai-answer-link';
+      a.textContent = r[2] + ' →';
+      box.appendChild(a);
+    });
+    wrap.appendChild(box);
+    scrollBottom();
+  }
+
   function addMessage(role, text, opts) {
     opts = opts || {};
     if (!messagesEl) return null;
@@ -30,6 +85,8 @@
     bubble.className = 'ai-bubble' + (opts.typing ? ' typing' : '');
     if (opts.typing) {
       bubble.innerHTML = '<span class="dots">•••</span> думаю…';
+    } else if (role === 'assistant' && !opts.error) {
+      bubble.innerHTML = renderAssistantText(text);
     } else {
       bubble.textContent = text;
     }
@@ -89,7 +146,8 @@
       if (timer) clearTimeout(timer);
       if (res.ok && res.data && res.data.ok && res.data.answer) {
         var answer = String(res.data.answer).trim();
-        addMessage('assistant', answer);
+        var ansEl = addMessage('assistant', answer);
+        addAnswerLinks(ansEl && ansEl.wrap, text + ' ' + answer);
         history.push({ role: 'user', content: text });
         history.push({ role: 'assistant', content: answer });
         if (history.length > HISTORY_LIMIT) history = history.slice(-HISTORY_LIMIT);
