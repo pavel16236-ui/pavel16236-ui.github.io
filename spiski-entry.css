@@ -1,0 +1,16 @@
+/* Карточка «Найди свой код в конкурсном списке» внутри личного кабинета / маршрута / плана */
+.pp-code-entry{margin:16px 0;padding:14px 16px;border:1.5px solid #120d0c;border-radius:22px;background:linear-gradient(135deg,#dcebf6 0%,#fffdf6 72%);font-family:'Onest',system-ui,sans-serif;color:#120d0c;box-shadow:0 8px 24px rgba(58,32,22,.06)}
+.ppe-head{display:flex;flex-direction:column;gap:4px}
+.ppe-kicker{align-self:flex-start;display:inline-block;font-family:'PT Mono',ui-monospace,monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid #120d0c;border-radius:999px;padding:3px 9px;background:#f3e3a4;color:#120d0c}
+.ppe-head h2{font-family:'Unbounded','Arial Black',sans-serif;font-size:clamp(17px,2.2vw,22px);line-height:1.15;letter-spacing:-.015em;margin:2px 0 0;color:#120d0c}
+.ppe-head p{margin:0;font-size:12.5px;line-height:1.48;color:#3a332d;max-width:760px}
+.ppe-form{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.ppe-form input{flex:1 1 220px;min-width:0;min-height:44px;border:1.5px solid #120d0c;border-radius:14px;background:#fff;color:#120d0c;padding:10px 13px;font:500 14px/1.4 'Onest',system-ui,sans-serif;outline:none}
+.ppe-form input:focus{box-shadow:0 0 0 3px #f3e3a4;border-color:#120d0c}
+.ppe-form input::placeholder{color:#a69a90}
+.ppe-form button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #120d0c;background:#120d0c;color:#fffdf6;font:700 12.5px/1 'Onest',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ppe-form button:hover{background:#2c211e}
+.ppe-form button:focus-visible,.ppe-form input:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.ppe-foot{margin-top:9px;font-size:11px;line-height:1.45;color:#6f6259}
+.ppe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:620px){.pp-code-entry{padding:12px;border-radius:18px}.ppe-form{flex-direction:column}.ppe-form button{width:100%}}
