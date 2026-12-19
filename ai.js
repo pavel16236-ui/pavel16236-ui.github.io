@@ -95,7 +95,12 @@
         if (history.length > HISTORY_LIMIT) history = history.slice(-HISTORY_LIMIT);
       } else {
         var msg = 'Не получилось получить ответ. Попробуй ещё раз чуть позже.';
-        if (res.status === 429) msg = 'Слишком много вопросов подряд. Подожди 10 минут и попробуй снова.';
+        if (res.status === 429) {
+          var errCode = (res.data && res.data.error) || '';
+          msg = errCode === 'too fast'
+            ? 'Не так быстро — подожди пару секунд и отправь вопрос снова.'
+            : 'Слишком много вопросов подряд. Подожди немного и попробуй снова.';
+        }
         else if (res.status === 403) msg = 'Запрос отклонён. Открой страницу на pyatnapyat.ru и попробуй снова.';
         else if (res.status >= 500) msg = 'ИИ-помощник временно недоступен. Попробуй через пару минут.';
         addMessage('assistant', msg, { error: true });
