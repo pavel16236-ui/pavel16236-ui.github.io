@@ -136,7 +136,7 @@
 
   var CATALOG_KEYS = ['row_id', 'university', 'campus_or_faculty', 'code', 'program_name',
     'budget_places_2026', 'budget_pass_score_2026', 'targeted_places_2026', 'targeted_pass_score_2026',
-    'paid_places_2026', 'paid_pass_score_2026', 'tuition_per_year'];
+    'paid_places_2026', 'paid_pass_score_2026', 'tuition_per_year', 'is_pilot_4th_ege'];
 
   function normalizeCatalogRows(rows) {
     var out = [];
@@ -151,6 +151,7 @@
         if (v === undefined) v = null;
         if (v !== null && typeof v !== 'string' && typeof v !== 'number' && typeof v !== 'boolean') v = null;
         if (typeof v === 'string' && v.length > 150) v = v.slice(0, 150);
+        if (key === 'is_pilot_4th_ege') { if (v === true) o[key] = true; continue; }
         o[key] = v;
       }
       out.push(o);

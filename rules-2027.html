@@ -41,13 +41,21 @@
 .r27-foot{margin-top:14px;font-size:11.5px;line-height:1.45;color:#6f6259}
 .r27-print{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;font-family:'PT Mono',ui-monospace,monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:9px 14px;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c;cursor:pointer}
 .r27-print:hover{background:#f7edc9}
+.r27-card p.r27-more,.r27-block p.r27-more{margin:9px 0 0;font-size:12.5px;line-height:1.45}
+.r27-more a{font-weight:750;color:#120d0c!important;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.r27-more a:hover{opacity:.72}
+.r27-ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.r27-ai-btn{box-sizing:border-box;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;border:1.5px solid #120d0c;border-radius:999px;background:#e4d7ff;color:#120d0c!important;font-family:'Unbounded','Arial Black',sans-serif;font-size:11.5px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;white-space:nowrap}
+.r27-ai-btn:hover{background:#d8c6fb}
+.r27-ai-note{font-size:11.5px;line-height:1.4;color:#6f6259}
+@media(max-width:700px){.r27-ai-row{align-items:flex-start;flex-direction:column}.r27-ai-btn{width:100%;white-space:normal}}
 @media(max-width:760px){
   .r27-top nav{display:none}
   .r27-top .r27-cta{margin-left:auto}
   .r27-grid,.r27-dates{grid-template-columns:1fr}
 }
 @media print{
-  .r27-top,.r27-print{display:none!important}
+  .r27-top,.r27-print,.r27-ai-row{display:none!important}
   .r27-wrap{max-width:none;padding:0}
   body{background:#fff!important}
   .r27-card,.r27-block{break-inside:avoid;box-shadow:none}
@@ -86,6 +94,7 @@
       <h2>Целевая квота — в основном этапе</h2>
       <p>Целевики (включая БВИ на целевые места) зачисляются на основном этапе вместе с общим конкурсом, а не на приоритетном.</p>
       <p>Свободные целевые места передают в общий конкурс в два шага: после дедлайна согласий и после окончания основного этапа — кроме мест в интересах безопасности государства.</p>
+      <p class="r27-more"><a href="/kalkulyator.html">Сравнить бюджет, целевое и платное в калькуляторе →</a></p>
     </section>
     <section class="r27-card">
       <div class="n">3</div>
@@ -109,6 +118,7 @@
       <p>До 15 апреля вуз публикует число платных мест, стоимость первого года и проект договора. После 15 апреля опубликованное число платных мест менять нельзя.</p>
       <p>Если платные места останутся, возможен дополнительный этап без новых заявлений — среди тех, кто уже участвует в конкурсе.</p>
       <p><b>Общего федерального требования платить за семестр до зачисления нет</b> — срок первого платежа смотри в договоре с вузом.</p>
+      <p class="r27-more"><a href="/kalkulyator.html">Сравнить бюджет, целевое и платное в калькуляторе →</a></p>
     </section>
     <section class="r27-card">
       <div class="n">5</div>
@@ -163,6 +173,7 @@
       <li><b>9 августа 12:00 мск / 11 августа</b><span>дополнительный этап — если остались незанятые бюджетные места</span></li>
       <li><b>с 13 августа; до 20 и 30 сентября</b><span>допприём на бюджет; платное: приём до 20 сентября, зачисление до 30 сентября</span></li>
     </ul>
+    <p class="r27-more"><a href="/soglasie.html">Открыть чек-лист согласия на эти даты →</a></p>
     <p class="r27-foot">Даты — по Порядку приёма-2027 (приказ № 1088). Точные сроки и правила конкретного вуза проверяй на его сайте; это не гарантия поступления. <a href="/calendar.html">Календарь приёмной кампании →</a></p>
     <button type="button" class="r27-print" onclick="window.print()">Распечатать</button>
   </section>
@@ -174,10 +185,30 @@
       <li>До 20 января 2027 посмотреть правила приёма-2027 на сайте вуза и проверить конкурсные группы.</li>
       <li>До 1 февраля 2027 определиться с набором ЕГЭ: 3 или 4 экзамена.</li>
     </ul>
+    <div class="r27-ai-row">
+      <a class="r27-ai-btn" id="r27AskAi" href="/ai.html">Задать вопрос ИИ по правилам-2027&nbsp;→</a>
+      <span class="r27-ai-note">ИИ отвечает по правилам-2027; ответ справочный — не заменяет правила вуза.</span>
+    </div>
     <p class="r27-foot">Материал подготовлен по официальному тексту приказа Минобрнауки РФ от 25.11.2026 № 1088 (зарегистрирован Минюстом 30.11.2026 № 89346, опубликован 30.11.2026, вступил в силу 11.12.2026).</p>
   </section>
 
   <footer class="r27-foot" style="border-top:1px solid rgba(18,13,12,.12);margin-top:20px;padding-top:14px">© 2026 «Пять на пять» · Федеральные изменения — ориентир; правила вуза имеют приоритет</footer>
 </div>
+<script>
+(function(){
+  var btn=document.getElementById('r27AskAi');
+  if(!btn) return;
+  btn.addEventListener('click',function(){
+    try{
+      sessionStorage.setItem('pp_ai_context_v1',JSON.stringify({
+        created_at:Date.now(),
+        source:'rules-2027',
+        context:'Инструмент: страница «Правила приёма-2027 и изменения» (федеральные правила, приказ Минобрнауки № 1088 от 25.11.2026). В приёме-2027 целевая квота зачисляется на основном этапе 5–7 августа вместе с общим конкурсом; согласие по целевой квоте — до 5 августа 12:00 мск. Приоритетный этап 1 августа 12:00 мск / 3 августа — БВИ и квоты, кроме целевой. 4-й ЕГЭ: +15, +20 или +25 баллов в 17 вузах пилота. Платное: число мест, цена и проект договора публикуются до 15 апреля.',
+        question:'Что изменилось в правилах приёма-2027 и что мне проверить в первую очередь?'
+      }));
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>

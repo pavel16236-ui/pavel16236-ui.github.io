@@ -624,6 +624,11 @@ let programs=[], byIdMap=new Map();
 const S={exams:['ru'],city:'',scoreSource:'',scoreSet:'',score:null,confirmed:'',query:''};
 let view='all', vuzLimit=12, progLimit=8, shownGroups=[];
 let aiPicked=[];
+let pilot4thVuzNames=new Set();
+fetch('vuz-pilot-4th-ege.json?v=20261219pilot').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const cards=Array.isArray(d&&d.cards)?d.cards:[];
+  cards.forEach(c=>{if(c&&c.is_pilot_4th_ege===true&&Array.isArray(c.catalog_names))c.catalog_names.forEach(n=>{if(typeof n==='string')pilot4thVuzNames.add(n)})});
+}).catch(()=>{});
 
 /* ---------- хранение ---------- */
 const examKey=()=>[...S.exams].sort().join(',');
@@ -757,7 +762,8 @@ function aiRowFromProgram(p,idx){
     targeted_pass_score_2026:null,
     paid_places_2026:numOrNull(p.paidPlaces),
     paid_pass_score_2026:numOrNull(p.paid),
-    tuition_per_year:null
+    tuition_per_year:null,
+    ...(pilot4thVuzNames.has(p.vuz)?{is_pilot_4th_ege:true}:{})
   };
 }
 function updateAiPickButtons(){

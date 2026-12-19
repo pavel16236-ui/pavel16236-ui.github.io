@@ -1,0 +1,130 @@
+{
+  "updated_at": "2026-12-19",
+  "source": "/rules-2027.html",
+  "order": "приказ Минобрнауки РФ от 25.11.2026 № 1088",
+  "pilot_total": 17,
+  "cards": [
+    {
+      "vuz": "МФТИ",
+      "catalog_names": [
+        "МФТИ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "МГТУ им. Н.Э. Баумана",
+      "catalog_names": [
+        "МГТУ им. Н.Э. Баумана"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "МАИ",
+      "catalog_names": [
+        "МАИ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "НИТУ МИСиС",
+      "catalog_names": [
+        "МИСиС"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "УрФУ",
+      "catalog_names": [
+        "УрФУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "ЮФУ",
+      "catalog_names": [
+        "ЮФУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "ТГУ",
+      "catalog_names": [
+        "ТГУ",
+        "НИ ТГУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "ДВФУ",
+      "catalog_names": [
+        "ДВФУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "БФУ им. И. Канта",
+      "catalog_names": [
+        "БФУ им. И. Канта"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "Санкт-Петербургский горный университет",
+      "catalog_names": [
+        "Санкт-Петербургский горный университет"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "СПбГМТУ",
+      "catalog_names": [
+        "СПбГМТУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "РНИМУ им. Н.И. Пирогова",
+      "catalog_names": [
+        "РНИМУ им. Н.И. Пирогова, Москва",
+        "Российский национальный исследовательский медицинский университет имени Н.И. Пирогова"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "РУТ (МИИТ)",
+      "catalog_names": [
+        "РУТ (МИИТ)"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "ТюмГУ",
+      "catalog_names": [
+        "ТюмГУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "МПГУ",
+      "catalog_names": [
+        "МПГУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "МГПУ",
+      "catalog_names": [
+        "ГАОУ ВО МГПУ",
+        "МГПУ"
+      ],
+      "is_pilot_4th_ege": true
+    },
+    {
+      "vuz": "СтГАУ",
+      "catalog_names": [
+        "Ставропольский ГАУ"
+      ],
+      "is_pilot_4th_ege": true
+    }
+  ]
+}
