@@ -241,6 +241,7 @@
   /* ---------- поиск по коду ---------- */
 
   function clearResultView() {
+    setAiBox(false);
     var sec = $('#sp-result-section');
     if (sec) sec.hidden = true;
     var res = $('#sp-results');
@@ -256,6 +257,7 @@
   }
 
   function renderNotFound(code, index) {
+    setAiBox(false);
     var unis = (index && index.universities) || [];
     var names = unis.slice(0, 14).map(function (u) { return u.short_name || u.name; });
     var more = unis.length > names.length ? ' и ещё ' + (unis.length - names.length) : '';
@@ -373,9 +375,80 @@
     '</article>';
   }
 
+  function setAiBox(visible) {
+    var box = $('#sp-ai-box');
+    if (box) box.hidden = !visible;
+  }
+
+  function spiskiAiClean(value, max) {
+    var t = String(value === null || value === undefined ? '' : value).replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    return t.length > max ? t.slice(0, max - 1) + '…' : t;
+  }
+
+  function spiskiAiBool(value) {
+    if (value === true) return 'да';
+    if (value === false) return 'нет';
+    return 'нет данных';
+  }
+
+  function spiskiAiLine(m, idx) {
+    var v = m.vuz || {}, g = m.group || {}, r = m.row || {};
+    var parts = [];
+    parts.push('вуз: ' + (spiskiAiClean(v.name || v.short_name || 'не указан', 70)));
+    if (v.city) parts.push('город: ' + spiskiAiClean(v.city, 30));
+    parts.push('группа: ' + (spiskiAiClean(g.title || 'не указана', 105)));
+    if (g.program_code) parts.push('код направления: ' + spiskiAiClean(g.program_code, 20));
+    if (g.basis) parts.push('основа: ' + spiskiAiClean(g.basis, 40));
+    if (g.places_total !== null && g.places_total !== undefined) parts.push('мест: ' + g.places_total);
+    if (r.rank !== null && r.rank !== undefined) parts.push('место: ' + r.rank + (g.rows_count ? ' из ' + g.rows_count : ''));
+    if (r.score !== null && r.score !== undefined) parts.push('сумма баллов: ' + fmtScore(r.score));
+    parts.push('согласие: ' + spiskiAiBool(r.consent));
+    if (r.priority !== null && r.priority !== undefined) parts.push('приоритет: ' + r.priority);
+    parts.push('ОВП: ' + spiskiAiBool(r.ovp));
+    parts.push('ВПП: ' + spiskiAiBool(r.vpp));
+    if (r.recommended !== null && r.recommended !== undefined) parts.push('рекомендован сейчас: ' + spiskiAiBool(r.recommended));
+    if (r.bvi !== null && r.bvi !== undefined) parts.push('БВИ: ' + spiskiAiBool(r.bvi));
+    if (r.status) parts.push('статус: ' + spiskiAiClean(r.status, 50));
+    return (idx + 1) + ') ' + parts.join('; ') + '.';
+  }
+
+  function buildSpiskiAiContext(matches) {
+    if (!matches || !matches.length) return '';
+    var vuzSet = {};
+    matches.forEach(function (m) {
+      var v = m.vuz || {};
+      var k = v.slug || v.name || v.short_name || '';
+      if (k) vuzSet[k] = true;
+    });
+    var total = matches.length;
+    var vuzCount = Object.keys(vuzSet).length;
+    var sorted = matches.slice().sort(function (a, b) {
+      var aActive = a.row && (a.row.ovp === true || a.row.vpp === true || a.row.recommended === true) ? 0 : 1;
+      var bActive = b.row && (b.row.ovp === true || b.row.vpp === true || b.row.recommended === true) ? 0 : 1;
+      return aActive - bActive;
+    });
+    var year = (matches[0].vuz && matches[0].vuz.campaign_year) || 2026;
+    var header = 'Инструмент: поиск по конкурсным спискам (пилот «Пять на пять», официальные данные Госуслуг за ' + year + ' год). ' +
+      'Найдено строк: ' + total + '; вузов: ' + vuzCount + '. Уникальный код и персональные данные в контекст не передаются.';
+    var rows = [];
+    var used = header.length;
+    for (var i = 0; i < sorted.length && rows.length < 10; i++) {
+      var line = spiskiAiLine(sorted[i], rows.length);
+      if (line.length > 400) line = line.slice(0, 397) + '…';
+      if (used + 1 + line.length > 2240) break;
+      rows.push(line);
+      used += 1 + line.length;
+    }
+    var missing = total - rows.length;
+    var note = missing > 0 ? '\nВ контекст включены ' + rows.length + ' ключевых строк из ' + total + ' (сначала строки с ОВП/ВПП или рекомендацией, затем остальные по порядку выдачи).' : '';
+    return (header + '\n' + rows.join('\n') + note).slice(0, 2390);
+  }
+
   function renderMatches(matches, totalCount) {
     var res = $('#sp-results');
     if (!res) return;
+    setAiBox(false);
     if (!matches.length) {
       res.innerHTML = '<div class="sp-empty"><h3>Совпадений нет</h3><p>Похоже, данные обновились между загрузкой индекса и карточки. Обнови страницу и попробуй ещё раз.</p></div>';
       return;
@@ -389,6 +462,7 @@
       more.innerHTML = '<button type="button" class="sp-btn sp-btn-light" data-action="show-more-matches">Показать ещё (' + esc(totalCount - shown.length) + ')</button>';
       res.appendChild(more);
     }
+    setAiBox(true);
   }
 
   function runSearch(rawCode, opts) {
@@ -413,6 +487,7 @@
     }
     var seq = ++state.searchSeq;
     if (sec) sec.hidden = false;
+    setAiBox(false);
     if (opts.push !== false) setUrlParam('code', code, opts.push === true);
     setStatus('Ищем код <b>' + esc(code) + '</b> в официальных списках…');
     var res = $('#sp-results');
@@ -484,6 +559,7 @@
     }).catch(function (err) {
       if (seq !== state.searchSeq) return;
       console.error('spiski: search error', err);
+      setAiBox(false);
       setStatus('Не удалось выполнить поиск.');
       if (res) {
         res.innerHTML = '<div class="sp-error"><h3>Ошибка загрузки</h3><p>Не получилось загрузить данные поиска. Проверь соединение и обнови страницу.</p></div>';
@@ -768,6 +844,23 @@
     }
     var clearBtn = $('#sp-clear');
     if (clearBtn) clearBtn.addEventListener('click', function () { clearSearch({ push: false }); });
+    var aiBtn = $('#sp-ask-ai');
+    if (aiBtn) {
+      aiBtn.addEventListener('click', function () {
+        if (!state.matches || !state.matches.length) return;
+        var ctx = buildSpiskiAiContext(state.matches);
+        if (!ctx) return;
+        try {
+          sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+            created_at: Date.now(),
+            source: 'spiski',
+            context: ctx,
+            question: 'Разбери найденные строки конкурсных списков: куда именно я прохожу сейчас, что значат ОВП и ВПП в этих строках и где нужно согласие?'
+          }));
+        } catch (e) {}
+        window.location.href = '/ai.html';
+      });
+    }
     var vuzClose = $('#sp-vuz-close');
     if (vuzClose) vuzClose.addEventListener('click', function () { closeVuz({ push: false }); });
 
