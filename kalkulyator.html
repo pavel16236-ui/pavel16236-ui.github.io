@@ -132,6 +132,7 @@
     var debounce = null;
     var querySeq = 0;
     var lastAiContext = '';
+    var lastAiPayload = null;
 
     function esc(v) {
       return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (ch) {
@@ -387,6 +388,24 @@
         '; платное — ' + (readyPay === 'yes' ? 'готов(а) платить' : 'не готов(а) платить') +
         '. Краткий итог: ' + lead.join(' ');
       lastAiContext = ctx.slice(0, 650);
+      lastAiPayload = {
+        source: 'kalkulyator',
+        user_score: score,
+        catalog_rows: [{
+          row_id: 'row_1',
+          university: row.v || null,
+          campus_or_faculty: row.c || null,
+          code: row.code || null,
+          program_name: row.p || null,
+          budget_places_2026: bPlaces,
+          budget_pass_score_2026: bRef,
+          targeted_places_2026: tPlaces > 0 ? tPlaces : null,
+          targeted_pass_score_2026: null,
+          paid_places_2026: pPlaces,
+          paid_pass_score_2026: pRef,
+          tuition_per_year: null
+        }]
+      };
 
       return '<div class="kl-verdict"><span class="kl-kicker">твой расклад</span><h2>Что показывает ориентир</h2>' +
           '<p>' + esc(lead.join(' ')) + '</p></div>' +
@@ -414,6 +433,8 @@
         sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
           source: 'kalkulyator',
           context: lastAiContext,
+          catalog_rows: lastAiPayload ? lastAiPayload.catalog_rows : null,
+          user_score: lastAiPayload ? lastAiPayload.user_score : null,
           question: 'Объясни простыми словами, что значит мой результат и что делать дальше.'
         }));
       } catch (err) {}

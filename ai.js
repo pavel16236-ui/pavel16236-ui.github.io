@@ -118,15 +118,43 @@
     input.style.height = Math.min(180, Math.max(54, input.scrollHeight)) + 'px';
   }
 
+  var CATALOG_KEYS = ['row_id', 'university', 'campus_or_faculty', 'code', 'program_name',
+    'budget_places_2026', 'budget_pass_score_2026', 'targeted_places_2026', 'targeted_pass_score_2026',
+    'paid_places_2026', 'paid_pass_score_2026', 'tuition_per_year'];
+
+  function normalizeCatalogRows(rows) {
+    var out = [];
+    if (!Array.isArray(rows)) return out;
+    for (var i = 0; i < rows.length && out.length < 5; i++) {
+      var r = rows[i];
+      if (!r || typeof r !== 'object') continue;
+      var o = {};
+      for (var k = 0; k < CATALOG_KEYS.length; k++) {
+        var key = CATALOG_KEYS[k];
+        var v = Object.prototype.hasOwnProperty.call(r, key) ? r[key] : null;
+        if (v === undefined) v = null;
+        if (v !== null && typeof v !== 'string' && typeof v !== 'number' && typeof v !== 'boolean') v = null;
+        o[key] = v;
+      }
+      out.push(o);
+      if (JSON.stringify(out).length > 4200) { out.pop(); break; }
+    }
+    return out;
+  }
+
   function showContext() {
     if (!contextEl) return;
-    if (!aiContext || !aiContext.context) {
+    var hasText = !!(aiContext && aiContext.context);
+    var hasRows = !!(aiContext && aiContext.catalog_rows && aiContext.catalog_rows.length);
+    if (!hasText && !hasRows) {
       contextEl.hidden = true;
       contextEl.innerHTML = '';
       return;
     }
     contextEl.hidden = false;
-    contextEl.innerHTML = '<div><b>Контекст из инструмента</b><span>' + escHtml(aiContext.context) + '</span></div>' +
+    var title = hasRows ? 'Контекст из каталога' : 'Контекст из инструмента';
+    var text = hasText ? aiContext.context : ('Передано строк каталога: ' + aiContext.catalog_rows.length);
+    contextEl.innerHTML = '<div><b>' + escHtml(title) + '</b><span>' + escHtml(text) + '</span></div>' +
       '<button type="button" id="ai-context-remove">Убрать</button>';
     var rm = document.getElementById('ai-context-remove');
     if (rm) rm.addEventListener('click', function () {
@@ -137,15 +165,23 @@
   }
 
   function setAiContext(data) {
-    if (!data || typeof data !== 'object' || !data.context) {
+    if (!data || typeof data !== 'object') {
+      aiContext = null;
+      showContext();
+      return;
+    }
+    var rows = normalizeCatalogRows(data.catalog_rows);
+    if (!data.context && !rows.length) {
       aiContext = null;
       showContext();
       return;
     }
     aiContext = {
       source: String(data.source || ''),
-      context: String(data.context).slice(0, 700),
-      question: String(data.question || '').slice(0, 280)
+      context: String(data.context || '').slice(0, 700),
+      question: String(data.question || '').slice(0, 280),
+      catalog_rows: rows,
+      user_score: (typeof data.user_score === 'number' && isFinite(data.user_score)) ? data.user_score : null
     };
     showContext();
     if (input && aiContext.question) {
@@ -160,7 +196,7 @@
       var raw = sessionStorage.getItem(CONTEXT_KEY);
       if (!raw) return;
       var data = JSON.parse(raw);
-      if (data && data.context) setAiContext(data);
+      if (data && (data.context || (data.catalog_rows && data.catalog_rows.length))) setAiContext(data);
     } catch (e) {}
   }
 
@@ -184,13 +220,22 @@
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 65000) : null;
     var outgoing = text;
-    if (aiContext && aiContext.context) {
-      var room = 1650 - text.length;
-      if (room > 80) {
-        var ctx = aiContext.context.slice(0, room);
-        outgoing = 'Контекст из инструмента сайта (обезличенный): ' + ctx +
-          '\n\nВопрос пользователя: ' + text +
-          '\n\nИспользуй контекст как факты о расчёте; не придумывай новые цифры, сроки и гарантии. Если вопрос не про этот контекст — ответь по общим правилам сайта.';
+    if (aiContext && (aiContext.context || (aiContext.catalog_rows && aiContext.catalog_rows.length))) {
+      var parts = [];
+      if (aiContext.context) parts.push('[КОНТЕКСТ ИНСТРУМЕНТА]\n' + aiContext.context);
+      if (aiContext.catalog_rows && aiContext.catalog_rows.length) {
+        parts.push('[КОНТЕКСТ КАТАЛОГА]\n' + JSON.stringify({
+          source: aiContext.source || 'catalog_search',
+          user_score: (typeof aiContext.user_score === 'number' ? aiContext.user_score : null),
+          catalog_rows: aiContext.catalog_rows
+        }));
+      }
+      var prefix = parts.join('\n\n');
+      var maxPrefix = Math.min(4200, 5400 - text.length);
+      if (prefix.length > maxPrefix) prefix = prefix.slice(0, Math.max(0, maxPrefix));
+      if (prefix) {
+        outgoing = prefix + '\n\nВопрос пользователя: ' + text +
+          '\n\nПравила: используй только факты из переданного контекста; не придумывай новые цифры, сроки и гарантии; если поля нет или null — так и скажи.';
       }
     }
     var reqBody = { message: outgoing, history: history.slice(-HISTORY_LIMIT) };
