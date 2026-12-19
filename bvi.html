@@ -86,6 +86,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <section class="wrap">
 <h1>БВИ‑2026: какие места забрали олимпиадники</h1>
 <p class="sub"><b>Статус данных.</b> Эта страница пересобрана из наших собственных сборов: 27 вузов, 1843 программ, данные сняты с сайтов вузов и помечены датой сбора. Прежняя сводка (902 вуза) сохранена в архиве проекта и ждёт такой же перепроверки. «БВИ» — зачисление без вступительных испытаний: победители и призёры олимпиад идут <b>мимо конкурса по ЕГЭ</b>. Проходной балл по таким программам формально есть, но реального конкурса в них уже нет: места заполняются раньше. Ниже все 27 вуза приёма‑2026; у каждого вуза ссылка на страницу приказов, чтобы проверить цифру самому.</p>
+<p class="sub" style="margin-bottom:6px"><b>Новое:</b> <a href="/bvi-check.html">Проверка права БВИ и льгот по олимпиаде →</a> — 4 вопроса о дипломе, классе и подтверждении ЕГЭ, чтобы не потерять льготу.</p>
 <p class="sub" style="margin-bottom:6px">Листайте вкладки: список вузов или разрез по каждой программе (загрузка ~1 МБ по клику).</p>
 <div class="tabs" style="margin:14px 0 6px;display:flex;gap:10px">
 <button class="btn" id="tab-v" style="background:var(--dark);color:#fff;border-color:var(--dark)">По вузам (27)</button>
@@ -173,8 +174,8 @@ document.querySelectorAll('th[data-s]').forEach(th=>th.addEventListener('click',
  const body=DATA.map(d=>[d[0],d[1],d[2],d[3],d[5]>=999?'':d[5],d[7]==null?'':d[7],d[4],d[6]].join(';')).join('\r\n');
  document.getElementById('dlcsv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+head+body);})();
 render();
-</script><script src="/internal.js"></script>
-<script src="/ui.js?v=20261219ai"></script>
+</script><script src="/internal.js?v=20261219bvi"></script>
+<script src="/ui.js?v=20261219bvi"></script>
 </body></html>
 
 <script>

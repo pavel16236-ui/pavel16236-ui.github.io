@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка права БВИ и льгот по олимпиаде — приём-2027 | Пять на пять</title>
+<meta name="description" content="Интерактивная проверка права БВИ и льгот по олимпиадам: ВсОШ и РСОШ, класс диплома, подтверждение ЕГЭ, однократность использования права и срок согласия. Приём-2027.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/internal.css">
+<link rel="stylesheet" href="/legacy-pages.css">
+<style>
+body{background:#f6f4ec}
+.wrap{display:block;max-width:980px;margin:0 auto;padding:24px 20px 46px}
+.bvi-hero{padding:14px 0 6px;border:0}
+.bvi-hero h1{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(28px,4.6vw,44px);line-height:1.07;letter-spacing:-.025em;margin:0 0 10px;color:#120d0c}
+.bvi-hero .sub{color:#3a332d;font-size:15px;line-height:1.55;max-width:760px;margin:0 0 14px}
+.bvi-topnote{margin:0 0 20px;padding:12px 14px;border:1px dashed rgba(18,13,12,.35);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.5;color:#3a332d}
+.bvi-wrap{max-width:820px;margin:0 auto;padding:20px;background:#fffdf6;border:1.5px solid #120d0c;border-radius:22px;box-shadow:0 8px 24px rgba(58,32,22,.06);color:#120d0c}
+.bvi-badge{display:inline-block;margin-bottom:10px;padding:4px 10px;border:1.5px solid #120d0c;border-radius:999px;background:#f3e3a4;font-family:"PT Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#120d0c}
+.bvi-h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:#120d0c}
+.bvi-lead{margin:0 0 18px;font-size:14px;line-height:1.5;color:#3a332d}
+.bvi-field{margin-bottom:16px;padding-bottom:15px;border-bottom:1px dashed rgba(18,13,12,.2)}
+.bvi-field:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.bvi-label{font-size:14.5px;font-weight:700;line-height:1.35;margin-bottom:3px;color:#120d0c}
+.bvi-sub{font-size:12px;line-height:1.45;color:#6f6259;margin-bottom:8px}
+.bvi-group{display:flex;flex-direction:column;gap:7px}
+.bvi-btn{display:block;width:100%;text-align:left;padding:10px 13px;font:600 13.5px/1.4 "Onest",system-ui,sans-serif;color:#120d0c;background:#fffdf6;border:1.5px solid rgba(18,13,12,.28);border-radius:12px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.bvi-btn:hover{border-color:#120d0c;background:#f7edc9}
+.bvi-btn.active{background:#e4d7ff;border-color:#120d0c;color:#120d0c;font-weight:700}
+.bvi-btn:focus-visible,.bvi-primary:focus-visible,.bvi-secondary:focus-visible,.bvi-ai-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.bvi-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.bvi-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1.5px solid #120d0c;border-radius:999px;background:#120d0c;color:#fffdf6;font:700 13px/1.3 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center}
+.bvi-primary:hover{opacity:.86}
+.bvi-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer}
+.bvi-secondary:hover{background:#f7edc9}
+.bvi-result{margin-top:20px;padding:16px;border:1.5px solid #120d0c;border-left:6px solid #2563eb;border-radius:16px;background:#fffaf0}
+.bvi-res-status{font-family:"Unbounded","Onest",sans-serif;font-size:15px;line-height:1.3;font-weight:800;margin-bottom:8px;color:#120d0c}
+.bvi-res-text{font-size:13.5px;line-height:1.5;color:#3a332d;margin:0 0 10px}
+.bvi-res-checks{font-size:12.5px;line-height:1.5;color:#2e2822;margin-bottom:14px}
+.bvi-res-checks div{margin:4px 0}
+.bvi-ai-box{padding-top:13px;border-top:1px dashed rgba(18,13,12,.25)}
+.bvi-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1.5px solid #120d0c;border-radius:999px;background:#e4d7ff;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center}
+.bvi-ai-btn:hover{background:#d8c6fb}
+.bvi-ai-note{display:block;margin-top:6px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.bvi-errors{margin-top:20px;padding-top:18px;border-top:1.5px dashed rgba(18,13,12,.25)}
+.bvi-h3{font-family:"Unbounded","Onest",sans-serif;font-size:15px;line-height:1.25;margin:0 0 10px;color:#120d0c}
+.bvi-list{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#2e2822}
+.bvi-list li{margin-bottom:8px}
+.bvi-list strong{color:#120d0c}
+.bvi-related{max-width:820px;margin:16px auto 0;font-size:12px;line-height:1.5;color:#6f6259}
+.bvi-related a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.site-foot{border-top:1px solid rgba(18,13,12,.12);margin-top:22px;padding:16px 0 30px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.site-foot .wrap{padding-top:0;padding-bottom:0}
+@media(max-width:600px){
+  .wrap{padding:16px 14px 34px}
+  .bvi-wrap{padding:16px;border-radius:18px}
+  .bvi-actions{flex-direction:column;align-items:stretch}
+  .bvi-primary,.bvi-secondary{width:100%}
+  .bvi-ai-btn{width:100%}
+}
+@media print{
+  .newtop,.bvi-actions,.bvi-ai-box,.bvi-related,.site-foot{display:none!important}
+  .wrap{max-width:none;padding:0}
+  body{background:#fff!important}
+  .bvi-wrap,.bvi-result{box-shadow:none}
+}
+</style>
+</head>
+<body class="legacy-page legacy-bvi-check">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+      <a href="/bvi-check.html" aria-current="page">Проверка БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="bvi-hero">
+    <h1>Проверка права БВИ и льгот по олимпиаде</h1>
+    <p class="sub">Приём-2027 · ориентир по Порядку приёма (приказ № 821 в редакции приказа № 1088). Ответь на 4 вопроса о дипломе и подаче документов — покажем, где право на БВИ или 100 баллов может не сработать.</p>
+  </header>
+
+  <div class="bvi-topnote"><b>Это ориентир, а не официальная проверка вуза.</b> Уровень олимпиады, профиль, класс диплома, порог ЕГЭ и правила использования льготы устанавливает конкретный вуз. Не гарантируем зачисление: сверяй правила приёма и календарь на сайте выбранного вуза. Подробности — в <a href="/rules-2027.html">правилах приёма-2027</a>.</div>
+
+  <div id="bvi-checker" class="bvi-wrap">
+    <div class="bvi-head">
+      <span class="bvi-badge">Приём-2027 · Приказы № 821 / № 1088</span>
+      <h2 class="bvi-h2">Проверка права БВИ и льгот по олимпиаде</h2>
+      <p class="bvi-lead">Ответь на 4 вопроса о дипломе и планах подачи — покажем, сработает ли поступление без экзаменов или есть риск потерять льготу.</p>
+    </div>
+
+    <div class="bvi-form">
+      <div class="bvi-field">
+        <div class="bvi-label">1. Какая у тебя олимпиада?</div>
+        <div class="bvi-sub">Уровень можно проверить в Перечне РСОШ на текущий учебный год</div>
+        <div class="bvi-group" data-key="type" role="group" aria-label="Тип олимпиады">
+          <button type="button" class="bvi-btn active" data-val="vsosh" aria-pressed="true">Всероссийская олимпиада (ВсОШ — заключительный этап)</button>
+          <button type="button" class="bvi-btn" data-val="rsosh12" aria-pressed="false">Перечневая РСОШ (I или II уровень)</button>
+          <button type="button" class="bvi-btn" data-val="rsosh3" aria-pressed="false">Перечневая РСОШ (III уровень)</button>
+          <button type="button" class="bvi-btn" data-val="other" aria-pressed="false">Вузовская или не входит в Перечень РСОШ</button>
+        </div>
+      </div>
+
+      <div class="bvi-field">
+        <div class="bvi-label">2. За какой класс получен диплом?</div>
+        <div class="bvi-sub">По закону диплом действует 4 года, но вузы вправе ограничивать БВИ только дипломами за 11 класс</div>
+        <div class="bvi-group" data-key="grade" role="group" aria-label="Класс, за который получен диплом">
+          <button type="button" class="bvi-btn active" data-val="11" aria-pressed="true">За 11 класс</button>
+          <button type="button" class="bvi-btn" data-val="10" aria-pressed="false">За 10 класс</button>
+          <button type="button" class="bvi-btn" data-val="89" aria-pressed="false">За 8–9 класс</button>
+        </div>
+      </div>
+
+      <div class="bvi-field">
+        <div class="bvi-label">3. Балл ЕГЭ по профильному предмету олимпиады</div>
+        <div class="bvi-sub">Для ВсОШ подтверждение ЕГЭ не нужно; для РСОШ вуз ставит порог не ниже 75 баллов (часто 80–85)</div>
+        <div class="bvi-group" data-key="ege" role="group" aria-label="Балл ЕГЭ по профильному предмету">
+          <button type="button" class="bvi-btn active" data-val="high" aria-pressed="true">80 баллов и выше (или БВИ по ВсОШ)</button>
+          <button type="button" class="bvi-btn" data-val="border" aria-pressed="false">75–79 баллов (на границе федерального минимума)</button>
+          <button type="button" class="bvi-btn" data-val="low" aria-pressed="false">Ниже 75 баллов / ещё не сдавал(а)</button>
+        </div>
+      </div>
+
+      <div class="bvi-field">
+        <div class="bvi-label">4. Как планируешь использовать право БВИ при подаче?</div>
+        <div class="bvi-sub">По олимпиаде РСОШ право БВИ можно заявить только в один вуз и на одну программу/конкурс</div>
+        <div class="bvi-group" data-key="scope" role="group" aria-label="План подачи БВИ">
+          <button type="button" class="bvi-btn active" data-val="one" aria-pressed="true">Строго 1 вуз и 1 программа (в остальных — конкурс по ЕГЭ / 100 баллов)</button>
+          <button type="button" class="bvi-btn" data-val="multi" aria-pressed="false">Хочу подать БВИ сразу в несколько вузов, а потом выбрать</button>
+        </div>
+      </div>
+
+      <div class="bvi-actions">
+        <button type="button" id="bvi-run" class="bvi-primary">Проверить право БВИ →</button>
+        <button type="button" id="bvi-reset" class="bvi-secondary">Сбросить</button>
+      </div>
+    </div>
+
+    <div id="bvi-result" class="bvi-result" aria-live="polite" hidden>
+      <div id="bvi-res-status" class="bvi-res-status"></div>
+      <p id="bvi-res-text" class="bvi-res-text"></p>
+      <div id="bvi-res-checks" class="bvi-res-checks"></div>
+      <div class="bvi-ai-box">
+        <button type="button" id="bvi-ask-ai" class="bvi-ai-btn">✦ Спросить ИИ, что проверить по моему диплому →</button>
+        <span class="bvi-ai-note">Передаст в /ai.html только выбранные параметры — без ФИО и номеров дипломов.</span>
+      </div>
+    </div>
+
+    <div class="bvi-errors">
+      <h3 class="bvi-h3">5 ошибок, из-за которых сгорает БВИ</h3>
+      <ul class="bvi-list">
+        <li><strong>Заявить БВИ по олимпиаде РСОШ в два вуза:</strong> по Порядку приёма это право используется однократно — один вуз и одна программа/конкурс (или укрупнённая группа, если так установлено вузом). В остальные вузы подавайте документы по ЕГЭ или как 100 баллов за профильный предмет, если вуз даёт такую льготу.</li>
+        <li><strong>Перепутать профиль олимпиады и направление вуза:</strong> олимпиада по экономике не всегда даёт БВИ на менеджмент или бизнес-информатику — сверяйте таблицу соответствия на сайте вуза.</li>
+        <li><strong>Забыть про вузовский порог ЕГЭ:</strong> федеральный минимум для подтверждения РСОШ — 75 баллов, но многие вузы поднимают планку до 80–85 баллов.</li>
+        <li><strong>Пропустить дедлайн согласия:</strong> зачисление БВИ проходит на приоритетном этапе; ориентир для приёма-2027 — 1 августа, 12:00 мск. Точные даты и время сверяйте в календаре приёма и правилах вуза.</li>
+        <li><strong>Не проверить число мест для БВИ:</strong> если олимпиадников больше, чем бюджетных мест, внутри БВИ может идти ранжирование (ВсОШ выше РСОШ, победители выше призёров и т. д.).</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="bvi-related">Связанные разделы: <a href="/rules-2027.html">Правила приёма-2027</a> · <a href="/bvi.html">БВИ-2026: статистика по вузам</a> · <a href="/soglasie.html">Чек-лист согласия</a> · <a href="/ai.html">ИИ-помощник</a></p>
+</main>
+
+<footer class="site-foot"><div class="wrap">© 2026 «Пять на пять» · проверка права БВИ и льгот по олимпиадам · ориентир по правилам приёма-2027, не гарантия зачисления</div></footer>
+<script src="/bvi-check.js?v=20261219"></script>
+</body>
+</html>

@@ -13,12 +13,14 @@
     ['/cabinet.html', 'Кабинет'],
     ['/path.html', 'Мой план'],
     ['/prikazy/dvgups.html', 'Приказы'],
-    ['/bvi.html', 'БВИ']
+    ['/bvi.html', 'БВИ'],
+    ['/bvi-check.html', 'Проверка БВИ']
   ];
   var nav = links.map(function (item) {
     var current = (page === 'catalog' && item[1] === 'Подбор') ||
       (page === 'path' && item[1] === 'Мой план') ||
-      (page === 'bvi' && item[1] === 'БВИ') ||
+      (page === 'bvi' && item[1] === 'БВИ' && path.indexOf('bvi-check') === -1) ||
+      (path.indexOf('bvi-check') !== -1 && item[1] === 'Проверка БВИ') ||
       (page === 'prikazy' && item[1] === 'Приказы');
     return '<a href="' + item[0] + '"' + (current ? ' aria-current="page"' : '') + '>' + item[1] + '</a>';
   }).join('');
