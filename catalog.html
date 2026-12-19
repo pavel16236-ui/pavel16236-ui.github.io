@@ -102,6 +102,23 @@ footer{border-top:1px solid var(--g200);padding:26px 0 40px;font-size:12px;color
 .pp-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--dark);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .pp-toast.on{opacity:1}
 .pp-loadfail{font-size:12.5px;color:#8a2a15;margin-top:8px}
+.pp-actions-card{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.pp-ai-pick{border:1px solid #9d8ad0;border-radius:999px;padding:8px 12px;font-size:12.5px;background:#f3ecff;color:#3b2a6b;cursor:pointer;white-space:nowrap}
+.pp-ai-pick.on{background:#120d0c;border-color:#120d0c;color:#fffdf6}
+.pp-ai-pick:focus-visible{outline:2px solid #6b4fc0;outline-offset:2px}
+.pp-ai-bar{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1.5px solid #120d0c;border-radius:16px;background:#f3e3a4;box-shadow:0 8px 22px rgba(18,13,12,.16);font-family:'Onest',system-ui,sans-serif}
+.pp-ai-bar[hidden]{display:none}
+.pp-ai-bar-info{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:780px}
+.pp-ai-bar-info b{font-size:12.5px;color:#120d0c}
+.pp-ai-bar-info span{font-size:11px;line-height:1.35;color:#4a3a38;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-ai-bar-actions{display:flex;gap:6px;flex-wrap:wrap}
+.pp-ai-go,.pp-ai-clear{border:1.5px solid #120d0c;border-radius:999px;padding:8px 13px;font:700 12px/1.2 'Onest',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.pp-ai-go{background:#120d0c;color:#fffdf6}
+.pp-ai-go:hover{background:#2c211e}
+.pp-ai-clear{background:#fffdf6;color:#120d0c}
+.pp-ai-clear:hover{background:#f7edc9}
+.pp-ai-go:focus-visible,.pp-ai-clear:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+@media(max-width:640px){.pp-ai-bar{top:4px;padding:9px 10px}.pp-ai-bar-info span{white-space:normal}.pp-ai-bar-actions{width:100%}.pp-ai-bar-actions button{flex:1 1 auto}}
 </style><style id="pp-shell">
 body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 h1{font-family:"Unbounded","Onest",sans-serif;letter-spacing:-.02em;font-weight:800}
@@ -260,6 +277,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
     </div>
     <div class="pp-loadfail" id="ppLoadFail" hidden>Не удалось загрузить данные подбора. Проверь, что файл catalog_ege.json лежит рядом со страницей.</div>
   </div>
+  <div id="ppAiBar" class="pp-ai-bar" hidden></div>
   <div id="ppResults" hidden></div>
 </div>
 
@@ -603,6 +621,7 @@ const storageOK=(()=>{try{localStorage.setItem('pp_podbor_probe','1');localStora
 let programs=[], byIdMap=new Map();
 const S={exams:['ru'],city:'',scoreSource:'',scoreSet:'',score:null,confirmed:'',query:''};
 let view='all', vuzLimit=12, progLimit=8, shownGroups=[];
+let aiPicked=[];
 
 /* ---------- хранение ---------- */
 const examKey=()=>[...S.exams].sort().join(',');
@@ -716,6 +735,71 @@ function togglePlan(key,btn){
   });
   toast(added?'Программа добавлена в план':'Программа убрана из плана');
 }
+const AI_PICK_STORAGE='pp_catalog_ai_picks_v1';
+function keyOfProgram(p){return p.vuz+'|'+p.name+'|'+p.city;}
+function numOrNull(v){if(v===null||v===undefined||v==='')return null;const n=Number(String(v).replace(',','.'));return isFinite(n)?n:null;}
+function loadAiPicks(){
+  try{const a=JSON.parse(localStorage.getItem(AI_PICK_STORAGE)||'[]');if(Array.isArray(a))aiPicked=a.filter(x=>typeof x==='string').slice(0,5);}catch(e){aiPicked=[];}
+}
+function saveAiPicks(){try{localStorage.setItem(AI_PICK_STORAGE,JSON.stringify(aiPicked.slice(0,5)));}catch(e){}}
+function aiRowFromProgram(p,idx){
+  return {
+    row_id:'row_'+idx,
+    university:p.vuz||null,
+    campus_or_faculty:p.city||null,
+    code:p.code||null,
+    program_name:p.name||null,
+    budget_places_2026:numOrNull(p.places),
+    budget_pass_score_2026:numOrNull(p.budget),
+    targeted_places_2026:numOrNull(p.targetPlaces),
+    targeted_pass_score_2026:null,
+    paid_places_2026:numOrNull(p.paidPlaces),
+    paid_pass_score_2026:numOrNull(p.paid),
+    tuition_per_year:null
+  };
+}
+function updateAiPickButtons(){
+  document.querySelectorAll('.pp-ai-pick').forEach(btn=>{
+    const on=aiPicked.includes(btn.getAttribute('data-ai-key')||'');
+    btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Для ИИ ✓':'Спросить ИИ';
+  });
+}
+function updateAiBar(){
+  const bar=document.getElementById('ppAiBar');if(!bar)return;
+  const rows=aiPicked.map(k=>programs.find(p=>keyOfProgram(p)===k)).filter(Boolean);
+  if(!rows.length){bar.hidden=true;bar.innerHTML='';return;}
+  bar.hidden=false;
+  const names=rows.map(p=>p.vuz+' — '+p.name).join('; ');
+  const payNote=rows.length>1?'1 программа — бесплатно, ещё '+(rows.length-1)+' — платный доступ (оплата скоро)':'1 программа — бесплатно';
+  bar.innerHTML='<div class="pp-ai-bar-info"><b>Для ИИ выбрано: '+rows.length+' из 5 · '+payNote+'</b><span>'+esc(names)+'</span></div>'+
+    '<div class="pp-ai-bar-actions"><button type="button" class="pp-ai-go" id="ppAiGo">Спросить ИИ →</button><button type="button" class="pp-ai-clear" id="ppAiClear">Очистить</button></div>';
+}
+function toggleAiPick(key){
+  const i=aiPicked.indexOf(key);
+  if(i>=0)aiPicked.splice(i,1);
+  else{
+    if(aiPicked.length>=5){toast('Можно выбрать не больше 5 программ для ИИ');return;}
+    aiPicked.push(key);
+    if(aiPicked.length===2)toast('1 программа бесплатно; остальные 4 — в платном доступе. Пока оплата не подключена — открыто.');
+  }
+  saveAiPicks();updateAiPickButtons();updateAiBar();
+}
+function askAiAboutPicked(){
+  const rows=aiPicked.map(k=>programs.find(p=>keyOfProgram(p)===k)).filter(Boolean).slice(0,5).map((p,i)=>aiRowFromProgram(p,i+1));
+  if(!rows.length){toast('Сначала выбери программы для ИИ');return;}
+  const score=enteredScore();
+  const ctx='Инструмент: каталог «Подбор по предметам ЕГЭ». Выбрано программ для сравнения: '+rows.length+(score!==null?'. Балл пользователя: '+score+'.':'.');
+  try{
+    sessionStorage.setItem('pp_ai_context_v1',JSON.stringify({
+      source:'catalog_search',
+      context:ctx,
+      catalog_rows:rows,
+      user_score:score,
+      question:'Сравни выбранные программы по ориентирам 2026: где мне выше или ниже и что проверить дальше.'
+    }));
+  }catch(e){}
+  window.location.href='/ai.html';
+}
 function cardHTML(p,mode){
   const key=p.vuz+'|'+p.name+'|'+p.city;
   const on=planList().includes(key);
@@ -737,7 +821,8 @@ function cardHTML(p,mode){
     (p.src?'<a href="'+esc(p.src)+'" target="_blank" rel="noopener noreferrer">Первоисточник ↗</a>':'<a href="catalog.csv" download>Открыть каталог</a>')+
     '</p></details></div>'+
     '<div class="pp-actions-card"><button class="pp-add'+(on?' on':'')+'" data-key="'+esc(key)+
-    '" aria-pressed="'+on+'">'+(on?'В плане ✓':'+ В мой план')+'</button></div></article>';
+    '" aria-pressed="'+on+'">'+(on?'В плане ✓':'+ В мой план')+'</button>'+
+    '<button type="button" class="pp-ai-pick'+(aiPicked.includes(key)?' on':'')+'" data-ai-key="'+esc(key)+'" aria-pressed="'+aiPicked.includes(key)+'">'+(aiPicked.includes(key)?'Для ИИ ✓':'Спросить ИИ')+'</button></div></article>';
 }
 function groupHTML(list,mode,title){
   if(!list.length)return '';
@@ -905,6 +990,8 @@ function bind(){
   document.getElementById('ppResults').addEventListener('click',e=>{
     const tab=e.target.closest('[data-view]');
     if(tab){setView(tab.dataset.view);return}
+    const aiPick=e.target.closest('.pp-ai-pick');
+    if(aiPick){toggleAiPick(aiPick.getAttribute('data-ai-key'));return}
     const add=e.target.closest('.pp-add');
     if(add){togglePlan(add.dataset.key,add);return}
     if(e.target.closest('#ppAllCities')){S.city='';saveState();renderCities();renderResults();return}
@@ -920,6 +1007,13 @@ function bind(){
   });
 }
 
+document.addEventListener('click',e=>{
+  const go=e.target.closest&&e.target.closest('#ppAiGo');
+  if(go){askAiAboutPicked();return;}
+  const clr=e.target.closest&&e.target.closest('#ppAiClear');
+  if(clr){aiPicked=[];saveAiPicks();updateAiPickButtons();updateAiBar();return;}
+});
+
 /* ---------- запуск ---------- */
 fetch('catalog_ege.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rows=>{
   programs=rows.map(r=>({id:r[0],vuz:r[1],city:r[2],name:r[3],code:r[4],sets:r[5],
@@ -928,7 +1022,11 @@ fetch('catalog_ege.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.j
   loadState();
   evByKey=new Map();
   for(const p of programs)if(p.ev&&!evByKey.has(p.vuz+'|'+p.name+'|'+p.city))evByKey.set(p.vuz+'|'+p.name+'|'+p.city,p);
+  loadAiPicks();
+  const existing=new Set(programs.map(p=>keyOfProgram(p)));
+  aiPicked=aiPicked.filter(k=>existing.has(k));
   renderCities();renderChips();bind();
+  updateAiBar();
   if(S.confirmed&&S.exams.length===3)renderResults();
 }).catch(()=>{
   document.getElementById('ppLoadFail').hidden=false;
