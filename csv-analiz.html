@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализ списка с Госуслуг (CSV) и калькулятор КП — приём-2027 | Пять на пять</title>
+<meta name="description" content="Загрузите CSV конкурсного списка с Госуслуг: локальный расчёт реальных участников, согласий, вашей позиции и коэффициента КП. Файл не покидает браузер.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/internal.css">
+<link rel="stylesheet" href="/legacy-pages.css">
+<style>
+body{background:#f6f4ec}
+.wrap{display:block;max-width:980px;margin:0 auto;padding:24px 20px 46px}
+.csv-hero{padding:14px 0 6px;border:0}
+.csv-hero h1{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(28px,4.6vw,44px);line-height:1.07;letter-spacing:-.025em;margin:0 0 10px;color:#120d0c}
+.csv-hero .sub{color:#3a332d;font-size:15px;line-height:1.55;max-width:780px;margin:0 0 14px}
+.csv-topnote{margin:0 0 20px;padding:12px 14px;border:1px dashed rgba(18,13,12,.35);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.5;color:#3a332d}
+.csv-wrap{max-width:860px;margin:0 auto;padding:20px;background:#fffdf6;border:1.5px solid #120d0c;border-radius:22px;box-shadow:0 8px 24px rgba(58,32,22,.06);color:#120d0c}
+.csv-badge{display:inline-block;margin-bottom:10px;padding:4px 10px;border:1.5px solid #120d0c;border-radius:999px;background:#f3e3a4;font-family:"PT Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#120d0c}
+.csv-h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:#120d0c}
+.csv-lead{margin:0 0 18px;font-size:14px;line-height:1.5;color:#3a332d}
+.csv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.csv-field{min-width:0}
+.csv-field.full{grid-column:1/-1}
+.csv-label{display:block;font-size:12.5px;font-weight:700;line-height:1.35;margin-bottom:4px;color:#120d0c}
+.csv-hint{font-size:11.5px;line-height:1.45;color:#6f6259;margin-top:4px}
+.csv-input,.csv-file{display:block;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid rgba(18,13,12,.28);border-radius:12px;background:#fffdf6;color:#120d0c;font:500 13.5px/1.4 "Onest",system-ui,sans-serif}
+.csv-input:focus,.csv-file:focus{outline:none;border-color:#120d0c;box-shadow:0 0 0 3px rgba(205,184,245,.7)}
+.csv-file{padding:8px;cursor:pointer}
+.csv-file::file-selector-button{font:700 12.5px "Onest",system-ui,sans-serif;color:#fffdf6;background:#120d0c;border:1.5px solid #120d0c;border-radius:999px;padding:7px 14px;margin-right:10px;cursor:pointer}
+.csv-actions-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:16px}
+.csv-reset-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer}
+.csv-reset-btn:hover{background:#f7edc9}
+.csv-status{font-size:12px;line-height:1.45;color:#6f6259}
+.csv-error{margin-top:12px;padding:11px 13px;border:1.5px solid #dc2626;border-radius:12px;background:#fff1f1;color:#7f1d1d;font-size:12.5px;line-height:1.5}
+#csv-result{margin-top:18px}
+.csv-file-note{margin:0 0 10px;font-size:12px;line-height:1.45;color:#6f6259;overflow-wrap:anywhere}
+.csv-warn{margin:0 0 12px;padding:11px 13px;border:1px dashed rgba(18,13,12,.35);border-radius:12px;background:#fffaf0;font-size:12.5px;line-height:1.5;color:#3a332d}
+.csv-warn ul{margin:6px 0 0;padding-left:18px}
+.csv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.csv-tile{padding:11px 12px;border:1.5px solid rgba(18,13,12,.28);border-radius:14px;background:#fffdf6;min-width:0}
+.csv-tile span{display:block;font-size:10.5px;line-height:1.35;color:#6f6259;text-transform:uppercase;letter-spacing:.02em}
+.csv-tile b{display:block;margin-top:3px;font-family:"Unbounded","Onest",sans-serif;font-size:16px;line-height:1.2;color:#120d0c;overflow-wrap:anywhere}
+.csv-card{margin-top:12px;padding:14px;border:1.5px solid rgba(18,13,12,.28);border-radius:16px;background:#fffaf0}
+.csv-card h3{font-family:"Unbounded","Onest",sans-serif;font-size:14px;line-height:1.3;margin:0 0 9px;color:#120d0c}
+.csv-kv{display:grid;gap:7px}
+.csv-kv>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:6px;border-bottom:1px dashed rgba(18,13,12,.16);font-size:12.5px;line-height:1.45}
+.csv-kv>div:last-child{border-bottom:0;padding-bottom:0}
+.csv-kv span{color:#6f6259}
+.csv-kv b{color:#120d0c;text-align:right;overflow-wrap:anywhere}
+.csv-foot{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:#6f6259}
+.csv-muted{margin:0;font-size:12.5px;line-height:1.5;color:#3a332d}
+.csv-zone{margin:10px 0 0;padding:9px 11px;border-radius:11px;font-size:12.5px;line-height:1.45}
+.csv-zone.ok{background:#eaf7e8;color:#14532d}
+.csv-zone.mid{background:#fdf2cf;color:#713f12}
+.csv-zone.low{background:#ffe8e8;color:#7f1d1d}
+.csv-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(18,13,12,.18);border-radius:12px}
+.csv-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.csv-table th,.csv-table td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(18,13,12,.1);white-space:nowrap}
+.csv-table th{background:#f0ecdd;color:#6f6259;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em}
+.csv-table tr:last-child td{border-bottom:0}
+.csv-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(18,13,12,.25)}
+.csv-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid #120d0c;border-radius:999px;background:#e4d7ff;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center}
+.csv-ai-btn:hover{background:#d8c6fb}
+.csv-copy-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer}
+.csv-copy-btn:hover{background:#f7edc9}
+.csv-ai-note{display:block;flex:1 1 100%;font-size:11.5px;line-height:1.45;color:#6f6259}
+.csv-info{max-width:860px;margin:16px auto 0;padding:16px;border:1.5px solid rgba(18,13,12,.2);border-radius:18px;background:#fffdf6;color:#120d0c}
+.csv-info h2{font-family:"Unbounded","Onest",sans-serif;font-size:16px;line-height:1.3;margin:0 0 8px}
+.csv-info h3{font-family:"Unbounded","Onest",sans-serif;font-size:13px;line-height:1.35;margin:14px 0 5px}
+.csv-info p,.csv-info li{font-size:12.5px;line-height:1.55;color:#3a332d}
+.csv-info p{margin:0 0 7px}
+.csv-info ol,.csv-info ul{margin:4px 0 8px;padding-left:19px}
+.csv-info a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.csv-related{max-width:860px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#6f6259}
+.csv-related a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.site-foot{border-top:1px solid rgba(18,13,12,.12);margin-top:22px;padding:16px 0 30px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.site-foot .wrap{padding-top:0;padding-bottom:0}
+@media(max-width:760px){
+  .csv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .wrap{padding:16px 14px 34px}
+  .csv-wrap,.csv-info{padding:16px;border-radius:18px}
+  .csv-grid{grid-template-columns:1fr}
+  .csv-actions-row{flex-direction:column;align-items:stretch}
+  .csv-reset-btn,.csv-ai-btn,.csv-copy-btn{width:100%}
+  .csv-kv>div{flex-direction:column;gap:2px}
+  .csv-kv b{text-align:left}
+}
+@media print{.newtop,.csv-actions-row,#csv-result .csv-actions,.csv-related,.site-foot{display:none!important}.wrap{max-width:none;padding:0}body{background:#fff!important}}
+</style>
+</head>
+<body class="legacy-page legacy-csv-analiz">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+      <a href="/bvi-check.html">Проверка БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="csv-hero">
+    <h1>Анализ конкурсного списка с Госуслуг (CSV) и калькулятор КП</h1>
+    <p class="sub">Загрузите CSV-выгрузку конкурсного списка — посчитаем реальных участников, согласия, вашу позицию и коэффициент КП. Для приёма-2027 и любых списков, которые выгружаются в CSV.</p>
+  </header>
+
+  <div class="csv-topnote"><b>Файл не покидает браузер.</b> CSV читается локально на вашем устройстве: мы не отправляем его на сервер, не сохраняем имена, коды и содержимое файла в localStorage. В отчёте и в контексте для ИИ — только обезличенные числа. Это ориентир по вашему файлу, а не официальное место из Госуслуг.</div>
+
+  <section class="csv-wrap" aria-labelledby="csv-form-title">
+    <span class="csv-badge">Локальный расчёт · без регистрации</span>
+    <h2 class="csv-h2" id="csv-form-title">Загрузите список и укажите свои данные</h2>
+    <p class="csv-lead">Файл разбирается сразу после выбора. Если поменяете баллы, фамилию/код, число мест или прогноз — расчёт обновится автоматически.</p>
+
+    <div class="csv-grid">
+      <div class="csv-field full">
+        <label class="csv-label" for="csv-file">Файл CSV из конкурсного списка</label>
+        <input class="csv-file" type="file" id="csv-file" accept=".csv,text/csv,.txt">
+        <p class="csv-hint">Госуслуги → конкурсный список → «Скачать» / «Экспорт» → CSV. XLSX не поддерживается: сохраните таблицу как CSV (разделитель «;» или «,»). Кодировки UTF-8 и Windows-1251 определяются автоматически.</p>
+      </div>
+      <div class="csv-field">
+        <label class="csv-label" for="csv-my">Ваша сумма баллов</label>
+        <input class="csv-input" type="number" id="csv-my" min="0" max="400" inputmode="numeric" placeholder="например, 267">
+        <p class="csv-hint">Можно не указывать, если нашли себя по фамилии или коду.</p>
+      </div>
+      <div class="csv-field">
+        <label class="csv-label" for="csv-key">Фамилия или код из списка (необязательно)</label>
+        <input class="csv-input" type="text" id="csv-key" autocomplete="off" maxlength="80" placeholder="например, код заявления или фамилия">
+        <p class="csv-hint">Используется только для поиска строки в браузере и никуда не передаётся.</p>
+      </div>
+      <div class="csv-field">
+        <label class="csv-label" for="csv-k">Бюджетных мест (K)</label>
+        <input class="csv-input" type="number" id="csv-k" min="1" inputmode="numeric" placeholder="для расчёта КП">
+        <p class="csv-hint">Число мест на бюджете по вашей конкурсной группе.</p>
+      </div>
+      <div class="csv-field">
+        <label class="csv-label" for="csv-next">Мест в следующем наборе (необязательно)</label>
+        <input class="csv-input" type="number" id="csv-next" min="1" inputmode="numeric" placeholder="для прогноза позиции">
+        <p class="csv-hint">Если мест столько же — оставьте пустым.</p>
+      </div>
+    </div>
+
+    <div class="csv-actions-row">
+      <button type="button" class="csv-reset-btn" id="csv-reset">Очистить данные</button>
+      <span class="csv-status" id="csv-status" role="status"></span>
+    </div>
+    <div class="csv-error" id="csv-error" role="alert" hidden></div>
+    <div id="csv-result" hidden>
+      <div id="csv-result-body"></div>
+      <div class="csv-actions" id="csv-actions" hidden>
+        <button type="button" class="csv-ai-btn" id="csv-ask-ai">✦ Разобрать результат в ИИ-помощнике →</button>
+        <button type="button" class="csv-copy-btn" id="csv-copy">Скопировать обезличенную сводку</button>
+        <span class="csv-ai-note">В /ai.html уйдут только обезличенные числа и настройки — без имён, кодов и содержимого файла.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="csv-info">
+    <h2>Как считается и что проверить</h2>
+    <h3>Формулы открыты</h3>
+    <ul>
+      <li><b>Реальные участники</b> — строки с суммой баллов, кроме помеченных как исключённые/отозванные.</li>
+      <li><b>Согласие</b> — значение в колонке «Согласие»: «да», дата, «подано», галочка. «Нет», «не подано», «отсутствует», прочерк и пустая ячейка — без согласия.</li>
+      <li><b>Оценка позиции</b> — сколько участников выше вас по баллу + 1. Среди согласий — то же самое только по строкам с согласием.</li>
+      <li><b>КП</b> = позиция последнего согласия ÷ число мест. <b>Прогноз</b> = КП × места следующего набора. <b>КП по медиане</b> = медианная позиция согласия ÷ число мест.</li>
+    </ul>
+    <h3>Как выгрузить список с Госуслуг</h3>
+    <ol>
+      <li>В личном кабинете Госуслуг откройте конкурсный список нужной программы.</li>
+      <li>Нажмите «Скачать» или «Экспорт» и выберите CSV. Если скачался XLSX — откройте его в таблице и выберите «Сохранить как → CSV».</li>
+      <li>Загрузите файл выше. Если колонки называются иначе, инструмент всё равно попробует найти сумму баллов и согласие; проверьте предупреждения над результатом.</li>
+    </ol>
+    <h3>Честные ограничения</h3>
+    <p>Списки на Госуслугах обновляются, согласия подаются и отзываются, а часть абитуриентов ещё не принесла согласие. Расчёт по одному файлу — снимок на момент выгрузки, а не прогноз зачисления. Не обещаем поступление и не заменяем официальные списки и приёмную комиссию.</p>
+  </section>
+
+  <p class="csv-related">Связанные инструменты: <a href="/spiski.html">Поиск по кодам заявлений</a> · <a href="/ovp-vpp.html">ОВП и ВВП: как читать списки</a> · <a href="/soglasie.html">Чек-лист согласия</a> · <a href="/rules-2027.html">Правила приёма-2027</a> · <a href="/ai.html">ИИ-помощник</a></p>
+</main>
+
+<footer class="site-foot"><div class="wrap">© 2026 «Пять на пять» · анализ CSV с Госуслуг и калькулятор КП · файл обрабатывается локально в браузере · не официальные данные Госуслуг</div></footer>
+<script src="/csv-analiz.js?v=20261219"></script>
+</body>
+</html>

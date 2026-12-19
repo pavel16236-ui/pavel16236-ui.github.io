@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Пять на пять — план поступления до 2029 (v0.7 · 26.10.2026)</title>
+<title>Пять на пять — навигатор поступления: план подготовки (9–11 классы)</title>
 <style>
   :root{
     --bg:#f6f7fb; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
@@ -97,6 +97,10 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <a href="/path.html">Мой план</a>
       <a href="/prikazy/dvgups.html">Приказы</a>
       <a href="/bvi.html">БВИ</a>
+      <a href="/bvi-check.html">Проверка БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
     </nav>
     <a class="ncta" href="/catalog.html">Подобрать вуз</a>
   </div>
@@ -106,7 +110,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <nav>
   <button class="active" data-t="profile">Профиль</button>
   <button data-t="now">Сейчас</button>
-  <button data-t="maria">Личный профиль</button>
+  <button data-t="demo">Демо-профиль</button>
   <button data-t="scan">Профтест</button>
   <button data-t="tests">Тесты и сводка</button>
   <button data-t="calc">Калькулятор баллов</button>
@@ -117,8 +121,8 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <button data-t="july">Июль: списки</button>
   <button data-t="preread">Взгляд комиссии</button>
   <button data-t="karta">Карта знаний</button>
-  <button data-t="timeline">План до ЕГЭ-2029</button>
-  <button data-t="log">Дневник пилота</button>
+  <button data-t="timeline">План 9–11 классов</button>
+  <button data-t="log">Дневник наблюдений</button>
   <button data-t="about">О версии</button>
 </nav>
 
@@ -146,7 +150,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     <div id="p_scores" class="grid2" style="margin-top:6px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
       <button class="btn" onclick="saveProfile()">Сохранить профиль</button>
-      <button class="btn" style="background:#e5e7eb;color:#111" onclick="fillExample()">Заполнить примером (Мария)</button>
+      <button class="btn" style="background:#e5e7eb;color:#111" onclick="fillExample()">Заполнить демо-примером</button>
       <button class="btn" style="background:#fff;color:#b91c1c;border:1px solid #fecaca" onclick="clearProfile()">Очистить</button>
     </div>
     <span class="muted" id="p_saved"></span>
@@ -223,10 +227,10 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <p class="muted" style="margin-top:8px">Официальный суперсервис Госуслуг фильтрует вузы и по этому — а справочники с баллами молчат. Данных по каждому вузу у нас честно нет, поэтому — список, что сверить на странице вуза (ссылка в каждой карточке):</p>
       <label class="check"><input type="checkbox" onchange="localStorage.setItem('vuz_extra_voenk',this.checked?'1':'0')"><span><b>Военная кафедра (ВУЦ)</b> — не во всех вузах; если планируется армия + учёба — фильтр №1</span></label>
       <label class="check"><input type="checkbox" onchange="localStorage.setItem('vuz_extra_obsh',this.checked?'1':'0')"><span><b>Общежитие</b> — есть ли и кому дают первому (иногородним? по баллам?) — критично для иногородних семей</span></label>
-      <label class="check"><input type="checkbox" onchange="localStorage.setItem('vuz_extra_celev',this.checked?'1':'0')"><span><b>Целевая квота</b> — отдельный конкурс; незанятые целевые с 2026 переходят в отдельную квоту — это образует «дополнительную» борьбу за места, следить в правилах</span></label>
+      <label class="check"><input type="checkbox" onchange="localStorage.setItem('vuz_extra_celev',this.checked?'1':'0')"><span><b>Целевая квота</b> — отдельный конкурс; в приёме-2027 целевой конкурс проходит на основном этапе вместе с общим (согласие по целевой квоте — до 5 августа 12:00 мск), а свободные целевые места передают в общий конкурс в два шага — после дедлайна согласий и после основного этапа (кроме мест в интересах безопасности государства); сверять в правилах</span></label>
       <label class="check"><input type="checkbox" onchange="localStorage.setItem('vuz_extra_osob',this.checked?'1':'0')"><span><b>Особая квота (сироты, инвал.)</b> — не менее 10% мест</span></label>
       <label class="check"><input type="checkbox" onchange="localStorage.setItem('vuz_extra_poslt',this.checked?'1':'0')"><span><b>Внутренние экзамены (ДВИ)</b> — есть ли у направления (напр. у МГУ на экономику)</span></label>
-      <p class="muted" style="margin-top:6px">Плановая станция «Правила приёма (янв-2029)» в коуче — когда сверяем всё это по топ-вузу Марии.</p>
+      <p class="muted" style="margin-top:6px">Плановая станция «Правила приёма (янв-2029)» в коуче — когда сверяем всё это по выбранному топ-вузу.</p>
     </details>
   </div>
   <div id="vuz_list"></div>
@@ -235,7 +239,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <!-- ===== ПЛАН ===== -->
 <section id="timeline">
   <div class="card">
-    <h2>Дорожная карта 10-классника (2026 → 2028)</h2>
+    <h2>План подготовки (9–11 классы)</h2>
     <p class="muted">Галочки можно ставить прямо здесь — сохраняются в браузере.</p>
   </div>
   <div class="card" id="tl_list"></div>
@@ -244,29 +248,29 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <!-- ===== ДНЕВНИК ПИЛОТА ===== -->
 <section id="log">
   <div class="card">
-    <h2>Дневник пилота (для родителя)</h2>
-    <p class="muted">Здесь мы отмечаем, что дочка попробовала, что понравилось, что бесит, какие вопросы возникли. Это будущая «отзывы-база» продукта.</p>
-    <textarea class="diary" id="log_text" rows="8" placeholder="Шаблон: ДД.ММ.2026 · Семья №N · Событие: показ/переписка. ОСВОИЛИ: куда тыкнули. ПОНРАВИЛОСЬ: цитата дословно. СБИЛО С ТОЛКУ: что непонятно. НЕ ХВАТИЛО: что просили. ЦЕНА: сколько готовы платить в год. ДАЛЬШЕ: вернулся/написал снова."></textarea>
+    <h2>Дневник наблюдений (демо)</h2>
+    <p class="muted">Заметки ученика и родителя: что попробовали, что понравилось, что осталось непонятным. Хранятся только в этом браузере.</p>
+    <textarea class="diary" id="log_text" rows="8" placeholder="Шаблон: дата · событие (профпроба, тест, день открытых дверей). ЧТО ПОПРОБОВАЛИ: ... ПОНРАВИЛОСЬ: ... ОСТАЛОСЬ НЕПОНЯТНЫМ: ... ВОПРОСЫ: ... СЛЕДУЮЩИЙ ШАГ: ..."></textarea>
     <button class="btn" onclick="saveLog()">Сохранить дневник</button>
     <span class="muted" id="log_saved"></span>
   </div>
   <div class="card">
-    <h2>Вопросы для следующего обсуждения с ней</h2>
+    <h2>Вопросы для обсуждения с учеником</h2>
     <ul class="muted" style="margin-left:18px">
-      <li>Какие два предмета точно знаешь, что не выберешь?</li>
-      <li>Готова тратить дополнительно 4–6 часов в неделю на пробники и олимпиады?</li>
-      <li>Важно ли оставаться в Москве / жить в общежитии / бюджет vs платное?</li>
-      <li>Люди каких профессий нравятся (упрощённый тест: «врач, инженер, юрист, программист, учитель, бизнес» — что ближе?)</li>
+      <li>Какие два предмета точно не хочешь выбирать?</li>
+      <li>Готов(а) ли тратить дополнительно 4–6 часов в неделю на пробники и олимпиады?</li>
+      <li>Важно ли остаться в Москве / жить в общежитии / бюджет или платное?</li>
+      <li>Люди каких профессий нравятся (упрощённый список: врач, инженер, юрист, программист, учитель, предприниматель — что ближе)?</li>
     </ul>
   </div>
 </section>
 
-<!-- ===== ЛИЧНЫЙ ПРОФИЛЬ ===== -->
-<section id="maria">
+<!-- ===== ДЕМО-ПРОФИЛЬ ===== -->
+<section id="demo">
   <div class="card">
-    <h2>Личный профиль: Мария (Профориентатор 8.2, ЦТР «Гуманитарные технологии»)</h2>
-    <p class="muted">Сеанс 00456656 · тест пройден 17.08.2026, 1ч17м · класс: 9 · шкала 1–10</p>
-    <div class="disclaimer" style="margin-top:10px">Это интерпретация наших данных. Официальный отчёт — в PDF на рабочем столе и по ссылке. Решения принимаем по совокупности источников, а не по одному отчёту.</div>
+    <h2>Демо-профиль ученика (пример заполнения)</h2>
+    <p class="muted">Обезличенный пример: класс 9 · шкала 1–10 · без реального имени, даты теста и номера сеанса.</p>
+    <div class="disclaimer" style="margin-top:10px">Это интерпретация демо-данных для примера. Официальный отчёт конкретного ученика остаётся у него и в личном кабинете; решения принимаются по совокупности источников, а не по одному отчёту.</div>
   </div>
 
   <div class="card">
@@ -338,23 +342,23 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     <h3>Три сообщения профиля</h3>
     <ul class="muted" style="margin-left:18px">
       <li><b>Ядро:</b> деловая энергия + риск + внимание выше среднего. Проекты, управление, торговля, недвижимость, риск «в дозе» — да. Ежедневная рутина — нет.</li>
-      <li><b>Конфликт №1:</b> самоконтроль 1.0 против управленческих амбиций. Задача №1 на 2026–2028: дисциплина и планирование (спорт с режимом, реальные мини-проекты с дедлайнами, ведение дневника задач).</li>
+      <li><b>Конфликт №1:</b> самоконтроль 1.0 против управленческих амбиций. Задача №1 на 9–11 классы: дисциплина и планирование (спорт с режимом, реальные мини-проекты с дедлайнами, ведение дневника задач).</li>
       <li><b>Конфликт №2:</b> риск 7.3 при эмоц.стабильности 4.2 — риск в спорте/проектах, но не в боевом графике. Компромисс: техносферная/пожарная безопасность (20.00.00) или таможенное дело.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>План 9-классника: 2026 → 2028</h2>
+    <h2>План подготовки (9–11 классы): демо</h2>
     <div class="scroll"><table>
       <tr><th>Когда</th><th>Что</th></tr>
-      <tr><td>До весны 2027</td><td>Пробные ОГЭ + свернуть наш «Билет в будущее»-курс — bgColor профпробы (бизнес, логистика, недвижимость). Олимпиада по обществознанию/экономике (муниципальный, потом регион).</td></tr>
-      <tr><td>ОГЭ: май–июнь 2027</td><td>Готовиться по классике: рус + матем + 2 по выбору (общ + гео/инф).</td></tr>
-      <tr><td>Выбор 10–11 профиля</td><td>Взять соц-экон профиль (общество, экономика, право) + информатика как резервный предмет.</td></tr>
-      <tr><td>10 класс</td><td>ЕГЭ-кандидаты: рус, матем (п), общество (+ информатика). Пробные ЕГЭ со второй половины 10 класса. Школа юного предпринимателя/экономиста (Реа, Финуниверситет). Финальный список ЕГЭ к февралю 2028.</td></tr>
-      <tr><td>ЕГЭ: май–июнь 2028</td><td>Профориентационные indifferent: аудит → Финуниверситет/Реа/Финанс; недвижимость/таможня: ГУУ, МИИТ, МГТУ(?), Финуниверситет.</td></tr>
-      <tr><td>Приёмная кампания: июнь–июль 2028</td><td>5 вузов × 5 направлений, модуль «Вузы» здесь уточняем ближе к делу.</td></tr>
+      <tr><td>9 класс</td><td>Пробные ОГЭ и очные профпробы (бизнес, логистика, недвижимость) в проекте «Билет в будущее». Олимпиада по обществознанию/экономике: школьный этап, затем муниципальный и региональный.</td></tr>
+      <tr><td>ОГЭ</td><td>Готовиться по классике: русский + математика + 2 предмета по выбору (общество + география/информатика).</td></tr>
+      <tr><td>Выбор профиля 10–11 классов</td><td>Взять социально-экономический профиль (общество, экономика, право) + информатика как резервный предмет.</td></tr>
+      <tr><td>10 класс</td><td>Кандидаты ЕГЭ: русский, математика (профиль), обществознание (+ информатика). Пробные ЕГЭ со второй половины 10 класса. Профильные школы и очные дни открытых дверей (РЭУ, Финуниверситет, ГУУ). Финальный список ЕГЭ — к февралю 11 класса.</td></tr>
+      <tr><td>11 класс: ЕГЭ</td><td>Профориентационные направления: аудит и финансы → Финуниверситет / РЭУ / Финансовый университет; недвижимость и таможня: ГУУ, МИИТ, МГТУ (?), Финуниверситет.</td></tr>
+      <tr><td>Приёмная кампания</td><td>5 вузов × 5 направлений; модуль «Вузы» уточняем ближе к делу. Зачисление на бюджет — по согласию на зачисление.</td></tr>
     </table></div>
-    <p class="muted" style="margin-top:8px">Сравнивающий отчёт потолка: «38.00.00: Рус.яз, матем (п), инф, ист, общ, ин.яз» — вуз выбирает 3 из них сам. Базовая тройка ЕГЭ для неё: <b>рус + матем (п) + общество</b>; информатика и история — кандидаты 4-м.</p>
+    <p class="muted" style="margin-top:8px">Сравнивающий отчёт потолка: «38.00.00: Рус.яз, матем (п), инф, ист, общ, ин.яз» — вуз выбирает 3 из них сам. Базовая тройка ЕГЭ для этого профиля: <b>рус + матем (п) + общество</b>; информатика и история — кандидаты 4-м.</p>
   </div>
 </section>
 
@@ -395,13 +399,13 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <div id="ch_out"></div>
   <div class="card" id="adv_card" style="margin-top:16px">
     <h3>Ассистент по баллам <span class="pill" style="font-size:11px">beta</span></h3>
-    <p class="muted">Отправит во внешнюю нейросеть только сумму и предметы (без имени и контактов). Модель не знает ваших проходных и может ошибаться — используйте как второй взгляд.</p>
+    <p class="muted">Передаст в ИИ-помощник сайта только обезличенные баллы и выбранные направления — без имени и контактов. Ответ носит справочный характер и не гарантирует поступление.</p>
     <button class="btn" id="adv_btn" onclick="askAdvice()">Спросить ИИ о моих шансах</button>
     <div id="adv_out" style="margin-top:12px"></div>
   </div>
   <div class="card">
     <h3>Реалистичная стратегия подачи</h3>
-    <p class="muted">В РФ подача проще американской: копии — сразу во все 5 вузов × 5 направлений (это не «риски», это бесплатно), а «один оригинал + согласие» — только в конце июля, и это решение принимается по факту конкурсных списков. Наш modуль стратегия: до 25 июля раскладка меняется каждый день, алгоритм подскажет, где реалистично остаться в списке — вот там и подаём согласие.</p>
+    <p class="muted">Заявление можно подать в 5 вузов (до 5 направлений в каждом) — копии документов бесплатны. Зачисление на бюджет решает одно согласие на зачисление, которое подаётся в выбранный вуз к дедлайну этапа. В приёме-2027: приоритетный этап — до 1 августа 12:00 мск (БВИ и квоты, кроме целевой), основной этап — до 5 августа 12:00 мск (общий конкурс и целевая квота); на основном этапе целевой конкурс идёт вместе с общим. Наш модуль стратегии: в июле раскладка меняется каждый день, поэтому решение по согласию принимаем по конкурсным спискам, сверяя даты и правила по календарю вуза и в личном кабинете Госуслуг.</p>
   </div>
 </section>
 
@@ -439,12 +443,12 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     </table></div>
   </div>
   <div class="card">
-    <h3>План достижений для Марии (по профилю: бизнес + активность)</h3>
-    <label class="check"><input type="checkbox" onchange="this.value&&localStorage.setItem('id_medal',this.checked?'1':'0')"><span><b>Медаль 11-го класса</b> — цель 5 классов оценок 4/5, русский и математика ЕГЭ 70+; датавой момент: конец 11-го</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_gto',this.checked?'1':'0')"><span><b>ГТО золотой знак</b> — у неё спортивная активность и танцы; тестирование доступно в разное время года, центр рядом (для 14–15 летний 3 ступень)</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_volont',this.checked?'1':'0')"><span><b>Волонтёрская книжка Dobro.ru</b> — 20+ часов до марта. Идея: волонтерить на бизнес-выставках и городских ярмарках — прокачивает и профиль</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_olimp',this.checked?'1':'0')"><span><b>Олимпиады по обществознанию/экономике:</b> школьный этап (окт-ноя 2026, 2027) → муниципальный (янв-фев) → регион (фев-мар). В 10–11 кл — «Высшая лига» ВШЭ и олимпиады РЭУ/ГУУ/ФА (ноябрь-февраль каждый год)</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_proj',this.checked?'1':'0')"><span><b>Бизнес-конкурсы/проекты</b> — со Школой юного экономиста, конкурсы предпринимательских проектов (Реа, ФА — после watching Calendaruck)</span></label>
+    <h3>План достижений (демо-профиль: бизнес + активность)</h3>
+    <label class="check"><input type="checkbox" onchange="this.value&&localStorage.setItem('id_medal',this.checked?'1':'0')"><span><b>Медаль 11-го класса</b> — цель: аттестат с отличием, русский и математика ЕГЭ 70+; дедлайн: конец 11 класса</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_gto',this.checked?'1':'0')"><span><b>ГТО золотой знак</b> — при спортивной активности и танцах; тестирование доступно в разное время года в центре тестирования (для 14–15 лет — III ступень)</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_volont',this.checked?'1':'0')"><span><b>Волонтёрская книжка Dobro.ru</b> — 20+ часов до марта. Идея: волонтёрить на бизнес-выставках и городских ярмарках — это и жизненный опыт, и профиль</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_olimp',this.checked?'1':'0')"><span><b>Олимпиады по обществознанию/экономике:</b> школьный этап (октябрь–ноябрь ежегодно) → муниципальный (январь–февраль) → регион (февраль–март). В 10–11 кл — «Высшая лига» ВШЭ и олимпиады РЭУ/ГУУ/ФА (ноябрь-февраль каждый год)</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('id_proj',this.checked?'1':'0')"><span><b>Бизнес-конкурсы/проекты</b> — со Школой юного экономиста, конкурсы предпринимательских проектов (РЭУ, Финуниверситет — сверять по календарю вуза)</span></label>
     <p class="muted" style="margin-top:8px">Реальный потолок ИД у топ-вузов обычно 8–10 (медаль+ГТО+олимпиада редко суммируются одновременно, некоторые вузы ограничивают 5 в одном типе). Осторожно оптимистично.</p>
   </div>
   <div class="card">
@@ -461,6 +465,12 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <div class="card">
     <h2>Июль: конкурсные списки, КП и согласие</h2>
     <p class="muted">Живые списки вузов и Госуслуги мы не парсим — это ваши личные кабинеты. Вы вводите 3–5 цифр из списка, а мы считаем «коэффициент пустышек» (КП), запас до границы и делаем вечернюю сводку. Учёба.ру продаёт ежедневный мониторинг в тарифе 72 250 ₽, Maximum — «Конкурсные списки» за 16 000 ₽; здесь это бесплатно.</p>
+  </div>
+
+  <div class="card" style="border:1.5px solid var(--accent)">
+    <h3>Импорт списка с Госуслуг (CSV) + калькулятор КП</h3>
+    <p class="muted">Полная версия — на отдельной странице: CSV-выгрузка читается локально в браузере, без загрузки на сервер; считает реальных участников, согласия, ваше место и КП.</p>
+    <a class="btn" href="/csv-analiz.html" style="display:inline-block;text-decoration:none">Открыть анализ CSV и КП →</a>
   </div>
 
   <div class="card">
@@ -490,10 +500,10 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     <h3>Вставить конкурсный список</h3>
     <p class="muted">Откройте список на сайте вуза, выделите строки и вставьте сюда. Мы попробуем найти места, баллы и согласия. Форматы у вузов разные — проверьте распознанные числа перед сохранением.</p>
     <div class="row">
-      <div><label>Кого ищем (фамилия или ID из списка)</label><input id="j_key" placeholder="Паршикова"></div>
+      <div><label>Кого ищем (фамилия или ID из списка)</label><input id="j_key" placeholder="фамилия или ID"></div>
       <div><label>Бюджетных мест (если не заполнено выше)</label><input id="j_k2" type="number" min="1"></div>
     </div>
-    <textarea id="j_paste" rows="6" style="width:100%;margin-top:8px;border:1px solid #d7dbe0;border-radius:10px;padding:10px;font:inherit" placeholder="1  289   Иванов И.И.  согласие&#10;2  287   Петров П.П.&#10;3  285   Сидоров С.С.  оригинал"></textarea>
+    <textarea id="j_paste" rows="6" style="width:100%;margin-top:8px;border:1px solid #d7dbe0;border-radius:10px;padding:10px;font:inherit" placeholder="1  289   Иванов И.И.  согласие&#10;2  287   Петров П.П.&#10;3  285   Сидоров С.С.  нет согласия"></textarea>
     <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
       <button class="btn" onclick="parseList()">Разобрать список</button>
       <button class="btn" style="background:#e5e7eb;color:#111" onclick="document.getElementById('j_paste').value='';document.getElementById('j_parse').innerHTML=''">Очистить</button>
@@ -502,26 +512,15 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   </div>
 
   <div class="card">
-    <h3>Чек-лист согласия (кампания-2026, сверять ежегодно)</h3>
+    <h3>Чек-лист согласия (приём-2027 · сверять по календарю вуза)</h3>
     <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_1',this.checked?'1':'0')"><span><b>27 июля</b> — публикация конкурсных списков: вносим срезы каждый вечер</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_2',this.checked?'1':'0')"><span><b>до 1 августа, 12:00 мск</b> — согласие на приоритетном этапе (приказы 2–3 августа)</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_3',this.checked?'1':'0')"><span><b>до 5 августа, 12:00 мск</b> — согласие на основном этапе (приказы 6–7 августа)</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_2',this.checked?'1':'0')"><span><b>до 1 августа, 12:00 мск</b> — согласие на приоритетном этапе: БВИ и квоты, кроме целевой (приказы к 3 августа)</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_3',this.checked?'1':'0')"><span><b>до 5 августа, 12:00 мск</b> — согласие на основном этапе: общий конкурс и целевая квота (приказы к 7 августа)</span></label>
     <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_4',this.checked?'1':'0')"><span>Согласие подаётся <b>на вуз целиком</b>, не на направление; приоритеты расставлены заранее</span></label>
     <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_5',this.checked?'1':'0')"><span>Держим <b>один вуз «про запас»</b> — где проходим с большим запасом</span></label>
-    <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_6',this.checked?'1':'0')"><span>Проверяем: оригинал аттестата, согласие, статус на Госуслугах, связь с приёмной комиссией</span></label>
+    <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_6',this.checked?'1':'0')"><span>Проверяем: статус согласия на зачисление в личном кабинете вуза и на Госуслугах, связь с приёмной комиссией</span></label>
     <label class="check"><input type="checkbox" onchange="localStorage.setItem('jul_7',this.checked?'1':'0')"><span>Смотрим не только вверх, но и <b>вниз списка</b>: сколько людей с согласием ниже нас</span></label>
-    <p class="muted" style="margin-top:8px">⚠️ Даты — по кампании-2026. Каждый год сдвигаются: сверять с правилами приёма и Госуслугами.</p>
-  </div>
-
-  <div class="card">
-    <h3>Импорт списка с Госуслуг (CSV)</h3>
-    <p class="muted">Скачайте конкурсный список в личном кабинете Госуслуг (кнопка «Скачать», обычно CSV), загрузите сюда. Мы отфильтруем «пустышки» (нет согласия, исключённые) и посчитаем ваше реальное место — как это делают скрипты абитуриентов, только без установки программ.</p>
-    <div class="row">
-      <div><label>Моя сумма баллов</label><input id="cs_my" type="number" min="0" max="400" placeholder="например 267"></div>
-      <div><label>Файл CSV</label><input id="cs_file" type="file" accept=".csv,text/csv"></div>
-    </div>
-    <div id="cs_out" style="margin-top:8px"></div>
-    <p class="muted" style="font-size:11.5px">Данные не покидают браузер: файл читается локально. XLSX не поддерживаем — сохраните как CSV.</p>
+    <p class="muted" style="margin-top:8px">⚠️ Даты — ориентир приёма-2027: 27 июля, 1 и 5 августа 12:00 мск. Точные даты и время сверять в календаре приёма и правилах вуза, статус — на Госуслугах.</p>
   </div>
 
   <div class="card">
@@ -533,25 +532,10 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 
 <section id="preread">
   <div class="card">
-    <h2>Взгляд приёмной комиссии (pre-read, v0.5)</h2>
-    <p class="muted">Аналог фишки Aplivio, но честный: это не «секретный ИИ», а открытые правила конкурса РФ. Система смотрит на профиль как член комиссии и указывает слабые места. Скоринг виден целиком — всё проверяемо.</p>
-    <div class="row" style="margin-top:10px">
-      <div><label>Направление</label><select id="pr_dir"></select></div>
-      <div><label>Профиль школы (10–11)</label><select id="pr_prof">
-        <option value="no">обычный / ещё не выбран</option>
-        <option value="se">соц-экономический</option>
-        <option value="tech">физ-мат / ИТ</option>
-      </select></div>
-      <div><label>Олимпиада победа/призёр есть?</label><select id="pr_olimp"><option value="0">нет</option><option value="1">да</option></select></div>
-    </div>
-    <div class="row" style="margin-top:6px">
-      <div><label>Рус (пробный)</label><input type="number" id="pr_r" value="0"></div>
-      <div><label>Матем (проф, пробный)</label><input type="number" id="pr_m" value="0"></div>
-      <div><label>3-й предмет (пробный)</label><input type="number" id="pr_s" value="0"></div>
-    </div>
-    <button class="btn" onclick="preread()">Оценить глазами комиссии</button>
+    <h2>Взгляд приёмной комиссии (pre-read)</h2>
+    <p class="muted">Полноценный инструмент вынесен на отдельную страницу: оценка профиля глазами члена комиссии по прозрачной формуле — сумма баллов, предметные минимумы, ИД, профиль школы и олимпиады. Связан с ИИ-помощником.</p>
+    <a class="btn" href="/preread.html" style="display:inline-block;text-decoration:none">Открыть «Взгляд приёмной комиссии» →</a>
   </div>
-  <div id="pr_out"></div>
 </section>
 
 <!-- ===== КАРТА ЗНАНИЙ ===== -->
@@ -581,7 +565,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <div id="scan_out"></div>
   <div class="card" id="ai_card" style="margin-top:16px;display:none">
     <h3>ИИ-разбор профиля <span class="pill" style="font-size:11px">beta</span></h3>
-    <p class="muted">Отправляем только обезличенные баллы скрининга (без имени и контактов) во внешнюю нейросеть (бесплатная модель). Ответ может ошибаться; это не диагноз и не гарантия.</p>
+    <p class="muted">Передаст в ИИ-помощник сайта только обезличенные баллы скрининга и выбранные направления — без имени и контактов. Ответ носит справочный характер; это не диагноз и не гарантия.</p>
     <button class="btn" id="ai_btn" onclick="askAI()">Получить ИИ-разбор</button>
     <div id="ai_out" style="margin-top:12px"></div>
   </div>
@@ -590,7 +574,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     <p class="muted">Профтест — это скрининг. Если нужна глубокая диагностика с психологом, вот проверенные варианты и рыночные цены (наши данные на 25.10.2026):</p>
     <ul class="muted" style="margin-left:18px">
       <li><b>Бесплатно:</b> «Билет в будущее» — профпробы и диагностика (bvbinfo.ru); тесты Учеба.ру, Фоксфорд, «Работа России».</li>
-      <li><b>ЦТР «Гуманитарные технологии»:</b> «Профориентатор» — 157 вопросов, ~2 часа, <b>6 900 ₽</b> у первоисточника (proforientator.ru). Это тот тест, который прошла Мария.</li>
+      <li><b>ЦТР «Гуманитарные технологии»:</b> «Профориентатор» — 157 вопросов, ~2 часа, <b>6 900 ₽</b> у первоисточника (proforientator.ru). Это пример полного профориентационного теста.</li>
       <li><b>Ручное сопровождение:</b> профориентация у частных консультантов — <b>44 900 ₽</b> (Слотина, slotina.ru); сопровождение до приказа — 369 000–749 000 ₽.</li>
     </ul>
     <p class="muted" style="margin-top:6px">⚠️ Перепродавцы «методики МГУ» берут 7 900–15 000 ₽ за тот же тест ЦТР. Мы не посредники: даём бесплатный скрининг и честно отправляем к первоисточнику.</p>
@@ -600,26 +584,26 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <section id="about">
   <div class="card">
     <h2>Что это и что дальше</h2>
-    <p>Это MVP — самая первая рабочая версия «цифрового тьютора поступления». Задача версии: проверить на одном пользователе, какие функции реально нужны, а какие никто не открывает.</p>
+    <p>Это публичный навигатор поступления: профиль ученика, профтест, направления, вузы, план подготовки, калькулятор баллов и ИД. Всё, что вы вводите, сохраняется только в вашем браузере; на странице показан обезличенный демо-профиль.</p>
     <h3>Что уже работает</h3>
     <ul class="muted" style="margin-left:18px">
-      <li>Профиль с сохранением в браузере</li>
-      <li>Калькулятор баллов ЕГЭ (учебные шкалы)</li>
-      <li>Справочник направлений и вузов</li>
-      <li>Дорожная карта с галочками</li>
+      <li>Профиль и демо-пример с сохранением в браузере</li>
+      <li>Калькулятор баллов ЕГЭ (учебные шкалы) и прогноз шансов</li>
+      <li>Справочник направлений и вузов, план подготовки (9–11 классы)</li>
+      <li>Отдельные инструменты: <a href="/csv-analiz.html">анализ CSV с Госуслуг и КП</a>, <a href="/preread.html">взгляд приёмной комиссии</a>, <a href="/bvi-check.html">проверка БВИ</a></li>
+      <li>Единый <a href="/ai.html">ИИ-помощник</a>: кнопки ИИ передают в него обезличенный контекст</li>
     </ul>
-    <h3>Что добавим после обратной связи</h3>
+    <h3>Что дальше</h3>
     <ul class="muted" style="margin-left:18px">
-      <li>Результаты тестов профориентации МГУ → подбор направлений «под неё»</li>
-      <li>Личный калькулятор шансов: «мой балл → какие вузы реальны»</li>
-      <li>ИИ-тьютор: вопросы про правила приёма</li>
-      <li>Трекер подготовки по неделям</li>
+      <li>Полная база вузов и программ из официального API Госуслуг</li>
+      <li>Подбор направлений по результатам нескольких тестов</li>
+      <li>Трекер подготовки по неделям и напоминания о дедлайнах</li>
     </ul>
     <h3>Мифы о поступлении (по материалам канала «Шаг за шагом», пост 4208 от 24.10)</h3>
     <ul class="muted" style="margin-left:18px">
       <li><b>«Стобалльников слишком много»</b> — нет: ~7,3 тыс. на 100 баллов среди всех субъектов (~1% выпуска). Паника по «у всех 100 баллов» — шум.</li>
       <li><b>«Олимпиадники заняли весь бюджет»</b> — частично правда: по БВИ места закрыты на ~30 IT-программах (в т.ч. ВШЭ «Мировая экономика», РУДН ×17). Вывод для нас: олимпиадное окно 11-го класса — реальный ход, он и стоит в плане.</li>
-      <li><b>«Отдельная квота заберёт все места»</b> — нет: не менее 10%, но и не «30%». С 2026 незанятые целевые/особые места переходят в отдельную квоту — следим, когда Мария дойдёт до подачи (2029).</li>
+      <li><b>«Отдельная квота заберёт все места»</b> — нет: не менее 10%, но и не «30%». В приёме-2027 целевой конкурс идёт на основном этапе вместе с общим, а свободные целевые места передают в общий конкурс в два шага — после дедлайна согласий и после основного этапа (кроме мест в интересах безопасности государства). Следим, когда ученик дойдёт до подачи.</li>
       <li><b>«По особой квоте ЕГЭ легче»</b> — нет, ЕГЭ тот же. У детей-инвалидностей вместо ЕГЭ внутренние экзамены вуза.</li>
       <li><b>«В общем конкурсе 0 мест — конец»</b> — нет: места перераспределяются между конкурсами; подавать стоит, следить за движением после приоритетного этапа.</li>
       <li><b>«В списках тысячи заявлений — шансов нет»</b> — шум: один абитуриент подаёт до 5 вузов × 5 направлений. Считать надо реальные места вне квот и олимпиадников, а не «сырые» строки списка. Наш July-мониторинг 2029 именно это и делает.</li>
@@ -652,7 +636,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <input id="sht_q" placeholder="Спросить про план…" onkeydown="if(event.key==='Enter')askSht(this.value)" style="flex:1;border:1px solid #dbe0e6;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px">
       <button onclick="askSht(document.getElementById('sht_q').value)" style="border:0;background:#0046b8;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px">→</button>
     </div>
-    <p style="font-size:10.5px;color:#94a3b8;margin:8px 0 0">Отвечает бесплатная ИИ-модель по данным вашего браузера. Не гарантия поступления.</p>
+    <p style="font-size:10.5px;color:#94a3b8;margin:8px 0 0">Откроет ИИ-помощник сайта и передаст только обезличенные данные из этого браузера. Ответ справочный, не гарантия поступления.</p>
   </div>
   <button onclick="openSht()" style="border:0;background:#0046b8;color:#fff;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(0,70,184,.35)">Штурман</button>
 </div>
@@ -660,7 +644,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 </main>
 
 <footer>
-  Пять на пять · v0.7 · 26.10.2026 · данные: открытые источники; расчётные значения помечены
+  Пять на пять · навигатор поступления · План подготовки (9–11 классы) · v0.8 · 19.12.2026 · данные: открытые источники; расчётные значения помечены
 </footer>
 
 <script src="interest-pathways.js"></script>
@@ -709,7 +693,7 @@ const DIRECTIONS = [
   {code:"45", name:"Лингвистика, филология, перевод",
    exams:["Русский","Иностранный язык","История или Общество или Литература"],
    note:"Иностранный язык нужен и на многие МО-направления. Хорошо сочетается с олимпиадами по языку.",
-   jobs:["перводчик-синхронист","контент-менеджер","международные отношения","преподаватель"]},
+   jobs:["переводчик-синхронист","контент-менеджер","международные отношения","преподаватель"]},
   {code:"44", name:"Педагогика и психология",
    exams:["Русский","Общество","Биология/История/Математика (зависит от профиля)"],
    note:"Госбюджет в педвузах большой (приближается к 100%). Повышенные стипендии у педагогов.",
@@ -721,7 +705,7 @@ const DIRECTIONS = [
 
 const VUZI = [
   {name:"МГУ им. Ломоносова", city:"Москва", dirs:["01 / 09","38","31","06/19","45","40"],
-   score:"ЕГЭ 75+ по каждому + ДВИ (доп. экзамен вуза, для большинства факультетов he был решающим)",
+   score:"ЕГЭ 75+ по каждому + ДВИ (доп. экзамен вуза, для большинства факультетов был решающим)",
    cost:"бюджет есть, платное ~ от 400 тыс. ₽/год",
    extra:"ДВИ — свой доп. экзамен. Подготовка: Малый мехмат, СУНЦ МГУ, вечерние школы факультетов.",
    url:"https://www.msu.ru/entrance.html"},
@@ -784,7 +768,7 @@ const VUZI = [
 
 const TIMELINE = [
   {period:"Сейчас — 9 класс (окт 2026 — июнь 2027), ЕГЭ только в 2029", items:[
-    "Профориентация уже сделана (ЦТР, 17.08.2026) — сверить с бесплатными: Учеба.ру, Фоксфорд, «Работа России» (сводка — во вкладке «Тесты»)",
+    "Профориентация: пройти диагностику (например, ЦТР «Гуманитарные технологии» или бесплатные варианты) и сверить результаты с бесплатными: Учеба.ру, Фоксфорд, «Работа России» (сводка — во вкладке «Тесты»)",
     "«Билет в будущее»: выбрать очные профпробы (бизнес/логистика/недвижимость)",
     "Школьные олимпиады по обществознанию/экономике — участвовать в этом году ради опыта",
     "Школьные баллы держим: аттестат с отличием = +3 ИД к сумме ЕГЭ-2029"]},
@@ -814,7 +798,7 @@ const TIMELINE = [
     "Финальная линейная подготовка + пробники, без новых тем с мая"]},
   {period:"Июнь — август 2029: приёмная кампания", items:[
     "С 20 июня — подача (до 5 вузов × 5 специальностей, Госуслуги/лично)",
-    "❗ Конец июля — стратегия согласия/оригинала: момент, где чаще всего теряют бюджет",
+    "❗ Конец июля — стратегия согласия на зачисление: момент, где чаще всего теряют бюджет",
     "Конкурсные списки — контроль каждый день до приказа о зачислении"]}
 ];
 
@@ -827,7 +811,7 @@ function safeParse(key){ try{ return JSON.parse(localStorage.getItem(key))||{}; 
 
 /* -- 5 этапов -- */
 const STAGES = [
-  {id:'who',  name:'1. Кто я',      tabs:['profile','scan','tests','maria']},
+  {id:'who',  name:'1. Кто я',      tabs:['profile','scan','tests','demo']},
   {id:'where',name:'2. Куда',       tabs:['calc','dirs','vuz','chances']},
   {id:'how',  name:'3. Как дойти',  tabs:['now','timeline','karta','id','preread']},
   {id:'july', name:'4. Июль',       tabs:['july']},
@@ -848,7 +832,7 @@ function applyStage(id, silent){
     if(first) first.click();
   }
   const hint=document.getElementById('stage_hint');
-  if(hint) hint.textContent=({who:'заполняем профиль и проходим профтест',where:'выбираем направления и вузы',how:'строим план и знания',july:'списки, КП и согласие',log:'наблюдения пилота'}[st.id]||'');
+  if(hint) hint.textContent=({who:'заполняем профиль и проходим профтест',where:'выбираем направления и вузы',how:'строим план и знания',july:'списки, КП и согласие',log:'заметки и вопросы'}[st.id]||'');
 }
 function buildStages(){
   const bar=document.getElementById('stages');
@@ -888,7 +872,7 @@ function saveProfile(){
 }
 
 function fillExample(){
-  $('#p_name').value='Мария';
+  $('#p_name').value='Демо (пример)';
   $('#p_class').value='9';
   $('#p_city').value='Москва';
   document.querySelectorAll('#p_likes input').forEach((el,i)=>{ el.checked=[0,6,10].includes(i); }); // математика, общество, спорт (пример)
@@ -1067,7 +1051,7 @@ function renderSummary(st){
     </div>`;
   }).join('');
   $('#tests_summary').innerHTML = `<h3>Сводный рейтинг направлений</h3>${rows}
-    <p class="muted" style="margin-top:10px">Топ-3 обсудите с дочкой и отметьте как «приоритетные». Расхождение источников (один и тот же код в разных местах рейтинга) — сигнал к платной консультации (Финуниверситет, 3 400 ₽) как арбитражу.</p>`;
+    <p class="muted" style="margin-top:10px">Топ-3 обсудите с учеником и отметьте как «приоритетные». Расхождение источников (один и тот же код в разных местах рейтинга) — сигнал к платной консультации (Финуниверситет, 3 400 ₽) как арбитражу.</p>`;
 }
 
 /* -- прогноз шансов (Chance-Me, рус. версия) -- */
@@ -1088,6 +1072,22 @@ const CHANCE_SCORES = {
 
 
 /* -- каталог (официальные своды) + ассистент -- */
+function saveAiContext(source, context, question){
+  const q = String(question || '').slice(0, 280);
+  const payload = {
+    source: source,
+    created_at: Date.now(),
+    context: String(context || '').slice(0, 2300),
+    question: q,
+    default_prompt: q
+  };
+  try {
+    const raw = JSON.stringify(payload);
+    sessionStorage.setItem('pp_ai_context_v1', raw);
+    sessionStorage.setItem('5x5_ai_context', raw);
+  } catch (e) {}
+  window.location.href = '/ai.html';
+}
 let CATALOG=null, CATALOG_TRIED=false;
 async function loadCatalog(){
   if(CATALOG||CATALOG_TRIED) return CATALOG;
@@ -1095,19 +1095,22 @@ async function loadCatalog(){
   try{ const r=await fetch('catalog.json',{cache:'no-store'}); if(r.ok){ CATALOG=await r.json(); } }catch(e){ CATALOG=null; }
   return CATALOG;
 }
-async function askAdvice(){
-  const btn=document.getElementById('adv_btn'), out=document.getElementById('adv_out');
+function askAdvice(){
+  const out=document.getElementById('adv_out');
   const r=+document.getElementById('ch_r').value, m=+document.getElementById('ch_m').value, t=+document.getElementById('ch_s3').value;
   const idp=Math.min(10,Math.max(0,+localStorage.getItem('vuz_id_points')||0));
-  if(r+m+t<=0){ out.innerHTML='<p class="muted">Сначала введите баллы.</p>'; return; }
-  btn.disabled=true; btn.textContent='Думаю…'; out.innerHTML='<p class="muted">Запрос к модели…</p>';
-  try{
-    const resp=await fetch('/api/advice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r,m,t,id:idp,subj3:document.getElementById('ch_subj3').value,dir:document.getElementById('ch_dir').value})});
-    const data=await resp.json();
-    if(!resp.ok||!data.text){ out.innerHTML='<p class="muted">Не получилось: '+(data.error||resp.status)+'.</p>'; }
-    else out.innerHTML=`<div style="white-space:pre-wrap;line-height:1.6">${data.text.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div><p class="muted" style="font-size:11px;margin-top:8px">Модель: ${data.model||'—'} · черновик, не заключение.</p>`;
-  }catch(e){ out.innerHTML='<p class="muted">Сеть недоступна.</p>'; }
-  btn.disabled=false; btn.textContent='Спросить ИИ о моих шансах';
+  if(r+m+t<=0){ if(out) out.innerHTML='<p class="muted">Сначала введите баллы.</p>'; return; }
+  const s3=document.getElementById('ch_subj3').value;
+  const dirSel=document.getElementById('ch_dir');
+  const dirLabel=dirSel && dirSel.options[dirSel.selectedIndex] ? dirSel.options[dirSel.selectedIndex].textContent : (dirSel?dirSel.value:'не выбрано');
+  const total=r+m+t+idp;
+  const context=[
+    'Инструмент: навигатор поступления, вкладка «Оценка шансов и калькулятор ЕГЭ».',
+    'Баллы (пробные): русский '+r+', математика (профиль) '+m+', '+s3+' '+t+(idp?' + индивидуальные достижения '+idp:'')+'. Итого: '+total+'.',
+    'Направление: '+dirLabel+'.',
+    'Предупреждение: это пробные баллы и учебные ориентиры, а не официальный проходной балл; зачисление не гарантируется.'
+  ].join('\n');
+  saveAiContext('navigator_chances', context, 'Разбери мои текущие баллы и выбранные предметы: на какие направления стоит ориентироваться и что подтянуть в первую очередь?');
 }
 function buildChances(){
   const sel = $('#ch_dir');
@@ -1271,18 +1274,18 @@ function openSht(){
   document.getElementById('sht_ctx').textContent='Профиль: класс '+(($('#p_class')&&$('#p_class').value)||'—')+' · данные только в браузере';
   document.getElementById('sht_tips').innerHTML=shtTips().map(x=>'• '+x).join('<br>');
 }
-async function askSht(q){
-  q=(q||'').trim(); if(!q) return;
-  const out=document.getElementById('sht_out'); const ctx=shtCtx();
-  out.innerHTML='<span style="color:#64748b">Штурман думает…</span>';
-  try{
-    const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,ctx})});
-    const d=await r.json();
-    if(!r.ok||!d.text){ out.innerHTML='<span style="color:#64748b">Не получилось ответить ('+(d.error||r.status)+'). Попробуйте ещё раз.</span>'; return; }
-    out.innerHTML=`<div style="white-space:pre-wrap">${d.text.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div><div style="font-size:10.5px;color:#94a3b8;margin-top:6px">${d.model||''}</div>`;
-  }catch(e){ out.innerHTML='<span style="color:#64748b">Сеть недоступна.</span>'; }
+function askSht(q){
+  q=String(q||'').trim(); if(!q) return;
+  const ctx=shtCtx();
+  const tips=shtTips().map(x=>String(x).replace(/<[^>]+>/g,'')).join('; ');
+  const context=[
+    'Инструмент: «Штурман» в навигаторе поступления.',
+    'Обезличенный профиль: '+JSON.stringify(ctx),
+    'Заметки: '+tips,
+    'Предупреждение: ответ справочный, не гарантия поступления.'
+  ].join('\n').slice(0,2300);
+  saveAiContext('navigator_scout', context, q);
 }
-
 /* -- июль: КП и срезы -- */
 function julyNums(){
   return {
@@ -1311,7 +1314,7 @@ function parseList(){
     // балл: число 100..400, не равное позиции
     const score=nums.slice(1).find(n=>n>=100&&n<=400&&n!==pos) ?? null;
     const low=line.toLowerCase();
-    const consent=/согласи|оригинал|✔|✓|\bда\b/.test(low) && !/нет соглас|без соглас/.test(low);
+    const consent=/согласи|✔|✓|\bда\b/.test(low) && !/нет соглас|без соглас/.test(low);
     rows.push({pos,score,consent,line});
   });
   if(!rows.length){ out.innerHTML='<p class="muted">Не удалось распознать строки. Скопируйте таблицу с номерами позиций.</p>'; return; }
@@ -1330,7 +1333,7 @@ function parseList(){
   if(!$('#j_name').value) $('#j_name').value='Из вставленного списка';
 
   out.innerHTML=`<div class="card" style="background:#f8f9fb">
-    <p class="muted">Распознано строк: <b>${rows.length}</b>, с согласием/оригиналом: <b>${cons.length}</b>.</p>
+    <p class="muted">Распознано строк: <b>${rows.length}</b>, с согласием: <b>${cons.length}</b>.</p>
     <p class="muted">Мест: <b>${k||'—'}</b> · последний с согласием: <b>${last||'—'}</b> · медианный: <b>${med||'—'}</b></p>
     ${mine?`<p class="ok">Ваша строка найдена: позиция <b>${mine.pos}</b>${mine.score?`, балл ${mine.score}`:''} · ниже вас с согласием: <b>${below}</b></p>`:(key?'<p class="low">Строка с указанным ключом не найдена — проверьте фамилию/ID.</p>':'<p class="muted">Укажите фамилию/ID, чтобы найти вашу позицию.</p>')}
     <p class="muted" style="font-size:12px">Проверка: если в вашем списке «согласие» обозначено иначе (галочка, цвет, слово ВПП), числа могут не распознаться — тогда заполните вручную выше.</p>
@@ -1449,10 +1452,11 @@ function renderJuly(){
     'До 25 июля — приём документов (по правилам кампании 2026; сверять!)',
     '❗ 27 июля — публикация конкурсных списков: с этого дня — наш июльский мониторинг и расчёт КП по живым спискам']},
   {from:'2029-07-27', to:'2029-08-07', title:'ФИНАЛ: согласие на зачисление', items:[
-    'До 1 августа 12:00 мск — согласие на ПРИОРИТЕТНОМ этапе (по кампании-2026; приказы 2–3 авг)',
-    'До 5 августа 12:00 мск — согласие на ОСНОВНОМ этапе (приказы 6–7 авг)',
-    'Стратегия по методике постов 3849–3850: считать согласия ниже себя, держать вуз «про запас»',
-    '⚠️ Даты взяты с кампании 2026 — каждый год небольшие сдвиги, сверять с правилами приёма']},
+    'До 1 августа 12:00 мск — согласие на ПРИОРИТЕТНОМ этапе: БВИ и квоты, кроме целевой (приказы 3 августа)',
+    'До 5 августа 12:00 мск — согласие на ОСНОВНОМ этапе: общий конкурс и целевая квота (приказы 7 августа)',
+    'Зачисление на бюджет решает согласие на зачисление; статус — в личном кабинете вуза и на Госуслугах',
+    'Стратегия: считать согласия ниже себя, держать вуз «про запас»',
+    '⚠️ Даты — ориентир приёма-2027; сверять с календарём приёма и правилами конкретного вуза']},
 ];
 
 function renderNow(){
@@ -1466,7 +1470,7 @@ function renderNow(){
       <div><label>До выбора ЕГЭ (до 1 фев 2029)</label><p class="big" id="cd_febr">${ddd('2029-02-01')} дн.</p></div>
       <div><label>До ЕГЭ (июнь 2029)</label><p class="big" id="cd_ege">${ddd('2029-06-01')} дн.</p></div>
     </div>
-    <p class="muted" style="margin-top:8px">Норма спокойного темпа: <b>25–40 минут в день на один предмет</b> — это 1 тема через неделю. Паника не ускоряет формулы. Отдых — часть плана: без выходных недвижимость (это усталость) — первый риск её профиля.</p>
+    <p class="muted" style="margin-top:8px">Норма спокойного темпа: <b>25–40 минут в день на один предмет</b> — это 1 тема через неделю. Паника не ускоряет формулы. Отдых — часть плана: без выходных накапливается усталость — первый риск выгорания.</p>
   </div>`;
   const inWin = t => today >= new Date(t.from) && today <= new Date(t.to);
   const startsIn = t => (new Date(t.from) - today) / (1000*3600*24);
@@ -1485,7 +1489,7 @@ function renderNow(){
 /* -- взгляд комиссии (pre-read) -- */
 const PR_STRONG = {"38": 270, "01 / 09": 280, "13": 255, "40": 265, "06/19": 265, "45": 260, "44": 245, "комб": 265};
 function buildPreread(){
-  const sel = $('#pr_dir');
+  const sel = $('#pr_dir'); if(!sel) return;
   const seen = new Set();
   DIRECTIONS.forEach(d=>{ if(!seen.has(d.code)){ seen.add(d.code); sel.innerHTML += `<option value="${d.code}" ${d.code==='38'?'selected':''}>${d.code} ${d.name.split('(')[0].trim()}</option>`; }});
 }
@@ -1649,21 +1653,18 @@ const TYPE_TEXT = {
 };
 const CODE_NAMES={'38.03.02':'Менеджмент','38.03.01':'Экономика','38.03.05':'Бизнес-информатика','38.03.06':'Торговое дело','38.05.02':'Таможенное дело','21.03.02':'Землеустройство и кадастры','09.03.03':'Прикладная информатика','42.03.01':'Реклама и PR','39.03.02':'Социальная работа','44.03.02':'Педагогика','01.03.02':'Прикладная математика','02.03.03':'Математическое обеспечение ИИ'};
 let LAST_SCAN = null;
-async function askAI(){
-  const btn=document.getElementById('ai_btn'), out=document.getElementById('ai_out');
-  if(!LAST_SCAN){ out.innerHTML='<p class="muted">Сначала пройдите тест и нажмите «Показать разбор».</p>'; return; }
-  btn.disabled=true; btn.textContent='Думаю…'; out.innerHTML='<p class="muted">Запрос к модели…</p>';
-  try{
-    const body={scores:LAST_SCAN.scores, top:LAST_SCAN.top, klim:LAST_SCAN.klim, klass:LAST_SCAN.klass, interest:LAST_SCAN.interest};
-    const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const data=await r.json();
-    if(!r.ok||!data.text){ out.innerHTML='<p class="muted">Не получилось: '+(data.error||r.status)+'. Попробуйте позже — правила выше уже работают.</p>'; }
-    else {
-      out.innerHTML=`<div style="white-space:pre-wrap;line-height:1.6">${data.text.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</div>
-        <p class="muted" style="margin-top:8px;font-size:11px">Модель: ${data.model||'—'} · это черновик, а не заключение специалиста.</p>`;
-    }
-  }catch(e){ out.innerHTML='<p class="muted">Сеть недоступна. Повторите позже.</p>'; }
-  btn.disabled=false; btn.textContent='Получить ИИ-разбор ещё раз';
+function askAI(){
+  const out=document.getElementById('ai_out');
+  if(!LAST_SCAN){ if(out) out.innerHTML='<p class="muted">Сначала пройдите тест и нажмите «Показать разбор».</p>'; return; }
+  const context=[
+    'Инструмент: профориентационный скрининг в навигаторе (учебный опрос, не диагностика).',
+    'Результаты скрининга: '+LAST_SCAN.scores,
+    'Ведущие группы: '+(LAST_SCAN.top||'не выбраны'),
+    'С чем интересно иметь дело: '+LAST_SCAN.klim,
+    'Класс: '+LAST_SCAN.klass,
+    'Предупреждение: это знакомство с интересами, не диагноз и не гарантия поступления.'
+  ].join('\n');
+  saveAiContext('navigator_scan', context, 'Помоги сопоставить отмеченные интересы с направлениями подготовки и набором ЕГЭ.');
 }
 function autoAnalysis(rs,ks,top){
   const t1=top[0]?top[0][0]:null, t2=top[1]?top[1][0]:null;
@@ -1732,7 +1733,7 @@ function resetScan(){
 }
 renderScan();
 
-['buildProfile','loadProfile','buildCalc','renderDirs','buildVuzFilter','renderVuz','renderTimeline','renderTests','buildChances','renderKarta','buildPreread','renderNow','renderScan','loadCatalog','renderJuly','renderFipiTopics','initShtHide','buildStages','bindCsv'].forEach(fn=>{
+['buildProfile','loadProfile','buildCalc','renderDirs','buildVuzFilter','renderVuz','renderTimeline','renderTests','buildChances','renderKarta','renderNow','renderScan','loadCatalog','renderJuly','renderFipiTopics','initShtHide','buildStages','bindCsv'].forEach(fn=>{
   try{ window[fn](); }catch(e){ console.error('Ошибка при старте в '+fn+':', e); }
 });
 if (new URLSearchParams(location.search).get('tab') === 'scan') { applyStage('who'); const scanTab = document.querySelector('nav button[data-t="scan"]'); if(scanTab) scanTab.click(); }
