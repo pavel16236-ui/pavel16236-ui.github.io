@@ -61,7 +61,7 @@ dialog::backdrop{background:rgba(17,27,48,.45)}
 @media(max-width:1050px){.layout{grid-template-columns:260px 1fr}.details{grid-column:1/-1}}
 @media(max-width:900px){.mx{grid-template-columns:1fr}}
 @media(max-width:700px){.wrap{padding-left:16px;padding-right:16px}.layout{display:flex;flex-direction:column}.layout>*{width:100%}.details{order:3}header .wrap{min-height:58px;gap:12px}.back{font-size:13px}main{padding-top:22px}.panel{padding:16px}h1{font-size:33px}.cmprow span:first-child{flex-basis:104px}}
-@media print{header,.profile,.controls,.tabs,.tool,.search,#programs,.action,button,dialog,.details .panel:not(:last-child){display:none!important}.layout{display:block}.panel{break-inside:avoid}}
+@media print{header,.profile,.controls,.tabs,.tool,.search,#programs,.action,.audit-ai,.parents-ai,button,dialog,.details .panel:not(:last-child){display:none!important}.layout{display:block}.panel{break-inside:avoid}}
 
 .d-lock{background:#f0ecdd;color:#6f6b5e;border:1px dashed #cfc7b4;font-weight:600}
 .prolist{list-style:none;display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;font-size:13.5px}
@@ -96,6 +96,20 @@ h1{font-weight:900!important}
 .chip{background:#f0ecdd;color:#191914}
 .mode:has(:checked){border-color:#191914;background:#f0ecdd}
 .saved{color:#3d4d0f}
+/* ИИ-шаги плана */
+.ask-ai{background:#e4d7ff;border-color:#191914;color:#191914;font-weight:750;white-space:normal}
+.ask-ai:hover{background:#d8c6fb;border-color:#191914}
+.audit-ai{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border:1px solid #dfe7ce;border-radius:14px;background:linear-gradient(135deg,#f6faec,#fff 72%)}
+.audit-ai-copy{flex:1 1 300px;min-width:0}
+.audit-ai h3{font-family:"Unbounded",sans-serif;font-size:15px;line-height:1.3;margin:0 0 5px;letter-spacing:-.01em}
+.audit-ai p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.audit-ai small{display:block;margin-top:6px;color:#6f6b5e;font-size:12px;line-height:1.4}
+.audit-ai .ask-ai{flex:0 1 auto;min-height:44px}
+.parents-ai{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#faf8f1}
+.parents-ai b{display:block;font-size:13.5px;line-height:1.35}
+.parents-ai p{margin:5px 0 10px;color:var(--muted);font-size:13px;line-height:1.45}
+.parents-ai .ask-ai{width:100%;min-height:44px}
+@media(max-width:700px){.audit-ai{padding:13px}.audit-ai .ask-ai{width:100%}}
 </style>
 <link rel="stylesheet" href="/internal.css">
 <link rel="icon" href="data:,">
@@ -110,7 +124,15 @@ h1{font-weight:900!important}
 </div></div><main class="wrap"><div class="kicker">Личный план поступления</div><h1>Мой план: пять вузов, пять направлений</h1><p class="lead">Собери матрицу 5×5 — личный план подачи. По правилам приёма можно выбрать до пяти вузов и до пяти направлений в каждом. Расставь приоритеты, проверь стратегию и поделись планом с родителями.</p><div class="layout">
 <aside><section class="panel profile"><h2>О тебе</h2><p class="muted">Можно начать с любого пункта и дополнить позже.</p><label for="klass">В каком ты классе?</label><select id="klass"><option value="">Пока не указывать</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Уже закончил(а) школу</option></select><label>Какие предметы рассматриваешь?</label><div class="modes" id="subjects"></div><p class="small muted">От выбора предметов зависит проверка матрицы: сравниваем требования программ с твоим набором.</p><label for="interest">Что тебе интересно?</label><input id="interest" maxlength="120" placeholder="Например, бизнес или дизайн"><p id="saved" class="status" role="status"></p></section><section class="panel"><h2>Результат теста</h2><div id="testSummary"></div><a class="tool" href="navigator.html?tab=scan">Открыть тест интересов <span>→</span></a></section><section class="panel"><h2>Инструменты</h2><a class="tool" href="navigator.html?tab=scan">Тест интересов <span>→</span></a><a class="tool" href="combinations.html">Какие предметы выбрать <span>→</span></a><a class="tool" href="catalog.html">Вузы и программы <span>→</span></a><a class="tool" href="id.html">Олимпиады и доп. баллы <span>→</span></a><a class="tool" href="calendar.html">Календарь <span>→</span></a><a class="tool" href="kalkulyator.html">Калькулятор: платное / целевое / бюджет <span>→</span></a><a class="tool" href="soglasie.html">Чек-лист согласия: 48 часов <span>→</span></a><a class="tool" href="obshchezhitie.html">Общежитие: 10 вопросов <span>→</span></a><a class="tool" href="navigator.html">Все инструменты <span>→</span></a></section></aside>
 <div><section class="panel action" id="matrixPanel"><div class="kicker">Матрица 5×5 · личный план подачи</div><h2>Мой план</h2><p id="mxCount" class="stat" aria-live="polite">Загружаем данные…</p><p id="mxCells" class="small muted"></p><div id="matrix" class="mx" aria-label="Матрица поступления"></div><p class="small muted" style="margin-top:12px">По пунктам 18–20 Порядка приёма № 821 (в редакции Приказа № 1088 для приёма-2027) можно участвовать в конкурсе максимум по пяти направлениям в каждом из пяти вузов. Сверь правила кампании на сайте вуза.</p></section>
-<section class="panel" id="proPanel"><div class="kicker">До приказа · 990 ₽ в год</div><h2>Полный разбор плана</h2><p class="muted">Бесплатно — полный разбор <b>одного вуза из маршрута</b>: все его направления, баллы зачисленных и сравнение с твоими баллами, плюс проверка стратегии. В «До приказа» открываются остальные 4 вуза, PDF и «что если»: для 11 класса — 990 ₽ разово до приказа-2027, для 9–10 класса — 990 ₽ в год до приказа твоего года.</p><ul class="prolist"><li>Остальные 4 вуза маршрута — все направления</li><li>11 класс — 990 ₽ до приказа-2027 · 9–10 класс — 990 ₽ в год до приказа-2028 / 2029</li><li>PDF и полная карта поступления</li><li>Сравнение «что если»: +10 / +15 баллов</li><li>Прошлые проходные и тренд по годам</li><li>Напоминания и приоритеты</li></ul><p class="small muted">Оплата пока не подключена — доступ откроется позже. Ниже можно посмотреть, как будет выглядеть платный режим.</p><label class="prodemo"><input type="checkbox" id="proPreview"> Предпросмотр режима «До приказа»</label></section><section class="panel" id="auditPanel"><div class="kicker">Проверка стратегии · бесплатно</div><h2>Проверка плана</h2><p class="muted">Проверяем программы матрицы: предметы ЕГЭ, запас по баллам, данные для сравнения и приоритеты.</p><div id="audit" class="audit"></div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="askAiPlan" class="primary">Разобрать план с ИИ →</button></div></section>
+<section class="panel" id="proPanel"><div class="kicker">До приказа · 990 ₽ в год</div><h2>Полный разбор плана</h2><p class="muted">Бесплатно — полный разбор <b>одного вуза из маршрута</b>: все его направления, баллы зачисленных и сравнение с твоими баллами, плюс проверка стратегии. В «До приказа» открываются остальные 4 вуза, PDF и «что если»: для 11 класса — 990 ₽ разово до приказа-2027, для 9–10 класса — 990 ₽ в год до приказа твоего года.</p><ul class="prolist"><li>Остальные 4 вуза маршрута — все направления</li><li>11 класс — 990 ₽ до приказа-2027 · 9–10 класс — 990 ₽ в год до приказа-2028 / 2029</li><li>PDF и полная карта поступления</li><li>Сравнение «что если»: +10 / +15 баллов</li><li>Прошлые проходные и тренд по годам</li><li>Напоминания и приоритеты</li></ul><p class="small muted">Оплата пока не подключена — доступ откроется позже. Ниже можно посмотреть, как будет выглядеть платный режим.</p><label class="prodemo"><input type="checkbox" id="proPreview"> Предпросмотр режима «До приказа»</label></section><section class="panel" id="auditPanel"><div class="kicker">Проверка стратегии · бесплатно</div><h2>Проверка плана</h2><p class="muted">Проверяем программы матрицы: предметы ЕГЭ, запас по баллам, данные для сравнения и приоритеты.</p><div id="audit" class="audit"></div>
+<div class="audit-ai" id="planAiCta">
+  <div class="audit-ai-copy">
+    <h3>Взгляд со стороны на твою матрицу</h3>
+    <p>Передай выбранные вузы, приоритеты и баллы в ИИ-помощник: проверит, есть ли запасные варианты, не конфликтуют ли наборы ЕГЭ и на что обратить внимание перед подачей.</p>
+    <small>Передаются только параметры плана — без ФИО и контактов. Ответ ИИ справочный, без гарантии поступления.</small>
+  </div>
+  <button type="button" id="askAiPlan" class="ask-ai">Разобрать мой план с ИИ →</button>
+</div></section>
 <section class="panel" id="comparePanel" hidden><div class="kicker">Сравнение</div><h2>Сравнение программ</h2><div id="cmpList"></div></section>
 <section class="panel" id="programs"><div class="kicker">Выбор без спешки</div><h2>Направления и вузы</h2><p class="muted">Начни с названия вуза, направления или кода. Добавляй интересные варианты в матрицу.</p><div id="areaFilter" class="note" hidden><span id="areaText"></span> <button type="button" id="clearArea">Показать все направления</button></div><label for="search" class="small">Поиск по каталогу</label><input class="search" id="search" placeholder="Например, менеджмент или МГУ" autocomplete="off"><div class="tabs"><button type="button" id="all" aria-pressed="true">Все программы</button><button type="button" id="mine" aria-pressed="false">В матрице <span id="count">0</span></button></div><p id="info" class="small muted" aria-live="polite"></p><div id="list" class="list"></div><button type="button" id="more" hidden style="margin-top:14px">Показать ещё</button><p class="small muted">Исторический балл — ориентир, а не обещание поступления. Данные и условия приёма сверяй по источнику.</p></section></div>
 <aside class="details"><section class="panel" id="scorePanel"><div class="kicker">Мои баллы</div><h2>Баллы для сравнения</h2><label>Источник баллов</label><div class="modes"><label class="mode"><input type="radio" name="mode" value="none"> Ещё не сдавал(а)</label><label class="mode"><input type="radio" name="mode" value="mock"> Есть пробник</label><label class="mode"><input type="radio" name="mode" value="exam"> Есть результаты ЕГЭ</label></div><div id="scoreFields"><label class="plain" for="score">Сумма за три предмета (до 300)</label><input id="score" type="number" min="0" max="300" step="1" inputmode="numeric" placeholder="Например, 230"><div id="extraBox" hidden><label class="plain" for="extra">Дополнительные баллы (ИД, олимпиады)</label><input id="extra" type="number" min="0" max="10" step="1" inputmode="numeric" placeholder="0–10"></div></div><p id="scoreHint" class="small muted" aria-live="polite"></p></section>
@@ -118,11 +140,16 @@ h1{font-weight:900!important}
 <section class="panel" id="checklistPanel"><div class="kicker">Чек-лист по классу</div><h2>Что сделать</h2><div id="checklist"></div><p class="small muted" style="margin-top:8px"><a href="/7-dney.html">Чек-лист «7 дней до подачи» с PDF →</a></p></section>
 <section class="panel" id="favsPanel"><div class="kicker">Закладки</div><h2>Избранное</h2><p class="small muted">Отдельно от матрицы подачи — можно перенести в план позже.</p><div id="favs"></div></section>
 <section class="panel"><div class="kicker">Родителям</div><h2>Поделиться планом</h2><p class="muted">Текстовая сводка: класс, предметы, баллы, матрица с приоритетами и предупреждения.</p><div class="controls"><button type="button" id="shareBtn" class="primary">Поделиться планом с родителями</button><button type="button" onclick="window.print()">Распечатать</button>
-<button type="button" id="xlsExport">Скачать план (Excel)</button></div></section>
+<button type="button" id="xlsExport">Скачать план (Excel)</button></div>
+<div class="parents-ai">
+  <b>Подготовить аргументы для родителей</b>
+  <p>ИИ соберёт короткий разбор твоей матрицы простым языком: где баллы выше ориентиров 2026 года, где нужен запасной план и какие вопросы задать вузам.</p>
+  <button type="button" id="askAiPlanParents" class="ask-ai">Собрать разбор для родителей с ИИ →</button>
+</div></section>
 <section class="panel"><div class="kicker">Твоя программа</div><div id="detail"><h2>Посмотри поближе</h2><p class="muted">Выбери программу в списке, чтобы увидеть её детали.</p></div></section></aside>
 </div></main>
 <dialog id="limitDialog" aria-labelledby="limitTitle"><h2 id="limitTitle">В матрице нет свободных слотов</h2><p id="limitText"></p><div id="limitList" class="list" style="max-height:40vh;overflow:auto"></div><div class="dlgactions"><button type="button" id="limitFav">Сохранить в избранное</button><button type="button" id="limitCancel">Отмена</button></div></dialog>
-<dialog id="shareDialog" aria-labelledby="shareTitle"><h2 id="shareTitle">Сводка для родителей</h2><textarea id="shareText" readonly aria-label="Текст сводки для родителей"></textarea><div class="dlgactions"><button type="button" id="copyBtn" class="primary">Скопировать текст</button><button type="button" id="askAiPlanShare">Разобрать с ИИ →</button><button type="button" id="shareClose">Закрыть</button></div><p id="copyStatus" class="status" role="status"></p></dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><h2 id="shareTitle">Сводка для родителей</h2><textarea id="shareText" readonly aria-label="Текст сводки для родителей"></textarea><div class="dlgactions"><button type="button" id="copyBtn" class="primary">Скопировать текст</button><button type="button" id="askAiPlanShare" class="ask-ai">Собрать разбор для родителей с ИИ →</button><button type="button" id="shareClose">Закрыть</button></div><p id="copyStatus" class="status" role="status"></p></dialog>
 <script src="interest-pathways.js"></script><script>
 'use strict';
 const $=x=>document.getElementById(x),escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -194,16 +221,52 @@ $('limitCancel').onclick=()=>{pending=null;$('limitDialog').close()};
 function renderFavs(){$('favs').innerHTML=favs.length?favs.map(k=>{const row=EGE.get(k);const label=row?`${escapeHTML(row.vuz)} — ${escapeHTML(row.name)} · ${escapeHTML(row.code)}`:escapeHTML(k.split('|').slice(0,2).join(' · '))+' <span class="small muted">(данные уточнить)</span>';return `<div class="favitem"><span>${label}</span><span class="controls"><button type="button" class="mini" data-fav-add="${escapeHTML(k)}">В матрицу</button><button type="button" class="mini" data-fav-rm="${escapeHTML(k)}">Убрать</button></span></div>`}).join(''):'<div class="empty">Пока пусто. Шестой вуз или шестое направление можно сохранить здесь.</div>'}
 $('favs').addEventListener('click',e=>{const add=e.target.closest('[data-fav-add]'),rm=e.target.closest('[data-fav-rm]');if(add){const k=add.dataset.favAdd;favs=favs.filter(x=>x!==k);write('pp_fav',favs);addKey(k)}else if(rm){favs=favs.filter(x=>x!==rm.dataset.favRm);write('pp_fav',favs);renderFavs()}});
 /* ---- проверка стратегии ---- */
-function renderAudit(){const items=[];const allProgs=MX.vuzs.flatMap(v=>v.progs.map(k=>({k,row:EGE.get(k),vuz:v.vuz})));
-if(!plans.length){items.push({cls:'',html:'<b>Матрица пуста.</b> Найди программы в поиске ниже или открой каталог.',act:'<a class="btn mini" href="catalog.html">Открыть каталог</a>'})}
-const mismatch=allProgs.filter(p=>p.row&&(subjectFit(p.row)).ok===false);if(mismatch.length){const subj=[...new Set(mismatch.flatMap(p=>subjectFit(p.row).missing))].map(m=>SUBNAME[m]||m);items.push({cls:'warn',html:`<b>Предметы ЕГЭ не совпадают: ${mismatch.length} ${mismatch.length===1?'программа':'программы'}.</b> Не хватает: ${escapeHTML(subj.join(', '))}.`,act:'<a class="btn mini" href="catalog.html">Проверить условия программ</a>'})}
-const unconf=MX.vuzs.filter(v=>!prio.conf[v.vuz]);if(unconf.length&&plans.length)items.push({cls:'warn',html:`<b>Порядок приоритетов не подтверждён:</b> ${unconf.map(v=>escapeHTML(v.vuz)).join(', ')}.`,act:`<button type="button" class="mini" data-goto-vuz="${escapeHTML(unconf[0].vuz)}">Открыть матрицу</button>`});
-const zero=allProgs.filter(p=>p.row&&p.row.ev&&p.row.ev[2]===0);if(zero.length)items.push({cls:'bad',html:`<b>В 2026 году мест для общего конкурса не осталось:</b> ${zero.map(p=>escapeHTML(p.row.vuz)+' · '+escapeHTML(p.row.name)).join('; ')}. ${zero.some(p=>p.row.ev[5]==='bvi')?'Часть программ закрыли зачислением по БВИ.':'Места распределили на приоритетном этапе.'} Проверь платные и целевые варианты.`,act:zero[0].row.ev&&validURL(zero[0].row.ev[3])?`<a class="btn mini" href="${escapeHTML(zero[0].row.ev[3])}" target="_blank" rel="noopener noreferrer">Итоги 2026 ↗</a>`:'<a class="btn mini" href="catalog.html">Открыть каталог</a>'});
-const scored=allProgs.filter(p=>p.row&&diffFor(p.row)!==null);const safe=scored.filter(p=>diffFor(p.row)>=16);
-if(scored.length){items.push(safe.length?{cls:'good',html:`<b>Есть варианты с запасом: ${safe.length}.</b> Это страховка на случай высоких проходных.`,act:'<a class="btn mini" href="catalog.html">Посмотреть ещё подходящие</a>'}:{cls:'warn',html:'<b>Среди программ, которые удалось сравнить, пока нет вариантов с запасом.</b>',act:'<a class="btn mini" href="catalog.html">Посмотреть подходящие</a>'})}
-const cant=allProgs.filter(p=>p.row&&diffFor(p.row)===null&&!(p.row.ev&&p.row.ev[2]===0));if(cant.length){const noScore=enteredScore()===null;items.push({cls:'warn',html:`<b>Пока нельзя сравнить: ${cant.length} ${cant.length===1?'программа':'программы'}.</b> ${noScore?'Не введены баллы или предметы.':'У программы нет подтверждённого проходного 2026 года.'}`,act:noScore?'<button type="button" class="mini" data-goto="scorePanel">Указать баллы</button>':'<a class="btn mini" href="catalog.html">Открыть каталог</a>'})}
-if(favs.length)items.push({cls:'',html:`<b>В избранном: ${favs.length}.</b> Закладки не входят в матрицу подачи — при желании перенеси их в план.`,act:'<button type="button" class="mini" data-goto="favsPanel">Открыть избранное</button>'});
-$('audit').innerHTML=items.map(i=>`<div class="item ${i.cls}"><span>${i.html}</span>${i.act}</div>`).join('')}
+function pluralRu(n,one,few,many){const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?many:b>1&&b<5?few:b===1?one:many}
+function auditModel(){
+  const items=[],warnings=[];
+  const allProgs=MX.vuzs.flatMap(v=>v.progs.map(k=>({k,row:EGE.get(k),vuz:v.vuz})));
+  if(!plans.length){
+    items.push({cls:'',html:'<b>Матрица пуста.</b> Найди программы в поиске ниже или открой каталог.',act:'<a class="btn mini" href="catalog.html">Открыть каталог</a>'});
+    warnings.push('Матрица пуста — не выбрана ни одна программа.');
+  }
+  const mismatch=allProgs.filter(p=>p.row&&(subjectFit(p.row)).ok===false);
+  if(mismatch.length){
+    const subj=[...new Set(mismatch.flatMap(p=>subjectFit(p.row).missing))].map(m=>SUBNAME[m]||m);
+    items.push({cls:'warn',html:`<b>Предметы ЕГЭ не совпадают: ${mismatch.length} ${pluralRu(mismatch.length,'программа','программы','программ')}.</b> Не хватает: ${escapeHTML(subj.join(', '))}.`,act:'<a class="btn mini" href="catalog.html">Проверить условия программ</a>'});
+    warnings.push(`Не хватает предметов ЕГЭ (${subj.join(', ')}): ${mismatch.length} ${pluralRu(mismatch.length,'программа','программы','программ')} — ${mismatch.slice(0,3).map(p=>p.vuz+' · '+p.row.name).join('; ')}${mismatch.length>3?' и ещё '+(mismatch.length-3):''}.`);
+  }
+  if(plans.length&&MX.vuzs.length===1){
+    items.push({cls:'warn',html:'<b>В матрице только один вуз.</b> Добавь запасной вуз, чтобы был план Б.',act:'<a class="btn mini" href="catalog.html">Добавить вуз</a>'});
+    warnings.push('В матрице только один вуз — нет запасного вуза.');
+  }
+  const unconf=MX.vuzs.filter(v=>!prio.conf[v.vuz]);
+  if(unconf.length&&plans.length){
+    items.push({cls:'warn',html:`<b>Порядок приоритетов не подтверждён:</b> ${unconf.map(v=>escapeHTML(v.vuz)).join(', ')}.`,act:`<button type="button" class="mini" data-goto-vuz="${escapeHTML(unconf[0].vuz)}">Открыть матрицу</button>`});
+    warnings.push(`Порядок приоритетов не подтверждён: ${unconf.map(v=>v.vuz).join(', ')}.`);
+  }
+  const zero=allProgs.filter(p=>p.row&&p.row.ev&&p.row.ev[2]===0);
+  if(zero.length){
+    items.push({cls:'bad',html:`<b>В 2026 году мест для общего конкурса не осталось:</b> ${zero.map(p=>escapeHTML(p.row.vuz)+' · '+escapeHTML(p.row.name)).join('; ')}. ${zero.some(p=>p.row.ev[5]==='bvi')?'Часть программ закрыли зачислением по БВИ.':'Места распределили на приоритетном этапе.'} Проверь платные и целевые варианты.`,act:zero[0].row.ev&&validURL(zero[0].row.ev[3])?`<a class="btn mini" href="${escapeHTML(zero[0].row.ev[3])}" target="_blank" rel="noopener noreferrer">Итоги 2026 ↗</a>`:'<a class="btn mini" href="catalog.html">Открыть каталог</a>'});
+    warnings.push(`В 2026 году мест для общего конкурса не осталось (0 мест): ${zero.map(p=>p.vuz+' · '+p.row.name).join('; ')}.`);
+  }
+  const scored=allProgs.filter(p=>p.row&&diffFor(p.row)!==null),safe=scored.filter(p=>diffFor(p.row)>=16);
+  if(scored.length){
+    if(safe.length) items.push({cls:'good',html:`<b>Есть варианты с запасом: ${safe.length}.</b> Это страховка на случай высоких проходных.`,act:'<a class="btn mini" href="catalog.html">Посмотреть ещё подходящие</a>'});
+    else{
+      items.push({cls:'warn',html:'<b>Среди программ, которые удалось сравнить, пока нет вариантов с запасом.</b>',act:'<a class="btn mini" href="catalog.html">Посмотреть подходящие</a>'});
+      warnings.push('Среди сравнимых программ нет вариантов с запасом (ориентир 2026 ниже баллов менее чем на 16).');
+    }
+  }
+  const cant=allProgs.filter(p=>p.row&&diffFor(p.row)===null&&!(p.row.ev&&p.row.ev[2]===0));
+  if(cant.length){
+    const noScore=enteredScore()===null;
+    items.push({cls:'warn',html:`<b>Пока нельзя сравнить: ${cant.length} ${pluralRu(cant.length,'программа','программы','программ')}.</b> ${noScore?'Не введены баллы или предметы.':'У программы нет подтверждённого проходного 2026 года.'}`,act:noScore?'<button type="button" class="mini" data-goto="scorePanel">Указать баллы</button>':'<a class="btn mini" href="catalog.html">Открыть каталог</a>'});
+    warnings.push(`Пока нельзя сравнить ${cant.length} ${pluralRu(cant.length,'программу','программы','программ')}: ${noScore?'не введены баллы или предметы':'нет подтверждённого проходного 2026'}.`);
+  }
+  if(favs.length) items.push({cls:'',html:`<b>В избранном: ${favs.length}.</b> Закладки не входят в матрицу подачи — при желании перенеси их в план.`,act:'<button type="button" class="mini" data-goto="favsPanel">Открыть избранное</button>'});
+  return {items,warnings};
+}
+function renderAudit(){const model=auditModel();$('audit').innerHTML=model.items.map(i=>`<div class="item ${i.cls}"><span>${i.html}</span>${i.act}</div>`).join('')}
 $('audit').addEventListener('click',e=>{const gv=e.target.closest('[data-goto-vuz]'),g=e.target.closest('[data-goto]');if(gv){const card=document.querySelector(`details.mx-vuz[data-vuz="${CSS.escape(gv.dataset.gotoVuz)}"]`);if(card){card.open=true;card.scrollIntoView({behavior:'smooth',block:'start'})}}else if(g){const t=$(g.dataset.goto);if(t){t.scrollIntoView({behavior:'smooth',block:'start'})}}});
 /* ---- сравнение ---- */
 function renderCompare(){const progs=MX.vuzs.flatMap(v=>v.progs.map(k=>({k,row:EGE.get(k),vuz:v.vuz}))).filter(p=>p.row);$('comparePanel').hidden=progs.length<2;if(progs.length<2)return;$('cmpList').innerHTML=progs.map((p,idx)=>{const row=p.row;const diff=diffFor(row),cat=catOf(diff);const fit=subjectFit(row);const evSrc=row.ev&&validURL(row.ev[3]);return `<article class="cmpcard"><h3>${idx+1}. ${escapeHTML(row.name)}</h3><div class="cmprow"><span>Вуз</span><span>${escapeHTML(row.vuz)}</span></div><div class="cmprow"><span>Направление</span><span>${escapeHTML(row.name)} · ${escapeHTML(row.code)}</span></div><div class="cmprow"><span>Город</span><span>${escapeHTML(row.city||'нет данных')}</span></div><div class="cmprow"><span>ЕГЭ</span><span>${escapeHTML(egeText(row))}${fit.ok===false?' — не хватает: '+escapeHTML(fit.missing.map(m=>SUBNAME[m]||m).join(', ')):''}</span></div><div class="cmprow"><span>Проходной</span><span>${Number.isFinite(row.budget)?escapeHTML(row.budget)+' · 2026 год':'нет данных'}</span></div><div class="cmprow"><span>Места (план)</span><span>${row.bplaces!=null?escapeHTML(row.bplaces):'нет данных'}</span></div><div class="cmprow"><span>Общий конкурс</span><span>${compMsg(row)?escapeHTML(compMsg(row))+(evSrc?` <a href="${escapeHTML(evSrc)}" target="_blank" rel="noopener noreferrer">Итоги 2026 ↗</a>`:''):'нет данных'}</span></div><div class="cmprow"><span>Разница</span><span>${cat?`<span class="delta ${cat[1]}">${cat[0]} · на ${Math.abs(diff)} ${diff>0?'выше':'ниже'}</span>`:'Пока нельзя сравнить'}</span></div><div class="controls" style="margin-top:10px"><button type="button" class="mini" data-mv="up" data-vuz="${escapeHTML(p.vuz)}" data-key="${escapeHTML(p.k)}" aria-label="Выше: ${escapeHTML(row.name)}">Выше</button><button type="button" class="mini" data-mv="down" data-vuz="${escapeHTML(p.vuz)}" data-key="${escapeHTML(p.k)}" aria-label="Ниже: ${escapeHTML(row.name)}">Ниже</button><button type="button" class="mini" data-rm="${escapeHTML(p.k)}">Убрать</button></div></article>`}).join('')}
@@ -230,46 +293,88 @@ if(MX.vuzs.length){L.push('','Программы:');for(const v of MX.vuzs){L.pu
 if(MX.missing.length){L.push('','Нужно уточнить данные (нет в каталоге):');MX.missing.forEach(k=>L.push('• '+k.split('|').slice(0,2).join(' · ')))}
 if(favs.length){L.push('','Избранное (вне матрицы):');favs.forEach(k=>{const row=EGE.get(k);L.push('• '+(row?row.vuz+' — '+row.name+' · '+row.code:k.split('|').slice(0,2).join(' · ')))})}
 const p=progressDetails();L.push('','План готов на '+p.filter(x=>x.done).length*25+'%.');return L.join('\n')}
+function planAiShort(v,n){v=String(v==null?'':v).replace(/\s+/g,' ').trim();return v.length>n?v.slice(0,n-1)+'…':v}
+function planAiScoreText(){
+  const rawMode=state.mode;
+  const base=(typeof enteredScore==='function')?enteredScore():null;
+  const total=(typeof comparisonScore==='function')?comparisonScore():null;
+  const hasExtra=Number.isFinite(state.extra);
+  if(rawMode==='exam'){
+    if(base===null) return 'Баллы ЕГЭ не указаны (нужны баллы и выбранные предметы), статус: результаты ЕГЭ';
+    return 'Балл ЕГЭ + ИД: '+total+(hasExtra?' (ЕГЭ '+base+' + ИД '+state.extra+')':' (ИД не указаны)')+', статус: результаты ЕГЭ';
+  }
+  if(rawMode==='mock'){
+    if(base===null) return 'Баллы пробника не указаны (нужны баллы и выбранные предметы), статус: пробник';
+    return 'Балл пробника: '+base+' (ИД не учитываются), статус: пробник';
+  }
+  if(rawMode==='none') return 'Баллы не указаны, статус: ещё не сдавал(а)';
+  if(base!==null) return 'Балл: '+base+', статус: источник баллов не выбран';
+  return 'Баллы не указаны, статус: ещё не сдавал(а)';
+}
+function planAiKeyPrograms(limit){
+  const groups=(MX&&Array.isArray(MX.vuzs)?MX.vuzs:[]).slice(0,5).map(v=>({
+    vuz:v.vuz,
+    progs:(Array.isArray(v.progs)?v.progs:[]).map((k,i)=>({k,priority:i+1,row:EGE.get(k)})).filter(x=>x.row)
+  }));
+  const max=groups.reduce((m,g)=>Math.max(m,g.progs.length),0);
+  const out=[],seen=new Set();
+  for(let rank=0;rank<max&&out.length<limit;rank++){
+    for(const g of groups){
+      if(out.length>=limit) break;
+      const it=g.progs[rank];
+      if(it&&!seen.has(it.k)){seen.add(it.k);out.push({vuz:g.vuz,priority:it.priority,row:it.row});}
+    }
+  }
+  return {list:out,total:groups.reduce((n,g)=>n+g.progs.length,0)};
+}
 function planAiContext(){
   try{ if(typeof buildMatrix==='function') buildMatrix(); }catch(e){}
   const cls=state.klass||'не указан';
-  const comp=(typeof comparisonScore==='function')?comparisonScore():null;
-  const base=(typeof enteredScore==='function')?enteredScore():null;
   const subj=userKeys().map(k=>SUBNAME[k]||k).join(', ')||'не выбраны';
-  const modeTxt=state.mode==='exam'?'результаты ЕГЭ':state.mode==='mock'?'пробник':'ещё не сдавал(а)';
-  const vuzs=(MX&&Array.isArray(MX.vuzs))?MX.vuzs.slice(0,5):[];
-  const lines=[];
-  vuzs.forEach((g,vi)=>{
-    const unconf=!(prio.conf&&prio.conf[g.vuz]);
-    const progs=(g.progs||[]).slice(0,5);
-    const bits=progs.map((k,i)=>{
-      const row=EGE.get(k);
-      if(!row) return (i+1)+'. (нет данных каталога)';
-      const sc=Number.isFinite(row.budget)?('ориентир 2026: '+row.budget):'ориентир 2026: нет данных';
-      const pl=row.bplaces!=null?', мест: '+row.bplaces:'';
-      return (i+1)+'. '+(row.name||'').slice(0,70)+(row.code?' ('+row.code+')':'')+' — '+sc+pl;
-    });
-    lines.push((vi+1)+') '+g.vuz+(unconf?' [приоритеты не подтверждены]':'')+': '+bits.join('; ')+'.');
+  const model=(typeof auditModel==='function')?auditModel():{warnings:[]};
+  const warnings=(model.warnings||[]).slice();
+  if(MX.missing&&MX.missing.length) warnings.push('Нет данных каталога по сохранённым программам: '+MX.missing.length+' вне матрицы.');
+  const kp=planAiKeyPrograms(7);
+  const lines=kp.list.map((p,i)=>{
+    const r=p.row;
+    const name=planAiShort(r.name||'название не указано',58);
+    const code=r.code?(' (код '+r.code+')'):' (код не указан)';
+    const budget=Number.isFinite(r.budget)?r.budget:'нет данных';
+    const flags=[];
+    const fit=subjectFit(r);
+    if(fit&&fit.ok===false) flags.push('не хватает ЕГЭ: '+(fit.missing||[]).map(m=>SUBNAME[m]||m).join(', '));
+    if(r.ev&&r.ev[2]===0) flags.push('0 мест для общего конкурса в 2026');
+    return (i+1)+') '+planAiShort(p.vuz||r.vuz||'вуз',34)+' — '+name+code+', приоритет в вузе №'+p.priority+', ориентир 2026: '+budget+(flags.length?' ['+flags.join('; ')+']':'');
   });
-  const ctx=('Инструмент: личный план 5×5. Класс: '+cls+'. Баллы: '+(comp!=null?comp:'не указаны')+
-    (state.mode==='exam'&&Number.isFinite(state.extra)?' (ЕГЭ '+base+' + ИД '+state.extra+')':'')+' ['+modeTxt+']. Предметы: '+subj+
-    '. Матрица: '+vuzs.length+' вузов, '+plans.length+' программ. '+(lines.length?lines.join(' | '):'Матрица пуста.')).slice(0,2300);
-  return ctx;
+  const parts=[];
+  parts.push('Инструмент: личный план 5×5. Класс: '+cls+'. '+planAiScoreText()+'. Предметы: '+subj+'.');
+  parts.push('Матрица: '+((MX&&Array.isArray(MX.vuzs))?MX.vuzs.length:0)+' из 5 вузов, '+plans.length+' '+pluralRu(plans.length,'программа','программы','программ')+'.'+(favs.length?' В избранном вне матрицы: '+favs.length+'.':''));
+  if(warnings.length) parts.push('Автопроверка плана ('+warnings.length+'): '+warnings.map((w,i)=>(i+1)+') '+planAiShort(w,250)).join(' '));
+  else parts.push('Автопроверка плана: явных предупреждений нет.');
+  if(lines.length) parts.push('Ключевые программы ('+lines.length+' из '+kp.total+'; сначала приоритет №1 каждого вуза): '+lines.join(' | ')+'.');
+  else parts.push('Матрица пуста.');
+  return parts.join(' ').slice(0,2350);
 }
-function openPlanAi(){
+const PLAN_AI_QUESTIONS={
+  check:'Посмотри на мою матрицу 5×5 и баллы: сбалансированы ли приоритеты, хватает ли запасных вариантов и какие риски стоит проверить в первую очередь?',
+  parents:'Помоги кратко и понятно объяснить родителям логику моего плана поступления по выбранным вузам и баллам: где основные шансы, а где страховка.'
+};
+function openPlanAi(kind){
+  const q=PLAN_AI_QUESTIONS[kind]||PLAN_AI_QUESTIONS.check;
   try{
     sessionStorage.setItem('pp_ai_context_v1',JSON.stringify({
       created_at:Date.now(),
       source:'path',
       context:planAiContext(),
-      question:'Разбери мой план поступления: где слабые места в матрице 5×5 и что проверить дальше.'
+      question:q
     }));
   }catch(e){}
   window.location.href='/ai.html';
 }
+$('askAiPlan').onclick=()=>openPlanAi('check');
+$('askAiPlanParents').onclick=()=>openPlanAi('parents');
+$('askAiPlanShare').onclick=()=>openPlanAi('parents');
 $('shareBtn').onclick=()=>{$('shareText').value=shareText();$('copyStatus').textContent='';$('shareDialog').showModal()};
-$('askAiPlan').onclick=openPlanAi;
-$('askAiPlanShare').onclick=openPlanAi;
 $('shareClose').onclick=()=>$('shareDialog').close();
 $('copyBtn').onclick=async()=>{const f=$('shareText');try{await navigator.clipboard.writeText(f.value);$('copyStatus').textContent='План скопирован.'}catch(e){f.focus();f.select();$('copyStatus').textContent='Буфер обмена недоступен — текст выделен, скопируй его вручную.'}};
 /* ---- поиск по каталогу ---- */
