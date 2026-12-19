@@ -61,6 +61,29 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
+<style>
+  .subj-filter { margin: 20px 0 24px; padding: 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; }
+  .subj-filter-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .subj-filter-label { font-size: 13px; font-weight: 600; color: #334155; }
+  .subj-filter-count { font-size: 12px; color: #64748b; }
+  .subj-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .subj-chip { padding: 7px 13px; font-size: 13px; line-height: 1.3; color: #1e293b; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 99px; cursor: pointer; transition: all 0.15s ease; }
+  .subj-chip:hover { border-color: #2563eb; background: #eff6ff; }
+  .subj-chip.is-active { background: #2563eb; border-color: #2563eb; color: #ffffff; font-weight: 600; }
+  .subj-chip:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .combo-empty { grid-column: 1 / -1; padding: 18px; border: 1px dashed #cbd5e1; border-radius: 14px; color: #64748b; font-size: 14px; text-align: center; }
+  .combo-cta { margin: 22px 0 38px; padding: 16px 18px; border: 1px solid #dbe4ff; border-radius: 16px; background: #f4f7ff; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .combo-cta p { margin: 0; font-size: 14px; color: #334155; max-width: 620px; }
+  .combo-cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .combo-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; text-align: center; }
+  .combo-cta-main { background: #2346F5; color: #fff; }
+  .combo-cta-light { background: #fff; color: #0C1222; border: 1px solid #cbd5e1; }
+  @media (max-width: 600px) {
+    .combo-cta { align-items: stretch; }
+    .combo-cta-actions { flex-direction: column; }
+    .combo-cta a { width: 100%; }
+  }
+</style>
 </head><body class="legacy-page legacy-combinations">
 <header class="newtop">
   <div class="newtop-in">
@@ -72,6 +95,9 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <a href="/path.html">Мой план</a>
       <a href="/prikazy/dvgups.html">Приказы</a>
       <a href="/bvi.html">БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВПП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
     </nav>
     <a class="ncta" href="/catalog.html">Подобрать вуз</a>
   </div>
@@ -80,6 +106,104 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <div class="wrap">
 <h1>Направления по комбинациям ЕГЭ</h1>
 <p class="sub">Открытая таблица: какие программы каталога принимают те или иные наборы предметов. Удобно для 9-классника, который выбирает профиль и будущие ЕГЭ.</p>
-<div class="note">Данные — из каталога (свод открытых конкурсных списков, 2025–2026). Комбинации упрощены: варианты предметов и звёздочки убраны. Перед подачей сверяйте перечень вступительных испытаний в правилах приёма вуза.</div>
-<div class="grid"><div class="card"><h3>География + Иностранный язык + Иностранный язык</h3><p class="muted">17 программ в каталоге</p><ul><li>РУДН — Экономика <span style='color:#6b7280'>(300)</span></li><li>РАНХиГС — Таможенное дело <span style='color:#6b7280'>(278)</span></li><li>РУДН — Гостиничное дело <span style='color:#6b7280'>(276)</span></li><li>РЭУ им. Г.В. Плеханова — Гостиничное дело <span style='color:#6b7280'>(276)</span></li><li>УрФУ — Экономика <span style='color:#6b7280'>(276)</span></li><li>РЭУ им. Г.В. Плеханова — Экономика <span style='color:#6b7280'>(275)</span></li><li>РУДН — Туризм <span style='color:#6b7280'>(263)</span></li><li>СПбГУ — Туризм <span style='color:#6b7280'>(261)</span></li></ul></div><div class="card"><h3>Информатика + Математика + Русский язык</h3><p class="muted">14 программ в каталоге</p><ul><li>ИТМО — Управление в технических системах <span style='color:#6b7280'>(264)</span></li><li>ИТМО — Инноватика <span style='color:#6b7280'>(271)</span></li><li>РУДН — Инноватика <span style='color:#6b7280'>(262)</span></li><li>СПбГУ — Системный анализ и управление <span style='color:#6b7280'>(258)</span></li><li>РУДН — Управление в технических системах <span style='color:#6b7280'>(257)</span></li><li>ИТМО — Системы управления движением и навигация <span style='color:#6b7280'>(248)</span></li><li>УрФУ — Управление в технических системах <span style='color:#6b7280'>(217)</span></li><li>УрФУ — Системный анализ и управление <span style='color:#6b7280'>(214)</span></li></ul></div><div class="card"><h3>Иностранный язык + Иностранный язык + Информатика</h3><p class="muted">12 программ в каталоге</p><ul><li>РУДН — Менеджмент <span style='color:#6b7280'>(300)</span></li><li>МИСиС — Менеджмент <span style='color:#6b7280'>(272)</span></li><li>МИСиС — Экономика <span style='color:#6b7280'>(272)</span></li><li>РАНХиГС — Торговое дело <span style='color:#6b7280'>(272)</span></li><li>УрФУ — Менеджмент <span style='color:#6b7280'>(265)</span></li><li>УрФУ — Управление персоналом <span style='color:#6b7280'>(260)</span></li><li>Финуниверситет — Торговое дело <span style='color:#6b7280'>(260)</span></li><li>Финуниверситет — Экономика <span style='color:#6b7280'>(222)</span></li></ul></div><div class="card"><h3>Иностранный язык + Иностранный язык + История</h3><p class="muted">11 программ в каталоге</p><ul><li>РУДН — Государственное и муниципальное управление <span style='color:#6b7280'>(300)</span></li><li>РЭУ им. Г.В. Плеханова — Государственное и муниципальное управление <span style='color:#6b7280'>(280)</span></li><li>РАНХиГС — Гостиничное дело <span style='color:#6b7280'>(279)</span></li><li>РАНХиГС — Государственное и муниципальное управление <span style='color:#6b7280'>(275)</span></li><li>РЭУ им. Г.В. Плеханова — Управление персоналом <span style='color:#6b7280'>(275)</span></li><li>СПбГУ — Менеджмент <span style='color:#6b7280'>(273)</span></li><li>УрФУ — Государственное и муниципальное управление <span style='color:#6b7280'>(270)</span></li><li>РЭУ им. Г.В. Плеханова — Менеджмент <span style='color:#6b7280'>(269)</span></li></ul></div><div class="card"><h3>Информатика + История + Математика</h3><p class="muted">7 программ в каталоге</p><ul><li>РУДН — Бизнес-информатика <span style='color:#6b7280'>(300)</span></li><li>РАНХиГС — Бизнес-информатика <span style='color:#6b7280'>(282)</span></li><li>РЭУ им. Г.В. Плеханова — Бизнес-информатика <span style='color:#6b7280'>(282)</span></li><li>СПбГУ — Бизнес-информатика <span style='color:#6b7280'>(276)</span></li><li>УрФУ — Бизнес-информатика <span style='color:#6b7280'>(273)</span></li><li>КФУ — Бизнес-информатика <span style='color:#6b7280'>(270)</span></li><li>Финуниверситет — Бизнес-информатика <span style='color:#6b7280'>(252)</span></li></ul></div><div class="card"><h3>не указано</h3><p class="muted">4 программ в каталоге</p><ul><li>ГУУ — Управление персоналом <span style='color:#6b7280'>(173)</span></li><li>ГУУ — Финансы и кредит <span style='color:#6b7280'>(157)</span></li><li>МИСиС — Управление в технических системах <span style='color:#6b7280'>(135)</span></li><li>Финуниверситет — Финансы и кредит <span style='color:#6b7280'>(137)</span></li></ul></div><div class="card"><h3>Информатика + Математика + Обществознание</h3><p class="muted">3 программ в каталоге</p><ul><li>МИСиС — Бизнес-информатика <span style='color:#6b7280'>(285)</span></li><li>РАНХиГС — Экономика <span style='color:#6b7280'>(273)</span></li><li>ГУУ — Бизнес-информатика <span style='color:#6b7280'>(255)</span></li></ul></div><div class="card"><h3>Иностранный язык + Математика + Обществознание</h3><p class="muted">3 программ в каталоге</p><ul><li>ГУУ — Экономика <span style='color:#6b7280'>(261)</span></li><li>ГУУ — Менеджмент <span style='color:#6b7280'>(258)</span></li><li>ГУУ — Государственное и муниципальное управление <span style='color:#6b7280'>(273)</span></li></ul></div><div class="card"><h3>Иностранный язык + Иностранный язык + Математика</h3><p class="muted">2 программ в каталоге</p><ul><li>РАНХиГС — Менеджмент <span style='color:#6b7280'>(269)</span></li><li>ВШЭ — Менеджмент <span style='color:#6b7280'>(287)</span></li></ul></div><div class="card"><h3>Иностранный язык + История + Математика</h3><p class="muted">2 программ в каталоге</p><ul><li>КФУ — Государственное и муниципальное управление <span style='color:#6b7280'>(267)</span></li><li>СПбГУ — Управление персоналом <span style='color:#6b7280'>(265)</span></li></ul></div><div class="card"><h3>Иностранный язык + История + Обществознание</h3><p class="muted">2 программ в каталоге</p><ul><li>ГУУ — Гостиничное дело <span style='color:#6b7280'>(228)</span></li><li>КФУ — Гостиничное дело <span style='color:#6b7280'>(222)</span></li></ul></div><div class="card"><h3>Иностранный язык + Информатика + История</h3><p class="muted">2 программ в каталоге</p><ul><li>КФУ — Менеджмент <span style='color:#6b7280'>(259)</span></li><li>КФУ — Управление персоналом <span style='color:#6b7280'>(257)</span></li></ul></div><div class="card"><h3>Иностранный язык + Математика + Русский язык</h3><p class="muted">2 программ в каталоге</p><ul><li>МГИМО — Экономика <span style='color:#6b7280'>(289)</span></li><li>МГИМО — Торговое дело <span style='color:#6b7280'>(286)</span></li></ul></div><div class="card"><h3>Математика + Обществознание + Русский язык</h3><p class="muted">1 программ в каталоге</p><ul><li>ИТМО — Бизнес-информатика <span style='color:#6b7280'>(268)</span></li></ul></div><div class="card"><h3>История + Математика + Русский язык</h3><p class="muted">1 программ в каталоге</p><ul><li>СПбГУ — Государственное и муниципальное управление <span style='color:#6b7280'>(276)</span></li></ul></div><div class="card"><h3>Иностранный язык + Иностранный язык + Информатика и ИКТ</h3><p class="muted">1 программ в каталоге</p><ul><li>МИСиС — Торговое дело <span style='color:#6b7280'>(272)</span></li></ul></div><div class="card"><h3>География + Иностранный язык + История</h3><p class="muted">1 программ в каталоге</p><ul><li>СПбГУ — Экономика <span style='color:#6b7280'>(267)</span></li></ul></div><div class="card"><h3>Биология + География + Иностранный язык</h3><p class="muted">1 программ в каталоге</p><ul><li>КФУ — Сервис <span style='color:#6b7280'>(236)</span></li></ul></div><div class="card"><h3>Информатика и ИКТ + Математика + Русский язык</h3><p class="muted">1 программ в каталоге</p><ul><li>КФУ — Инноватика <span style='color:#6b7280'>(230)</span></li></ul></div><div class="card"><h3>География + Иностранный язык + Информатика</h3><p class="muted">1 программ в каталоге</p><ul><li>КФУ — Экономика <span style='color:#6b7280'>(267)</span></li></ul></div><div class="card"><h3>Биология + Иностранный язык + История</h3><p class="muted">1 программ в каталоге</p><ul><li>КФУ — Туризм <span style='color:#6b7280'>(228)</span></li></ul></div><div class="card"><h3>Иностранный язык + История + Русский язык</h3><p class="muted">1 программ в каталоге</p><ul><li>МГИМО — Государственное и муниципальное управление <span style='color:#6b7280'>(299)</span></li></ul></div><div class="card"><h3>История + Математика + Обществознание</h3><p class="muted">1 программ в каталоге</p><ul><li>ВШЭ — Государственное и муниципальное управление <span style='color:#6b7280'>(281)</span></li></ul></div></div>
-</div></body></html>
+<div class="note">Данные — из каталога (свод открытых конкурсных списков, 2025–2026). Комбинации нормализованы: «Информатика и ИКТ» объединена с «Информатикой», варианты иностранного языка — в «Иностранный язык», дубликаты убраны, технические строки без набора предметов скрыты. Перед подачей сверяйте перечень вступительных испытаний в правилах приёма вуза.</div>
+<div id="subject-filter-bar" class="subj-filter">
+  <div class="subj-filter-top">
+    <span class="subj-filter-label">Фильтр по предмету ЕГЭ:</span>
+    <span id="subj-filter-count" class="subj-filter-count">Показаны все комбинации</span>
+  </div>
+  <div class="subj-filter-chips" role="group" aria-label="Выбор предмета ЕГЭ">
+    <button type="button" class="subj-chip is-active" data-subj="all" aria-pressed="true">Все комбинации</button>
+    <button type="button" class="subj-chip" data-subj="Математика" aria-pressed="false">Математика</button>
+    <button type="button" class="subj-chip" data-subj="Информатика" aria-pressed="false">Информатика</button>
+    <button type="button" class="subj-chip" data-subj="Обществознание" aria-pressed="false">Обществознание</button>
+    <button type="button" class="subj-chip" data-subj="История" aria-pressed="false">История</button>
+    <button type="button" class="subj-chip" data-subj="Иностранный язык" aria-pressed="false">Иностранный язык</button>
+    <button type="button" class="subj-chip" data-subj="Физика" aria-pressed="false">Физика</button>
+    <button type="button" class="subj-chip" data-subj="Биология" aria-pressed="false">Биология</button>
+    <button type="button" class="subj-chip" data-subj="Химия" aria-pressed="false">Химия</button>
+    <button type="button" class="subj-chip" data-subj="География" aria-pressed="false">География</button>
+    <button type="button" class="subj-chip" data-subj="Литература" aria-pressed="false">Литература</button>
+  </div>
+</div>
+<div class="grid" id="combosGrid">
+<!-- COMBOS:START -->
+<article class="card combo-card" data-subjects="География|Иностранный язык|Русский язык" data-count="17"><h3>География + Иностранный язык + Русский язык</h3><p class="muted" data-count="17">17 программ в каталоге</p><ul><li>РУДН — Экономика <span style='color:#6b7280'>(300)</span></li><li>РАНХиГС — Таможенное дело <span style='color:#6b7280'>(278)</span></li><li>РУДН — Гостиничное дело <span style='color:#6b7280'>(276)</span></li><li>РЭУ им. Г.В. Плеханова — Гостиничное дело <span style='color:#6b7280'>(276)</span></li><li>УрФУ — Экономика <span style='color:#6b7280'>(276)</span></li><li>РЭУ им. Г.В. Плеханова — Экономика <span style='color:#6b7280'>(275)</span></li><li>РУДН — Туризм <span style='color:#6b7280'>(263)</span></li><li>СПбГУ — Туризм <span style='color:#6b7280'>(261)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Информатика|Математика|Русский язык" data-count="15"><h3>Информатика + Математика + Русский язык</h3><p class="muted" data-count="15">15 программ в каталоге</p><ul><li>ИТМО — Инноватика <span style='color:#6b7280'>(271)</span></li><li>ИТМО — Управление в технических системах <span style='color:#6b7280'>(264)</span></li><li>РУДН — Инноватика <span style='color:#6b7280'>(262)</span></li><li>СПбГУ — Системный анализ и управление <span style='color:#6b7280'>(258)</span></li><li>РУДН — Управление в технических системах <span style='color:#6b7280'>(257)</span></li><li>ИТМО — Системы управления движением и навигация <span style='color:#6b7280'>(248)</span></li><li>КФУ — Инноватика <span style='color:#6b7280'>(230)</span></li><li>УрФУ — Управление в технических системах <span style='color:#6b7280'>(217)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|Информатика|Русский язык" data-count="13"><h3>Иностранный язык + Информатика + Русский язык</h3><p class="muted" data-count="13">13 программ в каталоге</p><ul><li>РУДН — Менеджмент <span style='color:#6b7280'>(300)</span></li><li>МИСиС — Менеджмент <span style='color:#6b7280'>(272)</span></li><li>МИСиС — Торговое дело <span style='color:#6b7280'>(272)</span></li><li>МИСиС — Экономика <span style='color:#6b7280'>(272)</span></li><li>РАНХиГС — Торговое дело <span style='color:#6b7280'>(272)</span></li><li>УрФУ — Менеджмент <span style='color:#6b7280'>(265)</span></li><li>УрФУ — Управление персоналом <span style='color:#6b7280'>(260)</span></li><li>Финуниверситет — Торговое дело <span style='color:#6b7280'>(260)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|История|Русский язык" data-count="12"><h3>Иностранный язык + История + Русский язык</h3><p class="muted" data-count="12">12 программ в каталоге</p><ul><li>РУДН — Государственное и муниципальное управление <span style='color:#6b7280'>(300)</span></li><li>МГИМО — Государственное и муниципальное управление <span style='color:#6b7280'>(299)</span></li><li>РЭУ им. Г.В. Плеханова — Государственное и муниципальное управление <span style='color:#6b7280'>(280)</span></li><li>РАНХиГС — Гостиничное дело <span style='color:#6b7280'>(279)</span></li><li>РАНХиГС — Государственное и муниципальное управление <span style='color:#6b7280'>(275)</span></li><li>РЭУ им. Г.В. Плеханова — Управление персоналом <span style='color:#6b7280'>(275)</span></li><li>СПбГУ — Менеджмент <span style='color:#6b7280'>(273)</span></li><li>УрФУ — Государственное и муниципальное управление <span style='color:#6b7280'>(270)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Информатика|История|Математика" data-count="7"><h3>Информатика + История + Математика</h3><p class="muted" data-count="7">7 программ в каталоге</p><ul><li>РУДН — Бизнес-информатика <span style='color:#6b7280'>(300)</span></li><li>РАНХиГС — Бизнес-информатика <span style='color:#6b7280'>(282)</span></li><li>РЭУ им. Г.В. Плеханова — Бизнес-информатика <span style='color:#6b7280'>(282)</span></li><li>СПбГУ — Бизнес-информатика <span style='color:#6b7280'>(276)</span></li><li>УрФУ — Бизнес-информатика <span style='color:#6b7280'>(273)</span></li><li>КФУ — Бизнес-информатика <span style='color:#6b7280'>(270)</span></li><li>Финуниверситет — Бизнес-информатика <span style='color:#6b7280'>(252)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|Математика|Русский язык" data-count="4"><h3>Иностранный язык + Математика + Русский язык</h3><p class="muted" data-count="4">4 программы в каталоге</p><ul><li>МГИМО — Экономика <span style='color:#6b7280'>(289)</span></li><li>ВШЭ — Менеджмент <span style='color:#6b7280'>(287)</span></li><li>МГИМО — Торговое дело <span style='color:#6b7280'>(286)</span></li><li>РАНХиГС — Менеджмент <span style='color:#6b7280'>(269)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Информатика|Математика|Обществознание" data-count="3"><h3>Информатика + Математика + Обществознание</h3><p class="muted" data-count="3">3 программы в каталоге</p><ul><li>МИСиС — Бизнес-информатика <span style='color:#6b7280'>(285)</span></li><li>РАНХиГС — Экономика <span style='color:#6b7280'>(273)</span></li><li>ГУУ — Бизнес-информатика <span style='color:#6b7280'>(255)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|Математика|Обществознание" data-count="3"><h3>Иностранный язык + Математика + Обществознание</h3><p class="muted" data-count="3">3 программы в каталоге</p><ul><li>ГУУ — Государственное и муниципальное управление <span style='color:#6b7280'>(273)</span></li><li>ГУУ — Экономика <span style='color:#6b7280'>(261)</span></li><li>ГУУ — Менеджмент <span style='color:#6b7280'>(258)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|История|Математика" data-count="2"><h3>Иностранный язык + История + Математика</h3><p class="muted" data-count="2">2 программы в каталоге</p><ul><li>КФУ — Государственное и муниципальное управление <span style='color:#6b7280'>(267)</span></li><li>СПбГУ — Управление персоналом <span style='color:#6b7280'>(265)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|История|Обществознание" data-count="2"><h3>Иностранный язык + История + Обществознание</h3><p class="muted" data-count="2">2 программы в каталоге</p><ul><li>ГУУ — Гостиничное дело <span style='color:#6b7280'>(228)</span></li><li>КФУ — Гостиничное дело <span style='color:#6b7280'>(222)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Иностранный язык|Информатика|История" data-count="2"><h3>Иностранный язык + Информатика + История</h3><p class="muted" data-count="2">2 программы в каталоге</p><ul><li>КФУ — Менеджмент <span style='color:#6b7280'>(259)</span></li><li>КФУ — Управление персоналом <span style='color:#6b7280'>(257)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Математика|Обществознание|Русский язык" data-count="1"><h3>Математика + Обществознание + Русский язык</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>ИТМО — Бизнес-информатика <span style='color:#6b7280'>(268)</span></li></ul></article>
+<article class="card combo-card" data-subjects="История|Математика|Русский язык" data-count="1"><h3>История + Математика + Русский язык</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>СПбГУ — Государственное и муниципальное управление <span style='color:#6b7280'>(276)</span></li></ul></article>
+<article class="card combo-card" data-subjects="География|Иностранный язык|История" data-count="1"><h3>География + Иностранный язык + История</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>СПбГУ — Экономика <span style='color:#6b7280'>(267)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Биология|География|Иностранный язык" data-count="1"><h3>Биология + География + Иностранный язык</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>КФУ — Сервис <span style='color:#6b7280'>(236)</span></li></ul></article>
+<article class="card combo-card" data-subjects="География|Иностранный язык|Информатика" data-count="1"><h3>География + Иностранный язык + Информатика</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>КФУ — Экономика <span style='color:#6b7280'>(267)</span></li></ul></article>
+<article class="card combo-card" data-subjects="Биология|Иностранный язык|История" data-count="1"><h3>Биология + Иностранный язык + История</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>КФУ — Туризм <span style='color:#6b7280'>(228)</span></li></ul></article>
+<article class="card combo-card" data-subjects="История|Математика|Обществознание" data-count="1"><h3>История + Математика + Обществознание</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>ВШЭ — Государственное и муниципальное управление <span style='color:#6b7280'>(281)</span></li></ul></article>
+<!-- COMBOS:END -->
+<div class="combo-empty" id="combo-empty" hidden>С выбранным предметом комбинаций пока нет. Попробуй другой предмет или нажми «Все комбинации».</div>
+</div>
+<div class="combo-cta">
+  <p><b>Хочешь собрать свой план?</b> Выбери направления и проверь их в личной матрице 5×5 или обсуди набор предметов с ИИ-помощником.</p>
+  <div class="combo-cta-actions">
+    <a class="combo-cta-main" href="/path.html">Проверить эти программы в матрице 5×5 →</a>
+    <a class="combo-cta-light" href="/ai.html">Спросить ИИ-помощника →</a>
+  </div>
+</div>
+</div>
+<script src="/exam-combos.js"></script>
+<script>
+  (function () {
+    if (window.PPExamCombos) {
+      document.querySelectorAll('.combo-card .muted[data-count]').forEach(function (el) {
+        el.textContent = window.PPExamCombos.formatProgramsCount(Number(el.getAttribute('data-count')));
+      });
+    }
+    const filterBar = document.getElementById('subject-filter-bar');
+    if (!filterBar) return;
+    const chips = filterBar.querySelectorAll('.subj-chip');
+    const countEl = document.getElementById('subj-filter-count');
+    const emptyEl = document.getElementById('combo-empty');
+    const cards = Array.from(document.querySelectorAll('.combo-card'));
+
+    function applyFilter(selectedSubject) {
+      let visibleCount = 0;
+      cards.forEach(function (card) {
+        const titleEl = card.querySelector('h3');
+        const titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
+        const isMatch = selectedSubject === 'all' || titleText.includes(selectedSubject.toLowerCase());
+        card.style.display = isMatch ? '' : 'none';
+        if (isMatch) visibleCount++;
+      });
+      if (emptyEl) emptyEl.hidden = visibleCount !== 0;
+      if (countEl) {
+        countEl.textContent = selectedSubject === 'all'
+          ? 'Показаны все комбинации (' + visibleCount + ')'
+          : 'Предмет «' + selectedSubject + '»: найдено комбинаций — ' + visibleCount;
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const subj = chip.getAttribute('data-subj');
+        const isAlreadyActive = chip.classList.contains('is-active');
+        const nextSubject = isAlreadyActive && subj !== 'all' ? 'all' : subj;
+        chips.forEach(function (c) {
+          const on = c.getAttribute('data-subj') === nextSubject;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter(nextSubject);
+      });
+    });
+
+    applyFilter('all');
+  })();
+</script>
+</body></html>
