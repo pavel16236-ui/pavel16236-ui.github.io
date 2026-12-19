@@ -153,6 +153,22 @@
       </div>
     </section>
 
+    <section class="sg-section" aria-labelledby="sg-self-title">
+      <div class="sg-head">
+        <h2 id="sg-self-title">Как ты сейчас?</h2>
+        <span class="sg-meta">без голосования и процентов — только твоя ситуация</span>
+      </div>
+      <div class="sg-self" id="consentSelf">
+        <p class="sg-self-lead">Выбери свой статус — покажем, что проверить дальше. Выбор останется в этом браузере.</p>
+        <div class="sg-state-btns" role="group" aria-label="Твой статус">
+          <button type="button" class="sg-state-btn" data-state="submitted">Уже подал(а) согласие</button>
+          <button type="button" class="sg-state-btn" data-state="lastday">Буду подавать в последний день</button>
+          <button type="button" class="sg-state-btn" data-state="move">Думаю переложить согласие</button>
+        </div>
+        <div class="sg-state-hint" id="sgStateHint" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
     <section class="sg-dates" aria-labelledby="sg-dates-title">
       <h2 id="sg-dates-title">Ориентир по датам приёма-2027</h2>
       <div class="sg-date-list">
@@ -250,6 +266,57 @@
     }
     restore();
     update();
+
+    // Мини-рефлексия «Как ты сейчас?»: без статистики и чужих голосов, только личная подсказка
+    var selfBox = document.getElementById('consentSelf');
+    if (selfBox) {
+      var stateBtns = Array.prototype.slice.call(selfBox.querySelectorAll('.sg-state-btn'));
+      var hint = document.getElementById('sgStateHint');
+      var STATE_KEY = 'pp_consent_state_v1';
+      var STATES = {
+        submitted: {
+          title: 'Проверь, что согласие доехало',
+          text: 'Открой конкурсный список или личный кабинет вуза и убедись, что согласие отображается в твоей строке. Если всё так — следи за обновлениями списка и не отзывай согласие без причины: до приказа оно ещё понадобится.',
+          links: [['/spiski.html', 'Найти свой код в списках →']]
+        },
+        lastday: {
+          title: 'Не откладывай на последний час',
+          text: 'Дедлайн — 12:00 мск. Отправь согласие заранее, чтобы осталось время проверить статус и позвонить в приёмную комиссию, если что-то не отобразилось.',
+          links: [['/ovp-vpp.html#simulator', 'Проверить строку в тренажёре →'], ['/calendar.html', 'Календарь приёмной кампании →']]
+        },
+        move: {
+          title: 'Сначала проверь строку и запасной вуз',
+          text: 'Прежде чем отзывать согласие, убедись, что в новом вузе ты проходишь с запасом или там есть ОВП, а в запасном варианте ты не теряешь место. Только потом перекладывай — и не в последний час.',
+          links: [['/ovp-vpp.html#simulator', 'Проверить свою строку в тренажёре →'], ['/spiski.html', 'Найти свой код в списках →']]
+        }
+      };
+      function renderState(key) {
+        var s = STATES[key];
+        stateBtns.forEach(function (b) {
+          var on = b.getAttribute('data-state') === key;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (!s || !hint) return;
+        hint.hidden = false;
+        var links = s.links.map(function (l) {
+          return '<a href="' + l[0] + '">' + l[1] + '</a>';
+        }).join('');
+        hint.innerHTML = '<h3>' + s.title + '</h3><p>' + s.text + '</p><div class="sg-state-links">' + links + '</div>';
+      }
+      stateBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-state');
+          renderState(key);
+          try { localStorage.setItem(STATE_KEY, key); } catch (e) {}
+        });
+      });
+      try {
+        var saved = localStorage.getItem(STATE_KEY);
+        if (saved && STATES[saved]) renderState(saved);
+      } catch (e) {}
+    }
   })();
   </script>
 </body>

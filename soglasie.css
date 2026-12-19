@@ -94,3 +94,20 @@
 .sg-check.state-high .sg-bar-fill{background:#2f7d4a}
 .sg-check.state-high .sg-status{background:#eef7ef}
 @media(max-width:680px){.sg-check{padding:12px;border-radius:18px}.sg-check-side{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.sg-check-head{gap:8px}.sg-count{white-space:normal}}
+
+/* Мини-рефлексия «Как ты сейчас?» */
+.sg-self{background:#fffdf6;border:1.5px solid #120d0c;border-radius:22px;padding:15px 16px}
+.sg-self-lead{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#3a332d}
+.sg-state-btns{display:flex;flex-wrap:wrap;gap:7px}
+.sg-state-btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c;font:700 12px/1.25 'Onest',system-ui,sans-serif;cursor:pointer;text-align:left;transition:background-color .15s ease,transform .15s ease}
+.sg-state-btn:hover{background:#f7edc9;transform:translateY(-1px)}
+.sg-state-btn.active{background:#120d0c;color:#fffdf6}
+.sg-state-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.sg-state-hint{margin-top:12px;border:1.5px solid #120d0c;border-radius:18px;padding:12px 14px;background:#f3e3a4}
+.sg-state-hint[hidden]{display:none}
+.sg-state-hint h3{font-family:'Unbounded','Arial Black',sans-serif;font-size:14px;line-height:1.25;margin:0 0 5px;color:#120d0c}
+.sg-state-hint p{margin:0;font-size:12.5px;line-height:1.5;color:#2e2822}
+.sg-state-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sg-state-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c!important;font:700 11.5px/1.2 'Onest',system-ui,sans-serif;text-decoration:none}
+.sg-state-links a:hover{background:#fff;transform:translateY(-1px)}
+@media(max-width:680px){.sg-self{padding:12px;border-radius:18px}.sg-state-btns{flex-direction:column}.sg-state-btn{justify-content:center;text-align:center}.sg-state-links{flex-direction:column}.sg-state-links a{justify-content:center;text-align:center}}
