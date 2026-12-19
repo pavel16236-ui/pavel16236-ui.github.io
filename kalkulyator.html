@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Платное, целевое или бюджет? — калькулятор | Пять на пять</title>
+  <meta name="description" content="Калькулятор: выбери программу, введи баллы и сравни три пути — бюджет, целевое обучение и платное. Ориентиры 2026 года, места и квоты без выдуманных гарантий.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/ai.css">
+  <link rel="stylesheet" href="/kalkulyator.css">
+</head>
+<body>
+  <div class="ai-top">
+    <a class="ai-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/spiski.html">Списки</a>
+      <a href="/ovp-vpp.html">ОВП/ВПП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/rules-2027.html">Правила-2027</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ai-cta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+
+  <main class="kl-wrap">
+    <header class="kl-hero">
+      <span class="kl-kicker">калькулятор · приём-2027</span><span class="kl-actual">ориентиры 2026 · правила 2027</span>
+      <h1>Платное, целевое или бюджет?</h1>
+      <p class="kl-lead">Выбери программу, введи сумму баллов ЕГЭ + ИД и ответь на два вопроса. Покажем три пути рядом: что говорят ориентиры 2026, где есть места и что проверить дальше — без «шанса 87%» и гарантий.</p>
+      <div class="kl-notice" role="note">
+        <b>Это ориентир, а не гарантия поступления.</b> Баллы и места — из каталога и официальных данных приёма-2026; в 2027 году цифры изменятся, а конкурс, согласия и приоритеты решают вуз и приёмная комиссия. Стоимость платного обучения в этих данных не собрана — её уточняй в вузе.
+      </div>
+    </header>
+
+    <section class="kl-card" aria-labelledby="kl-form-title">
+      <h2 id="kl-form-title">Посчитать три варианта</h2>
+      <p class="kl-hint">Начни с поиска программы. Каталог загрузится при первом вводе — это может занять пару секунд.</p>
+
+      <form id="klForm" class="kl-form" novalidate>
+        <div class="kl-field">
+          <label for="klSearch">1. Вуз или программа</label>
+          <div class="kl-search-wrap">
+            <input id="klSearch" type="search" placeholder="Например: Финуниверситет или Экономика" autocomplete="off" maxlength="120" aria-autocomplete="list" aria-controls="klSuggest">
+            <div id="klSuggest" class="kl-suggest" role="listbox" hidden></div>
+          </div>
+          <div id="klChosen" class="kl-chosen" hidden></div>
+        </div>
+
+        <div class="kl-field">
+          <label for="klScore">2. Сумма баллов ЕГЭ + ИД</label>
+          <input id="klScore" class="kl-score" type="number" inputmode="decimal" min="0" max="400" step="1" placeholder="Например: 247" aria-describedby="klScoreHint">
+          <span id="klScoreHint" class="kl-note">Можно ввести целое число от 0 до 400. Сумма — как в конкурсном списке: ЕГЭ + индивидуальные достижения.</span>
+        </div>
+
+        <fieldset class="kl-field kl-fieldset">
+          <legend>3. Готов(а) к целевому договору?<small>это договор с заказчиком и отработка после учёбы</small></legend>
+          <div class="kl-opts">
+            <label class="kl-opt"><input type="radio" name="readyTarget" value="yes"><span>Да, готов(а)</span></label>
+            <label class="kl-opt"><input type="radio" name="readyTarget" value="no"><span>Нет, не готов(а)</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="kl-field kl-fieldset">
+          <legend>4. Готов(а) платить за обучение?<small>если бюджет не получится</small></legend>
+          <div class="kl-opts">
+            <label class="kl-opt"><input type="radio" name="readyPay" value="yes"><span>Да, готов(а)</span></label>
+            <label class="kl-opt"><input type="radio" name="readyPay" value="no"><span>Нет, не готов(а)</span></label>
+          </div>
+        </fieldset>
+
+        <div class="kl-submit-row">
+          <button type="submit" class="kl-btn" id="klSubmit">Сравнить три варианта →</button>
+          <button type="button" class="kl-reset" id="klReset">Сбросить</button>
+        </div>
+        <div id="klError" class="kl-error" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <section id="klResult" class="kl-result" aria-live="polite" hidden></section>
+
+    <section class="kl-about" aria-labelledby="kl-about-title">
+      <h2 id="kl-about-title">Что считаем и чего не считаем</h2>
+      <div class="kl-about-grid">
+        <div><b>Бюджет</b><p>Ориентир 2026 по баллам зачисленных/проходному и числу бюджетных мест из каталога. Если твой балл выше ориентира — это повод смотреть список, а не «гарантия».</p></div>
+        <div><b>Целевое</b><p>Отдельный конкурс по целевой квоте: нужен заказчик и договор с отработкой. Число целевых мест берём из строки каталога; проходной балл не выдумываем — он зависит от заказчика и конкурса.</p></div>
+        <div><b>Платное</b><p>Ориентир 2026 по платному конкурсу и числу платных мест. Стоимость обучения в наших данных не собрана — её нужно уточнять в вузе.</p></div>
+      </div>
+      <p class="kl-about-note">Данные каталога — приём-2026; даты и правила-2027 смотри в <a href="/rules-2027.html">правилах-2027</a> и <a href="/calendar.html">календаре</a>. Если сомневаешься в выборе — начни с <a href="/spiski.html">поиска своего кода в списках</a> и проверь строку в <a href="/ovp-vpp.html#simulator">тренажёре ОВП/ВПП</a>.</p>
+    </section>
+
+    <footer class="kl-foot">© 2026 «Пять на пять» · Калькулятор · Не гарантия поступления · <a href="/">На главную</a></footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var form = document.getElementById('klForm');
+    var search = document.getElementById('klSearch');
+    var suggest = document.getElementById('klSuggest');
+    var chosenBox = document.getElementById('klChosen');
+    var scoreInput = document.getElementById('klScore');
+    var errorBox = document.getElementById('klError');
+    var resultBox = document.getElementById('klResult');
+    var resetBtn = document.getElementById('klReset');
+    if (!form || !search || !suggest || !chosenBox || !scoreInput || !resultBox) return;
+
+    var catalog = null;
+    var loadPromise = null;
+    var chosen = null;
+    var debounce = null;
+    var querySeq = 0;
+
+    function esc(v) {
+      return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    }
+    function norm(v) {
+      return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+    }
+    function num(v) {
+      if (v === null || v === undefined || v === '') return null;
+      var n = Number(String(v).replace(',', '.').replace(/\s+/g, ''));
+      return isFinite(n) ? n : null;
+    }
+    function intNum(v) {
+      var n = num(v);
+      return n !== null && Math.abs(n - Math.round(n)) < 1e-9 ? Math.round(n) : null;
+    }
+    function targetPlaces(kvoty) {
+      var m = String(kvoty || '').match(/целев\S*\s+(\d+)/i);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+    function fmtDelta(d) {
+      if (d === null || d === undefined) return '';
+      var r = Math.round(d * 10) / 10;
+      return (r > 0 ? '+' : '') + String(r).replace('.', ',');
+    }
+    function showError(text) {
+      if (!errorBox) return;
+      if (!text) { errorBox.hidden = true; errorBox.textContent = ''; return; }
+      errorBox.hidden = false;
+      errorBox.textContent = text;
+    }
+
+    function loadCatalog() {
+      if (catalog) return Promise.resolve(catalog);
+      if (!loadPromise) {
+        loadPromise = fetch('/catalog.json', { cache: 'force-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (data) {
+          if (!Array.isArray(data)) throw new Error('bad catalog');
+          catalog = data;
+          return catalog;
+        }).catch(function (err) {
+          loadPromise = null;
+          throw err;
+        });
+      }
+      return loadPromise;
+    }
+
+    function matches(row, terms) {
+      var hay = norm([row.v, row.c, row.p, row.code, row.ege].join(' '));
+      for (var i = 0; i < terms.length; i++) {
+        if (hay.indexOf(terms[i]) === -1) return false;
+      }
+      return true;
+    }
+
+    function renderSuggest(rows, q) {
+      if (!rows.length) {
+        suggest.innerHTML = '<div class="kl-suggest-empty">Ничего не нашлось. Попробуй название вуза или направление короче.</div>';
+        suggest.hidden = false;
+        return;
+      }
+      suggest.innerHTML = rows.map(function (row, i) {
+        var idx = row._idx;
+        return '<button type="button" class="kl-suggest-item" role="option" data-idx="' + idx + '">' +
+          '<span class="kl-suggest-vuz">' + esc(row.v) + ' · ' + esc(row.c) + '</span>' +
+          '<span class="kl-suggest-prog">' + esc(row.p) + '</span>' +
+          '<span class="kl-suggest-code">' + esc(row.code || '') + '</span>' +
+        '</button>';
+      }).join('');
+      suggest.hidden = false;
+    }
+
+    function runSearch() {
+      var q = norm(search.value);
+      if (q.length < 2) {
+        suggest.hidden = true;
+        suggest.innerHTML = '';
+        return;
+      }
+      if (chosen && norm(search.value) === norm(chosen.v + ' — ' + chosen.p)) return;
+      var seq = ++querySeq;
+      suggest.hidden = false;
+      suggest.innerHTML = '<div class="kl-suggest-empty">Загружаем каталог…</div>';
+      loadCatalog().then(function (data) {
+        if (seq !== querySeq) return;
+        var terms = q.split(/\s+/).filter(Boolean).slice(0, 5);
+        var found = [];
+        for (var i = 0; i < data.length; i++) {
+          var row = data[i];
+          if (!matches(row, terms)) continue;
+          row._idx = i;
+          found.push(row);
+          if (found.length >= 120) break;
+        }
+        // Приоритет: совпадение в начале названия вуза/программы
+        var head = q.split(' ')[0];
+        found.sort(function (a, b) {
+          var av = norm(a.v), bv = norm(b.v);
+          var ap = norm(a.p), bp = norm(b.p);
+          var as = (av.indexOf(head) === 0 ? 3 : av.indexOf(head) >= 0 ? 1 : 0) + (ap.indexOf(q) >= 0 ? 2 : ap.indexOf(head) >= 0 ? 1 : 0);
+          var bs = (bv.indexOf(head) === 0 ? 3 : bv.indexOf(head) >= 0 ? 1 : 0) + (bp.indexOf(q) >= 0 ? 2 : bp.indexOf(head) >= 0 ? 1 : 0);
+          return bs - as || (a.v || '').localeCompare(b.v || '') || (a.p || '').localeCompare(b.p || '');
+        });
+        var top = found.slice(0, 8);
+        if (seq !== querySeq) return;
+        renderSuggest(top, q);
+      }).catch(function () {
+        if (seq !== querySeq) return;
+        suggest.innerHTML = '<div class="kl-suggest-empty">Не удалось загрузить каталог. Обнови страницу и попробуй ещё раз.</div>';
+      });
+    }
+
+    function renderChosen(row) {
+      chosenBox.hidden = false;
+      chosenBox.innerHTML = '<div class="kl-chosen-head"><span class="kl-chosen-tag">выбрана программа</span><button type="button" class="kl-change" id="klChange">Изменить</button></div>' +
+        '<b class="kl-chosen-vuz">' + esc(row.v) + '</b><span class="kl-chosen-city">' + esc(row.c || '') + '</span>' +
+        '<span class="kl-chosen-prog">' + esc(row.p) + '</span>' +
+        '<span class="kl-chosen-meta">' + (row.code ? 'Код ' + esc(row.code) + ' · ' : '') + (row.ege ? 'ЕГЭ: ' + esc(row.ege) : '') + '</span>';
+      var change = document.getElementById('klChange');
+      if (change) change.addEventListener('click', function () {
+        chosen = null;
+        chosenBox.hidden = true;
+        chosenBox.innerHTML = '';
+        search.value = '';
+        search.focus();
+      });
+    }
+
+    suggest.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.kl-suggest-item') : null;
+      if (!btn || !catalog) return;
+      var idx = Number(btn.getAttribute('data-idx'));
+      var row = catalog[idx];
+      if (!row) return;
+      chosen = row;
+      search.value = row.v + ' — ' + row.p;
+      suggest.hidden = true;
+      suggest.innerHTML = '';
+      showError('');
+      renderChosen(row);
+    });
+
+    search.addEventListener('input', function () {
+      if (chosen) {
+        chosen = null;
+        chosenBox.hidden = true;
+        chosenBox.innerHTML = '';
+      }
+      if (debounce) clearTimeout(debounce);
+      debounce = setTimeout(runSearch, 180);
+    });
+    search.addEventListener('focus', function () {
+      if (!chosen && search.value.trim().length >= 2) runSearch();
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || (!e.target.closest('.kl-search-wrap'))) {
+        if (suggest) suggest.hidden = true;
+      }
+    });
+
+    function trackCard(kind, label, data) {
+      return '<article class="kl-track ' + data.tone + '">' +
+        '<span class="kl-track-tag">' + label + '</span>' +
+        '<h3>' + data.title + '</h3>' +
+        (data.big ? '<div class="kl-track-big">' + data.big + '</div>' : '') +
+        (data.sub ? '<div class="kl-track-sub">' + data.sub + '</div>' : '') +
+        '<p>' + data.text + '</p>' +
+      '</article>';
+    }
+
+    function buildResult(row, score, readyTarget, readyPay) {
+      var bRef = num(row.y26);
+      var pRef = num(row.y26_paid);
+      var bPlaces = intNum(row.places);
+      var pPlaces = intNum(row.places_paid);
+      var tPlaces = targetPlaces(row.kvoty);
+
+      // Бюджет
+      var bTone = 'off', bTitle = 'Бюджет', bBig = '', bSub = '', bText = '';
+      if (bRef === null) {
+        bTone = 'off';
+        bText = 'В каталоге нет ориентира 2026 по бюджету для этой строки — смотри конкурсный список вуза.';
+      } else {
+        var bDiff = score - bRef;
+        bTone = bDiff >= 0 ? 'good' : (bDiff >= -5 ? 'mid' : 'warn');
+        bSub = 'Ориентир 2026: ' + bRef + ' · мест: ' + (bPlaces === null ? '—' : bPlaces);
+        bBig = bDiff >= 0 ? 'Выше ориентира на ' + fmtDelta(bDiff) : 'Ниже ориентира на ' + Math.abs(Math.round(bDiff * 10) / 10);
+        bText = 'Это не гарантия: списки и проходные в 2027 изменятся. Если балл ниже — смотри запасные программы и целевое.';
+      }
+
+      // Целевое
+      var tTone = 'off', tText = '', tBig = '', tSub = '';
+      if (tPlaces > 0) {
+        tBig = 'Целевых мест: ' + tPlaces;
+        tSub = 'Отдельный конкурс по целевой квоте';
+      } else {
+        tBig = 'Целевые места не указаны';
+        tSub = 'В строке каталога нет целевой квоты';
+      }
+      if (readyTarget === 'yes' && tPlaces > 0) {
+        tTone = 'good';
+        tText = 'Стоит рассмотреть: нужен заказчик и договор о целевом обучении с отработкой. Конкурс отдельный — ориентир по баллам здесь не считаем.';
+      } else if (readyTarget === 'yes') {
+        tTone = 'mid';
+        tText = 'Ты готов(а) к договору, но в этой строке целевые места не указаны. Уточни в вузе, есть ли целевая квота и заказчики.';
+      } else {
+        tTone = 'off';
+        tText = tPlaces > 0
+          ? 'Ты не готов(а) к договору и отработке — значит, целевое обычно не твой вариант, хотя места в строке есть.'
+          : 'Ты не готов(а) к договору и отработке — целевое не рассматриваем.';
+      }
+
+      // Платное
+      var pTone = 'off', pTitle = 'Платное', pBig = '', pSub = '', pText = '';
+      if (pRef === null) {
+        pTone = 'off';
+        pText = 'В каталоге нет ориентира 2026 по платному для этой строки — уточняй в вузе.';
+      } else {
+        var pDiff = score - pRef;
+        pTone = pDiff >= 0 ? (readyPay === 'yes' ? 'good' : 'mid') : 'warn';
+        pSub = 'Ориентир 2026: ' + pRef + ' · платных мест: ' + (pPlaces === null ? '—' : pPlaces);
+        pBig = pDiff >= 0 ? 'Выше ориентира на ' + fmtDelta(pDiff) : 'Ниже ориентира на ' + Math.abs(Math.round(pDiff * 10) / 10);
+        pText = 'Стоимость обучения в данных не собрана — уточняй в вузе. ' + (readyPay === 'yes' ? 'Если бюджет не выйдет, платное может быть запасным вариантом.' : 'Ты отметил(а), что не готов(а) платить, — значит, это не основной вариант.');
+      }
+
+      // Короткий вывод
+      var lead = [];
+      if (bRef !== null) {
+        if (score >= bRef) lead.push('По ориентиру 2026 твоих баллов хватает на бюджет — ставь его первым вариантом, но следи за списком и согласием: ориентир не гарантирует зачисление.');
+        else lead.push('По ориентиру 2026 до бюджета пока не хватает ' + Math.abs(Math.round((bRef - score) * 10) / 10) + ' балла(ов) — смотри также запасные программы, целевое и платное.');
+      } else {
+        lead.push('Ориентира по бюджету в каталоге нет — проверь проходные в конкурсном списке вуза.');
+      }
+      if (tPlaces > 0 && readyTarget === 'yes') lead.push('Целевое: в строке есть ' + tPlaces + ' целевых мест — если найдёшь заказчика, это отдельный путь вне общего конкурса.');
+      if (pRef !== null && readyPay === 'yes') {
+        lead.push(score >= pRef
+          ? 'Платное: по ориентиру 2026 баллов хватает — но сначала уточни стоимость обучения в вузе.'
+          : 'Платное: по ориентиру 2026 баллов пока ниже на ' + Math.abs(Math.round((pRef - score) * 10) / 10) + '.');
+      }
+
+      var source = row.src && /^https?:\/\//i.test(row.src)
+        ? '<a class="kl-source" href="' + esc(row.src) + '" target="_blank" rel="noopener noreferrer">Официальный список / источник вуза ↗</a>'
+        : '';
+
+      return '<div class="kl-verdict"><span class="kl-kicker">твой расклад</span><h2>Что показывает ориентир</h2>' +
+          '<p>' + esc(lead.join(' ')) + '</p></div>' +
+        '<div class="kl-tracks">' +
+          trackCard('budget', 'Бюджет', { tone: bTone, title: 'Бюджет', big: bBig, sub: bSub, text: bText }) +
+          trackCard('target', 'Целевое', { tone: tTone, title: 'Целевое обучение', big: tBig, sub: tSub, text: tText }) +
+          trackCard('paid', 'Платное', { tone: pTone, title: 'Платное обучение', big: pBig, sub: pSub, text: pText }) +
+        '</div>' +
+        '<div class="kl-result-foot">' +
+          '<div class="kl-result-meta"><span>Программа: <b>' + esc(row.v) + '</b> · ' + esc(row.c || '') + '</span><span>Твои баллы: <b>' + esc(score) + '</b></span>' + source + '</div>' +
+          '<div class="kl-result-cta">' +
+            '<a class="kl-cta-main" href="/spiski.html">Найти свой код в списках →</a>' +
+            '<a class="kl-cta-light" href="/ovp-vpp.html#simulator">Проверить строку ОВП/ВПП →</a>' +
+            '<a class="kl-cta-light" href="/soglasie.html">Чек-лист согласия →</a>' +
+          '</div>' +
+          '<p class="kl-disclaimer">Ориентиры — из данных приёма-2026; в 2027 году баллы, места и правила изменятся. Стоимость платного обучения уточняй в вузе.</p>' +
+        '</div>';
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showError('');
+      if (!chosen) {
+        showError('Сначала выбери вуз или программу из подсказок.');
+        search.focus();
+        return;
+      }
+      var score = num(scoreInput.value);
+      if (score === null || score < 0 || score > 400) {
+        showError('Введи сумму баллов ЕГЭ + ИД — целое число от 0 до 400.');
+        scoreInput.focus();
+        return;
+      }
+      var rt = form.querySelector('input[name="readyTarget"]:checked');
+      var rp = form.querySelector('input[name="readyPay"]:checked');
+      if (!rt || !rp) {
+        showError('Ответь на два вопроса: готов(а) ли к целевому договору и готов(а) ли платить за обучение.');
+        return;
+      }
+      if (score < 50) {
+        showError('Проверь сумму баллов: для ЕГЭ + ИД обычно это хотя бы 100–200 баллов. Если всё верно — оставь как есть и нажми ещё раз.');
+        // не блокируем: пользователь может нажать повторно
+        return;
+      }
+      resultBox.hidden = false;
+      resultBox.innerHTML = buildResult(chosen, score, rt.value, rp.value);
+      if (resultBox.scrollIntoView) {
+        try { resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+      }
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        chosen = null;
+        suggest.hidden = true;
+        suggest.innerHTML = '';
+        chosenBox.hidden = true;
+        chosenBox.innerHTML = '';
+        resultBox.hidden = true;
+        resultBox.innerHTML = '';
+        showError('');
+        search.focus();
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
