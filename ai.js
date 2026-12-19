@@ -1,0 +1,149 @@
+(function () {
+  'use strict';
+  var API = 'https://pp-ai-api.pavel16236.workers.dev/api/chat';
+  var MAX_LEN = 2000;
+  var HISTORY_LIMIT = 6;
+
+  var messagesEl = document.getElementById('ai-messages');
+  var form = document.getElementById('ai-form');
+  var input = document.getElementById('ai-input');
+  var sendBtn = document.getElementById('ai-send');
+  var clearBtn = document.getElementById('ai-clear');
+  var countEl = document.getElementById('ai-count');
+  var chipsEl = document.getElementById('ai-chips');
+  var busy = false;
+  var history = [];
+
+  function scrollBottom() {
+    if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addMessage(role, text, opts) {
+    opts = opts || {};
+    if (!messagesEl) return null;
+    var wrap = document.createElement('div');
+    wrap.className = 'ai-msg ' + role + (opts.error ? ' error' : '');
+    var who = document.createElement('div');
+    who.className = 'ai-msg-role';
+    who.textContent = role === 'user' ? 'Ты' : 'Помощник';
+    var bubble = document.createElement('div');
+    bubble.className = 'ai-bubble' + (opts.typing ? ' typing' : '');
+    if (opts.typing) {
+      bubble.innerHTML = '<span class="dots">•••</span> думаю…';
+    } else {
+      bubble.textContent = text;
+    }
+    wrap.appendChild(who);
+    wrap.appendChild(bubble);
+    messagesEl.appendChild(wrap);
+    scrollBottom();
+    return { wrap: wrap, bubble: bubble };
+  }
+
+  function setBusy(value) {
+    busy = value;
+    if (sendBtn) {
+      sendBtn.disabled = value;
+      sendBtn.textContent = value ? 'Думаю…' : 'Спросить';
+    }
+    if (input) input.disabled = value;
+    var chips = document.querySelectorAll('.ai-chip');
+    for (var i = 0; i < chips.length; i++) chips[i].disabled = value;
+  }
+
+  function updateCount() {
+    if (!input || !countEl) return;
+    countEl.textContent = String(input.value.length);
+    input.style.height = 'auto';
+    input.style.height = Math.min(180, Math.max(54, input.scrollHeight)) + 'px';
+  }
+
+  function send(text) {
+    text = String(text || '').trim();
+    if (!text || busy) return;
+    if (text.length > MAX_LEN) {
+      addMessage('assistant', 'Слишком длинное сообщение. Сократи, пожалуйста, до ' + MAX_LEN + ' символов.', { error: true });
+      return;
+    }
+    addMessage('user', text);
+    if (input) { input.value = ''; updateCount(); }
+    setBusy(true);
+    var pending = addMessage('assistant', '', { typing: true });
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 65000) : null;
+    var reqBody = { message: text, history: history.slice(-HISTORY_LIMIT) };
+
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reqBody),
+      signal: controller ? controller.signal : undefined
+    }).then(function (resp) {
+      return resp.text().then(function (raw) {
+        var data = null;
+        try { data = JSON.parse(raw); } catch (e) {}
+        return { ok: resp.ok, status: resp.status, data: data };
+      });
+    }).then(function (res) {
+      if (pending && pending.wrap && pending.wrap.parentNode) pending.wrap.parentNode.removeChild(pending.wrap);
+      if (timer) clearTimeout(timer);
+      if (res.ok && res.data && res.data.ok && res.data.answer) {
+        var answer = String(res.data.answer).trim();
+        addMessage('assistant', answer);
+        history.push({ role: 'user', content: text });
+        history.push({ role: 'assistant', content: answer });
+        if (history.length > HISTORY_LIMIT) history = history.slice(-HISTORY_LIMIT);
+      } else {
+        var msg = 'Не получилось получить ответ. Попробуй ещё раз чуть позже.';
+        if (res.status === 429) msg = 'Слишком много вопросов подряд. Подожди 10 минут и попробуй снова.';
+        else if (res.status === 403) msg = 'Запрос отклонён. Открой страницу на pyatnapyat.ru и попробуй снова.';
+        else if (res.status >= 500) msg = 'ИИ-помощник временно недоступен. Попробуй через пару минут.';
+        addMessage('assistant', msg, { error: true });
+      }
+    }).catch(function (err) {
+      if (pending && pending.wrap && pending.wrap.parentNode) pending.wrap.parentNode.removeChild(pending.wrap);
+      if (timer) clearTimeout(timer);
+      var msg = (err && err.name === 'AbortError')
+        ? 'Ответ занимает слишком много времени. Попробуй переформулировать вопрос короче.'
+        : 'Нет связи с ИИ-помощником. Проверь интернет и попробуй снова.';
+      addMessage('assistant', msg, { error: true });
+    }).then(function () {
+      setBusy(false);
+      if (input) input.focus();
+      scrollBottom();
+    });
+  }
+
+  function clearDialog() {
+    if (busy) return;
+    history = [];
+    if (messagesEl) messagesEl.innerHTML = '';
+    addMessage('assistant', 'Диалог очищен. Спроси что-нибудь про поступление — личные данные не отправляй.');
+    if (input) { input.value = ''; updateCount(); input.focus(); }
+  }
+
+  if (form && input) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      send(input.value);
+    });
+    input.addEventListener('input', updateCount);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        send(input.value);
+      }
+    });
+    updateCount();
+  }
+  if (clearBtn) clearBtn.addEventListener('click', clearDialog);
+  if (chipsEl) {
+    chipsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.ai-chip') : null;
+      if (!b || busy) return;
+      var q = b.getAttribute('data-q') || b.textContent;
+      if (input) { input.value = q; updateCount(); }
+      send(q);
+    });
+  }
+})();

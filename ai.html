@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ-помощник по поступлению — Пять на пять</title>
+  <meta name="description" content="ИИ-помощник сайта «Пять на пять»: помогает разобраться в правилах приёма, конкурсных списках, ОВП и ВВП, ЕГЭ и выбрать, что проверить. Не заменяет официальные правила вуза.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/ai.css">
+</head>
+<body>
+  <div class="ai-top">
+    <a class="ai-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/calendar.html">Календарь</a>
+      <a href="/rules-2027.html">Правила-2027</a>
+    </nav>
+    <a class="ai-cta" href="/route.html">Собрать маршрут</a>
+  </div>
+
+  <main class="ai-wrap">
+    <header class="ai-hero">
+      <span class="ai-kicker">ИИ-помощник · бета</span>
+      <h1>Спроси про поступление</h1>
+      <p class="ai-lead">Поможет разобраться в правилах, конкурсных списках, ОВП и ВВП, ЕГЭ и подскажет, что проверить. Отвечает по общим знаниям и не заменяет официальные данные вуза.</p>
+      <div class="ai-notice" role="note">
+        <b>Это ИИ, а не официальный источник.</b> Он может ошибаться и не знает твоих личных данных. Не гарантирует поступление и не заменяет правила вуза. <b>Не пиши ФИО, СНИЛС, паспорт, телефон и адрес.</b> Лимит — 12 вопросов за 10 минут.
+      </div>
+    </header>
+
+    <div class="ai-layout">
+      <section class="ai-chat" aria-label="Чат с ИИ-помощником">
+        <div id="ai-messages" class="ai-messages" aria-live="polite">
+          <div class="ai-msg assistant">
+            <div class="ai-msg-role">Помощник</div>
+            <div class="ai-bubble">Привет! Я помощник «Пять на пять». Спроси про конкурсные списки, согласие, приоритеты, ОВП и ВВП, ЕГЭ-2027 или с чего начать. Личные данные не отправляй.</div>
+          </div>
+        </div>
+
+        <div class="ai-chips" id="ai-chips" aria-label="Примеры вопросов">
+          <button type="button" class="ai-chip" data-q="Чем ОВП отличается от ВВП?">Чем ОВП отличается от ВВП?</button>
+          <button type="button" class="ai-chip" data-q="Что значит согласие на зачисление и когда его подавать?">Когда подавать согласие?</button>
+          <button type="button" class="ai-chip" data-q="Какие минимальные баллы ЕГЭ действуют в 2027 году?">Минимальные баллы ЕГЭ-2027</button>
+          <button type="button" class="ai-chip" data-q="С чего начать выбор вуза и направлений в 11 классе?">С чего начать выбор?</button>
+        </div>
+
+        <form id="ai-form" class="ai-form" autocomplete="off">
+          <label class="ai-sr" for="ai-input">Сообщение</label>
+          <textarea id="ai-input" rows="2" maxlength="2000" placeholder="Например: как понять, прохожу ли я по списку?" aria-describedby="ai-hint"></textarea>
+          <div class="ai-form-row">
+            <span id="ai-hint" class="ai-hint">Enter — отправить · Shift+Enter — новая строка · <span id="ai-count">0</span>/2000</span>
+            <div class="ai-form-actions">
+              <button type="button" id="ai-clear" class="ai-btn ai-btn-light">Очистить</button>
+              <button type="submit" id="ai-send" class="ai-btn ai-btn-dark">Спросить</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="ai-side">
+        <section class="ai-side-card butter">
+          <span class="ai-side-tag">сначала проверь</span>
+          <h2>Официальные данные</h2>
+          <p>Ответы ИИ — только подсказка. Итоговые цифры и условия смотри в первоисточниках.</p>
+          <div class="ai-links">
+            <a href="/kak-chitat-spiski.html">Как читать конкурсные списки →</a>
+            <a href="/ovp-vpp.html">Тренажёр ОВП / ВВП →</a>
+            <a href="/rules-2027.html">Правила приёма-2027 →</a>
+            <a href="/calendar.html">Календарь приёмной кампании →</a>
+            <a href="/spiski.html">Пилот поиска по коду →</a>
+          </div>
+        </section>
+        <section class="ai-side-card sky">
+          <span class="ai-side-tag">как это работает</span>
+          <h2>Без регистрации</h2>
+          <p>Сообщения уходят на защищённый сервер-прокси и не сохраняются в истории сайта. Диалог живёт только в этой вкладке и исчезает при обновлении. Ключ ИИ в браузер не попадает.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="ai-foot">
+      © 2026 «Пять на пять» · ИИ-помощник · Не официальный источник · <a href="/">На главную</a>
+    </footer>
+  </main>
+
+  <script src="/ai.js"></script>
+</body>
+</html>
