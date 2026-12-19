@@ -212,6 +212,13 @@ h1{font-family:"Unbounded",sans-serif;font-weight:900;font-size:clamp(30px,5vw,5
 h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 /* симулятор-карточка */
 .card h3{font-size:15px}
+.fin-table{width:100%;min-width:700px;border-collapse:collapse;font-size:13px}
+.fin-table th,.fin-table td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #e5e7eb}
+.fin-table th{color:#6b7280;font-weight:600;font-size:12px;white-space:nowrap}
+.fin-table td:first-child,.fin-table th:first-child{min-width:280px;max-width:430px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.fin-table td:not(:first-child),.fin-table th:not(:first-child){white-space:nowrap}
+.fin-table tr:last-child td{border-bottom:0}
+@media(max-width:640px){.fin-table{min-width:660px}.fin-table th,.fin-table td{padding:8px}.fin-table td:first-child,.fin-table th:first-child{min-width:260px}}
 </style>
 <link rel="stylesheet" href="/internal.css">
 <link rel="icon" href="data:,">
@@ -239,7 +246,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   </div>
   <div class="stats"><span class="pill" id="count">—</span><span>проходной по годам; 2026 — текущая кампания</span><label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="onlyTop"> только мои 5 вузов</label>
   <button class="btn ghost" id="reset" style="padding:6px 14px;font-size:12.5px">Сбросить</button></div>
-  <p style="margin:0 0 10px"><a class="btn ghost" href="catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="plan-b.html" style="margin-left:8px">План Б: платные места</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
+  <p style="margin:0 0 10px"><a class="btn ghost" href="/catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="/catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="/kalkulyator.html" style="margin-left:8px">План Б: платные места →</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
   <div class="card" style="margin:0 0 16px;background:#fff">
     <h3 style="margin:0 0 6px">Симулятор: что если балл изменится</h3>
     <p style="margin:0 0 8px;color:#4A5266;font-size:13px">Введите балл — увидим, сколько программ в резерве, борьбе и амбиции.</p>
@@ -289,17 +296,17 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   <p class="muted" style="font-size:12.5px">Источник: публичная таблица «Сведения о зачисленных» на сайте вуза
   (<a href="https://www.fa.ru/spiski/list_students.php?type_list!=%D0%BA%D0%B2%D0%BE%D1%82" target="_blank" rel="noopener">fa.ru/spiski</a>).
   Проходной = минимальный балл зачисленного по приказу; медиана — для сравнения. Бюджет/платно разделены по номерам приказов (38xx–40xx).</p>
-  <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+  <div style="overflow:auto"><table class="fin-table">
     <tr style="text-align:left;color:#6b7280"><th>Программа</th><th>Проходной</th><th>Медиана</th><th>Зачислено</th><th>Приказ</th></tr>
-    <tr><td>мировые финансы и международный бизнес (с частичной реализац</td>
+    <tr><td>мировые финансы и международный бизнес (с частичной реализацией на англ. языке)</td>
 <td><b>244</b></td><td>257</td><td>166</td>
 <td>3999/у-с от 18.08.2026</td></tr><tr><td>Финансовые инструменты и цифровые технологии анализа</td>
 <td><b>244</b></td><td>254</td><td>73</td>
-<td>4012/у-с от 18.08.2026</td></tr><tr><td>Международная экономика и торговля (с углубленным изучением </td>
+<td>4012/у-с от 18.08.2026</td></tr><tr><td>Международная экономика и торговля (с углубленным изучением экономики Китая и китайского языка)</td>
 <td><b>237</b></td><td>255</td><td>151</td>
-<td>3999/у-с от 18.08.2026</td></tr><tr><td>Управление бизнесом / Bachelor of Business Administration (B</td>
+<td>3999/у-с от 18.08.2026</td></tr><tr><td>Управление бизнесом / Bachelor of Business Administration (BBA)</td>
 <td><b>236</b></td><td>252</td><td>37</td>
-<td>4002/у-с от 18.08.2026</td></tr><tr><td>Международный бизнес: налоги и аналитика / International Bus</td>
+<td>4002/у-с от 18.08.2026</td></tr><tr><td>Международный бизнес: налоги и аналитика / International Business: Taxes and Analytics</td>
 <td><b>235</b></td><td>245</td><td>46</td>
 <td>4004/у-с от 18.08.2026</td></tr><tr><td>Международные финансы / International Finance</td>
 <td><b>234</b></td><td>247</td><td>55</td>
@@ -548,6 +555,7 @@ try{
   <h3 style="margin:0 0 6px;font-size:20px">Такого вуза в каталоге пока нет</h3>
   <p style="margin:0 0 10px;color:#4A5266;font-size:14px">Мы собираем проходные только из официальных списков — сейчас это 400 вузов с проверенной историей. Если твоего вуза нет, вот что можно сделать.</p>
   <div id="novuz-similar" style="font-size:14px;margin:0 0 12px"></div>
+  <p style="margin:0 0 10px;font-size:14px"><a href="/kalkulyator.html">Проверить вуз в свежей базе 2026 года в калькуляторе →</a> Там уже 27 465 программ: возможно, твой вуз есть среди них.</p>
   <p style="margin:0;font-size:14px">
     <a href="rating.html">Средний балл ЕГЭ по 400 вузам</a> ·
     <a id="novuz-mail" href="mailto:hello@pyatnapyat.ru?subject=Добавьте%20вуз%20в%20каталог">Попросить добавить вуз</a>
@@ -574,7 +582,7 @@ function checkNoVuz(){
   box.hidden=false;
 }
 
-fetch('catalog_vuz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('/catalog_vuz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   VUZ.push(...d);
   try{initFilters()}catch(e){}
   try{render()}catch(e){}
@@ -625,7 +633,7 @@ const S={exams:['ru'],city:'',scoreSource:'',scoreSet:'',score:null,confirmed:''
 let view='all', vuzLimit=12, progLimit=8, shownGroups=[];
 let aiPicked=[];
 let pilot4thVuzNames=new Set();
-fetch('vuz-pilot-4th-ege.json?v=20261219pilot').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('/vuz-pilot-4th-ege.json?v=20261219pilot').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   const cards=Array.isArray(d&&d.cards)?d.cards:[];
   cards.forEach(c=>{if(c&&c.is_pilot_4th_ege===true&&Array.isArray(c.catalog_names))c.catalog_names.forEach(n=>{if(typeof n==='string')pilot4thVuzNames.add(n)})});
 }).catch(()=>{});
@@ -1025,7 +1033,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- запуск ---------- */
-fetch('catalog_ege.json?v=2026-12-19').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rows=>{
+fetch('/catalog_ege.json?v=2026-12-19').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rows=>{
   programs=rows.map(r=>({id:r[0],vuz:r[1],city:r[2],name:r[3],code:r[4],sets:r[5],
     budget:r[6],places:r[7],paid:r[8],paidPlaces:r[9],targetPlaces:r[10],src:r[11],
     ege:r[12],internal:r[13],required:r[14],optional:r[15],level:r[16],ev:r[17]}));
