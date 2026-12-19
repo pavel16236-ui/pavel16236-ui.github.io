@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Общежитие: 10 вопросов в приёмную комиссию и самопроверка — Пять на пять</title>
+  <meta name="description" content="Чек-лист для поступающих в другой город: 10 вопросов в приёмную комиссию про общежитие, самопроверка «подойдёт ли тебе жизнь в общежитии» и разбор с ИИ.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/ai.css">
+  <link rel="stylesheet" href="/soglasie.css">
+  <style>
+    .ob-self-q{border:1.5px solid rgba(18,13,12,.28);border-radius:16px;padding:11px 12px;background:#fffdf6;display:flex;flex-direction:column;gap:7px}
+    .ob-self-q.done{border-color:#120d0c;background:#f7edc9}
+    .ob-self-qtitle{font-size:13px;font-weight:700;line-height:1.35;color:#120d0c}
+    .ob-self-list{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+    .ob-self .sg-state-btns{gap:6px}
+    .ob-self .sg-state-btn{min-height:36px;padding:6px 14px;font-size:11.5px}
+    .ob-ai-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .ob-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border-radius:999px;border:1.5px solid #120d0c;background:#e4d7ff;color:#120d0c;font:700 12.5px/1.25 'Onest',system-ui,sans-serif;cursor:pointer;text-align:center;transition:background-color .15s ease,transform .15s ease}
+    .ob-ai-btn:hover{background:#d8c6fb;transform:translateY(-1px)}
+    .ob-ai-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+    .ob-ai-note{font-size:11.5px;line-height:1.45;color:#6f6259;align-self:center}
+    @media(max-width:680px){.ob-ai-row{flex-direction:column}.ob-ai-btn{width:100%}.ob-ai-note{text-align:center}}
+  </style>
+</head>
+<body>
+  <div class="ai-top">
+    <a class="ai-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/spiski.html">Списки</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/strategiya.html">5 вопросов</a>
+      <a href="/calendar.html">Календарь</a>
+      <a href="/rules-2027.html">Правила-2027</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ai-cta" href="/ai.html">Спросить ИИ</a>
+  </div>
+
+  <main class="sg-wrap">
+    <header class="sg-hero">
+      <span class="sg-kicker">чек-лист · общежитие · приём-2027</span><span class="sg-actual">актуально с учётом правил приёма-2027</span>
+      <h1>Общежитие: 10 вопросов в приёмную комиссию</h1>
+      <p class="sg-lead">Поступаешь в другой город? До подачи согласия стоит понять, дадут ли общежитие, сколько оно стоит и подходит ли тебе жизнь в комнате с соседями. Вот 10 вопросов и короткая самопроверка.</p>
+      <div class="sg-notice" role="note">
+        <b>Это памятка, а не официальная информация о конкретном вузе.</b> Наличие мест, стоимость, правила и очередь узнавай только в приёмной комиссии и у самого общежития; ключевые условия попроси письменно — на сайте или в ответе на почту.
+      </div>
+    </header>
+
+    <section class="sg-section" aria-labelledby="ob-q-title">
+      <div class="sg-head">
+        <h2 id="ob-q-title">10 вопросов в приёмную комиссию</h2>
+        <span class="sg-meta">отмечай, что уже спросил</span>
+      </div>
+      <div class="sg-check" id="dormQuestions">
+        <div class="sg-check-head">
+          <div>
+            <span class="sg-check-kicker">твой прогресс</span>
+            <p class="sg-check-lead">Отмечай вопросы, на которые уже получил ответ. Шкала покажет, сколько осталось выяснить.</p>
+          </div>
+          <div class="sg-check-side">
+            <span class="sg-count" id="obCounter" aria-live="polite">Спрошено: 0 из 10</span>
+            <button type="button" class="sg-reset" id="obReset">Сбросить</button>
+          </div>
+        </div>
+        <div class="sg-progress" id="obProgress" role="progressbar" aria-label="Задано вопросов про общежитие" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div class="sg-bar-fill" id="obBar"></div>
+        </div>
+        <div class="sg-check-list">
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>1. Гарантировано ли общежитие иногородним?</b><span>Уточни, всем ли иногородним дают место или есть конкурс/очередь и какие категории в приоритете.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>2. Сколько стоит проживание и какие ещё платежи?</b><span>Спроси цену за месяц и год, залог, страховку, оплату техники и другие разовые взносы.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>3. Сколько человек в комнате и какой санузел?</b><span>Уточни количество мест, удобства на этаже или в комнате, душ, кухню и стиральные машины.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>4. Далеко ли общежитие от корпуса?</b><span>Спроси адрес, время в пути, транспорт и есть ли шаттл; проверь дорогу в час пик.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>5. Есть ли интернет и условия для учёбы?</b><span>Уточни Wi-Fi, скорость, тихие комнаты или читальные залы, розетки и освещение.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>6. Как распределяют по комнатам и корпусам?</b><span>Спроси, можно ли выбрать корпус/этаж, как селят с соседями и учитывают ли пожелания.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>7. Дают ли место на всех курсах?</b><span>Уточни, гарантировано ли общежитие только на первом курсе или на всё время учёбы.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>8. Какие правила проживания?</b><span>Режим, гости, курение, шум, дежурства — всё, что важно знать до заселения.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>9. Какие документы нужны для заселения?</b><span>Список документов, медицинские справки, сроки подачи заявления и дата заселения.</span></span></label>
+          <label class="sg-check-item"><input type="checkbox" class="sg-chk"><span class="sg-checkbox" aria-hidden="true"></span><span class="sg-check-text"><b>10. К кому обращаться и как узнать результат?</b><span>Телефон, почта, часы работы, где смотреть очередь и решение по заявлению.</span></span></label>
+        </div>
+        <div class="sg-status" id="obStatus" role="status" aria-live="polite">⚠️ Начни с главного: место, стоимость и правила.</div>
+      </div>
+    </section>
+
+    <section class="sg-section ob-self" id="dormSelf" aria-labelledby="ob-self-title">
+      <div class="sg-head">
+        <h2 id="ob-self-title">Самопроверка: подойдёт ли тебе общежитие?</h2>
+        <span class="sg-meta">ответь на 4 вопроса</span>
+      </div>
+      <div class="sg-self">
+        <p class="sg-self-lead">Без процентов и «диагнозов» — просто помоги себе понять, что проверить лично.</p>
+        <div class="ob-self-list">
+          <div class="ob-self-q" data-q="room">
+            <span class="ob-self-qtitle">1. Готов(а) жить в одной комнате с соседями?</span>
+            <div class="sg-state-btns" role="group" aria-label="Готовность жить с соседями">
+              <button type="button" class="sg-state-btn" data-q="room" data-val="yes" aria-pressed="false">Да</button>
+              <button type="button" class="sg-state-btn" data-q="room" data-val="no" aria-pressed="false">Нет</button>
+            </div>
+          </div>
+          <div class="ob-self-q" data-q="cost">
+            <span class="ob-self-qtitle">2. Цена и дорога до корпуса для тебя приемлемы?</span>
+            <div class="sg-state-btns" role="group" aria-label="Цена и дорога">
+              <button type="button" class="sg-state-btn" data-q="cost" data-val="yes" aria-pressed="false">Да</button>
+              <button type="button" class="sg-state-btn" data-q="cost" data-val="no" aria-pressed="false">Нет / пока не знаю</button>
+            </div>
+          </div>
+          <div class="ob-self-q" data-q="quiet">
+            <span class="ob-self-qtitle">3. Тебе важна тишина для учёбы?</span>
+            <div class="sg-state-btns" role="group" aria-label="Важна ли тишина">
+              <button type="button" class="sg-state-btn" data-q="quiet" data-val="yes" aria-pressed="false">Да</button>
+              <button type="button" class="sg-state-btn" data-q="quiet" data-val="no" aria-pressed="false">Нет</button>
+            </div>
+          </div>
+          <div class="ob-self-q" data-q="rules">
+            <span class="ob-self-qtitle">4. Готов(а) соблюдать правила общежития?</span>
+            <div class="sg-state-btns" role="group" aria-label="Готовность соблюдать правила">
+              <button type="button" class="sg-state-btn" data-q="rules" data-val="yes" aria-pressed="false">Да</button>
+              <button type="button" class="sg-state-btn" data-q="rules" data-val="no" aria-pressed="false">Нет</button>
+            </div>
+          </div>
+        </div>
+        <div class="sg-state-hint" id="obSelfHint" aria-live="polite" hidden></div>
+        <div class="ob-ai-row">
+          <button type="button" class="ob-ai-btn" id="dormAskAi">Спросить ИИ, что ещё уточнить →</button>
+          <span class="ob-ai-note">Передаст ИИ только отметки чек-листа и ответы самопроверки — без твоих данных.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-dates" aria-labelledby="ob-next-title">
+      <h2 id="ob-next-title">Что проверить лично</h2>
+      <div class="ob-check-list">
+        <p>Если поедешь смотреть общежитие, посмотри не только комнату: <b>дорогу до корпуса</b> в час пик, <b>кухню и душ</b>, <b>шкафы и розетки</b>, шум и то, где можно готовиться к занятиям.</p>
+      </div>
+      <p class="sg-note">Перед подачей документов проверь также <a href="/soglasie.html">чек-лист согласия</a> и <a href="/calendar.html">календарь приёма</a>: общежитие и заселение часто привязаны к зачислению.</p>
+    </section>
+
+    <section class="sg-help" aria-label="Что ещё проверить">
+      <h2>Что ещё проверить</h2>
+      <div class="sg-link-grid">
+        <a href="/ai.html"><b>Спросить ИИ-помощника →</b><span>Объяснит простыми словами и подскажет, что уточнить у вуза.</span></a>
+        <a href="/soglasie.html"><b>Чек-лист согласия за 48 часов →</b><span>Таймлайн и 5 ошибок перед дедлайном.</span></a>
+        <a href="/kalkulyator.html"><b>Платное, целевое или бюджет →</b><span>Сравни ориентиры 2026 и свои баллы.</span></a>
+        <a href="/spiski.html"><b>Найти свой код в списках →</b><span>Пилот по 7 вузам: место, баллы, ОВП и ВПП.</span></a>
+      </div>
+    </section>
+
+    <footer class="sg-foot">
+      © 2026 «Пять на пять» · Памятка об общежитии · Не официальная информация вуза · <a href="/">На главную</a>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var Q_KEY = 'pp_dorm_questions_v1';
+    var S_KEY = 'pp_dorm_selfcheck_v1';
+    var root = document.getElementById('dormQuestions');
+    var boxes = root ? Array.prototype.slice.call(root.querySelectorAll('.sg-chk')) : [];
+    var counter = document.getElementById('obCounter');
+    var bar = document.getElementById('obBar');
+    var progress = document.getElementById('obProgress');
+    var status = document.getElementById('obStatus');
+    var reset = document.getElementById('obReset');
+
+    function plural(n, forms) {
+      n = Math.abs(Number(n) || 0) % 100;
+      var n1 = n % 10;
+      if (n > 10 && n < 20) return forms[2];
+      if (n1 === 1) return forms[0];
+      if (n1 >= 2 && n1 <= 4) return forms[1];
+      return forms[2];
+    }
+    function saveQ() {
+      try { localStorage.setItem(Q_KEY, JSON.stringify(boxes.map(function (b) { return !!b.checked; }))); } catch (e) {}
+    }
+    function restoreQ() {
+      try {
+        var raw = localStorage.getItem(Q_KEY);
+        if (!raw) return;
+        var arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return;
+        boxes.forEach(function (b, i) { b.checked = !!arr[i]; });
+      } catch (e) {}
+    }
+    function updateQ() {
+      var n = 0;
+      boxes.forEach(function (b) {
+        var item = b.closest('.sg-check-item');
+        if (item) item.classList.toggle('done', b.checked);
+        if (b.checked) n++;
+      });
+      var total = boxes.length || 10;
+      if (counter) counter.textContent = 'Спрошено: ' + n + ' из ' + total;
+      if (bar) bar.style.width = Math.round(n / total * 100) + '%';
+      if (progress) progress.setAttribute('aria-valuenow', String(n));
+      if (!root || !status) return;
+      root.classList.remove('state-low', 'state-mid', 'state-high');
+      if (n === total) {
+        root.classList.add('state-high');
+        status.textContent = '✅ Все 10 вопросов заданы — теперь сверь ответы с самопроверкой ниже.';
+      } else if (n >= 6) {
+        root.classList.add('state-mid');
+        status.textContent = '🟡 Почти всё: осталось уточнить ещё ' + (total - n) + ' ' + plural(total - n, ['вопрос', 'вопроса', 'вопросов']) + '.';
+      } else {
+        root.classList.add('state-low');
+        status.textContent = '⚠️ Начни с главного: место, стоимость и правила. Отмечай вопросы, на которые уже ответили.';
+      }
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', function () { saveQ(); updateQ(); }); });
+    if (reset) {
+      reset.addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        saveQ(); updateQ();
+        if (boxes[0] && boxes[0].focus) boxes[0].focus();
+      });
+    }
+    restoreQ(); updateQ();
+
+    // Самопроверка
+    var selfBox = document.getElementById('dormSelf');
+    var selfBtns = selfBox ? Array.prototype.slice.call(selfBox.querySelectorAll('.sg-state-btn')) : [];
+    var selfHint = document.getElementById('obSelfHint');
+    var selfState = {};
+    var selfLabels = { room: 'готов(а) жить с соседями', cost: 'цена и дорога приемлемы', quiet: 'важна тишина для учёбы', rules: 'готов(а) соблюдать правила' };
+
+    function saveSelf() {
+      try { localStorage.setItem(S_KEY, JSON.stringify(selfState)); } catch (e) {}
+    }
+    function restoreSelf() {
+      try {
+        var raw = localStorage.getItem(S_KEY);
+        if (!raw) return;
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') selfState = obj;
+      } catch (e) {}
+    }
+    function renderSelf() {
+      selfBtns.forEach(function (b) {
+        var on = selfState[b.getAttribute('data-q')] === b.getAttribute('data-val');
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (selfBox) {
+        Array.prototype.forEach.call(selfBox.querySelectorAll('.ob-self-q'), function (row) {
+          var q = row.getAttribute('data-q');
+          row.classList.toggle('done', !!selfState[q]);
+        });
+      }
+      if (!selfHint) return;
+      var keys = ['room', 'cost', 'quiet', 'rules'];
+      var complete = keys.every(function (k) { return selfState[k] === 'yes' || selfState[k] === 'no'; });
+      if (!complete) { selfHint.hidden = true; selfHint.innerHTML = ''; return; }
+      selfHint.hidden = false;
+      var msg;
+      if (selfState.room === 'no' || selfState.rules === 'no') {
+        msg = 'Общежитие может быть не твоим вариантом: если не готов(а) жить с соседями или соблюдать правила, присмотрись к съёмному жилью или другим вузам. Обсуди это с семьёй до подачи согласия.';
+      } else if (selfState.quiet === 'yes') {
+        msg = 'Тебе важна тишина: спроси в общежитии про тихие часы, комнаты для самостоятельных занятий и шум из соседних комнат. Если это критично — посмотри варианты съёмного жилья.';
+      } else if (selfState.cost === 'no') {
+        msg = 'Цена или дорога пока неясны: уточни точную стоимость, транспорт и время в пути до корпуса. Сравни с арендой комнаты рядом с вузом.';
+      } else {
+        msg = 'По твоим ответам общежитие может подойти — но окончательно реши после ответов приёмной комиссии: наличие мест, стоимость и правила.';
+      }
+      selfHint.innerHTML = '<h3>Что это значит</h3><p>' + msg + '</p>';
+    }
+    selfBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var q = b.getAttribute('data-q');
+        var v = b.getAttribute('data-val');
+        if (selfState[q] === v) delete selfState[q]; else selfState[q] = v;
+        saveSelf(); renderSelf();
+      });
+    });
+    restoreSelf(); renderSelf();
+
+    var ask = document.getElementById('dormAskAi');
+    if (ask) {
+      ask.addEventListener('click', function () {
+        var n = 0;
+        boxes.forEach(function (b) { if (b.checked) n++; });
+        var parts = ['отметил(а) вопросов: ' + n + ' из ' + boxes.length];
+        var keys = ['room', 'cost', 'quiet', 'rules'];
+        var done = keys.every(function (k) { return selfState[k] === 'yes' || selfState[k] === 'no'; });
+        if (done) {
+          parts.push('самопроверка: ' + keys.map(function (k) {
+            return selfLabel(k) + ' — ' + (selfState[k] === 'yes' ? 'да' : 'нет');
+          }).join('; '));
+        } else {
+          parts.push('самопроверка ещё не пройдена');
+        }
+        var ctx = 'Инструмент: страница «Общежитие: 10 вопросов в приёмную комиссию». ' + parts.join('; ') + '.';
+        try {
+          sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+            source: 'obshchezhitie',
+            context: ctx,
+            question: 'Помоги разобраться с общежитием: что спросить в приёмной комиссии и на что обратить внимание в моей ситуации.'
+          }));
+        } catch (e) {}
+        window.location.href = '/ai.html';
+      });
+    }
+    function selfLabel(k) {
+      return { room: 'жить с соседями', cost: 'цена и дорога', quiet: 'важна тишина', rules: 'соблюдать правила' }[k] || k;
+    }
+  })();
+  </script>
+</body>
+</html>
