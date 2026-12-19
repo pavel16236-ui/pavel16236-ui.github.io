@@ -42,7 +42,8 @@
 
       <form id="stForm" class="st-form" novalidate>
         <fieldset class="st-q">
-          <legend><span class="st-num">01</span><span>Какой у тебя сейчас расклад по бюджету?<small>в приоритетном для тебя вузе/направлении</small></span></legend>
+          <legend><span class="st-num">01</span> <span>Какой у тебя сейчас расклад по бюджету?
+            <small>в приоритетном для тебя вузе/направлении</small></span></legend>
           <div class="st-opts">
             <label class="st-opt"><input type="radio" name="budget" value="confident"><span>Стоит ОВП или ВПП на 1-м приоритете</span></label>
             <label class="st-opt"><input type="radio" name="budget" value="borderline"><span>Стою на грани проходного балла</span></label>
@@ -51,7 +52,7 @@
         </fieldset>
 
         <fieldset class="st-q">
-          <legend><span class="st-num">02</span><span>Есть ли предложение по целевому обучению?</span></legend>
+          <legend><span class="st-num">02</span> <span>Есть ли предложение по целевому обучению?</span></legend>
           <div class="st-opts">
             <label class="st-opt"><input type="radio" name="target" value="yes"><span>Да, есть конкретный заказчик и квота</span></label>
             <label class="st-opt"><input type="radio" name="target" value="no"><span>Нет, целевое не рассматриваю</span></label>
@@ -59,7 +60,7 @@
         </fieldset>
 
         <fieldset class="st-q">
-          <legend><span class="st-num">03</span><span>Готова ли семья оплачивать обучение, если не пройдёшь на бюджет?</span></legend>
+          <legend><span class="st-num">03</span> <span>Готова ли семья оплачивать обучение, если не пройдёшь на бюджет?</span></legend>
           <div class="st-opts">
             <label class="st-opt"><input type="radio" name="pay" value="yes"><span>Да, бюджет на платное заложен</span></label>
             <label class="st-opt"><input type="radio" name="pay" value="discount"><span>Только если дадут скидку по баллам ЕГЭ</span></label>
@@ -68,7 +69,7 @@
         </fieldset>
 
         <fieldset class="st-q">
-          <legend><span class="st-num">04</span><span>Насколько востребовано направление?</span></legend>
+          <legend><span class="st-num">04</span> <span>Насколько востребовано направление?</span></legend>
           <div class="st-opts">
             <label class="st-opt"><input type="radio" name="demand" value="hot"><span>Топовый вуз / ИТ / медицина — мест может не хватить</span></label>
             <label class="st-opt"><input type="radio" name="demand" value="normal"><span>Обычный набор, мест хватает</span></label>
@@ -76,7 +77,7 @@
         </fieldset>
 
         <fieldset class="st-q">
-          <legend><span class="st-num">05</span><span>Что важнее, если на бюджет не пройдёшь?</span></legend>
+          <legend><span class="st-num">05</span> <span>Что важнее, если на бюджет не пройдёшь?</span></legend>
           <div class="st-opts">
             <label class="st-opt"><input type="radio" name="priority" value="this_vuz"><span>Попасть именно в этот вуз любой ценой</span></label>
             <label class="st-opt"><input type="radio" name="priority" value="free"><span>Учиться строго бесплатно, даже в вузе попроще</span></label>
@@ -248,6 +249,7 @@
       if (!s) return;
       var bullets = tailored(a).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
       var todo = s.todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      var dormNote = a.priority === 'free' ? '<p class="st-dorm-note"><a href="/obshchezhitie.html">Если рассматриваешь бюджет в другом городе — заранее проверь 10 вопросов про общежитие →</a></p>' : '';
       var LABELS = {
         budget_confident: 'стоит ОВП/ВПП на 1-м приоритете',
         budget_borderline: 'стою на грани проходного балла',
@@ -284,7 +286,7 @@
         '</article>' +
         '<div class="st-two">' +
           '<section class="st-block"><h3>Почему так</h3><ul>' + bullets + '</ul></section>' +
-          '<section class="st-block"><h3>Что делать</h3><ol>' + todo + '</ol></section>' +
+          '<section class="st-block"><h3>Что делать</h3><ol>' + todo + '</ol>' + dormNote + '</section>' +
         '</div>' +
         '<div class="st-result-foot">' +
           '<div class="st-result-links">' +
