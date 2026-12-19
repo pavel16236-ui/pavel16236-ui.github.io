@@ -228,7 +228,7 @@
         '<h3>' + esc(u.name) + '</h3>' +
         '<p class="sub">' + esc(u.city) + (u.short_name && u.short_name !== u.name ? ' · ' + esc(u.short_name) : '') + '</p>' +
         '<div class="sp-vuz-mini">' + bits.join('') + '</div>' +
-        (formed ? '<p class="sp-vuz-note">Дата формирования: ' + esc(formed) + '</p>' : '') +
+        (formed ? '<p class="sp-vuz-note">Последнее обновление среза: ' + esc(formed) + '</p>' : '') +
         (u.status === 'partial' && u.status_note ? '<p class="sp-vuz-note">' + esc(u.status_note) + '</p>' : '') +
         '<div class="sp-vuz-foot">' +
           '<button type="button" class="sp-btn sp-btn-dark" data-open-vuz="' + esc(u.slug) + '">Открыть группы →</button>' +
@@ -267,9 +267,9 @@
         '<h3>Что проверить</h3>' +
         '<ul>' +
           list +
-          '<li>Код введён из другой колонки: нужен именно «Уникальный код» (в части вузов — «ID поступающего»), а не номер заявления или СНИЛС.</li>' +
-          '<li>Вуз мог обновить список после нашего сбора — открой официальный список вуза и сверься там.</li>' +
-          '<li>Код уникален внутри вуза: искать его в другом вузе бессмысленно, в разных вузах это разные люди.</li>' +
+          '<li>Код мог попасть из другой колонки: нужен именно код из списка («Уникальный код» / «ID поступающего»), а не СНИЛС или паспорт.</li>' +
+          '<li>Вуз мог обновить список после нашего сбора — открой официальный список вуза по ссылке в карточке и сверься там.</li>' +
+          '<li>Один код заявления может встречаться в нескольких вузах и группах — проверь все совпадения в выдаче.</li>' +
         '</ul>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
           '<button type="button" class="sp-btn sp-btn-light" data-action="clear-search">Попробовать другой код</button>' +
@@ -309,7 +309,7 @@
       }
       return '<div class="sp-cutoff">Число мест: ' + esc(fmtNum(places)) + '. Границу по баллам не считаем: вуз не дал балл строки на этой границе. <span class="sub">Смотри официальный список.</span></div>';
     }
-    return '<div class="sp-cutoff">Число мест в этом списке вуз не публикует — границу не считаем. <span class="sub">Смотри статусы и пометки в строке и официальный список.</span></div>';
+    return '<div class="sp-cutoff">Число мест в этом списке не указано — границу не считаем. <span class="sub">Смотри статусы и пометки в строке и официальный список.</span></div>';
   }
 
   function resultCardHtml(vuz, group, row, code) {
@@ -345,7 +345,8 @@
 
     var formed = fmtDateTime(group.formed_at || vuz.source_formed_at);
     var sourceUrl = safeUrl(group.source_url || vuz.source_url);
-    var sourceHost = hostOf(sourceUrl) || hostOf(vuz.source_url) || 'сайт вуза';
+    var officialUrl = safeUrl(vuz.source_url || '');
+    var sourceHost = hostOf(sourceUrl) || hostOf(vuz.source_url) || 'источник';
 
     return '<article class="sp-result-card">' +
       '<div class="sp-result-head">' +
@@ -358,13 +359,15 @@
       '<div class="sp-group-title">' + esc(group.title) + '</div>' +
       '<div class="sp-badges">' + badges.join('') + '</div>' +
       '<div class="sp-metrics">' + metrics + '</div>' +
-      (hasOvp || hasVpp ? '<div class="sp-result-extra">ОВП и ВПП — авторские пометки вуза, а не твой итоговый статус. <a class="sp-src-link" href="/ovp-vpp.html">Что они значат →</a></div>' : '') +
+      (hasOvp || hasVpp ? '<div class="sp-result-extra">ОВП и ВПП — пометки из рейтинга Госуслуг, а не твой итоговый статус. <a class="sp-src-link" href="/ovp-vpp.html">Что они значат →</a></div>' : '') +
       cutoffHtml(group) +
       '<div class="sp-result-foot">' +
-        '<div class="sp-dates">Дата формирования: ' + esc(formed || 'не указано') + '<br>Собрано: ' + esc(fmtCollected(vuz.fetched_at)) + '</div>' +
+        '<div class="sp-dates">Обновлено в Госуслугах: ' + esc(formed || 'не указано') + '<br>Собрано: ' + esc(fmtCollected(vuz.fetched_at)) +
+          (officialUrl && officialUrl !== '#' ? ' · <a class="sp-src-link" href="' + esc(officialUrl) + '" target="_blank" rel="noopener noreferrer">Официальный список вуза ↗</a>' : '') +
+        '</div>' +
         '<div class="sp-actions">' +
           '<button type="button" class="sp-btn sp-btn-light" data-open-vuz="' + esc(vuz.slug) + '">Все группы вуза →</button>' +
-          '<a class="sp-btn sp-btn-dark" href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">Официальный список ↗</a>' +
+          '<a class="sp-btn sp-btn-dark" href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">Источник (API Госуслуг) ↗</a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -625,12 +628,12 @@
       '<span class="sp-kicker">Вуз в пилоте · ' + esc(vuz.campaign_year || 2026) + ' · ' + esc(vuz.city) + '</span>' +
       '<h3>' + esc(vuz.name) + '</h3>' +
       '<p>' + (vuz.campaign_note ? esc(vuz.campaign_note) + '. ' : '') +
-        'Первоисточник: <a class="sp-src-link" href="' + esc(safeUrl(vuz.source_url)) + '" target="_blank" rel="noopener noreferrer">' + esc(sourceHost || 'сайт вуза') + ' ↗</a></p>' +
-      (vuz.status_note ? '<p><b>Примечание к сбору:</b> ' + esc(vuz.status_note) + '</p>' : '') +
+        'Официальный список вуза: <a class="sp-src-link" href="' + esc(safeUrl(vuz.source_url)) + '" target="_blank" rel="noopener noreferrer">' + esc(sourceHost || 'сайт вуза') + ' ↗</a></p>' +
+      (vuz.status_note ? '<p><b>Об источнике:</b> ' + esc(vuz.status_note) + '</p>' : '') +
       '<div class="sp-vuz-stats">' + statItems.map(function (s) {
         return '<div class="sp-vuz-stat"><b>' + esc(fmtNum(s.n)) + '</b><span>' + esc(s.l) + '</span></div>';
       }).join('') + '</div>' +
-      '<div class="sp-dates">Дата формирования: ' + esc(formed || 'не указано') + ' · Собрано: ' + esc(fmtCollected(vuz.fetched_at)) +
+      '<div class="sp-dates">Последнее обновление среза: ' + esc(formed || 'не указано') + ' · Собрано: ' + esc(fmtCollected(vuz.fetched_at)) +
         (st.groups_with_places ? ' · групп с числом мест: ' + esc(fmtNum(st.groups_with_places)) : '') + '</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
         '<a class="sp-btn sp-btn-light" href="/spiski/vuz/' + encodeURIComponent(vuz.slug) + '.json" download>Скачать JSON вуза</a>' +
