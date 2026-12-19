@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Платное, целевое или бюджет: 5 вопросов до подачи — навигатор | Пять на пять</title>
+  <meta name="description" content="Интерактивный навигатор из 5 вопросов: какая стратегия подходит тебе — держать курс на бюджет, готовить договор на платное, ставка на целевое или пересобрать список вузов. Без выдуманных цифр.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/ai.css">
+  <link rel="stylesheet" href="/strategiya.css">
+</head>
+<body>
+  <div class="ai-top">
+    <a class="ai-logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/kalkulyator.html">Калькулятор</a>
+      <a href="/spiski.html">Списки</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/rules-2027.html">Правила-2027</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ai-cta" href="/kalkulyator.html">Сравнить баллы</a>
+  </div>
+
+  <main class="st-wrap">
+    <header class="st-hero">
+      <span class="st-kicker">навигатор · 5 вопросов · приём-2027</span><span class="st-actual">актуально с учётом правил приёма-2027</span>
+      <h1>Платное, целевое или бюджет: 5 вопросов до подачи</h1>
+      <p class="st-lead">Ответь на пять вопросов о баллах, целевом, готовности платить и приоритетах — покажем персональную стратегию и что проверить до подачи. Без выдуманных процентов и обещаний зачисления.</p>
+      <div class="st-notice" role="note">
+        <b>Это навигатор по стратегии, а не юридическая консультация и не гарантия поступления.</b> Сроки договоров, скидок, возвратов и целевых мест зависят от вуза и года. Проверяй правила приёма, договор и уточняй в приёмной комиссии до подписания.
+      </div>
+    </header>
+
+    <section class="st-card" aria-labelledby="stFormTitle">
+      <h2 id="stFormTitle">5 вопросов</h2>
+      <p class="st-hint">Отвечай честно — ответы сохраняются только в этом браузере.</p>
+
+      <form id="stForm" class="st-form" novalidate>
+        <fieldset class="st-q">
+          <legend><span class="st-num">01</span><span>Какой у тебя сейчас расклад по бюджету?<small>в приоритетном для тебя вузе/направлении</small></span></legend>
+          <div class="st-opts">
+            <label class="st-opt"><input type="radio" name="budget" value="confident"><span>Стоит ОВП или ВПП на 1-м приоритете</span></label>
+            <label class="st-opt"><input type="radio" name="budget" value="borderline"><span>Стою на грани проходного балла</span></label>
+            <label class="st-opt"><input type="radio" name="budget" value="low"><span>До проходного явно не хватает 15+ баллов</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="st-q">
+          <legend><span class="st-num">02</span><span>Есть ли предложение по целевому обучению?</span></legend>
+          <div class="st-opts">
+            <label class="st-opt"><input type="radio" name="target" value="yes"><span>Да, есть конкретный заказчик и квота</span></label>
+            <label class="st-opt"><input type="radio" name="target" value="no"><span>Нет, целевое не рассматриваю</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="st-q">
+          <legend><span class="st-num">03</span><span>Готова ли семья оплачивать обучение, если не пройдёшь на бюджет?</span></legend>
+          <div class="st-opts">
+            <label class="st-opt"><input type="radio" name="pay" value="yes"><span>Да, бюджет на платное заложен</span></label>
+            <label class="st-opt"><input type="radio" name="pay" value="discount"><span>Только если дадут скидку по баллам ЕГЭ</span></label>
+            <label class="st-opt"><input type="radio" name="pay" value="no"><span>Нет, только бюджет / целевое</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="st-q">
+          <legend><span class="st-num">04</span><span>Насколько востребовано направление?</span></legend>
+          <div class="st-opts">
+            <label class="st-opt"><input type="radio" name="demand" value="hot"><span>Топовый вуз / ИТ / медицина — мест может не хватить</span></label>
+            <label class="st-opt"><input type="radio" name="demand" value="normal"><span>Обычный набор, мест хватает</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="st-q">
+          <legend><span class="st-num">05</span><span>Что важнее, если на бюджет не пройдёшь?</span></legend>
+          <div class="st-opts">
+            <label class="st-opt"><input type="radio" name="priority" value="this_vuz"><span>Попасть именно в этот вуз любой ценой</span></label>
+            <label class="st-opt"><input type="radio" name="priority" value="free"><span>Учиться строго бесплатно, даже в вузе попроще</span></label>
+          </div>
+        </fieldset>
+
+        <div class="st-submit-row">
+          <button type="submit" class="st-btn" id="stSubmit">Показать стратегию →</button>
+          <button type="button" class="st-reset" id="stReset">Сбросить</button>
+        </div>
+        <div id="stError" class="st-error" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <section id="stResult" class="st-result" aria-live="polite" hidden></section>
+
+    <section class="st-traps" aria-labelledby="stTrapsTitle">
+      <span class="st-kicker" style="background:#f3e3a4">частые ловушки</span>
+      <h2 id="stTrapsTitle">Что проверить в договоре на платное</h2>
+      <p class="st-traps-lead">Это не юридическая консультация. До подписания попроси у приёмной комиссии письменные условия и читай сам договор.</p>
+      <div class="st-traps-grid">
+        <article class="st-trap"><span class="st-trap-num">01</span><b>Возврат денег при поступлении на бюджет</b><p>Возврат не всегда автоматический. Уточни в договоре и у вуза, что написано про расторжение и возврат, если ты пройдёшь на бюджет, и какие сроки подачи заявления.</p></article>
+        <article class="st-trap"><span class="st-trap-num">02</span><b>Скидка по баллам может сгореть</b><p>Уточни, до какой даты действует скидка, за что её дают и сохранится ли она после оплаты или изменения условий. Не рассчитывай на скидку, пока не увидел её в условиях вуза.</p></article>
+        <article class="st-trap"><span class="st-trap-num">03</span><b>Сроки договора и оплаты</b><p>Даже если ждёшь приказы на бюджет, узнай, до какого числа нужно заключить договор на платное и внести оплату: платные места могут закрыться раньше.</p></article>
+        <article class="st-trap"><span class="st-trap-num">04</span><b>Оплата не заменяет конкурс</b><p>Проверь, какие заявления и согласия нужны для платного конкурса. Договор сам по себе не гарантирует зачисление, если не выполнены условия приёма.</p></article>
+        <article class="st-trap"><span class="st-trap-num">05</span><b>Целевое — не просто «бесплатное место»</b><p>Это договор с заказчиком и отработкой. Изучи обязанности, срок отработки, штрафы и условия расторжения до подачи согласия на целевую квоту.</p></article>
+      </div>
+      <div class="st-traps-links">
+        <a href="/soglasie.html">Чек-лист согласия за 48 часов →</a>
+        <a href="/kalkulyator.html">Калькулятор: платное vs целевое vs бюджет →</a>
+        <a href="/ovp-vpp.html#simulator">Проверить свою строку ОВП/ВПП →</a>
+        <a href="/rules-2027.html">Правила приёма-2027 →</a>
+      </div>
+    </section>
+
+    <footer class="st-foot">© 2026 «Пять на пять» · Навигатор · Не заменяет правила вуза и договор · <a href="/">На главную</a></footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var form = document.getElementById('stForm');
+    var resultBox = document.getElementById('stResult');
+    var errorBox = document.getElementById('stError');
+    var resetBtn = document.getElementById('stReset');
+    if (!form || !resultBox) return;
+
+    var KEY = 'pp_strategy_answers_v1';
+    var FIELDS = ['budget', 'target', 'pay', 'demand', 'priority'];
+
+    var SCENARIOS = {
+      A: {
+        tag: 'сценарий А · бюджет в приоритете',
+        tone: 'good',
+        title: 'Держим курс на бюджет, платное — только как страховка',
+        text: 'Не спеши подписывать и оплачивать договор на платное. Часто заявление на платное можно подать параллельно с бюджетом, а договор и оплату — уже после приказов на бюджет, но порядок зависит от вуза: уточни в приёмной комиссии, до какого срока нужно заключить договор и можно ли ждать приказов.',
+        todo: [
+          'Следи за своей строкой в списке и за согласием: позиция и ОВП/ВПП могут меняться до дедлайна.',
+          'Уточни в вузе сроки договора на платное и условия возврата, если пройдёшь на бюджет.',
+          'Держи запасной вуз или направление, где баллов хватает с запасом.'
+        ]
+      },
+      B: {
+        tag: 'сценарий Б · платное как страховка',
+        tone: 'warn',
+        title: 'Нужен параллельный договор на платное — не тяни до приказов',
+        text: 'Если ты на грани по баллам, а направление востребованное, платные места и скидки могут закончиться раньше приказов на бюджет. Уточни в приёмной комиссии, до какого числа нужно заключить договор и внести оплату, и только потом принимай решение.',
+        todo: [
+          'Узнай точные сроки договора, оплаты и фиксации скидки по баллам — письменно или на сайте вуза.',
+          'До подписания уточни порядок расторжения и возврата денег, если пройдёшь на бюджет.',
+          'Не отзывай согласие из бюджета, пока не уверен в платном варианте.'
+        ]
+      },
+      C: {
+        tag: 'сценарий В · ставка на целевое',
+        tone: 'blue',
+        title: 'Ставка на целевое как на главный билет',
+        text: 'Если есть конкретный заказчик и квота, а платить вы не готовы — целевое может быть главным путём. Но это отдельный конкурс и договор с отработкой: оцени готовность отработать у заказчика и условия расторжения. По правилам-2027 целевая квота идёт в основном этапе вместе с общим конкурсом; точный порядок смотри в правилах вуза.',
+        todo: [
+          'Изучи договор о целевом обучении: срок отработки, обязанности сторон, штрафы и условия расторжения.',
+          'Уточни у заказчика и в приёмной комиссии, какие экзамены и баллы нужны в целевом конкурсе.',
+          'Не подавай согласие на целевое, пока не проверил договор.'
+        ]
+      },
+      D: {
+        tag: 'сценарий Г · пересборка списка',
+        tone: 'grey',
+        title: 'Смена тактики: пересборка списка вузов и направлений',
+        text: 'Если до бюджета не хватает 15+ баллов, а платить вы не готовы и целевого предложения нет, не трать все силы на один недосягаемый вариант. Добавь вузы и направления, где твои баллы дают запас по ориентиру 2026, и проверь условия целевого в других местах.',
+        todo: [
+          'Найди 2–3 направления или вуза, где балл выше ориентира 2026, и проверь списки.',
+          'Посмотри смежные направления и вузы попроще — там больше шансов на бюджет.',
+          'Если появится целевое предложение — оцени его отдельно.'
+        ]
+      }
+    };
+
+    function esc(v) {
+      return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    }
+    function getVal(name) {
+      var el = form.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '';
+    }
+    function allAnswers() {
+      var a = {};
+      for (var i = 0; i < FIELDS.length; i++) {
+        var v = getVal(FIELDS[i]);
+        if (!v) return null;
+        a[FIELDS[i]] = v;
+      }
+      return a;
+    }
+    function save(a) {
+      try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
+    }
+    function loadSaved() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        var a = JSON.parse(raw);
+        return a && typeof a === 'object' ? a : null;
+      } catch (e) { return null; }
+    }
+    function clearSaved() {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
+
+    function pickScenario(a) {
+      var budget = a.budget, target = a.target, pay = a.pay, demand = a.demand, priority = a.priority;
+      if (budget === 'confident') return 'A';
+      if (target === 'yes' && (pay === 'no' || priority === 'free')) return 'C';
+      if (budget === 'low') {
+        if (pay === 'no' || priority === 'free') return 'D';
+        return 'B';
+      }
+      // borderline or confident with target-offer etc.
+      if (pay === 'yes' && demand === 'hot') return 'B';
+      if (pay === 'discount' && demand === 'hot' && priority === 'this_vuz') return 'B';
+      if (pay === 'no' && target === 'no') return 'D';
+      if (pay === 'discount' && priority === 'free') return 'D';
+      return 'A';
+    }
+
+    function tailored(a) {
+      var out = [];
+      if (a.budget === 'confident') out.push('У тебя ОВП/ВПП на 1-м приоритете — на текущую минуту ты в зелёной зоне, но списки ещё могут меняться.');
+      if (a.budget === 'borderline') out.push('Ты на грани проходного балла: позиция может измениться после новых согласий — проверяй список и согласие до дедлайна.');
+      if (a.budget === 'low') out.push('Ты сам(а) отметил(а), что до проходного не хватает 15+ баллов — строить план только на бюджете этого вуза рискованно.');
+      if (a.target === 'yes') out.push('У тебя есть предложение по целевому: проверь договор, отработку и условия расторжения до подачи согласия.');
+      if (a.target === 'no') out.push('Целевое не рассматриваешь — этот путь в расчёт не берём.');
+      if (a.pay === 'yes') out.push('Семья готова платить: платное можно рассматривать как запасной или основной вариант, но уточни сроки договора и возврата.');
+      if (a.pay === 'discount') out.push('Платное рассматривается только со скидкой по баллам: уточни в вузе, дают ли её, до какой даты и не сгорает ли она.');
+      if (a.pay === 'no') out.push('Платить не готовы — платное не основной путь, опираемся на бюджет/целевое.');
+      if (a.demand === 'hot') out.push('Направление востребованное: платные места и скидки могут разобрать быстрее — узнай сроки заранее.');
+      if (a.demand === 'normal') out.push('Набор обычный: мест может хватить, но сроки договора и оплаты всё равно уточняй в вузе.');
+      if (a.priority === 'this_vuz') out.push('Тебе важно остаться именно в этом вузе — значит, запасной вариант (платное или целевое) стоит готовить заранее.');
+      if (a.priority === 'free') out.push('Тебе важнее учиться бесплатно — значит, можно смотреть другие вузы и смежные направления.');
+      return out;
+    }
+
+    function render(a) {
+      var key = pickScenario(a);
+      var s = SCENARIOS[key];
+      if (!s) return;
+      var bullets = tailored(a).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      var todo = s.todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      resultBox.hidden = false;
+      resultBox.innerHTML =
+        '<article class="st-verdict ' + s.tone + '">' +
+          '<span class="st-verdict-tag">' + s.tag + '</span>' +
+          '<h2>' + s.title + '</h2>' +
+          '<p class="st-verdict-text">' + s.text + '</p>' +
+        '</article>' +
+        '<div class="st-two">' +
+          '<section class="st-block"><h3>Почему так</h3><ul>' + bullets + '</ul></section>' +
+          '<section class="st-block"><h3>Что делать</h3><ol>' + todo + '</ol></section>' +
+        '</div>' +
+        '<div class="st-result-foot">' +
+          '<div class="st-result-links">' +
+            '<a class="st-cta-main" href="/kalkulyator.html">Посчитать баллы в калькуляторе →</a>' +
+            '<a class="st-cta-light" href="/soglasie.html">Чек-лист согласия →</a>' +
+            '<a class="st-cta-light" href="/ovp-vpp.html#simulator">Проверить строку ОВП/ВПП →</a>' +
+            '<a class="st-cta-light" href="/spiski.html">Найти код в списках →</a>' +
+          '</div>' +
+          '<p class="st-disclaimer">Это ориентир по стратегии, а не гарантия поступления и не юридическая консультация. Окончательные условия — в правилах вуза и договоре.</p>' +
+        '</div>';
+    }
+
+    function showError(text) {
+      if (!errorBox) return;
+      if (!text) { errorBox.hidden = true; errorBox.textContent = ''; return; }
+      errorBox.hidden = false;
+      errorBox.textContent = text;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showError('');
+      var a = allAnswers();
+      if (!a) {
+        showError('Ответь на все 5 вопросов — тогда покажем стратегию.');
+        var first = form.querySelector('input:not(:checked)');
+        var groups = [];
+        FIELDS.forEach(function (f) { if (!getVal(f)) groups.push(f); });
+        if (groups.length) {
+          var el = form.querySelector('input[name="' + groups[0] + '"]');
+          if (el && el.focus) el.focus();
+        }
+        return;
+      }
+      save(a);
+      render(a);
+      if (resultBox.scrollIntoView) {
+        try { resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+      }
+    });
+
+    form.addEventListener('change', function () {
+      showError('');
+      resultBox.hidden = true;
+      resultBox.innerHTML = '';
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        clearSaved();
+        resultBox.hidden = true;
+        resultBox.innerHTML = '';
+        showError('');
+        var first = form.querySelector('input[name="budget"]');
+        if (first && first.focus) first.focus();
+      });
+    }
+
+    // Восстановить ответы и, если все 5 уже выбраны, показать стратегию
+    var saved = loadSaved();
+    if (saved) {
+      FIELDS.forEach(function (f) {
+        var v = saved[f];
+        if (!v) return;
+        var el = form.querySelector('input[name="' + f + '"][value="' + v.replace(/"/g, '') + '"]');
+        if (el) el.checked = true;
+      });
+      var restored = allAnswers();
+      if (restored) render(restored);
+    }
+  })();
+  </script>
+</body>
+</html>
