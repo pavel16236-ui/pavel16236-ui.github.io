@@ -78,6 +78,12 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
+<style>
+.id-next{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.id-next .btn{text-align:center}
+.id-btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.id-next .btn{width:100%}}
+</style>
 </head>
 <body class="legacy-page legacy-id">
 <header class="newtop">
@@ -101,7 +107,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <div class="note"><b>Честно:</b> это не официальный калькулятор. В разных вузах за одно и то же дают разные баллы (например, за ГТО — от 2 до 5, за аттестат с отличием — от 3 до 10). Итог — диапазон, а не обещание. Точные значения — в правилах приёма конкретного вуза.</div>
 
   <div class="card" id="list">
-    <label class="row"><input type="checkbox" data-min="3" data-max="10"><span><b>Аттестат с отличием (медаль)</b><br><span style="color:var(--muted);font-size:12.5px">Красный аттестат / золотая медаль</span></span><span class="range">+3…+10</span></label>
+    <label class="row"><input type="checkbox" data-min="3" data-max="10"><span><b>Аттестат с отличием (медаль)</b><br><span style="color:var(--muted);font-size:12.5px">Красный аттестат / золотая или серебряная медаль «За особые успехи в учении» (I и II степени)</span></span><span class="range">+3…+10</span></label>
     <label class="row"><input type="checkbox" data-min="2" data-max="5"><span><b>ГТО</b><br><span style="color:var(--muted);font-size:12.5px">Золотой/серебряный значок, сдача норм</span></span><span class="range">+2…+5</span></label>
     <label class="row"><input type="checkbox" data-min="1" data-max="4"><span><b>Волонтёрство</b><br><span style="color:var(--muted);font-size:12.5px">Обычно нужен подтверждённый стаж и книжка</span></span><span class="range">+1…+4</span></label>
     <label class="row"><input type="checkbox" data-min="1" data-max="10"><span><b>Олимпиады и конкурсы</b><br><span style="color:var(--muted);font-size:12.5px">Перечневые — БВИ/100 баллов; вузовские — обычно 3–10</span></span><span class="range">+1…+10</span></label>
@@ -112,7 +118,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 
   <div class="total">
     <div><small>Ваш диапазон ИД</small><br><b id="sum">0</b> <span id="cap" style="font-size:14px;color:#b9c0d4"></span></div>
-    <a class="btn" href="navigator.html">Внести в навигатор</a>
+    <a class="btn" href="/navigator.html">Внести в навигатор</a>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -127,7 +133,11 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     </table></div>
   </div>
 
-  <p><a href="navigator.html">Открыть навигатор</a> · <a href="catalog.html">Каталог</a> · <a href="calendar.html">Календарь</a></p>
+  <div class="id-next">
+    <a class="btn" href="/kalkulyator.html">Перейти в калькулятор (ЕГЭ + ИД) →</a>
+    <a class="btn id-btn-light" href="/ai.html">Спросить ИИ-помощника →</a>
+  </div>
+  <p><a href="/navigator.html">Открыть навигатор</a> · <a href="/catalog.html">Каталог</a> · <a href="/calendar.html">Календарь</a></p>
 </div>
 <footer><div class="wrap">© 2026 «Пять на пять» · диапазоны — ориентир по открытым правилам, не гарантия · проверяйте правила вуза</div></footer>
 
