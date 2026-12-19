@@ -297,7 +297,8 @@
         var ctx = 'Инструмент: страница «Общежитие: 10 вопросов в приёмную комиссию». ' + parts.join('; ') + '.';
         try {
           sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
-            source: 'obshchezhitie',
+            created_at: Date.now(),
+          source: 'obshchezhitie',
             context: ctx,
             question: 'Помоги разобраться с общежитием: что спросить в приёмной комиссии и на что обратить внимание в моей ситуации.'
           }));

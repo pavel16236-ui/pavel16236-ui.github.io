@@ -792,7 +792,8 @@ function askAiAboutPicked(){
   const ctx='Инструмент: каталог «Подбор по предметам ЕГЭ». Выбрано программ для сравнения: '+rows.length+(score!==null?'. Балл пользователя: '+score+'.':'.');
   try{
     sessionStorage.setItem('pp_ai_context_v1',JSON.stringify({
-      source:'catalog_search',
+      created_at: Date.now(),
+          source:'catalog_search',
       context:ctx,
       catalog_rows:rows,
       user_score:score,
@@ -854,9 +855,10 @@ function renderResults(){
   const box=document.getElementById('ppResults');
   if(!S.confirmed||S.exams.length!==3){box.hidden=true;return}
   box.hidden=false;
-  const q=(S.query||'').toLocaleLowerCase('ru');
+  const qNorm=s=>String(s||'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\./g,'').replace(/\s+/g,' ').trim();
+  const q=qNorm(S.query||'');
   const inCity=programs.filter(p=>(!S.city||p.city===S.city)&&
-    (!q||[p.vuz,p.name,p.code].join(' ').toLocaleLowerCase('ru').includes(q)));
+    (!q||qNorm([p.vuz,p.name,p.code].join(' ')).includes(q)));
   const matching=inCity.filter(p=>missingExams(p)&&!missingExams(p).length);
   const score=compareScore();
   const budgets=matching.filter(p=>hasBudget(p)&&!noSeats(p));
@@ -1016,7 +1018,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- запуск ---------- */
-fetch('catalog_ege.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rows=>{
+fetch('catalog_ege.json?v=2026-12-19').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(rows=>{
   programs=rows.map(r=>({id:r[0],vuz:r[1],city:r[2],name:r[3],code:r[4],sets:r[5],
     budget:r[6],places:r[7],paid:r[8],paidPlaces:r[9],targetPlaces:r[10],src:r[11],
     ege:r[12],internal:r[13],required:r[14],optional:r[15],level:r[16],ev:r[17]}));

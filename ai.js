@@ -77,6 +77,21 @@
     scrollBottom();
   }
 
+  function addFallbackLinks(wrap) {
+    if (!wrap) return;
+    var box = document.createElement('div');
+    box.className = 'ai-answer-links';
+    [['/kalkulyator.html', 'Калькулятор →'], ['/spiski.html', 'Списки →']].forEach(function (pair) {
+      var a = document.createElement('a');
+      a.href = pair[0];
+      a.className = 'ai-answer-link';
+      a.textContent = pair[1];
+      box.appendChild(a);
+    });
+    wrap.appendChild(box);
+    scrollBottom();
+  }
+
   function addMessage(role, text, opts) {
     opts = opts || {};
     if (!messagesEl) return null;
@@ -88,7 +103,7 @@
     var bubble = document.createElement('div');
     bubble.className = 'ai-bubble' + (opts.typing ? ' typing' : '');
     if (opts.typing) {
-      bubble.innerHTML = '<span class="dots">•••</span> думаю…';
+      bubble.innerHTML = '<span class="dots">•••</span> ' + escHtml(opts.typingText || 'думаю…');
     } else if (role === 'assistant' && !opts.error) {
       bubble.innerHTML = renderAssistantText(text);
     } else {
@@ -135,6 +150,7 @@
         var v = Object.prototype.hasOwnProperty.call(r, key) ? r[key] : null;
         if (v === undefined) v = null;
         if (v !== null && typeof v !== 'string' && typeof v !== 'number' && typeof v !== 'boolean') v = null;
+        if (typeof v === 'string' && v.length > 150) v = v.slice(0, 150);
         o[key] = v;
       }
       out.push(o);
@@ -216,7 +232,13 @@
       var raw = sessionStorage.getItem(CONTEXT_KEY) || sessionStorage.getItem(ALT_CONTEXT_KEY);
       if (!raw) return;
       var data = JSON.parse(raw);
-      if (data && (data.context || data.default_prompt || (data.catalog_rows && data.catalog_rows.length))) setAiContext(data);
+      if (!data || typeof data !== 'object') return;
+      var created = Number(data.created_at || 0);
+      if (created && Date.now() - created > 3 * 60 * 60 * 1000) {
+        try { sessionStorage.removeItem(CONTEXT_KEY); sessionStorage.removeItem(ALT_CONTEXT_KEY); } catch (e) {}
+        return;
+      }
+      if (data.context || data.default_prompt || (data.catalog_rows && data.catalog_rows.length)) setAiContext(data);
     } catch (e) {}
   }
 
@@ -236,9 +258,10 @@
     addMessage('user', text);
     if (input) { input.value = ''; updateCount(); }
     setBusy(true);
-    var pending = addMessage('assistant', '', { typing: true });
+    var typingText = (aiContext && aiContext.catalog_rows && aiContext.catalog_rows.length > 1) ? 'анализирую данные каталога…' : 'думаю…';
+    var pending = addMessage('assistant', '', { typing: true, typingText: typingText });
     var controller = window.AbortController ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 65000) : null;
+    var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 22000) : null;
     var outgoing = text;
     if (aiContext && (aiContext.context || (aiContext.catalog_rows && aiContext.catalog_rows.length))) {
       var parts = [];
@@ -292,16 +315,18 @@
             : 'Слишком много вопросов подряд. Подожди немного и попробуй снова.';
         }
         else if (res.status === 403) msg = 'Запрос отклонён. Открой страницу на pyatnapyat.ru и попробуй снова.';
-        else if (res.status >= 500) msg = 'ИИ-помощник временно недоступен. Попробуй через пару минут.';
-        addMessage('assistant', msg, { error: true });
+        else if (res.status >= 500) msg = 'ИИ-помощник временно недоступен. Попробуй через пару минут или посмотри цифры вручную.';
+        var errEl = addMessage('assistant', msg, { error: true });
+        addFallbackLinks(errEl && errEl.wrap);
       }
     }).catch(function (err) {
       if (pending && pending.wrap && pending.wrap.parentNode) pending.wrap.parentNode.removeChild(pending.wrap);
       if (timer) clearTimeout(timer);
       var msg = (err && err.name === 'AbortError')
-        ? 'Ответ занимает слишком много времени. Попробуй переформулировать вопрос короче.'
-        : 'Нет связи с ИИ-помощником. Проверь интернет и попробуй снова.';
-      addMessage('assistant', msg, { error: true });
+        ? 'Ответ занимает слишком много времени. Попробуй переформулировать вопрос короче или посмотри цифры вручную.'
+        : 'Нет связи с ИИ-помощником. Проверь интернет и попробуй снова или открой цифры вручную.';
+      var errEl = addMessage('assistant', msg, { error: true });
+      addFallbackLinks(errEl && errEl.wrap);
     }).then(function () {
       setBusy(false);
       if (input) input.focus();

@@ -493,7 +493,8 @@
     if (!btn || !lastAiContext) return;
     try {
       sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
-        source: 'ovp-vpp',
+        created_at: Date.now(),
+          source: 'ovp-vpp',
         context: lastAiContext,
         question: 'Объясни простыми словами, что значит моя строка и что делать дальше.'
       }));

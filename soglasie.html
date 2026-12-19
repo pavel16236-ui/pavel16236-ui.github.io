@@ -332,7 +332,8 @@
           '. Мой статус: ' + (SELF_LABELS[currentSelfState] || 'ещё не выбрал(а)') + '.';
         try {
           sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
-            source: 'soglasie',
+            created_at: Date.now(),
+          source: 'soglasie',
             context: ctx,
             question: 'Объясни простыми словами, что мне проверить дальше с согласием на зачисление.'
           }));

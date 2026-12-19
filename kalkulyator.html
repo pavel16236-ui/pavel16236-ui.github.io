@@ -141,7 +141,7 @@
       });
     }
     function norm(v) {
-      return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+      return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/\./g, '').replace(/\s+/g, ' ').trim();
     }
     function num(v) {
       if (v === null || v === undefined || v === '') return null;
@@ -171,7 +171,7 @@
     function loadCatalog() {
       if (catalog) return Promise.resolve(catalog);
       if (!loadPromise) {
-        loadPromise = fetch('/catalog.json', { cache: 'force-cache' }).then(function (r) {
+        loadPromise = fetch('/catalog.json?v=2026-12-19', { cache: 'force-cache' }).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         }).then(function (data) {
@@ -288,7 +288,7 @@
         chosenBox.innerHTML = '';
       }
       if (debounce) clearTimeout(debounce);
-      debounce = setTimeout(runSearch, 180);
+      debounce = setTimeout(runSearch, 280);
     });
     search.addEventListener('focus', function () {
       if (!chosen && search.value.trim().length >= 2) runSearch();
@@ -432,6 +432,7 @@
       if (!btn) return;
       try {
         sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+          created_at: Date.now(),
           source: 'kalkulyator',
           context: lastAiContext,
           catalog_rows: lastAiPayload ? lastAiPayload.catalog_rows : null,

@@ -310,6 +310,7 @@
       if (!btn) return;
       try {
         sessionStorage.setItem('pp_ai_context_v1', JSON.stringify({
+          created_at: Date.now(),
           source: 'strategiya',
           context: currentAiContext,
           question: 'Объясни простыми словами, почему мне выпал этот сценарий и что делать дальше.'
