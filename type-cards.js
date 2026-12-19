@@ -193,7 +193,7 @@
         (alts.fallback ? '<p class="type-small">В выбранном городе подходящих не нашлось — показаны варианты по России.</p>' : '');
     }
     var cards = [];
-    var scope = mode === 'route' ? 'В твоём маршруте' : 'По 68 проверенным вузам';
+    var scope = mode === 'route' ? 'В твоём маршруте' : 'По проверенным приказам';
     if (!codes.length) {
       cards.push({
         cls: 'prompt', title: 'Выбери предметы ЕГЭ',
@@ -283,7 +283,7 @@
       });
     }
     cards = cards.slice(0, 4);
-    var metaNote = (data && data.meta) ? '<p class="type-note">Расчёт по каталогу «Пять на пять»: ' + data.meta.catalog_programs + ' программ с наборами ЕГЭ и ' + data.meta.verified_programs + ' направлений 68 проверенных вузов. Это ориентир, а не гарантия поступления; ИД и льготы уточняй в правилах вуза.</p>' : '';
+    var metaNote = (data && data.meta) ? '<p class="type-note">Расчёт по каталогу «Пять на пять»: ' + data.meta.catalog_programs + ' программ с наборами ЕГЭ и ' + data.meta.verified_programs + ' направлений по проверенным приказам. Это ориентир, а не гарантия поступления; ИД и льготы уточняй в правилах вуза.</p>' : '';
     return '<div class="type-head"><div><div class="type-kicker">твой тип абитуриента · 2026</div><h2>Твой тип абитуриента</h2><p class="type-sub">Что именно следует из твоих предметов, баллов и олимпиад — без давления и без обещаний.</p></div></div>' +
       '<div class="type-grid">' + cards.map(function (c) {
         return '<article class="type-card type-' + c.cls + '"><h3>' + esc(c.title) + (c.draft ? ' <span class="type-draft">проект приказа · не введён</span>' : '') + '</h3><p>' + c.text + '</p>' + (c.extra || '') + '<div class="type-action">' + (c.action || '') + '</div></article>';
