@@ -23,6 +23,18 @@
     .ob-ai-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
     .ob-ai-note{font-size:11.5px;line-height:1.45;color:#6f6259;align-self:center}
     @media(max-width:680px){.ob-ai-row{flex-direction:column}.ob-ai-btn{width:100%}.ob-ai-note{text-align:center}}
+    .ob-copy-actions{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;justify-content:flex-end}
+    .ob-copy-btn{border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c;font:700 11px/1.2 'Onest',system-ui,sans-serif;border-radius:999px;padding:7px 11px;min-height:32px;cursor:pointer;text-align:center;transition:background-color .15s ease}
+    .ob-copy-btn:hover{background:#f7edc9}
+    .ob-copy-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+    .ob-copy-status{font-size:11.5px;line-height:1.35;color:#3d4d0f;text-align:right}
+    .ob-copy-status:empty{display:none}
+    @media(max-width:680px){
+      .sg-check-side{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px}
+      .sg-count{align-self:flex-start}
+      .ob-copy-actions{justify-content:flex-start}
+      .ob-copy-status{text-align:left}
+    }
   </style>
   <link rel="stylesheet" href="/mvp-limits.css">
 </head>
@@ -64,7 +76,11 @@
           </div>
           <div class="sg-check-side">
             <span class="sg-count" id="obCounter" aria-live="polite">Спрошено: 0 из 10</span>
-            <button type="button" class="sg-reset" id="obReset">Сбросить</button>
+            <div class="ob-copy-actions">
+              <button type="button" class="ob-copy-btn" id="obCopy" title="Скопировать вопросы списком для сообщения в приёмную комиссию">Скопировать вопросы текстом</button>
+              <button type="button" class="sg-reset" id="obReset">Сбросить</button>
+            </div>
+            <span class="ob-copy-status" id="obCopyStatus" role="status" aria-live="polite"></span>
           </div>
         </div>
         <div class="sg-progress" id="obProgress" role="progressbar" aria-label="Задано вопросов про общежитие" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
@@ -167,6 +183,8 @@
     var progress = document.getElementById('obProgress');
     var status = document.getElementById('obStatus');
     var reset = document.getElementById('obReset');
+    var copyBtn = document.getElementById('obCopy');
+    var copyStatus = document.getElementById('obCopyStatus');
 
     function plural(n, forms) {
       n = Math.abs(Number(n) || 0) % 100;
@@ -199,6 +217,7 @@
       if (counter) counter.textContent = 'Спрошено: ' + n + ' из ' + total;
       if (bar) bar.style.width = Math.round(n / total * 100) + '%';
       if (progress) progress.setAttribute('aria-valuenow', String(n));
+      if (copyStatus) copyStatus.textContent = '';
       if (!root || !status) return;
       root.classList.remove('state-low', 'state-mid', 'state-high');
       if (n === total) {
@@ -218,6 +237,62 @@
         boxes.forEach(function (b) { b.checked = false; });
         saveQ(); updateQ();
         if (boxes[0] && boxes[0].focus) boxes[0].focus();
+      });
+    }
+    function questionTitle(b) {
+      var item = b.closest ? b.closest('.sg-check-item') : null;
+      var title = item ? item.querySelector('.sg-check-text b') : null;
+      return title ? title.textContent.replace(/^\s*\d+\.\s*/, '').trim() : '';
+    }
+    function buildQuestionsText(onlyUnchecked) {
+      var list = [];
+      boxes.forEach(function (b) {
+        if (onlyUnchecked && b.checked) return;
+        var t = questionTitle(b);
+        if (t) list.push((list.length + 1) + '. ' + t);
+      });
+      return list.join('\n');
+    }
+    function copyPlainText(text) {
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var n = 0;
+        boxes.forEach(function (b) { if (b.checked) n++; });
+        var total = boxes.length || 10;
+        var remaining = total - n;
+        var onlyUnchecked = remaining > 0 && remaining < total;
+        var text = buildQuestionsText(onlyUnchecked);
+        if (!text) {
+          if (copyStatus) copyStatus.textContent = 'Не удалось собрать вопросы — обнови страницу.';
+          return;
+        }
+        copyPlainText(text).then(function () {
+          if (!copyStatus) return;
+          if (remaining === total) copyStatus.textContent = 'Скопированы все 10 вопросов.';
+          else if (remaining === 0) copyStatus.textContent = 'Все вопросы уже отмечены — скопирован полный список из 10.';
+          else copyStatus.textContent = 'Скопированы оставшиеся вопросы: ' + remaining + ' из ' + total + '.';
+        }).catch(function () {
+          if (copyStatus) copyStatus.textContent = 'Не удалось скопировать автоматически. Выдели вопросы на странице и скопируй вручную.';
+        });
       });
     }
     restoreQ(); updateQ();
