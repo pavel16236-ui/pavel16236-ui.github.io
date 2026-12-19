@@ -93,7 +93,7 @@
       var topLinks = [
         ['/catalog.html', 'Подбор'], ['/route.html', 'Маршрут'], ['/cabinet.html', 'Кабинет'],
         ['/path.html', 'Мой план'], ['/prikazy/dvgups.html', 'Приказы'], ['/bvi.html', 'БВИ'],
-        ['/ai.html', 'ИИ-помощник']
+        ['/ovp-vpp.html', 'ОВП/ВВП'], ['/soglasie.html', 'Согласие'], ['/ai.html', 'ИИ-помощник']
       ];
       topNav.innerHTML = topLinks.map(function (it) {
         var href = it[0].replace(/\.html$/, '');

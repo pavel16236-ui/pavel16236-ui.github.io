@@ -196,7 +196,7 @@
     var rows = normalizeCatalogRows(data.catalog_rows);
     var totalFound = (typeof data.total_found_before_limit === 'number' && isFinite(data.total_found_before_limit)) ? data.total_found_before_limit : null;
     var userScore = (typeof data.user_score === 'number' && isFinite(data.user_score)) ? data.user_score : null;
-    var summary = String(data.context || '').trim().slice(0, 700);
+    var summary = String(data.context || '').trim().slice(0, 1400);
     if (!summary && rows.length) {
       var scoreText = userScore !== null ? ('баллы: ' + userScore) : 'баллы не указаны';
       if (rows.length === 1) {
@@ -213,7 +213,7 @@
     }
     aiContext = {
       source: String(data.source || ''),
-      context: summary.slice(0, 700),
+      context: summary.slice(0, 1400),
       question: String(data.question || data.default_prompt || '').slice(0, 280),
       catalog_rows: rows,
       user_score: userScore,
