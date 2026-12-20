@@ -879,6 +879,7 @@
     if (window.__cabRestoredFromLink) {
       window.__cabRestoredFromLink = false;
       el.textContent = 'Кабинет загружен по ссылке';
+      showToast('Кабинет загружен по ссылке');
       setTimeout(function () { if (el) stampSaved(); }, 4000);
       return;
     }
@@ -934,6 +935,21 @@
     var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     return location.origin + location.pathname + '#state=' + encodeURIComponent(b64);
   }
+  function showToast(text) {
+    var el = document.getElementById('cabToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'cabToast';
+      el.className = 'cab-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
   function copyShareLink() {
     var url = cabShareUrl();
     var btn = $('cabCopyLink');
@@ -941,6 +957,7 @@
       if (!btn) return;
       btn.textContent = '✓ Ссылка скопирована';
       btn.classList.add('copied');
+      showToast('Ссылка на кабинет скопирована');
       setTimeout(function () { btn.textContent = 'Скопировать ссылку'; btn.classList.remove('copied'); }, 2200);
     }
     function fallback() {

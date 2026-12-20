@@ -53,3 +53,9 @@ input,select,textarea{font-family:"Golos Text",sans-serif!important}
 .planbox h2,.planbox h3,.planbox p,.planbox li,.planbox .h2s{color:#121312!important}
 .planbox .planmock span,.planbox .planmock b{color:#C9C4B7!important}
 .planbox .planmock .cell{color:#121312!important}
+
+/* ===== микровзаимодействия (Emil Kowalski / Apple) ===== */
+html{scroll-behavior:smooth}
+.top nav a,.top .cta,.btn,.linkcard,.price-card .btn,.top .logo{-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s ease,border-color .16s ease,color .16s ease}
+.top .cta:active,.btn:active,.linkcard:active{transform:scale(.97);transition-duration:80ms}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
