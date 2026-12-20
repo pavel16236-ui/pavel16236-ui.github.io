@@ -441,3 +441,6 @@ body.legacy-cabinet .cab-live-facts div{padding:9px 10px;border:1px solid #E4E4E
 body.legacy-cabinet .cab-live-facts b{display:block;font:700 15px/1.1 "Inter",sans-serif;letter-spacing:-.02em;color:#09090B}
 body.legacy-cabinet .cab-live-facts span{display:block;margin-top:3px;font:500 9.5px/1.35 "Inter",sans-serif;color:#71717A}
 @media(max-width:600px){body.legacy-cabinet .cab-live-facts{grid-template-columns:1fr}}
+
+@media(max-width:1180px){body.legacy-cabinet .newtop .nlogo .pp-logo-ext{max-width:200px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:720px){body.legacy-cabinet .newtop .nlogo .pp-logo-ext{max-width:140px!important;font-size:12px!important}}
