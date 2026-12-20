@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
-<link rel="stylesheet" href="/cabinet.css?v=20261220cab16">
+<link rel="stylesheet" href="/cabinet.css?v=20261220atlas1">
 </head>
 <body class="legacy-page legacy-cabinet">
 <header class="newtop">
   <div class="newtop-in">
-    <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <a class="nlogo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">Пять на пять</span><span class="pp-logo-mob">5×5</span></a>
     <nav class="nlinks" aria-label="Разделы сайта">
       <a href="/catalog.html">Подбор</a>
       <a href="/cabinet.html" aria-current="page">Кабинет</a>
@@ -32,14 +32,21 @@
 
 <main class="cab-wrap">
   <header class="cab-head">
-    <div>
-      <span class="cab-kicker">Личный кабинет · без регистрации</span>
-      <h1>Мой маршрут поступления</h1>
+    <div class="cab-head-copy">
+      <span class="cab-kicker"><span>Личный кабинет</span><i></i><span>приём-2027</span><i></i><span>без регистрации</span></span>
+      <h1>Мой маршрут<br><em>поступления</em></h1>
       <p class="cab-lead">Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
     </div>
-    <div class="cab-head-actions">
-      <a class="cab-btn cab-btn-light" href="#cabPlanCard">Мой выбор</a>
-      <a class="cab-btn cab-btn-dark" href="/catalog.html">Подобрать вуз →</a>
+    <div class="cab-head-side">
+      <div class="cab-hero-stats" aria-label="Сводка профиля">
+        <div><b id="cabStatScore">—</b><span>баллов</span></div>
+        <div><b id="cabStatSubjects">0</b><span>предмета</span></div>
+        <div><b id="cabStatClass">—</b><span>класс</span></div>
+      </div>
+      <div class="cab-head-actions">
+        <a class="cab-btn cab-btn-light" href="#cabPlanCard">Мой выбор</a>
+        <a class="cab-btn cab-btn-dark" href="/catalog.html">Подобрать вуз →</a>
+      </div>
     </div>
   </header>
 
@@ -92,14 +99,14 @@
         <span class="cab-kicker">Навигация</span>
         <h2>Разделы кабинета</h2>
         <nav class="cab-links-list" id="cabQuickNav" aria-label="Разделы кабинета">
-          <a href="/catalog.html" class="cab-nav-row"><span>🎯 Подбор под профиль</span><span class="cab-nav-meta" id="cabNavCatalog">каталог</span></a>
-          <a href="#cabPlanCard" class="cab-nav-row"><span>📋 Мой план 5×5</span><span class="cab-nav-meta" id="cabNavPlan">0 программ</span></a>
-          <a href="#cabSectionExams" class="cab-nav-row" id="cabNavProfileRow"><span>👤 Профиль и баллы</span><span class="cab-nav-meta" id="cabNavProfile">не заполнено</span></a>
-          <a href="/rules-2027.html" class="cab-nav-row"><span>📅 Календарь и правила</span><span class="cab-nav-meta">20 янв. / 1 фев.</span></a>
-          <a href="/olimpiady.html" class="cab-nav-row"><span>🏅 Олимпиады и БВИ</span><span class="cab-nav-meta">ОКСО · проверка</span></a>
-          <a href="/obshchezhitie.html" class="cab-nav-row"><span>🏠 Общежитие</span><span class="cab-nav-meta">10 вопросов</span></a>
-          <button type="button" class="cab-nav-row cab-nav-btn" id="cabNavAi"><span>✦ Спросить ИИ</span><span class="cab-nav-meta">по кабинету</span></button>
-          <a href="/market.html" class="cab-nav-row"><span>⚡ Доступ «До приказа»</span><span class="cab-nav-meta">990 ₽</span></a>
+          <a href="/catalog.html" class="cab-nav-row"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.2"/><circle cx="10" cy="10" r="2"/><path d="M10 1.8v3M10 15.2v3M1.8 10h3M15.2 10h3"/></svg></span><span class="cab-nav-label">Подбор под профиль</span><span class="cab-nav-meta" id="cabNavCatalog">каталог</span></a>
+          <a href="#cabPlanCard" class="cab-nav-row"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4"/></svg></span><span class="cab-nav-label">Мой план 5×5</span><span class="cab-nav-meta" id="cabNavPlan">0 программ</span></a>
+          <a href="#cabSectionExams" class="cab-nav-row" id="cabNavProfileRow"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M3.8 17c.5-3 2.8-4.8 6.2-4.8s5.7 1.8 6.2 4.8"/></svg></span><span class="cab-nav-label">Профиль и баллы</span><span class="cab-nav-meta" id="cabNavProfile">не заполнено</span></a>
+          <a href="/rules-2027.html" class="cab-nav-row"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12.5" rx="1.5"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg></span><span class="cab-nav-label">Календарь и правила</span><span class="cab-nav-meta">20 янв. / 1 фев.</span></a>
+          <a href="/olimpiady.html" class="cab-nav-row"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="4"/><path d="M7.4 11.2 5.5 17.5l4.5-2 4.5 2-1.9-6.3"/></svg></span><span class="cab-nav-label">Олимпиады и БВИ</span><span class="cab-nav-meta">ОКСО · проверка</span></a>
+          <a href="/obshchezhitie.html" class="cab-nav-row"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.2 10 3l7 6.2V17H3z"/><path d="M8 17v-4.5h4V17"/></svg></span><span class="cab-nav-label">Общежитие</span><span class="cab-nav-meta">10 вопросов</span></a>
+          <a href="/market.html" class="cab-nav-row"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 2 4 11h5l-1 7 7.2-9h-5z"/></svg></span><span class="cab-nav-label">Доступ «До приказа»</span><span class="cab-nav-meta">990 ₽</span></a>
+          <button type="button" class="cab-nav-row cab-nav-btn" id="cabNavAi"><span class="cab-nav-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z"/></svg></span><span class="cab-nav-label">Спросить ИИ</span><span class="cab-nav-meta">по кабинету</span></button>
         </nav>
         <div class="cab-save-footer">
           <div class="cab-saved-status" id="cabSavedTime">Сохранено в браузере</div>
@@ -288,7 +295,7 @@
 
 <footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления · <a href="mailto:hello@pyatnapyat.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%B4%D0%B5%D1%8F%20%D0%B2%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%D0%B5">Нашли ошибку / предложить идею</a></div></footer>
 
-<script src="/cabinet.js?v=20261220cab16"></script>
+<script src="/cabinet.js?v=20261220atlas1"></script>
 <script src="/ai-widget.js?v=20261220cab" defer></script>
 </body>
 </html>

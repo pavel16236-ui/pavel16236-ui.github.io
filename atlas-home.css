@@ -1,0 +1,55 @@
+/* ===== Главная · стиль «Атлас» ===== */
+:root{--paper:#F7F5EF;--white:#FCFAF5;--ink:#121312;--muted:#6E6A60;--line:#D9D4C7;--butter:#E9EEFF;--lav:#EFEADC;--rose:#F7F5EF;--rose2:#F7F5EF;--lav2:#EFEADC;--sky:#F0F3FF;--wine:#121312}
+body{background:#F7F5EF!important;color:#121312;font-family:"Golos Text",system-ui,sans-serif!important;padding:0 0 60px!important;line-height:1.45!important}
+.wrap{max-width:1360px!important;padding:0 24px!important;margin:0 auto!important}
+.top{position:sticky!important;top:0;z-index:30;height:60px;margin:0 -24px 20px!important;padding:0 24px!important;background:rgba(247,245,239,.94)!important;backdrop-filter:blur(10px);border-bottom:1px solid #121312;flex-wrap:nowrap!important;gap:24px!important;align-items:center}
+.logo{background:#121312!important;color:#F7F5EF!important;border-radius:2px!important;padding:8px 10px!important;font-family:"PT Mono",monospace!important;font-size:11px!important;font-weight:600!important;letter-spacing:.02em!important;line-height:1!important;flex-shrink:0;white-space:nowrap}
+.top nav{gap:18px!important;flex-wrap:nowrap!important;overflow-x:auto;min-width:0}
+.top nav a{font:400 10px/1 "PT Mono",monospace!important;text-transform:uppercase!important;letter-spacing:.04em!important;padding:6px 0!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:transparent!important;color:#4d4a42!important;white-space:nowrap}
+.top nav a:hover{color:#121312!important;border-bottom-color:#121312!important;background:transparent!important}
+.top .cta{background:#121312!important;color:#F7F5EF!important;border:1px solid #121312!important;border-radius:2px!important;padding:0 16px!important;height:36px;display:inline-flex;align-items:center;font:600 12px/1 "Golos Text",sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;flex-shrink:0}
+.top .cta:hover{background:#2F5BFF!important;border-color:#2F5BFF!important;color:#fff!important}
+.grid{gap:16px!important}
+.tile{border:1px solid #D9D4C7!important;border-radius:2px!important;background:#FCFAF5!important;color:#121312;box-shadow:none!important}
+.hero{background:#FCFAF5!important;border-bottom:1px solid #121312!important;min-height:340px;padding:24px!important}
+.hero .orb,.hero .ring,.ghost-num{display:none!important}
+.hero h1{font-family:"Unbounded",sans-serif!important;font-weight:800!important;font-size:clamp(32px,4.4vw,54px)!important;line-height:1.02!important;letter-spacing:-.035em!important;text-transform:none!important;margin:12px 0 14px!important}
+.hero h1 em{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#2F5BFF!important;font-style:normal!important}
+.hero p{color:#4d4a42!important;font-size:14px!important;line-height:1.5!important;max-width:520px!important}
+.label{font-family:"PT Mono",monospace!important;font-size:9.5px!important;letter-spacing:.06em!important;color:#6E6A60!important;opacity:1!important}
+.btn{border-radius:2px!important;border:1px solid #121312!important;font-family:"Golos Text",sans-serif!important;font-size:12px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;padding:11px 16px!important;box-shadow:none!important;min-height:38px}
+.btn.dark{background:#121312!important;color:#F7F5EF!important}
+.btn.light{background:#FCFAF5!important;color:#121312!important}
+.btn:hover{transform:none!important;box-shadow:none!important;background:#2F5BFF!important;color:#fff!important;border-color:#2F5BFF!important}
+.stats{gap:16px!important}
+.stat{border:1px solid #D9D4C7!important;border-radius:2px!important;background:#FCFAF5!important;color:#121312!important;min-height:150px;padding:18px!important}
+.stat .num{font-family:"Unbounded",sans-serif!important;font-weight:800!important}
+.stat .cap{font-family:"PT Mono",monospace!important;font-size:9px!important;color:#6E6A60!important;opacity:1!important}
+.stat .ico{color:#2F5BFF!important}
+.wide,.find,.planbox,.lists,.orders,.parentbox,.linksbox,.finalbox,.block12,.section-pad,.parent-card,.parent-grid{background:#FCFAF5!important;border:1px solid #D9D4C7!important;border-radius:2px!important;color:#121312!important}
+.wide.l,.wide.w,.wide.k{background:#FCFAF5!important;color:#121312!important}
+.wide h2,.find h2{font-family:"Unbounded",sans-serif!important;font-weight:700!important;font-size:22px!important;letter-spacing:-.03em!important;line-height:1.15!important}
+.wide p{color:#4d4a42!important;font-size:12.5px!important;line-height:1.5!important}
+.wide .tag,.chips span{font-family:"PT Mono",monospace!important;font-size:9px!important;border-radius:2px!important;background:#EFEADC!important;border:1px solid #D9D4C7!important;color:#4d4a42!important;padding:4px 7px!important}
+.wide.k p{color:#4d4a42!important}
+.prices3{gap:16px!important}
+.price-card{border:1px solid #D9D4C7!important;border-radius:2px!important;background:#FCFAF5!important;color:#121312!important;padding:16px!important}
+.price-card.hot{background:#121312!important;color:#F7F5EF!important;border-color:#121312!important}
+.price-card.hot .btn.light{background:#F7F5EF!important;color:#121312!important;border-color:#F7F5EF!important}
+.price-card.dark{background:#EFEADC!important;color:#121312!important;border-color:#D9D4C7!important}
+.price-card .tag{border-radius:2px!important;border:1px solid currentColor!important;font-family:"PT Mono",monospace!important}
+.price-card .name,.price-card .amt{font-family:"Unbounded",sans-serif!important}
+.linkcard{border:1px solid #D9D4C7!important;border-radius:2px!important;background:#FCFAF5!important}
+.linkcard b{font-family:"Unbounded",sans-serif!important}
+.linkcard .ic{color:#2F5BFF!important}
+.linkcard:hover{background:#EFEADC!important}
+.planmock{background:#121312!important;border:1px solid #121312!important;border-radius:2px!important}
+.foot,.wrap>footer{border-top:1px solid #121312!important;margin-top:20px;padding-top:16px;font-family:"PT Mono",monospace!important;font-size:9px!important;color:#6E6A60!important}
+input,select,textarea{font-family:"Golos Text",sans-serif!important}
+.find input{height:38px!important;border:1px solid #C9C2B2!important;border-radius:2px!important;background:#fff!important;font-size:12px!important}
+@media(max-width:980px){.top nav{display:none}.top{height:56px;margin:0 -24px 16px!important}}
+@media(max-width:600px){.wrap{padding:0 14px!important}.top{margin:0 -14px 16px!important;padding:0 14px!important}}
+
+.planbox h2,.planbox h3,.planbox p,.planbox li,.planbox .h2s{color:#121312!important}
+.planbox .planmock span,.planbox .planmock b{color:#C9C4B7!important}
+.planbox .planmock .cell{color:#121312!important}

@@ -409,7 +409,7 @@
       var stats = accStepStats(st);
       var isDone = !st.season && stats.done === stats.total && stats.total > 0;
       var isOpen = accOpen === st.id;
-      var badge = st.season ? '🔒' : (isDone ? '✓' : st.num);
+      var badge = st.season ? '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>' : (isDone ? '✓' : st.num);
       var meta = st.season
         ? '<span class="cab-acc-season">сезон</span>'
         : '<span class="cab-acc-count">' + stats.done + '/' + stats.total + '</span>';
@@ -903,6 +903,12 @@
     }
     var catEl = $('cabNavCatalog');
     if (catEl) catEl.textContent = (state.score !== '' && Number(state.score) > 0) ? ('по баллам ' + state.score) : 'каталог';
+    var hs = $('cabStatScore');
+    if (hs) hs.textContent = (state.score !== '' && Number(state.score) > 0) ? String(state.score) : '—';
+    var hsub = $('cabStatSubjects');
+    if (hsub) hsub.textContent = String(state.subjects.size);
+    var hcls = $('cabStatClass');
+    if (hcls) hcls.textContent = state.klass ? String(state.klass) : '—';
     stampSaved();
   }
   function cabShareUrl() {
