@@ -47,7 +47,7 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 .reg-dorm a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:640px){.reg-tools{gap:7px}.reg-count{white-space:normal;flex-basis:100%}.reg-hint{font-size:11px}}
 </style>
-<link rel="stylesheet" href="/product-site.css?v=2">
+<link rel="stylesheet" href="/product-site.css?v=3">
 <style id="regions-cards">
 /* ===== Регионы: карточки с переворотом по клику + таблица (Product 2027) ===== */
 .reg-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
@@ -61,7 +61,7 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 .reg-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 16px}
 .reg-cards-grid[hidden],.scroll[hidden]{display:none!important}
 .reg-cards-empty{grid-column:1/-1;padding:36px 16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;text-align:center;color:#71717A;font:500 13px/1.5 "Inter",sans-serif}
-.rgflip{position:relative;height:204px;min-width:0;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rgflip{position:relative;height:224px;min-width:0;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rgflip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .rgflip.is-flipped .rgflip-inner{transform:rotateY(180deg)}
 .rgface{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
@@ -109,8 +109,40 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 .rg-btn-go svg{width:12px;height:12px;flex:0 0 auto}
 .rg-btn-go:active,.rg-btn-dorm:active,.rgflip-btn:active,.rg-unflip:active{transform:scale(.97)}
 @media(max-width:960px){.reg-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.reg-cards-grid{grid-template-columns:1fr}.rgflip{height:198px}.reg-toolbar{align-items:stretch}.reg-viewswitch{align-self:flex-start}.reg-select{width:100%}}
+@media(max-width:600px){.reg-cards-grid{grid-template-columns:1fr}.rgflip{height:218px}.reg-toolbar{align-items:stretch}.reg-viewswitch{align-self:flex-start}.reg-select{width:100%}}
 @media(prefers-reduced-motion:reduce){.rgflip-inner{transition:none!important}.rgface,.rgflip-btn,.rg-unflip,.rg-btn-go,.rg-btn-dorm,.reg-vbtn{transition:none!important}.rg-btn-go:active,.rg-btn-dorm:active,.rgflip-btn:active,.rg-unflip:active{transform:none!important}}
+
+/* --- быстрые фильтры и расчётные метрики регионов --- */
+.reg-quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.reg-qchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid #E4E4E7;border-radius:99px;background:#fff;color:#3F3F46;font:600 11.5px/1 "Inter",sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.reg-qchip:hover{border-color:#C7D2FE;background:#EEF2FF;color:#3730A3}
+.reg-qchip.is-active{background:#09090B;border-color:#09090B;color:#fff}
+.reg-qchip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.24)}
+.reg-qchip small{font:500 10px/1 "Inter",sans-serif;color:#A1A1AA}
+.reg-qchip.is-active small{color:#D4D4D8}
+.reg-qcount{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#F4F4F5;color:#52525B;font:600 9.5px/1 "JetBrains Mono",monospace}
+.reg-qchip.is-active .reg-qcount{background:rgba(255,255,255,.16);color:#fff}
+.rg-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:5px}
+.rg-facts>span{display:block;min-width:0;padding:4px 6px;border:1px solid #E4E4E7;border-radius:7px;background:#fff}
+.rg-facts i{display:block;font:500 7.5px/1.2 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-facts b{display:block;margin-top:2px;font:700 11px/1.15 "Inter",sans-serif;color:#09090B;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-cmp{display:block;margin-top:4px;padding:3px 7px;border:1px solid #E4E4E7;border-radius:7px;font:600 10px/1.35 "Inter",sans-serif}
+.rg-cmp-low{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.rg-cmp-mid{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.rg-cmp-high{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.rg-cmp-na{background:#F4F4F5;color:#71717A}
+.rg-ratio{margin-top:4px;padding:3px 7px;border:1px solid #E4E4E7;border-radius:7px;background:#fff}
+.rg-ratio-head{display:flex;justify-content:space-between;gap:8px;font:500 10px/1.25 "Inter",sans-serif;color:#71717A}
+.rg-ratio-head b{font:700 10.5px/1.25 "JetBrains Mono",monospace;color:#09090B}
+.rg-ratio-bar{height:4px;margin-top:3px;border-radius:99px;background:#E4E4E7;overflow:hidden}
+.rg-ratio-bar i{display:block;height:100%;background:#4F46E5;border-radius:99px}
+.rg-meta{margin-top:4px;font:500 10px/1.4 "Inter",sans-serif;color:#71717A}
+.rg-meta b{font-weight:650;color:#3F3F46}
+.rg-btn-ai{flex:0 0 auto;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px;height:32px!important;padding:0 9px!important;border:1px solid #C7D2FE!important;border-radius:8px!important;background:#EEF2FF!important;color:#3730A3!important;font:600 10.5px/1 "Inter",sans-serif!important;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.rg-btn-ai:hover{background:#E0E7FF!important;border-color:#A5B4FC!important;color:#312E81!important}
+.rg-btn-ai:active{transform:scale(.97)}
+.rg-btn-ai:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.24)!important}
+.rg-btn-ai svg{width:11px;height:11px;flex:0 0 auto}
 </style>
 
 </head><body class="legacy-page legacy-regions">
@@ -155,6 +187,12 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     <option value="custom" hidden>Другой порядок</option>
   </select>
 </div>
+<div class="reg-quick" role="group" aria-label="Быстрые фильтры регионов">
+  <button type="button" class="reg-qchip is-active" data-qfilter="all" aria-pressed="true">Все регионы <span class="reg-qcount">82</span></button>
+  <button type="button" class="reg-qchip" data-qfilter="hubs" aria-pressed="false" title="Регионы с приёмом на бюджет от 5 000 человек">Крупные центры <small>от 5 000 мест</small> <span class="reg-qcount">0</span></button>
+  <button type="button" class="reg-qchip" data-qfilter="calm" aria-pressed="false" title="Регионы с конкурсом заявлений до 12 человек на бюджетное место">Спокойный конкурс <small>до 12 заявл./место</small> <span class="reg-qcount">0</span></button>
+  <button type="button" class="reg-qchip" data-qfilter="budget" aria-pressed="false" title="Регионы, где принято на бюджет больше, чем платно">Бюджета больше, чем платного <span class="reg-qcount">0</span></button>
+</div>
 <p class="reg-hint">Карточки переворачиваются по клику. В режиме таблицы можно нажать на название столбца, чтобы отсортировать. № — исходное место региона по числу принятых на бюджет.</p>
 <div id="regCards" class="reg-cards-grid" aria-live="polite"></div>
 <div class="scroll" id="regTableWrap"><div class="scroll"><table id="regionsTable"><thead><tr>
@@ -186,18 +224,28 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
   var tableWrap = document.getElementById('regTableWrap') || table.closest('.scroll');
   var viewBtns = Array.prototype.slice.call(document.querySelectorAll('.reg-vbtn[data-view]'));
   var sortSelect = document.getElementById('regSort');
+  var qChips = Array.prototype.slice.call(document.querySelectorAll('.reg-qchip[data-qfilter]'));
   var flippedRegions = new Set();
   var mode = 'cards';
+  var quickFilter = 'all';
   var infoByRow = new Map();
+  var infoByName = new Map();
+  var REGION_META = {};
+  var RF_AVG = 15.86;
+  var NF = (typeof Intl !== 'undefined' && Intl.NumberFormat) ? new Intl.NumberFormat('ru-RU') : { format: function (n) { return String(n); } };
 
   var ICON = {
     rotate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
     arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
-    arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+    arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/></svg>'
   };
 
   function norm(v) {
     return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+  function normRegion(v) {
+    return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/^г\.\s*/, '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s*[-—–]\s*(кузбасс|чувашия|югра|алания).*$/, '').replace(/\s+/g, ' ').trim();
   }
   function escHtml(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -230,9 +278,7 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     if (key === 'region') return norm(row.cells[1].textContent);
     return num(row, key);
   }
-  function val(raw) {
-    return raw ? raw : '—';
-  }
+  function val(raw) { return raw ? raw : '—'; }
   function rowInfo(row) {
     var name = cellRaw(row, 1);
     return {
@@ -248,7 +294,7 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       paid: parseNum(cellRaw(row, 5))
     };
   }
-  rows.forEach(function (r) { infoByRow.set(r, rowInfo(r)); });
+  rows.forEach(function (r) { var info = rowInfo(r); infoByRow.set(r, info); infoByName.set(info.name, info); });
 
   function ratioClass(ratio) {
     if (!ratio) return 'rg-comp-na';
@@ -256,10 +302,50 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     if (ratio <= 20) return 'rg-comp-mid';
     return 'rg-comp-high';
   }
-  function ratioNote(info) {
-    if (info.accepted > info.paid) return 'Бюджетных мест больше, чем платных';
-    if (info.paid > info.accepted) return 'Платных мест больше, чем бюджетных';
-    return 'Бюджетных и платных мест поровну';
+  function ratioCompare(info) {
+    if (!info.ratio) return { cls: 'rg-cmp-na', text: 'Конкурс заявлений на место не указан' };
+    var diff = Math.round(((info.ratio - RF_AVG) / RF_AVG) * 100);
+    var disp = info.ratioRaw || String(info.ratio);
+    if (diff <= -5) return { cls: 'rg-cmp-low', text: 'Конкурс ' + disp + ' — на ' + Math.abs(diff) + '% ниже среднего по РФ (' + RF_AVG + ')' };
+    if (diff >= 5) return { cls: 'rg-cmp-high', text: 'Конкурс ' + disp + ' — на ' + diff + '% выше среднего по РФ (' + RF_AVG + ')' };
+    return { cls: 'rg-cmp-mid', text: 'Конкурс ' + disp + ' — на уровне среднего по РФ (' + RF_AVG + ')' };
+  }
+  function shareInfo(info) {
+    var total = info.accepted + info.paid;
+    if (!total) return null;
+    var budgetPct = Math.round((info.accepted / total) * 100);
+    return { budget: budgetPct, paid: 100 - budgetPct };
+  }
+  function metaFor(name) {
+    return REGION_META[normRegion(name)] || null;
+  }
+  function quickMatch(info) {
+    if (quickFilter === 'hubs') return info.accepted >= 5000;
+    if (quickFilter === 'calm') return info.ratio > 0 && info.ratio <= 12;
+    if (quickFilter === 'budget') return info.accepted > info.paid;
+    return true;
+  }
+  function quickCounts() {
+    var all = 0, hubs = 0, calm = 0, budget = 0;
+    rows.forEach(function (r) {
+      var info = infoByRow.get(r); if (!info) return;
+      all++;
+      if (info.accepted >= 5000) hubs++;
+      if (info.ratio > 0 && info.ratio <= 12) calm++;
+      if (info.accepted > info.paid) budget++;
+    });
+    return { all: all, hubs: hubs, calm: calm, budget: budget };
+  }
+  function syncQuickChips() {
+    var qc = quickCounts();
+    qChips.forEach(function (b) {
+      var k = b.getAttribute('data-qfilter');
+      var on = k === quickFilter;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var lbl = b.querySelector('.reg-qcount');
+      if (lbl && qc[k] != null) lbl.textContent = String(qc[k]);
+    });
   }
 
   function updateHeaders() {
@@ -284,6 +370,18 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
   function cardHtml(info) {
     var flipped = flippedRegions.has(info.name);
     var goHref = '/catalog.html?region=' + encodeURIComponent(info.name);
+    var cmp = ratioCompare(info);
+    var share = shareInfo(info);
+    var meta = metaFor(info.name);
+    var metaHtml = '';
+    if (meta) {
+      metaHtml = '<div class="rg-meta"><b>' + meta.vuz + '</b> ' + (meta.vuz === 1 ? 'вуз' : (meta.vuz >= 2 && meta.vuz <= 4 ? 'вуза' : 'вузов')) + ' в базе' +
+        (meta.hostelPlaces ? ' · <b>' + NF.format(meta.hostelPlaces) + '</b> мест в общежитиях' : (meta.hostel ? ' · общежитие есть в ' + meta.hostel + ' вузах' : '')) + '</div>';
+    }
+    var ratioHtml = share ? '<div class="rg-ratio">'
+      + '<div class="rg-ratio-head"><span>Бюджет <b>' + share.budget + '%</b></span><span>Платно <b>' + share.paid + '%</b></span></div>'
+      + '<div class="rg-ratio-bar" role="img" aria-label="Доля бюджета ' + share.budget + ' процентов, платного ' + share.paid + ' процентов"><i style="width:' + share.budget + '%"></i></div>'
+      + '</div>' : '';
     return '<article class="rgflip' + (flipped ? ' is-flipped' : '') + '" data-region="' + escHtml(info.name) + '">'
       + '<div class="rgflip-inner">'
       + '<section class="rgface rgfront" aria-hidden="' + (flipped ? 'true' : 'false') + '"' + (flipped ? ' inert' : '') + '>'
@@ -296,14 +394,19 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       + '<section class="rgface rgback" aria-hidden="' + (flipped ? 'false' : 'true') + '"' + (flipped ? '' : ' inert') + '>'
         + '<div class="rgback-head"><div class="rgback-title"><span class="rg-overline">#' + info.rank + ' · ВПО-1, 2025</span><b>' + escHtml(info.name) + '</b></div>'
           + '<button type="button" class="rg-unflip" data-reg-flip="close" aria-label="Свернуть карточку">' + ICON.arrowLeft + ' Назад</button></div>'
-        + '<div class="rgback-scroll"><div class="rgrows">'
-          + '<div class="rgrow"><span>Подано заявлений на бюджет</span><b>' + escHtml(val(info.appsRaw)) + '</b></div>'
-          + '<div class="rgrow"><span>Принято на бюджет</span><b>' + escHtml(val(info.acceptedRaw)) + '</b></div>'
-          + '<div class="rgrow"><span>Принято платно</span><b>' + escHtml(val(info.paidRaw)) + '</b></div>'
-        + '</div><div class="rgconclusion">' + escHtml(ratioNote(info)) + '</div></div>'
+        + '<div class="rgback-scroll"><div class="rg-facts">'
+          + '<span><i>Подано заявлений</i><b>' + escHtml(val(info.appsRaw)) + '</b></span>'
+          + '<span><i>Принято на бюджет</i><b>' + escHtml(val(info.acceptedRaw)) + '</b></span>'
+          + '<span><i>Принято платно</i><b>' + escHtml(val(info.paidRaw)) + '</b></span>'
+        + '</div>'
+        + '<div class="rg-cmp ' + cmp.cls + '">' + escHtml(cmp.text) + '</div>'
+        + ratioHtml
+        + metaHtml
+        + '</div>'
         + '<div class="rgback-actions">'
           + '<a class="rg-btn-go" href="' + goHref + '">Вузы региона ' + ICON.arrowRight + '</a>'
           + '<a class="rg-btn-dorm" href="/obshchezhitie.html" title="10 вопросов про общежитие перед подачей документов">Общежитие: 10 вопросов</a>'
+          + '<button type="button" class="rg-btn-ai" data-reg-ai="1" aria-label="Спросить ИИ об этом регионе" title="Спросить ИИ об этом регионе">' + ICON.spark + ' ИИ</button>'
         + '</div>'
       + '</section>'
       + '</div>'
@@ -313,7 +416,7 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     if (!grid) return;
     var visible = rows.filter(function (r) { return !r.hidden; });
     if (!visible.length) {
-      grid.innerHTML = '<div class="reg-cards-empty">Регион не найден. Попробуй изменить запрос или сбросить поиск.</div>';
+      grid.innerHTML = '<div class="reg-cards-empty">Регион не найден. Попробуй изменить запрос или сбросить фильтр.</div>';
       return;
     }
     grid.innerHTML = visible.map(function (r) { return cardHtml(infoByRow.get(r)); }).join('');
@@ -339,6 +442,38 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       if (flipped) back.removeAttribute('inert'); else back.setAttribute('inert', '');
     }
     if (btn) btn.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+  }
+  function askAiRegion(name) {
+    var info = infoByName.get(name);
+    if (!info) return;
+    var cmp = ratioCompare(info);
+    var share = shareInfo(info);
+    var meta = metaFor(name);
+    var q = 'Какие сильные вузы и направления есть в регионе «' + info.name + '» и кому стоит рассматривать его как основной или запасной вариант?';
+    var lines = [
+      'Инструмент: страница «Приём по регионам» (ВПО-1 Минобрнауки, 2025; конкурс заявлений на бюджетное место).',
+      'Регион: ' + info.name + ' (#' + info.rank + ' по числу принятых на бюджет).',
+      'Подано заявлений на бюджет: ' + val(info.appsRaw) + '; принято на бюджет: ' + val(info.acceptedRaw) + '; принято платно: ' + val(info.paidRaw) + '.',
+      'Конкурс: ' + val(info.ratioRaw) + ' заявл./место. ' + cmp.text + '.',
+      share ? ('Доля бюджета в общем приёме: ' + share.budget + '%, платного: ' + share.paid + '%.') : '',
+      meta ? ('В базе каталога: ' + meta.vuz + ' вузов, ' + meta.programs + ' программ; общежитие заявлено у ' + meta.hostel + ' вузов' + (meta.hostelPlaces ? ', суммарно ' + meta.hostelPlaces + ' мест' : '') + '; ВУЦ — ' + meta.military + ' вузов, спецстипендии — ' + meta.scholarships + ', лаборатории — ' + meta.labs + '.') : '',
+      'Ограничение: это конкурс заявлений, а не проходной балл; данные 2025 года и не гарантия поступления в 2027.'
+    ].filter(Boolean);
+    var payload = { created_at: Date.now(), source: 'regions_card', context: lines.join('\n').slice(0, 1800), question: q, default_prompt: q };
+    try {
+      var raw = JSON.stringify(payload);
+      sessionStorage.setItem('pp_ai_context_v1', raw);
+      sessionStorage.setItem('5x5_ai_context', raw);
+    } catch (e) {}
+    var fab = document.getElementById('ppAiFab'), panel = document.getElementById('ppAiPanel');
+    if (fab && panel) {
+      if (panel.hidden) fab.click();
+      var inp = document.getElementById('ppAiInput');
+      if (inp) { inp.value = q; inp.dispatchEvent(new Event('input', { bubbles: true })); try { inp.focus(); } catch (e) {} }
+      document.dispatchEvent(new Event('input', { bubbles: true }));
+    } else {
+      window.location.href = '/ai.html';
+    }
   }
   function applyView(view, save) {
     mode = view === 'table' ? 'table' : 'cards';
@@ -374,7 +509,7 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     var shown = 0;
     rows.forEach(function (r) {
       var info = infoByRow.get(r);
-      var match = !q || norm(info ? info.name : r.cells[1].textContent).indexOf(q) !== -1;
+      var match = (!q || norm(info ? info.name : r.cells[1].textContent).indexOf(q) !== -1) && (!info || quickMatch(info));
       r.hidden = !match;
       if (match) shown++;
     });
@@ -384,16 +519,16 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
         emptyRow.className = 'reg-empty';
         var td = document.createElement('td');
         td.colSpan = 6;
-        td.textContent = 'Регион не найден. Попробуй изменить запрос или сбросить поиск.';
+        td.textContent = 'Регион не найден. Попробуй изменить запрос или сбросить фильтр.';
         emptyRow.appendChild(td);
       }
       if (emptyRow.parentNode !== tbody) tbody.appendChild(emptyRow);
     } else if (emptyRow && emptyRow.parentNode) {
       emptyRow.parentNode.removeChild(emptyRow);
     }
-    if (reset) reset.hidden = !q;
+    if (reset) reset.hidden = !q && quickFilter === 'all';
     if (count) {
-      if (!q) count.textContent = 'Показаны все ' + rows.length + ' ' + pluralReg(rows.length);
+      if (!q && quickFilter === 'all') count.textContent = 'Показаны все ' + rows.length + ' ' + pluralReg(rows.length);
       else if (shown) count.textContent = 'Найдено: ' + shown + ' из ' + rows.length;
       else count.textContent = 'Ничего не найдено';
     }
@@ -420,10 +555,20 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
   if (reset) {
     reset.addEventListener('click', function () {
       if (input) input.value = '';
+      quickFilter = 'all';
+      syncQuickChips();
       applyFilter();
       if (input) input.focus();
     });
   }
+  qChips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-qfilter') || 'all';
+      quickFilter = (quickFilter === k && k !== 'all') ? 'all' : k;
+      syncQuickChips();
+      applyFilter();
+    });
+  });
   if (sortSelect) {
     sortSelect.addEventListener('change', function () {
       var v = sortSelect.value;
@@ -446,6 +591,14 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
         toggleRegCard(flipBtn.closest('.rgflip'));
         return;
       }
+      var aiBtn = e.target.closest('[data-reg-ai]');
+      if (aiBtn) {
+        e.preventDefault(); e.stopPropagation();
+        var cardEl = aiBtn.closest('.rgflip');
+        var rname = cardEl ? cardEl.getAttribute('data-region') : '';
+        setTimeout(function () { askAiRegion(rname); }, 0);
+        return;
+      }
       if (e.target.closest('a,button')) return;
       var card = e.target.closest('.rgflip');
       if (!card) return;
@@ -465,11 +618,18 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     });
   }
 
+  fetch('/regions-meta.json?v=20261220rm').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.byRegion) return;
+    REGION_META = d.byRegion;
+    renderCards();
+  }).catch(function () {});
+
   var savedMode = 'cards';
   try {
     var m = localStorage.getItem('pp_regions_view_v1');
     if (m === 'table' || m === 'cards') savedMode = m;
   } catch (e) {}
+  syncQuickChips();
   applySort();
   applyFilter();
   applyView(savedMode, false);

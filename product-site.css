@@ -110,3 +110,9 @@ body{margin:0!important}
   body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{max-width:138px}
   body .pill .logo,body > .pill .logo{max-width:168px!important}
 }
+@media(max-width:720px){
+  body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{font-size:12.5px!important;max-width:196px}
+}
+@media(max-width:380px){
+  body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{font-size:12px!important;max-width:166px}
+}
