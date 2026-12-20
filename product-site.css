@@ -1,0 +1,99 @@
+/* ===== Product 2027: единая тема для всех страниц сайта ===== */
+:root{--paper:#FAFAFA!important;--paper2:#FAFAFA!important;--bg:#FAFAFA!important;--white:#FFFFFF!important;--ink:#09090B!important;--text:#09090B!important;--muted:#71717A!important;--line:#E4E4E7!important;--border:#E4E4E7!important;--rose:#EEF2FF!important;--rose2:#EEF2FF!important;--lav:#EEF2FF!important;--lav2:#EEF2FF!important;--sky:#EEF2FF!important;--butter:#EEF2FF!important;--butter2:#F4F4F5!important;--wine:#09090B!important;--ok:#ECFDF5!important;--warn:#FFFBEB!important;--bad:#FEF2F2!important;--accent:#4F46E5!important}
+html,body{background:#FAFAFA!important;background-image:none!important;color:#09090B!important;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
+body{padding-top:0}
+body::before,body::after{display:none!important}
+h1,h2,h3,h4,.h1,.h2s,.h3s,.brand{font-family:"Inter",sans-serif!important;color:#09090B!important;letter-spacing:-.035em!important}
+h1 em,h1 i,.accent{color:#4F46E5!important;font-style:normal}
+p,li,dd,dt,figcaption{color:#52525B}
+strong,b{color:#09090B}
+a{color:inherit}
+a:hover{color:#4F46E5}
+code,kbd,samp,.mono{font-family:"JetBrains Mono",monospace!important}
+.kicker,.label,[class$="-kicker"],.eyebrow{font-family:"JetBrains Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase;color:#71717A!important}
+[class$="-kicker"],[class$="-badge"],.badge,.tag,[class$="-tag"]{background:#EEF2FF!important;border:1px solid #C7D2FE!important;color:#4338CA!important;border-radius:99px!important;font-family:"JetBrains Mono",monospace!important}
+/* навигация со старым newtop */
+body .newtop{position:sticky!important;top:0;z-index:40;background:rgba(250,250,250,.9)!important;backdrop-filter:blur(14px);border-bottom:1px solid #E4E4E7!important;box-shadow:none!important}
+body .newtop-in{max-width:1360px!important;margin:0 auto!important;padding:0 24px!important;height:60px!important;display:flex!important;align-items:center!important;gap:24px!important}
+body .newtop .nlogo{display:flex!important;align-items:center!important;gap:9px!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#09090B!important;box-shadow:none!important;font:650 14px/1 "Inter",sans-serif!important;letter-spacing:-.02em!important}
+body .newtop .pp-logo-mark,body [class$="-top"] .pp-logo-mark,body .pill .pp-logo-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:700 11px/1 "JetBrains Mono",monospace!important;flex-shrink:0}
+body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{display:inline!important;color:#09090B!important;font:650 14px/1 "Inter",sans-serif!important;letter-spacing:-.02em!important;white-space:nowrap}
+body .newtop .pp-logo-mob,body [class$="-top"] .pp-logo-mob{display:none!important}
+body .newtop .nlinks{display:flex!important;align-items:center!important;gap:2px!important;margin-left:auto!important;overflow-x:auto}
+body .newtop .nlinks a{font:500 12.5px/1.2 "Inter",sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#71717A!important;padding:7px 11px!important;border-radius:9px!important;background:transparent!important;border:0!important;white-space:nowrap;text-decoration:none!important}
+body .newtop .nlinks a:hover,body .newtop .nlinks a[aria-current="page"]{color:#09090B!important;background:#F4F4F5!important}
+body .newtop .ncta{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;padding:0 15px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 12.5px/1 "Inter",sans-serif!important;text-decoration:none!important;white-space:nowrap}
+/* шапки вида .ai-top/.sp-top/.d7-top/.ks-top/.ovp-top/.r27-top */
+body [class$="-top"]:not(.newtop):not(.cab-top){max-width:1360px!important;margin:0 auto!important;padding:18px 24px 6px!important;display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important}
+body [class$="-top"] nav{display:flex!important;align-items:center!important;gap:2px!important;flex-wrap:wrap!important;margin-left:auto!important}
+body [class$="-top"] nav a{font:500 12.5px/1.2 "Inter",sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#71717A!important;padding:7px 10px!important;border-radius:9px!important;text-decoration:none!important}
+body [class$="-top"] nav a:hover{color:#09090B!important;background:#F4F4F5!important}
+body [class$="-top"] [class$="-logo"]{background:transparent!important;color:#09090B!important;font:650 14px/1 "Inter",sans-serif!important;padding:0!important;border-radius:0!important;text-decoration:none!important;display:flex!important;align-items:center!important;gap:9px!important}
+body [class$="-top"] [class$="-cta"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;padding:0 15px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 12.5px/1 "Inter",sans-serif!important;text-decoration:none!important}
+/* верхняя плашка-пилюля старых страниц */
+body .pillwrap{position:sticky;top:0;z-index:40;background:rgba(250,250,250,.92);backdrop-filter:blur(14px);border-bottom:1px solid #E4E4E7;padding:0!important}
+body .pillwrap .pill,body > .pill{max-width:1360px!important;margin:0 auto!important;padding:0 24px!important;height:60px!important;display:flex!important;align-items:center!important;gap:14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body .pill .logo{background:transparent!important;color:#09090B!important;border:0!important;border-radius:0!important;padding:0!important;font:650 14px/1 "Inter",sans-serif!important;box-shadow:none!important}
+body .pill nav{display:flex!important;align-items:center!important;gap:2px!important;margin-left:auto!important;flex-wrap:wrap!important}
+body .pill nav a{font:500 12.5px/1.2 "Inter",sans-serif!important;color:#71717A!important;padding:7px 10px!important;border-radius:9px!important;text-decoration:none!important}
+body .pill nav a:hover{color:#09090B!important;background:#F4F4F5!important}
+body .pill .cta,body .cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;padding:0 15px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 12.5px/1 "Inter",sans-serif!important;text-decoration:none!important}
+/* карточки и панели */
+.card,[class$="-card"],[class$="-panel"],[class$="-box"],[class$="-tile"],.linkcard,.price-card{background:#fff!important;background-image:none!important;border:1px solid #E4E4E7!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(9,9,11,.04)!important;color:#09090B!important}
+.card h2,[class$="-card"] h2,[class$="-card"] h3,[class$="-panel"] h2,[class$="-panel"] h3{color:#09090B!important;font-family:"Inter",sans-serif!important}
+/* кнопки */
+.btn,.pillcta,.cta,.ncta,.ai-cta,.sp-cta,.d7-cta,.ks-cta,.ovp-cta,.r27-cta,.btn-primary,button.primary{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:10px 16px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 13px/1.2 "Inter",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 1px 2px rgba(9,9,11,.14)!important;text-decoration:none!important;cursor:pointer}
+.btn.light,.btn.ghost,.btn.secondary,.btn.outline,.btn-white,.btn-light,.pillcta.light{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;box-shadow:none!important}
+.btn:hover,.pillcta:hover,.cta:hover,.ai-cta:hover,.sp-cta:hover,.d7-cta:hover,.ks-cta:hover,.ovp-cta:hover,.r27-cta:hover,.btn-primary:hover{background:#27272A!important;color:#fff!important}
+.btn.light:hover,.btn.ghost:hover,.btn.secondary:hover,.btn.outline:hover,.btn-light:hover{background:#F4F4F5!important;color:#09090B!important}
+.btn:active,.pillcta:active,.cta:active,.ai-cta:active,.sp-cta:active,.d7-cta:active,.ks-cta:active,.ovp-cta:active,.r27-cta:active{transform:scale(.97)}
+/* формы */
+input,select,textarea{background:#fff!important;border:1px solid #E4E4E7!important;border-radius:9px!important;color:#09090B!important;font-family:"Inter",sans-serif!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#4F46E5!important;box-shadow:0 0 0 3px rgba(79,70,229,.14)!important}
+input::placeholder,textarea::placeholder{color:#A1A1AA!important}
+/* таблицы */
+table{background:#fff!important;color:#09090B!important}
+th{background:#FAFAFA!important;color:#71717A!important;font-family:"JetBrains Mono",monospace!important;font-size:10px!important;text-transform:uppercase;letter-spacing:.04em;border-color:#E4E4E7!important}
+td{border-color:#E4E4E7!important}
+/* чипсы */
+.chips span,.chip,.tag{background:#F4F4F5!important;border:1px solid #E4E4E7!important;color:#3F3F46!important;border-radius:99px!important}
+.note,.muted,.hint,.small{color:#71717A!important}
+::selection{background:#C7D2FE;color:#09090B}
+@media(max-width:720px){
+  body .newtop-in,body .pillwrap .pill,body > .pill,body [class$="-top"]:not(.newtop):not(.cab-top){padding:0 14px!important;height:56px!important}
+  body .newtop .nlinks,body .pill nav,body [class$="-top"] nav{display:none!important}
+  body .newtop .nlogo,body .pill .logo,body [class$="-top"] [class$="-logo"]{flex:1 1 auto;min-width:0}
+  body .newtop .ncta,body .pill .cta,body [class$="-top"] [class$="-cta"]{flex-shrink:0;height:34px!important;padding:0 12px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-property:color,background-color,border-color,opacity!important;transition-duration:.01ms!important}}
+
+/* --- нейтрализация пастельных блоков старых страниц --- */
+[class$="-stat"],[class$="-info"],[class$="-panel"]{background:#fff!important;background-image:none!important;border:1px solid #E4E4E7!important;border-radius:14px!important;color:#09090B!important}
+[class$="-notice"],[class$="-disclaimer"],[class$="-actual"],[class$="-topnote"],.t-info,.t-topnote,.puls-note,.sp-hero-notice{background:#FAFAFA!important;background-image:none!important;border:1px dashed #D4D4D8!important;border-radius:14px!important;color:#52525B!important}
+.sp-stat:nth-child(n){background:#fff!important;border:1px solid #E4E4E7!important;border-radius:14px!important}
+.sp-stat .num,.t-stat b,.t-stat strong,.puls-stat b{font-family:"Inter",sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;color:#09090B!important}
+.hook-poll{background:#fff!important;border:1px solid #E4E4E7!important;border-radius:16px!important}
+.hook-response{background:#FAFAFA!important;border-color:#E4E4E7!important}
+.ai-qnav{background:#fff!important;border-color:#E4E4E7!important;border-radius:16px!important}
+.ai-qnav a{background:#FAFAFA!important;border-color:#E4E4E7!important;color:#3F3F46!important}
+.ai-qnav a:hover{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#4338CA!important}
+.ai-chat,.ai-side .ai-card{background:#fff!important;border-color:#E4E4E7!important;border-radius:16px!important}
+.ai-msg.assistant .ai-bubble,.ai-bubble{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#1E1B4B!important}
+.ai-msg.user .ai-bubble{background:#09090B!important;border-color:#09090B!important;color:#fff!important}
+.t-ai-btn,.ai-answer-link{background:#EEF2FF!important;border:1px solid #C7D2FE!important;color:#3730A3!important;border-radius:10px!important}
+.puls-peak{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#3730A3!important;border-radius:10px!important}
+.puls-peak.main{background:#4F46E5!important;border-color:#4F46E5!important;color:#fff!important}
+.sg-step,.sg-action,.sem-tab,.puls-tab{background:#FAFAFA!important;border-color:#E4E4E7!important;color:#3F3F46!important}
+.sem-tab.active,.puls-tab.active,.hook-btn.is-selected{background:#09090B!important;border-color:#09090B!important;color:#fff!important}
+[class$="-num"]{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#4338CA!important}
+.r27-num,.st-num,.sg-num{font-family:"JetBrains Mono",monospace!important}
+
+/* --- точечные фиксы страниц с собственными классами --- */
+.ai-side-card,.ai-side-card.butter,.ai-side-card.blue,.ai-side-card.lilac,.ai-side-card.rose,.ai-side-card.sky,[class*="-card "]{background:#fff!important;background-image:none!important;border:1px solid #E4E4E7!important;border-radius:16px!important;color:#09090B!important;box-shadow:0 1px 2px rgba(9,11,11,.04)!important}
+.ai-side-card .ai-qnav{background:transparent!important;border:0!important}
+
+/* --- обложки-герои старых страниц → чистые карточки Product --- */
+[class$="-hero"]{background:#fff!important;background-image:none!important;border:1px solid #E4E4E7!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(9,9,11,.04)!important;color:#09090B!important;padding:24px!important}
+[class$="-hero"] p,[class$="-hero"] .sub,[class$="-hero"] .lead{color:#52525B!important}
+.vc-hero{background:#fff!important;background-image:none!important}
+.vc-pill,.vc-badge,.puls-stat,.sg-step-deadline{background:#FAFAFA!important;border-color:#E4E4E7!important;color:#3F3F46!important}
