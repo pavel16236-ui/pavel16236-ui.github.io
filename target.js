@@ -1,0 +1,186 @@
+(function () {
+  'use strict';
+  var LIMIT_STEP = 30;
+  var state = { meta: null, rows: [], top: [], q: '', region: '', level: '', limit: LIMIT_STEP, ready: false };
+  var nf = new Intl.NumberFormat('ru-RU');
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) { return n == null ? '—' : nf.format(n); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+
+  function rowSearchText(r) {
+    return norm([r.v, r.c, r.r, r.code, r.p, (r.targets || []).join(' '), (r.prof || []).join(' ')].join(' '));
+  }
+
+  function filteredRows() {
+    var q = norm(state.q);
+    return state.rows.filter(function (r) {
+      if (state.region && r.r !== state.region) return false;
+      if (state.level && r.lvl !== state.level) return false;
+      if (q && rowSearchText(r).indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function renderEmpty(text) {
+    $('tList').innerHTML = '<div class="t-empty">' + esc(text) + '</div>';
+    $('tMoreWrap').hidden = true;
+  }
+
+  function render() {
+    if (!state.ready) return;
+    var rows = filteredRows();
+    var shown = rows.slice(0, state.limit);
+    var placesSum = 0;
+    rows.forEach(function (r) { if (typeof r.places === 'number') placesSum += r.places; });
+    $('tCount').textContent = 'Найдено ' + nf.format(rows.length) + ' из ' + nf.format(state.rows.length) +
+      ' конкурсов · целевых мест: ' + nf.format(placesSum);
+    if (!rows.length) {
+      renderEmpty('По этим условиям целевых конкурсов не найдено. Сбросьте фильтры или измените запрос.');
+      return;
+    }
+    $('tList').innerHTML = shown.map(function (r) {
+      var meta = [r.v, r.c, r.code, r.lvl, r.form].filter(Boolean).map(esc).join(' · ');
+      var targets = (r.targets && r.targets.length)
+        ? '<div class="t-custs">' + r.targets.map(function (t) { return '<span class="t-cust">' + esc(t) + '</span>'; }).join('') + '</div>'
+        : '<div class="t-cust-none">Заказчик не указан в данных Госуслуг — уточните в правилах вуза.</div>';
+      var placesText = (typeof r.places === 'number')
+        ? '<b>' + nf.format(r.places) + '</b> ' + (r.places === 1 ? 'целевое место' : (r.places >= 2 && r.places <= 4 ? 'целевых места' : 'целевых мест'))
+        : 'Число целевых мест не указано';
+      return '<article class="t-card">' +
+        '<h3>' + esc(r.p || 'Программа') + '</h3>' +
+        '<p class="t-meta">' + meta + '</p>' +
+        '<p class="t-places">' + placesText + '</p>' +
+        '<p class="t-cust-label">Заказчики</p>' + targets +
+        '</article>';
+    }).join('');
+    var more = $('tMoreWrap');
+    if (rows.length > state.limit) {
+      more.hidden = false;
+      $('tMore').textContent = 'Показать ещё (' + nf.format(rows.length - state.limit) + ')';
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  function populateFilters() {
+    var regions = Array.from(new Set(state.rows.map(function (r) { return r.r; }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+    var levels = Array.from(new Set(state.rows.map(function (r) { return r.lvl; }).filter(Boolean)));
+    var lvlOrder = ['Бакалавриат', 'Специалитет', 'Магистратура', 'Базовое высшее образование', 'Аспирантура'];
+    levels.sort(function (a, b) {
+      var ia = lvlOrder.indexOf(a), ib = lvlOrder.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    $('tRegion').innerHTML = '<option value="">Все регионы</option>' + regions.map(function (r) {
+      return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+    }).join('');
+    $('tLevel').innerHTML = '<option value="">Все уровни</option>' + levels.map(function (l) {
+      return '<option value="' + esc(l) + '">' + esc(l) + '</option>';
+    }).join('');
+  }
+
+  function renderTop() {
+    var top = (state.top || []).slice(0, 8);
+    if (!top.length) { $('tTopChips').innerHTML = ''; return; }
+    $('tTopChips').innerHTML = top.map(function (t) {
+      return '<button type="button" class="t-top-chip" data-cust="' + esc(t.name) + '" title="Показать целевые конкурсы с этим заказчиком">' +
+        esc(t.name) + ' <small>' + nf.format(t.competitions) + '</small></button>';
+    }).join('');
+  }
+
+  function renderStats(meta) {
+    $('tStatComps').textContent = fmt(meta.total_target_competitions);
+    $('tStatPlaces').textContent = fmt(meta.total_target_places);
+    $('tStatVuz').textContent = fmt(meta.universities);
+    $('tStatCust').textContent = fmt(meta.unique_customers);
+  }
+
+  function askAi() {
+    var rows = filteredRows();
+    var places = 0;
+    rows.forEach(function (r) { if (typeof r.places === 'number') places += r.places; });
+    var examples = rows.slice(0, 5).map(function (r) {
+      return r.v + ' — ' + (r.p || '') + ' (целевых мест: ' + (r.places == null ? 'не указано' : r.places) +
+        '; заказчики: ' + ((r.targets && r.targets.length) ? r.targets.join(', ') : 'не указаны') + ')';
+    }).join('\n');
+    var ctx = [
+      'Инструмент: страница «Целевое обучение: заказчики и целевые места» (данные публичного API Госуслуг, приём-2026).',
+      'Фильтры пользователя: запрос «' + (state.q || '') + '»; регион: ' + (state.region || 'любой') + '; уровень: ' + (state.level || 'любой') + '.',
+      'Найдено целевых конкурсов: ' + rows.length + '; сумма целевых мест: ' + places + '.',
+      examples ? ('Примеры из выдачи:\n' + examples) : 'По фильтрам ничего не найдено.',
+      'Ограничение: данные 2026 года по уже скачанному срезу; число мест суммарное по целевой квоте, заказчик в выгрузке может быть не указан. Это не гарантия заключения договора и не замена правилам вуза. В приёме-2027 целевая квота зачисляется на основном этапе; согласие по целевой квоте — до 5 августа 12:00 мск.'
+    ].join('\n').slice(0, 2300);
+    var question = 'Как выбрать целевую программу и что проверить перед подачей?';
+    var payload = {
+      source: 'target_education',
+      created_at: Date.now(),
+      context: ctx,
+      question: question,
+      default_prompt: question
+    };
+    try {
+      var raw = JSON.stringify(payload);
+      sessionStorage.setItem('pp_ai_context_v1', raw);
+      sessionStorage.setItem('5x5_ai_context', raw);
+    } catch (e) {}
+    window.location.href = '/ai.html';
+  }
+
+  function init() {
+    $('tList').innerHTML = '<div class="t-empty">Загружаем целевые конкурсы…</div>';
+    fetch('/target-data.json?v=20261220').then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function (d) {
+      state.meta = d.meta || {};
+      state.rows = Array.isArray(d.rows) ? d.rows : [];
+      state.top = Array.isArray(d.top_customers) ? d.top_customers : [];
+      state.ready = true;
+      renderStats(state.meta);
+      populateFilters();
+      renderTop();
+      render();
+    }).catch(function () {
+      state.ready = false;
+      $('tList').innerHTML = '<div class="t-empty">Не удалось загрузить данные целевого обучения. Обновите страницу чуть позже.</div>';
+      $('tCount').textContent = 'Данные недоступны';
+    });
+
+    $('tQuery').addEventListener('input', function () {
+      state.q = this.value; state.limit = LIMIT_STEP; render();
+    });
+    $('tRegion').addEventListener('change', function () {
+      state.region = this.value; state.limit = LIMIT_STEP; render();
+    });
+    $('tLevel').addEventListener('change', function () {
+      state.level = this.value; state.limit = LIMIT_STEP; render();
+    });
+    $('tReset').addEventListener('click', function () {
+      state.q = ''; state.region = ''; state.level = ''; state.limit = LIMIT_STEP;
+      $('tQuery').value = ''; $('tRegion').value = ''; $('tLevel').value = '';
+      render();
+    });
+    $('tTopChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cust]'); if (!b) return;
+      state.q = b.getAttribute('data-cust');
+      $('tQuery').value = state.q;
+      state.region = ''; $('tRegion').value = '';
+      state.level = ''; $('tLevel').value = '';
+      state.limit = LIMIT_STEP;
+      render();
+      $('tList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('tMore').addEventListener('click', function () {
+      state.limit += LIMIT_STEP; render();
+    });
+    $('tAskAi').addEventListener('click', askAi);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
