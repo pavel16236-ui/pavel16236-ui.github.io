@@ -136,7 +136,9 @@
 
   var CATALOG_KEYS = ['row_id', 'university', 'campus_or_faculty', 'code', 'program_name',
     'budget_places_2026', 'budget_pass_score_2026', 'targeted_places_2026', 'targeted_pass_score_2026',
-    'paid_places_2026', 'paid_pass_score_2026', 'tuition_per_year', 'is_pilot_4th_ege'];
+    'paid_places_2026', 'paid_pass_score_2026', 'tuition_per_year',
+    'has_dormitory', 'has_military_center', 'has_scholarships', 'has_employment_support',
+    'has_scientific_laboratories', 'is_pilot_4th_ege'];
 
   function normalizeCatalogRows(rows) {
     var out = [];

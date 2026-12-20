@@ -229,6 +229,10 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .pp-featlabel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--g700);margin-bottom:2px}
 .pp-featblock .pp-chips{margin:8px 0 0}
 .pp-featblock .feat-src{letter-spacing:0;text-transform:none}
+.f-badges{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0}
+.f-badge{display:inline-block;padding:3px 8px;border:1px solid rgba(18,13,12,.22);border-radius:999px;background:#f3e3a4;color:#120d0c;font-size:11px;line-height:1.3;font-weight:600}
+.pp-fbadges{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:8px;vertical-align:middle}
+.pp-fbadge{display:inline-block;padding:2px 7px;border:1px solid var(--g300);border-radius:999px;background:#f7f4ea;color:#57534a;font-size:10.5px;line-height:1.3;font-weight:600;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="/internal.css">
 <link rel="icon" href="data:,">
@@ -267,7 +271,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   </div>
   <div class="stats"><span class="pill" id="count">—</span><span>проходной по годам; 2026 — текущая кампания</span><label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="onlyTop"> только мои 5 вузов</label>
   <button class="btn ghost" id="reset" style="padding:6px 14px;font-size:12.5px">Сбросить</button></div>
-  <p style="margin:0 0 10px"><a class="btn ghost" href="/catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="/catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="/kalkulyator.html" style="margin-left:8px">План Б: платные места →</a> <a class="btn ghost" href="/target.html" style="margin-left:8px">Целевое обучение: заказчики →</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
+  <p style="margin:0 0 10px"><a class="btn ghost" href="/catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="/catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="/kalkulyator.html" style="margin-left:8px">План Б: платные места →</a> <a class="btn ghost" href="/tselevoe.html" style="margin-left:8px">Целевое обучение: заказчики →</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
   <div class="card" style="margin:0 0 16px;background:#fff">
     <h3 style="margin:0 0 6px">Симулятор: что если балл изменится</h3>
     <p style="margin:0 0 8px;color:#4A5266;font-size:13px">Введите балл — увидим, сколько программ в резерве, борьбе и амбиции.</p>
@@ -418,6 +422,17 @@ function syncFeatureChips(){
     b.setAttribute('aria-pressed', ACTIVE_FEATS.has(k)?'true':'false');
   });
 }
+function featBadgesFor(vuz){
+  const f=FEATURES[vuz]; if(!f) return '';
+  const list=[];
+  if(f.hostel) list.push('Общежитие');
+  if(f.militaryDepartment) list.push('ВУЦ');
+  if(f.specialScholarships) list.push('Спецстипендии');
+  if(f.employment) list.push('Трудоустройство');
+  if(f.scientificLaboratory) list.push('Лаборатории');
+  if(!list.length) return '';
+  return '<div class="f-badges" title="Признаки взяты из публичного API Госуслуг (2026); отмеченные означают, что вуз заявляет такую возможность. Условия уточняйте на сайте вуза.">'+list.map(x=>'<span class="f-badge">'+x+'</span>').join('')+'</div>';
+}
 function render(){
   const q=document.getElementById('q').value.toLowerCase().trim();
   const city=document.getElementById('city').value, dir=document.getElementById('dir').value;
@@ -450,6 +465,7 @@ function render(){
       <div class="top"><h3>${esc(v[0])}</h3><span class="code">${v[3]||''}</span></div>
       <div class="city">${esc(v[1])} ${SRC[v[0]]?`<a href="${SRCLINK[v[0]]||'#'}" target="_blank" rel="noopener" style="text-decoration:none" title="Открыть первоисточник"><span class="badge ${SRC[v[0]][1]}">${SRC[v[0]][0]} ↗</span></a>`:''}</div>
       <div class="prog">${esc(v[2])} ${z(v[6]||v[7])}</div>
+      ${featBadgesFor(v[0])}
       <div class="rows">${yrs}</div>
       <div class="rows"><span>Мест (план): <b>${v[9]||'—'}</b>${v[10]?` · платных ${v[10]}`:''}</span></div>
       <div class="rows"><span>ЕГЭ: ${esc(v[14]||'—')}</span></div>
@@ -495,7 +511,7 @@ render();
     if(!d||!d.items) return;
     FEATURES=d.items;
     const hint=document.getElementById('featHint');
-    if(hint&&d.meta) hint.textContent='Данные Госуслуг (2026) загружены для '+d.meta.matched_vuz+' из '+d.meta.catalog_vuz+' вузов каталога. Отмеченные признаки означают, что вуз заявляет такую возможность; условия уточняйте на сайте вуза.';
+    if(hint&&d.meta) hint.textContent='Признаки взяты из публичного API Госуслуг (2026); загружены для '+d.meta.matched_vuz+' из '+d.meta.catalog_vuz+' вузов каталога. Отмеченные означают, что вуз заявляет такую возможность. Условия и наличие мест уточняйте на сайте вуза.';
     syncFeatureChips(); render();
   }).catch(()=>{const hint=document.getElementById('featHint'); if(hint) hint.textContent='Не удалось загрузить признаки вузов — фильтр временно недоступен.';});
 })();
@@ -833,6 +849,11 @@ function aiRowFromProgram(p,idx){
     paid_places_2026:numOrNull(p.paidPlaces),
     paid_pass_score_2026:numOrNull(p.paid),
     tuition_per_year:null,
+    has_dormitory:!!(FEATURES[p.vuz]&&FEATURES[p.vuz].hostel),
+    has_military_center:!!(FEATURES[p.vuz]&&FEATURES[p.vuz].militaryDepartment),
+    has_scholarships:!!(FEATURES[p.vuz]&&FEATURES[p.vuz].specialScholarships),
+    has_employment_support:!!(FEATURES[p.vuz]&&FEATURES[p.vuz].employment),
+    has_scientific_laboratories:!!(FEATURES[p.vuz]&&FEATURES[p.vuz].scientificLaboratory),
     ...(pilot4thVuzNames.has(p.vuz)?{is_pilot_4th_ege:true}:{})
   };
 }
@@ -890,7 +911,7 @@ function cardHTML(p,mode){
   if(mode==='review')badge='<span class="pp-badge n">Уточни требования в вузе</span>';
   const scoreLine=p.budget===null?'':' · '+((p.ev&&p.ev[4])?'проходной общего конкурса ':'бюджетный балл по каталогу ')+YEAR+' · <strong>'+showValue(p.budget)+'</strong>';
   const placesLine=p.places===null?'':' · бюджетных мест по плану · <strong>'+showValue(p.places)+'</strong>';
-  return '<article class="pp-card"><div><b>'+esc(p.vuz)+' · '+esc(p.name)+'</b>'+
+  return '<article class="pp-card"><div><b>'+esc(p.vuz)+' · '+esc(p.name)+'</b>'+featureBadgesHtml(p.vuz)+
     '<p class="meta">'+[p.city,p.code].filter(Boolean).map(esc).join(' · ')+scoreLine+placesLine+'</p>'+
     '<p class="subj">'+esc(programExams(p))+'</p>'+
     (p.internal?'<p class="meta">Внутренние испытания · '+esc(p.internal)+'</p>':'')+badge+competitionNote(p)+
@@ -913,7 +934,7 @@ function institutionsHTML(list){
   for(const p of list){(map.get(p.vuz)||map.set(p.vuz,[]).get(p.vuz)).push(p)}
   shownGroups=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ru'));
   return shownGroups.slice(0,vuzLimit).map(([name,arr])=>
-    '<details class="pp-inst"><summary><strong>'+esc(name)+'</strong><span class="hint">'+
+    '<details class="pp-inst"><summary><strong>'+esc(name)+'</strong>'+featureBadgesHtml(name)+'<span class="hint">'+
     esc(programCount(arr.length))+(arr[0].city?' · '+esc(arr[0].city):'')+'</span></summary><div>'+
     arr.map(p=>cardHTML(p,view)).join('')+'</div></details>').join('')||
     '<div class="pp-empty"><b>По этим условиям программы не найдены</b><p>Попробуй поискать по другому названию или выбрать другой город.</p></div>';
@@ -924,6 +945,17 @@ function emptyHTML(active,views){
   return '<div class="pp-empty"><b>В выборке нет программ по этим условиям</b><p>Можно изменить предметы или посмотреть больше городов.</p>'+
     '<div class="actions">'+actions+(S.city?'<button class="pp-tab" id="ppAllCities">Все города</button>':'')+
     '<button class="pp-tab" id="ppToPanel">Изменить фильтры</button></div></div>';
+}
+function featureBadgesHtml(vuz){
+  const f=FEATURES[vuz]; if(!f) return '';
+  const list=[];
+  if(f.hostel) list.push('Общежитие');
+  if(f.militaryDepartment) list.push('ВУЦ');
+  if(f.specialScholarships) list.push('Спецстипендии');
+  if(f.employment) list.push('Трудоустройство');
+  if(f.scientificLaboratory) list.push('Лаборатории');
+  if(!list.length) return '';
+  return '<span class="pp-fbadges" title="Признаки из публичного API Госуслуг (2026); условия уточняйте на сайте вуза">'+list.map(x=>'<span class="pp-fbadge">'+x+'</span>').join('')+'</span>';
 }
 function renderFeatures(){
   const wrap=document.getElementById('ppFeatures'); if(!wrap) return;

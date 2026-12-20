@@ -46,9 +46,22 @@
     }
     $('tList').innerHTML = shown.map(function (r) {
       var meta = [r.v, r.c, r.code, r.lvl, r.form].filter(Boolean).map(esc).join(' · ');
-      var targets = (r.targets && r.targets.length)
-        ? '<div class="t-custs">' + r.targets.map(function (t) { return '<span class="t-cust">' + esc(t) + '</span>'; }).join('') + '</div>'
-        : '<div class="t-cust-none">Заказчик не указан в данных Госуслуг — уточните в правилах вуза.</div>';
+      var offers = Array.isArray(r.offers) ? r.offers : [];
+      var targets = '';
+      if (offers.length) {
+        targets = '<div class="t-custs">' + offers.map(function (o) {
+          var label = o.name;
+          if (typeof o.agreements === 'number') label += ' · ' + nf.format(o.agreements) + ' ' + (o.agreements === 1 ? 'договор' : (o.agreements >= 2 && o.agreements <= 4 ? 'договора' : 'договоров')) + ' по плану';
+          if (o.link) {
+            return '<a class="t-cust t-cust-link" href="' + esc(o.link) + '" target="_blank" rel="noopener noreferrer" title="Открыть предложение на Работе России">' + esc(label) + ' ↗</a>';
+          }
+          return '<span class="t-cust">' + esc(label) + '</span>';
+        }).join('') + '</div>';
+      } else if (r.targets && r.targets.length) {
+        targets = '<div class="t-custs">' + r.targets.map(function (t) { return '<span class="t-cust">' + esc(t) + '</span>'; }).join('') + '</div>';
+      } else {
+        targets = '<div class="t-cust-none">Заказчик не указан в данных Госуслуг — уточните в правилах вуза.</div>';
+      }
       var placesText = (typeof r.places === 'number')
         ? '<b>' + nf.format(r.places) + '</b> ' + (r.places === 1 ? 'целевое место' : (r.places >= 2 && r.places <= 4 ? 'целевых места' : 'целевых мест'))
         : 'Число целевых мест не указано';
@@ -105,13 +118,24 @@
     var places = 0;
     rows.forEach(function (r) { if (typeof r.places === 'number') places += r.places; });
     var examples = rows.slice(0, 5).map(function (r) {
+      var offers = Array.isArray(r.offers) ? r.offers : [];
+      var names = offers.length ? offers.map(function (o) { return o.name; }) : (r.targets || []);
+      var agr = 0; var hasAgr = false; var link = '';
+      offers.forEach(function (o) {
+        if (typeof o.agreements === 'number') { agr += o.agreements; hasAgr = true; }
+        if (!link && o.link) link = o.link;
+      });
       return r.v + ' — ' + (r.p || '') + ' (целевых мест: ' + (r.places == null ? 'не указано' : r.places) +
-        '; заказчики: ' + ((r.targets && r.targets.length) ? r.targets.join(', ') : 'не указаны') + ')';
+        '; заказчики: ' + (names.length ? names.join(', ') : 'не указаны') +
+        (offers.length ? '; целевых предложений: ' + offers.length : '') +
+        (hasAgr ? '; плановых договоров: ' + agr : '') +
+        (link ? '; ссылка: ' + link : '') + ')';
     }).join('\n');
     var ctx = [
       'Инструмент: страница «Целевое обучение: заказчики и целевые места» (данные публичного API Госуслуг, приём-2026).',
       'Фильтры пользователя: запрос «' + (state.q || '') + '»; регион: ' + (state.region || 'любой') + '; уровень: ' + (state.level || 'любой') + '.',
-      'Найдено целевых конкурсов: ' + rows.length + '; сумма целевых мест: ' + places + '.',
+      'Найдено целевых конкурсов: ' + rows.length + '; сумма целевых мест: ' + places +
+        '; с предложениями заказчиков (customers): ' + rows.filter(function (r) { return Array.isArray(r.offers) && r.offers.length; }).length + '.',
       examples ? ('Примеры из выдачи:\n' + examples) : 'По фильтрам ничего не найдено.',
       'Ограничение: данные 2026 года по уже скачанному срезу; число мест суммарное по целевой квоте, заказчик в выгрузке может быть не указан. Это не гарантия заключения договора и не замена правилам вуза. В приёме-2027 целевая квота зачисляется на основном этапе; согласие по целевой квоте — до 5 августа 12:00 мск.'
     ].join('\n').slice(0, 2300);
