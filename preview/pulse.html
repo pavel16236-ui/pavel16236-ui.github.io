@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс — превью стиля | Пять на пять</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+body{background:#0B0E11;color:#F3F6F4;font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,14,17,.86);backdrop-filter:blur(14px);border-bottom:1px solid #1B232B}
+.top-in{max-width:1380px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border:1px solid #D8FF4F;color:#D8FF4F;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;border-radius:8px}
+.logo-text{font-family:"Inter Tight",sans-serif;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{font-size:11.5px;font-weight:600;color:#9BA8B5;text-decoration:none;padding:7px 10px;border-radius:999px}
+.nav a:hover{color:#F3F6F4;background:#151B21}
+.nav a.active{color:#D8FF4F;background:#18211A;box-shadow:inset 0 0 0 1px #2B3A1D}
+.cta-top{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 16px;background:#D8FF4F;color:#0B0E11;text-decoration:none;font-size:11.5px;font-weight:800;border-radius:999px;white-space:nowrap;transition:transform .15s,box-shadow .15s;will-change:transform}
+.cta-top:hover{box-shadow:0 0 26px rgba(216,255,79,.28)}
+.wrap{max-width:1380px;margin:0 auto;padding:28px 24px 56px}
+.hero{margin-bottom:20px;padding:22px 24px;border:1px solid #1E2830;border-radius:20px;background:radial-gradient(1200px 280px at 15% -10%,rgba(94,234,212,.12),transparent 60%),radial-gradient(900px 240px at 90% 0%,rgba(216,255,79,.08),transparent 60%),#10151A;overflow:hidden}
+.hero-kicker{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:#8B98A5;margin-bottom:14px}
+.hero-kicker i{width:5px;height:5px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 10px #5EEAD4;animation:pulse 1.8s infinite}
+.hero-kicker i.line{width:24px;height:1px;border-radius:0;background:#2A343D;box-shadow:none;animation:none}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.hero h1{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.04em;margin:0 0 12px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#D8FF4F,#5EEAD4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;margin:0;font-size:13.5px;line-height:1.55;color:#9BA8B5}
+.hero-stats{display:flex;gap:8px}
+.hero-stats div{padding:10px 14px;border:1px solid #232D36;border-radius:14px;background:#0E1318;min-width:86px}
+.hero-stats b{display:block;font-family:"JetBrains Mono",monospace;font-size:23px;line-height:1;color:#D8FF4F;font-variant-numeric:tabular-nums}
+.hero-stats span{display:block;margin-top:5px;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#7D8B98}
+.layout{display:grid;grid-template-columns:232px minmax(0,390px) minmax(0,1fr);gap:14px;align-items:start}
+.col-left,.col-mid,.col-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:#11161B;border:1px solid #1F2830;border-radius:16px;padding:15px;min-width:0;transition:border-color .18s,transform .18s}
+.card:hover{border-color:#2E3C47}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.kicker{display:block;font-family:"JetBrains Mono",monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.09em;color:#7D8B98;margin-bottom:4px}
+h2{font-family:"Inter Tight",sans-serif;font-size:15px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:700}
+.pct{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:#D8FF4F}
+.bar{height:5px;border-radius:999px;background:#1B242C;margin-bottom:11px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5EEAD4,#D8FF4F);box-shadow:0 0 12px rgba(216,255,79,.4)}
+.acc{display:flex;flex-direction:column;gap:4px}
+.acc-item{border:1px solid transparent;border-radius:10px;background:#0E1318}
+.acc-item.open{border-color:#2D3B47;background:#141B21;box-shadow:inset 2px 0 0 #D8FF4F}
+.acc-head{width:100%;display:flex;align-items:center;gap:8px;padding:7px 8px;background:transparent;border:0;text-align:left;cursor:pointer;border-radius:10px}
+.acc-head:hover{background:#161D24}
+.acc-badge{flex-shrink:0;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#1B242C;color:#9BA8B5;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:600}
+.acc-item.done .acc-badge{background:#D8FF4F;color:#0B0E11}
+.acc-item.season .acc-badge{background:#151B21;border:1px dashed #35424D}
+.acc-title{flex:1;font-size:11.5px;font-weight:700;line-height:1.2}
+.acc-meta{display:flex;align-items:center;gap:4px;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#7D8B98}
+.acc-meta b{font-weight:600}
+.acc-meta i{font-style:normal;font-size:8px;color:#5C6A76}
+.acc-item.done .acc-meta b{color:#5EEAD4}
+.season-tag{padding:2px 5px;border-radius:5px;background:#1B242C;color:#8B98A5;font-size:8px;text-transform:uppercase;letter-spacing:.05em}
+.acc-body{padding:0 9px 9px 36px;display:flex;flex-direction:column;gap:5px}
+.acc-body[hidden]{display:none}
+.task{display:flex;align-items:flex-start;gap:6px;font-size:10.5px;line-height:1.35;color:#B7C2CC;cursor:pointer}
+.task input{width:13px;height:13px;margin:1px 0 0;accent-color:#D8FF4F;flex-shrink:0}
+.task.done span{color:#65737F;text-decoration:line-through}
+.acc-link{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#5EEAD4;text-decoration:none}
+.acc-link:hover{color:#D8FF4F}
+.nav-card h2{margin-bottom:8px}
+.side-nav{display:flex;flex-direction:column;gap:1px}
+.side-nav a{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 6px;text-decoration:none;font-size:10.5px;font-weight:600;color:#C6D0D9;border-radius:7px}
+.side-nav a:hover{background:#161D24;color:#F3F6F4}
+.side-nav b{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:400;color:#7D8B98;text-align:right}
+.save-box{margin-top:12px;padding-top:11px;border-top:1px dashed #2A343D}
+.saved{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#5EEAD4;margin-bottom:8px}
+.share{width:100%;height:35px;background:#D8FF4F;color:#0B0E11;border:0;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;transition:box-shadow .15s,background .15s}
+.share:hover{box-shadow:0 0 22px rgba(216,255,79,.25)}
+.share.copied{background:#5EEAD4}
+.hint{font-size:9px;line-height:1.4;color:#6C7A86;margin:7px 0 0}
+.panel .note{font-size:10.5px;line-height:1.45;color:#8B98A5;margin:0 0 10px}
+.status{font-family:"JetBrains Mono",monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:999px;border:1px solid #2A343D;color:#8B98A5;white-space:nowrap}
+.status.ok{color:#5EEAD4;border-color:#214A45;background:#0F211F}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:block;min-width:0}
+.field>span{display:block;font-family:"JetBrains Mono",monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:#7D8B98;margin-bottom:4px}
+.field input,.field select{width:100%;height:38px;padding:0 10px;background:#0C1116;border:1px solid #27323C;border-radius:9px;font-size:12px;color:#F3F6F4;outline:none}
+.field input:focus,.field select:focus{border-color:#5EEAD4;box-shadow:0 0 0 3px rgba(94,234,212,.12)}
+.subhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 6px}
+.subhead b{font-size:11px}
+.subhead span{font-size:9px;color:#6C7A86}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.pills button{height:29px;padding:0 12px;background:#0C1116;border:1px solid #27323C;border-radius:999px;font-size:10.5px;font-weight:600;color:#B7C2CC;cursor:pointer}
+.pills button:hover{border-color:#3B4A57}
+.pills button.on{background:#D8FF4F;border-color:#D8FF4F;color:#0B0E11}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}
+.subject{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;border:1px solid #232D36;background:#0C1116;border-radius:9px}
+.subject.on{border-color:#5EEAD4;background:#0E1B1C;box-shadow:0 0 0 1px rgba(94,234,212,.2)}
+.subject label{display:flex;align-items:center;gap:5px;min-width:0;cursor:pointer}
+.subject input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:#D8FF4F;flex-shrink:0}
+.subject label span{font-size:10px;line-height:1.2;font-weight:600;color:#C6D0D9}
+.subject .score{width:38px;height:27px;border:1px solid #27323C;border-radius:7px;background:#11161B;text-align:center;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;color:#D8FF4F;padding:0;outline:none}
+.subject.on .score{border-color:#2F5B52}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{height:28px;padding:0 10px;background:#0C1116;border:1px solid #27323C;border-radius:999px;font-size:10px;font-weight:600;color:#B7C2CC;cursor:pointer}
+.chips button:hover{border-color:#3B4A57}
+.chips button.on{background:#1D2B1A;border-color:#4C6B2E;color:#D8FF4F}
+.city-chips{max-height:92px;overflow:auto;margin-bottom:4px}
+.check{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:11px;color:#C6D0D9;cursor:pointer}
+.check input{width:14px;height:14px;accent-color:#D8FF4F}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.choice-grid div{background:#0C1116;border:1px solid #1D262E;border-radius:9px;padding:7px 9px}
+.choice-grid span{display:block;font-family:"JetBrains Mono",monospace;font-size:7.5px;text-transform:uppercase;letter-spacing:.06em;color:#6C7A86;margin-bottom:2px}
+.choice-grid b{font-size:11px;font-weight:700;color:#E6EDF2}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan-item{padding:9px;border:1px solid #1F2830;background:#0C1116;border-radius:10px;min-width:0}
+.plan-item b{display:block;font-size:11px;line-height:1.3;margin-bottom:3px;color:#E6EDF2}
+.plan-item small{display:block;font-size:9.5px;color:#7D8B98;margin-bottom:6px}
+.plan-item span{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:8px;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#1B242C;color:#9BA8B5}
+.right-pair{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:stretch}
+.next-card{background:linear-gradient(145deg,#D8FF4F,#B9F23B);color:#0B0E11;border-color:#D8FF4F;display:flex;flex-direction:column}
+.next-card .kicker{color:#3A4A12}
+.next-card h2{font-size:14px;margin-bottom:6px;color:#0B0E11}
+.next-card p{font-size:10px;line-height:1.45;color:#2C390E;margin:0 0 11px}
+.btn-dark{align-self:flex-start;display:inline-flex;align-items:center;height:32px;padding:0 13px;background:#0B0E11;color:#F3F6F4;text-decoration:none;font-size:10.5px;font-weight:800;border-radius:999px;margin-top:auto}
+.btn-dark:hover{box-shadow:0 0 18px rgba(11,14,17,.35)}
+.ready-row{display:flex;align-items:center;gap:10px}
+.ring{--p:0%;flex-shrink:0;width:80px;height:80px;border-radius:50%;background:conic-gradient(#D8FF4F 0 var(--p),#1D262E var(--p) 100%);display:flex;align-items:center;justify-content:center}
+.ring i{width:62px;height:62px;border-radius:50%;background:#11161B;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.ring b{font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1;color:#D8FF4F}
+.ring span{font-size:6.5px;text-transform:uppercase;letter-spacing:.05em;color:#7D8B98;margin-top:2px}
+.ready-row ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:9px;line-height:1.3;color:#7D8B98}
+.ready-row li{padding-left:12px;position:relative}
+.ready-row li::before{content:"";position:absolute;left:0;top:3px;width:6px;height:6px;border:1px solid #35424D;border-radius:50%}
+.ready-row li.ok{color:#C6D0D9}
+.ready-row li.ok::before{background:#D8FF4F;border-color:#D8FF4F;box-shadow:0 0 6px rgba(216,255,79,.5)}
+.match-lead{font-size:11px;line-height:1.45;margin:0 0 8px;color:#B7C2CC}
+.match-lead b{color:#D8FF4F}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match-grid div{padding:8px 9px;border:1px solid #1F2830;background:#0C1116;border-radius:10px}
+.match-grid b{display:block;font-size:11px;line-height:1.25;margin-bottom:3px;color:#E6EDF2}
+.match-grid small{font-size:9px;line-height:1.35;color:#7D8B98}
+.route-card .note{margin-bottom:8px}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.links a{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:#5EEAD4;text-decoration:none}
+.links a:hover{color:#D8FF4F}
+.foot{border-top:1px solid #1B232B;padding:16px 24px;font-family:"JetBrains Mono",monospace;font-size:9px;color:#5C6A76;text-align:center}
+@media(max-width:1180px){.layout{grid-template-columns:200px minmax(0,340px) minmax(0,1fr)}.nav a{padding:6px 7px;font-size:10.5px}}
+@media(max-width:980px){.layout{grid-template-columns:200px minmax(0,1fr)}.col-right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}.choice-card,.plan-card,.match-card,.route-card{grid-column:1/-1}.nav{display:none}}
+@media(max-width:720px){.top-in{padding:0 14px}.wrap{padding:18px 14px 40px}.layout{grid-template-columns:1fr}.col-right{grid-template-columns:1fr}.hero-stats{width:100%}.hero-stats div{flex:1}.right-pair{grid-template-columns:1fr}.logo-text{display:none}.subjects{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body class="pulse">
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/"><span class="logo-mark">5×5</span><span class="logo-text">Пять на пять</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/cabinet.html" class="active">Кабинет</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="cta-top" href="/catalog.html" data-magnetic>Подобрать вуз <span>→</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker"><span>Личный кабинет</span><i></i><span>приём-2027</span><i></i><span>без регистрации</span></div>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <h1>Мой маршрут<br><em>поступления</em></h1>
+        <p class="lead">Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
+      </div>
+      <div class="hero-stats">
+        <div><b class="count" data-to="245">0</b><span>баллов</span></div>
+        <div><b class="count" data-to="3">0</b><span>предмета</span></div>
+        <div><b class="count" data-to="11">0</b><span>класс</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="col-left">
+      <section class="card path-card">
+        <div class="card-head"><div><span class="kicker">Шаги маршрута</span><h2>Твой путь</h2></div><span class="pct">21%</span></div>
+        <div class="bar"><i style="width:21%"></i></div>
+        <div class="acc">
+          <div class="acc-item done">
+            <button class="acc-head" type="button"><span class="acc-badge">✓</span><span class="acc-title">Профиль и цель</span><span class="acc-meta"><b>2/2</b><i>▾</i></span></button>
+            <div class="acc-body" hidden>
+              <label class="task done"><input type="checkbox" checked><span>Выбрать класс (8–11)</span></label>
+              <label class="task done"><input type="checkbox" checked><span>Определить цель: бюджет или платное</span></label>
+            </div>
+          </div>
+          <div class="acc-item open">
+            <button class="acc-head" type="button"><span class="acc-badge">2</span><span class="acc-title">Экзамены и баллы</span><span class="acc-meta"><b>3/4</b><i>▾</i></span></button>
+            <div class="acc-body">
+              <label class="task done"><input type="checkbox" checked><span>Отметить 3+ предмета ЕГЭ</span></label>
+              <label class="task done"><input type="checkbox" checked><span>Вписать баллы или ориентир</span></label>
+              <label class="task done"><input type="checkbox" checked><span>Учесть доп. баллы (ИД)</span></label>
+              <label class="task"><input type="checkbox"><span>Проверить комбинации в каталоге</span></label>
+              <a class="acc-link" href="/id.html">Калькулятор ИД (+10) →</a>
+              <a class="acc-link" href="/catalog.html">Подбор направлений →</a>
+            </div>
+          </div>
+          <div class="acc-item"><button class="acc-head" type="button"><span class="acc-badge">3</span><span class="acc-title">Города и форма</span><span class="acc-meta"><b>0/3</b><i>▾</i></span></button><div class="acc-body" hidden></div></div>
+          <div class="acc-item"><button class="acc-head" type="button"><span class="acc-badge">4</span><span class="acc-title">Интересы и стратегия</span><span class="acc-meta"><b>0/2</b><i>▾</i></span></button><div class="acc-body" hidden></div></div>
+          <div class="acc-item"><button class="acc-head" type="button"><span class="acc-badge">5</span><span class="acc-title">Маршрут 5×5</span><span class="acc-meta"><b>1/3</b><i>▾</i></span></button><div class="acc-body" hidden></div></div>
+          <div class="acc-item"><button class="acc-head" type="button"><span class="acc-badge">6</span><span class="acc-title">Олимпиады</span><span class="acc-meta"><b>0/2</b><i>▾</i></span></button><div class="acc-body" hidden></div></div>
+          <div class="acc-item"><button class="acc-head" type="button"><span class="acc-badge">7</span><span class="acc-title">Документы</span><span class="acc-meta"><b>0/3</b><i>▾</i></span></button><div class="acc-body" hidden></div></div>
+          <div class="acc-item season"><button class="acc-head" type="button"><span class="acc-badge">🔒</span><span class="acc-title">Зачисление</span><span class="acc-meta"><span class="season-tag">сезон</span><i>▾</i></span></button><div class="acc-body" hidden>
+            <p class="note">Откроется с 27 июля — пока можно посмотреть инструменты:</p>
+            <a class="acc-link" href="/ovp-vpp.html">Тренажёр ОВП / ВВП →</a>
+            <a class="acc-link" href="/soglasie.html">Чек-лист согласия →</a>
+          </div></div>
+        </div>
+      </section>
+
+      <section class="card nav-card">
+        <span class="kicker">Навигация</span>
+        <h2>Разделы кабинета</h2>
+        <nav class="side-nav">
+          <a href="#"><span>🎯 Подбор под профиль</span><b>по баллам 245</b></a>
+          <a href="#"><span>📋 Мой план 5×5</span><b>3 программы</b></a>
+          <a href="#"><span>👤 Профиль и баллы</span><b>3 предм. · 245</b></a>
+          <a href="#"><span>📅 Календарь и правила</span><b>20 янв. / 1 фев.</b></a>
+          <a href="#"><span>🏅 Олимпиады и БВИ</span><b>ОКСО · проверка</b></a>
+          <a href="#"><span>🏠 Общежитие</span><b>10 вопросов</b></a>
+          <a href="#"><span>✦ Спросить ИИ</span><b>по кабинету</b></a>
+          <a href="#"><span>⚡ Доступ «До приказа»</span><b>990 ₽</b></a>
+        </nav>
+        <div class="save-box">
+          <div class="saved">Сохранено в 16:45</div>
+          <button class="share" type="button">Скопировать ссылку</button>
+          <p class="hint">Без регистрации: ссылка откроет этот же кабинет на другом устройстве или у родителей.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section class="col-mid">
+      <section class="card panel">
+        <div class="card-head"><div><span class="kicker">Шаг 1</span><h2>Профиль и цель</h2></div><span class="status ok">заполнен</span></div>
+        <div class="row2">
+          <label class="field"><span>Класс</span><select><option>11 класс</option></select></label>
+          <label class="field"><span>Цель поступления</span><select><option>Бюджет</option></select></label>
+        </div>
+        <p class="note">Класс нужен, чтобы подсказки и сроки были по твоей кампании. Цель помогает выбрать стратегию.</p>
+      </section>
+
+      <section class="card panel">
+        <div class="card-head"><div><span class="kicker">Шаг 2</span><h2>Экзамены и баллы</h2></div><span class="status ok">245 баллов</span></div>
+        <p class="note">Отметь предметы ЕГЭ и впиши примерные баллы. Сумма считается по трём лучшим предметам + ИД.</p>
+        <div class="subhead"><b>Учусь примерно на</b><span>быстрый ориентир для отмеченных предметов</span></div>
+        <div class="pills"><button type="button">до 60</button><button type="button">60–70</button><button type="button">70–80</button><button type="button" class="on">80+</button></div>
+        <div class="subjects">
+          <div class="subject on"><label><input type="checkbox" checked><span>Русский язык</span></label><input class="score" value="80"></div>
+          <div class="subject on"><label><input type="checkbox" checked><span>Математика (профиль)</span></label><input class="score" value="80"></div>
+          <div class="subject on"><label><input type="checkbox" checked><span>Информатика</span></label><input class="score" value="80"></div>
+          <div class="subject"><label><input type="checkbox"><span>Физика</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>Химия</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>Биология</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>Обществознание</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>История</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>Литература</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>География</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>Иностранный язык</span></label><input class="score" placeholder="—"></div>
+          <div class="subject"><label><input type="checkbox"><span>Китайский язык</span></label><input class="score" placeholder="—"></div>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Сумма 3 лучших ЕГЭ + ИД</span><input value="245"></label>
+          <label class="field"><span>Индивидуальные достижения</span><input value="5"></label>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <div class="card-head"><div><span class="kicker">Шаг 3</span><h2>Города и форма обучения</h2></div><span class="status">Москва</span></div>
+        <label class="field"><span>Найти город</span><input placeholder="Город… (пусто — любой)"></label>
+        <div class="chips city-chips"><button type="button" class="on">Москва ×</button><button type="button">Санкт-Петербург</button><button type="button">Казань</button><button type="button">Екатеринбург</button><button type="button">Новосибирск</button><button type="button">Томск</button><button type="button">Нижний Новгород</button><button type="button">Самара</button></div>
+        <div class="subhead"><b>Форма обучения</b><span>обычно выбирают очную</span></div>
+        <div class="chips"><button type="button">Любая</button><button type="button" class="on">Очная</button><button type="button">Очно-заочная</button><button type="button">Заочная</button></div>
+        <div class="subhead"><b>Основа обучения</b><span>можно несколько</span></div>
+        <div class="chips"><button type="button" class="on">Бюджет</button><button type="button">Целевое</button><button type="button">Платное</button></div>
+        <label class="check"><input type="checkbox"><span>Только вузы с общежитием</span></label>
+      </section>
+    </section>
+
+    <aside class="col-right">
+      <section class="card choice-card">
+        <div class="card-head"><div><span class="kicker">Твой выбор</span><h2>Что выбрано</h2></div><span class="status ok">черновик</span></div>
+        <div class="choice-grid">
+          <div><span>Класс</span><b>11 класс</b></div><div><span>Цель</span><b>Бюджет</b></div>
+          <div><span>Баллы</span><b>245 (ИД 5)</b></div><div><span>Экзамены</span><b>3 предмета</b></div>
+          <div><span>Города</span><b>Москва</b></div><div><span>Форма</span><b>Очная</b></div>
+          <div><span>Основа</span><b>Бюджет</b></div><div><span>Общежитие</span><b>не обязательно</b></div>
+        </div>
+      </section>
+
+      <section class="card plan-card">
+        <div class="card-head"><div><span class="kicker">Из плана 5×5</span><h2>Мой выбор и программы</h2></div><span class="status ok">3 программы</span></div>
+        <div class="plan-grid">
+          <div class="plan-item"><b>Бизнес-информатика, Бакалавр, Цифровая трансформация</b><small>Финуниверситет</small><span>приоритет 1</span></div>
+          <div class="plan-item"><b>Информатика и вычислительная техника</b><small>РТУ МИРЭА</small><span>Москва</span></div>
+        </div>
+      </section>
+
+      <div class="right-pair">
+        <section class="card next-card">
+          <span class="kicker">Следующий шаг</span>
+          <h2>Подбери 5 вузов под свой набор ЕГЭ</h2>
+          <p>Проверь ориентиры проходных баллов 2026 года и распредели программы на надёжные, сбалансированные и амбициозные.</p>
+          <a class="btn-dark" href="/catalog.html">Открыть каталог →</a>
+        </section>
+        <section class="card ready-card">
+          <span class="kicker">Готовность плана</span>
+          <div class="ready-row">
+            <div class="ring" style="--p:50%"><i><b>50%</b><span>заполнено</span></i></div>
+            <ul>
+              <li class="ok">Выбраны 3+ предмета ЕГЭ</li>
+              <li class="ok">Указана сумма баллов</li>
+              <li>Выбран город поступления</li>
+              <li>Добавлены программы в план</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="card match-card">
+        <div class="card-head"><div><span class="kicker">Ориентир 2026</span><h2>Куда проходили с таким баллом</h2></div><span class="status ok">выше минимума: 2 382</span></div>
+        <p class="match-lead">С суммой <b>245</b> выше минимума зачисленных 2026 — <b>2 382</b> из 3 140 направлений, выше медианы — <b>2 035</b>.</p>
+        <div class="match-grid">
+          <div><b>Педагогическое образование</b><small>31 программа · выше медианы: 27 · вузов: 12</small></div>
+          <div><b>Экономика</b><small>30 программ · выше медианы: 25 · вузов: 1</small></div>
+        </div>
+      </section>
+
+      <section class="card route-card">
+        <div class="card-head"><div><span class="kicker">Результат</span><h2>Маршрут 5×5</h2></div><span class="status">не собран</span></div>
+        <p class="note">Пока маршрут не собран. Заполни шаги слева и нажми «Собрать маршрут» — здесь появятся 5 вузов с приоритетами.</p>
+        <div class="links"><a href="/spiski.html">Конкурсные списки →</a><a href="/soglasie.html">Согласие →</a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div>© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div>
+</footer>
+
+
+<script>
+(function(){
+  // аккордеон
+  document.querySelectorAll('.acc-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.acc-item');
+      var body = item.querySelector('.acc-body');
+      var open = item.classList.toggle('open');
+      if (body) body.hidden = !open;
+      var arrow = btn.querySelector('.acc-meta i');
+      if (arrow) arrow.textContent = open ? '▴' : '▾';
+    });
+  });
+  // чекбоксы
+  document.querySelectorAll('.task input').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      cb.closest('.task').classList.toggle('done', cb.checked);
+    });
+  });
+  // предметы
+  document.querySelectorAll('.subject input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      cb.closest('.subject').classList.toggle('on', cb.checked);
+    });
+  });
+  // чипсы и пилюли
+  document.querySelectorAll('.chips, .pills').forEach(function(group){
+    group.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      if (group.classList.contains('pills')) {
+        group.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      } else {
+        b.classList.toggle('on');
+      }
+    });
+  });
+  // копировать ссылку
+  document.querySelectorAll('.share').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.origin + location.pathname + '#state=demo';
+      function ok(){ var t=btn.textContent; btn.textContent='✓ Ссылка скопирована'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent=t; btn.classList.remove('copied'); }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, ok); else ok();
+    });
+  });
+  // счётчики
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.count').forEach(function(el){
+    var to = Number(el.getAttribute('data-to')) || 0;
+    if (reduce) { el.textContent = to; return; }
+    var t0 = performance.now(), dur = 900;
+    function tick(now){
+      var p = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+  // магнитная кнопка (для Pulse)
+  if (!reduce) {
+    document.querySelectorAll('[data-magnetic]').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width/2) / r.width * 14;
+        var y = (e.clientY - r.top - r.height/2) / r.height * 10;
+        el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
