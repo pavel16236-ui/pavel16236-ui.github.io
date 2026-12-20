@@ -357,7 +357,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   </table></div>
   <p class="muted" style="font-size:11.5px;margin-top:8px">Проверено 26.10.2026. Для точного проходного нужен приказ о зачислении.</p>
 </div>
-<div class="grid" id="list"></div></div>
+<div class="grid" id="list"></div><div id="listMore" style="text-align:center;margin:18px 0 4px"></div></div>
 
 <footer><div class="wrap">© 2026 «Пять на пять» · <a href="porogi.html">Пороги ЕГЭ</a> · <a href="rating.html">Рейтинг по среднему баллу</a> · <a href="regions.html">Приём по регионам</a> · <a href="methodology.html">Методология и источники</a> · <a href="market.html">Сколько стоит помощь поступить</a> · данные: официальные приказы и списки вузов</div></footer>
 
@@ -433,6 +433,7 @@ function featBadgesFor(vuz){
   if(!list.length) return '';
   return '<div class="f-badges" title="Признаки взяты из публичного API Госуслуг (2026); отмеченные означают, что вуз заявляет такую возможность. Условия уточняйте на сайте вуза.">'+list.map(x=>'<span class="f-badge">'+x+'</span>').join('')+'</div>';
 }
+let SHOWN=60;
 function render(){
   const q=document.getElementById('q').value.toLowerCase().trim();
   const city=document.getElementById('city').value, dir=document.getElementById('dir').value;
@@ -450,9 +451,10 @@ function render(){
     return true;
   });
   rows.sort((a,b)=>{const ta=TOP.includes(a[0]),tb=TOP.includes(b[0]); if(ta!==tb) return tb-ta; return ((b[6]||b[7]||0)-(a[6]||a[7]||0));});
-  document.getElementById('count').textContent=rows.length+' программ';
+  document.getElementById('count').textContent=rows.length+' программ'+(rows.length>SHOWN?' · показано '+SHOWN:'');
   const z=(score)=>{ if(!my||!score) return ''; const d=score-my; if(d<=-10) return '<span class="badge b-green">резерв</span>'; if(d<10) return '<span class="badge b-yellow">борьба</span>'; return '<span class="badge b-red">амбиция</span>'; };
-  document.getElementById('list').innerHTML = rows.length? rows.map(v=>{
+  const shown=rows.slice(0,SHOWN);
+  document.getElementById('list').innerHTML = shown.length? shown.map(v=>{
     const key=v[0]+'|'+v[2]+'|'+v[1];
     ;
     const on=saved.includes(key)?'on':'';
@@ -478,6 +480,13 @@ function render(){
       <div class="actions">${vpLink}${admLink}<button class="${on}" onclick="togglePlan('${key.replace(/'/g,"\\'")}',this)">${on?'В плане':'В план'}</button><button class="${TOP.includes(v[0])?'on':''}" title="Мой вуз (до 5)" onclick="toggleTop('${v[0].replace(/'/g,"\\'")}',this)">★</button></div>
     </div>`;
   }).join('') : '<div class="empty">Ничего не найдено. Сбросьте фильтры.</div>';
+  const more=document.getElementById('listMore');
+  if(more){
+    if(rows.length>SHOWN){
+      more.innerHTML='<button type="button" id="listMoreBtn" style="padding:11px 22px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;font:700 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer">Показать ещё '+Math.min(60, rows.length-SHOWN)+' из '+(rows.length-SHOWN)+'</button>';
+      const mb=document.getElementById('listMoreBtn'); if(mb) mb.onclick=function(){ SHOWN+=60; render(); };
+    } else more.innerHTML='';
+  }
 }
 function toggleTop(vuz,btn){
   const i=TOP.indexOf(vuz);
@@ -493,9 +502,9 @@ function togglePlan(key,btn){
   localStorage.setItem('pp_plan',JSON.stringify(saved));
 }
 initFilters();
-["q","city","dir","score","basis"].forEach(id=>document.getElementById(id).addEventListener('input',render));
-if(document.getElementById('onlyTop'))document.getElementById('onlyTop').addEventListener('change',render);
-document.getElementById('reset').onclick=()=>{document.getElementById('q').value='';document.getElementById('city').value='all';document.getElementById('dir').value='all';document.getElementById('score').value='';document.getElementById('basis').value='all';if(document.getElementById('onlyTop'))document.getElementById('onlyTop').checked=false;ACTIVE_FEATS.clear();syncFeatureChips();render();};
+["q","city","dir","score","basis"].forEach(id=>document.getElementById(id).addEventListener('input',function(){SHOWN=60;render();}));
+if(document.getElementById('onlyTop'))document.getElementById('onlyTop').addEventListener('change',function(){SHOWN=60;render();});
+document.getElementById('reset').onclick=()=>{document.getElementById('q').value='';document.getElementById('city').value='all';document.getElementById('dir').value='all';document.getElementById('score').value='';document.getElementById('basis').value='all';if(document.getElementById('onlyTop'))document.getElementById('onlyTop').checked=false;ACTIVE_FEATS.clear();syncFeatureChips();SHOWN=60;render();};
 render();
 (function bindFeatures(){
   const chips=document.getElementById('featChips');
@@ -504,7 +513,7 @@ render();
       const b=e.target.closest('[data-feat]'); if(!b) return;
       const k=b.getAttribute('data-feat');
       if(ACTIVE_FEATS.has(k)) ACTIVE_FEATS.delete(k); else ACTIVE_FEATS.add(k);
-      syncFeatureChips(); render();
+      syncFeatureChips(); SHOWN=60; render();
     });
   }
   fetch('/vuz_features.json?v=20261220').then(r=>r.ok?r.json():null).then(d=>{
