@@ -263,7 +263,7 @@
     var typingText = (aiContext && aiContext.catalog_rows && aiContext.catalog_rows.length > 1) ? 'анализирую данные каталога…' : 'думаю…';
     var pending = addMessage('assistant', '', { typing: true, typingText: typingText });
     var controller = window.AbortController ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 22000) : null;
+    var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 75000) : null;
     var outgoing = text;
     if (aiContext && (aiContext.context || (aiContext.catalog_rows && aiContext.catalog_rows.length))) {
       var parts = [];
