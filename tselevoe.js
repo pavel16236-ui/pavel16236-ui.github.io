@@ -3,6 +3,14 @@
   var LIMIT_STEP = 30;
   var state = { meta: null, rows: [], top: [], q: '', region: '', level: '', customer: '', limit: LIMIT_STEP, ready: false };
   var nf = new Intl.NumberFormat('ru-RU');
+  function plural(n, one, few, many) {
+    n = Math.abs(Number(n) || 0) % 100;
+    var n1 = n % 10;
+    if (n > 10 && n < 20) return many;
+    if (n1 === 1) return one;
+    if (n1 >= 2 && n1 <= 4) return few;
+    return many;
+  }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -59,6 +67,7 @@
       } else if (r.targets && r.targets.length) {
         r.targets.forEach(function (n) { items.push({ name: n }); });
       }
+      var unresolved = typeof r.unresolved_targets === 'number' ? r.unresolved_targets : 0;
       var targets = '';
       if (items.length) {
         targets = '<div class="t-custs">' + items.map(function (it) {
@@ -68,6 +77,11 @@
           return '<span class="t-cust-wrap"><span class="t-cust">' + esc(label) + '</span>' + linkHtml +
             '<button type="button" class="t-offer-ai" data-row="' + esc(String(r.id)) + '" data-cust="' + esc(it.name) + '">Спросить ИИ →</button></span>';
         }).join('') + '</div>';
+        if (unresolved > 0) {
+          targets += '<div class="t-cust-none">Ещё ' + nf.format(unresolved) + ' ' + plural(unresolved, 'заказчик', 'заказчика', 'заказчиков') + ' не распознано из-за ошибки выгрузки Госуслуг — места по ним сохранены в статистике.</div>';
+        }
+      } else if (unresolved > 0) {
+        targets = '<div class="t-cust-none">Заказчик не распознан из-за ошибки выгрузки Госуслуг — целевые места сохранены в статистике, уточните заказчика в правилах вуза.</div>';
       } else {
         targets = '<div class="t-cust-none">Заказчик не указан в данных Госуслуг — уточните в правилах вуза.</div>';
       }
@@ -149,7 +163,7 @@
         if (!link && o.link) link = o.link;
       });
       return r.v + ' — ' + (r.p || '') + ' (целевых мест: ' + (r.places == null ? 'не указано' : r.places) +
-        '; заказчики: ' + (names.length ? names.join(', ') : 'не указаны') +
+        '; заказчики: ' + (names.length ? names.join(', ') : (r.unresolved_targets ? 'не распознаны (ошибка выгрузки)' : 'не указаны')) +
         (offers.length ? '; целевых предложений: ' + offers.length : '') +
         (hasAgr ? '; плановых договоров: ' + agr : '') +
         (link ? '; ссылка: ' + link : '') + ')';
@@ -158,7 +172,8 @@
       'Инструмент: страница «Целевое обучение: заказчики и целевые места» (данные публичного API Госуслуг, приём-2026).',
       'Фильтры пользователя: запрос «' + (state.q || '') + '»; регион: ' + (state.region || 'любой') + '; уровень: ' + (state.level || 'любой') + '; заказчик: ' + (state.customer || 'любой') + '.',
       'Найдено целевых конкурсов: ' + rows.length + '; сумма целевых мест: ' + places +
-        '; с предложениями заказчиков (customers): ' + rows.filter(function (r) { return Array.isArray(r.offers) && r.offers.length; }).length + '.',
+        '; с предложениями заказчиков (customers): ' + rows.filter(function (r) { return Array.isArray(r.offers) && r.offers.length; }).length +
+        '; конкурсов с нераспознанными заказчиками (ошибка выгрузки): ' + rows.filter(function (r) { return r.unresolved_targets; }).length + '.',
       examples ? ('Примеры из выдачи:\n' + examples) : 'По фильтрам ничего не найдено.',
       'Ограничение: данные 2026 года по уже скачанному срезу; число мест суммарное по целевой квоте, заказчик в выгрузке может быть не указан. Это не гарантия заключения договора и не замена правилам вуза. В приёме-2027 целевая квота зачисляется на основном этапе; согласие по целевой квоте — до 5 августа 12:00 мск.'
     ].join('\n').slice(0, 2300);
