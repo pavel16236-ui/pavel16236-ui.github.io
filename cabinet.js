@@ -299,10 +299,105 @@
     for (var i = 0; i < STEP_ORDER.length; i++) if (!stepDone(STEP_ORDER[i])) return STEP_ORDER[i];
     return 'route';
   }
+  // --- левый аккордеон «Твой путь» ---
+  var ACC_KEY = '5x5_cab_steps_checklist_v1';
+  var accState = load(ACC_KEY, {});
+  if (!accState || typeof accState !== 'object' || Array.isArray(accState)) accState = {};
+  var accOpen = 'profile';
+  var ACC_STEPS = [
+    { id: 'profile', num: '1', title: 'Профиль и цель', target: 'profile', tasks: [
+      { id: 't_cls', label: 'Выбрать класс (8–11)', auto: function () { return !!state.klass; } },
+      { id: 't_goal', label: 'Определить цель: бюджет или платное', auto: function () { return !!state.goal; } }
+    ] },
+    { id: 'exams', num: '2', title: 'Экзамены и баллы', target: 'exams', tasks: [
+      { id: 't_ege3', label: 'Отметить 3+ предмета ЕГЭ', auto: function () { return state.subjects.size >= 3; } },
+      { id: 't_score', label: 'Вписать баллы или ориентир', auto: function () { return state.score !== '' && Number(state.score) >= 100; } },
+      { id: 't_id', label: 'Учесть доп. баллы (ИД)', auto: function () { return Number(state.id) > 0; } },
+      { id: 't_combo', label: 'Проверить комбинации в каталоге' }
+    ], links: [{ text: 'Калькулятор ИД (+10) →', href: '/id.html' }, { text: 'Подбор направлений →', href: '/catalog.html' }] },
+    { id: 'cities', num: '3', title: 'Города и форма', target: 'cities', tasks: [
+      { id: 't_city', label: 'Выбрать города поступления', auto: function () { return state.cities.size > 0; } },
+      { id: 't_form', label: 'Отметить форму и основу обучения', auto: function () { return state.form !== 'any' || state.basis.size > 1; } },
+      { id: 't_dorm', label: 'Проверить необходимость общежития', auto: function () { return !!state.onlyDorm; } }
+    ], links: [{ text: 'Чек-лист общежития →', href: '/obshchezhitie.html' }] },
+    { id: 'interests', num: '4', title: 'Интересы и стратегия', target: 'interests', tasks: [
+      { id: 't_int', label: 'Выбрать сферы интересов', auto: function () { return state.interests.size > 0; } },
+      { id: 't_strat', label: 'Задать стратегию: Надёжно / Баланс / Риск', auto: function () { return state.strategy !== 'баланс'; } }
+    ], links: [{ text: 'Навигатор 5 вопросов →', href: '/strategiya.html' }] },
+    { id: 'route', num: '5', title: 'Маршрут 5×5', target: 'route', tasks: [
+      { id: 't_build', label: 'Собрать маршрут из 5 вузов', auto: function () { return !!(state.route && state.route.top5 && state.route.top5.length); } },
+      { id: 't_plan', label: 'Добавить программы в «Мой выбор»', auto: function () { return readPlanItems().length > 0; } },
+      { id: 't_prio', label: 'Расставить приоритеты внутри вузов', auto: function () { return readPlanItems().some(function (it) { return it.prio > 0; }); } }
+    ], links: [{ text: 'Открыть каталог →', href: '/catalog.html' }, { text: 'Конкурсные списки →', href: '/spiski.html' }] },
+    { id: 'step6', num: '6', title: 'Олимпиады', tasks: [
+      { id: 't_okso', label: 'Сверить предметы в справочнике ОКСО' },
+      { id: 't_bvi', label: 'Проверить условия БВИ и порог 75+ ЕГЭ' }
+    ], links: [{ text: 'Справочник олимпиад →', href: '/olimpiady.html' }, { text: 'Проверка права БВИ →', href: '/bvi-check.html' }] },
+    { id: 'step7', num: '7', title: 'Документы', tasks: [
+      { id: 't_docs', label: 'Подготовить паспорт, аттестат и подтверждения ИД' },
+      { id: 't_send', label: 'Подать заявления в выбранные вузы до 25 июля' },
+      { id: 't_check', label: 'Проверить себя в списках подавших' }
+    ], links: [{ text: 'Правила приёма-2027 →', href: '/rules-2027.html' }] },
+    { id: 'step8', num: '8', title: 'Зачисление', season: true, tasks: [
+      { id: 't_ovp', label: 'Отслеживать ОВП и ВПП с 27 июля' },
+      { id: 't_cons', label: 'Подать согласие до 12:00 мск (1 / 5 августа)' }
+    ], links: [{ text: 'Тренажёр ОВП / ВВП →', href: '/ovp-vpp.html' }, { text: 'Чек-лист согласия →', href: '/soglasie.html' }, { text: 'Конкурсные списки →', href: '/spiski.html' }] }
+  ];
+  function accAuto(t) { return !!(t.auto && t.auto()); }
+  function accTaskDone(t) { return accAuto(t) || !!accState[t.id]; }
+  function accStepStats(st) {
+    var done = 0;
+    st.tasks.forEach(function (t) { if (accTaskDone(t)) done++; });
+    return { done: done, total: st.tasks.length };
+  }
+  function accTotals() {
+    var d = 0, n = 0;
+    ACC_STEPS.forEach(function (st) {
+      if (st.season) return;
+      var x = accStepStats(st); d += x.done; n += x.total;
+    });
+    return { done: d, total: n, pct: n ? Math.round(d / n * 100) : 0 };
+  }
+  function renderAccordion() {
+    var box = $('cabAccordion');
+    if (!box) return;
+    var html = ACC_STEPS.map(function (st) {
+      var stats = accStepStats(st);
+      var isDone = !st.season && stats.done === stats.total && stats.total > 0;
+      var isOpen = accOpen === st.id;
+      var badge = st.season ? '🔒' : (isDone ? '✓' : st.num);
+      var meta = st.season
+        ? '<span class="cab-acc-season">сезон</span>'
+        : '<span class="cab-acc-count">' + stats.done + '/' + stats.total + '</span>';
+      var tasks = st.tasks.map(function (t) {
+        var auto = accAuto(t);
+        var checked = auto || !!accState[t.id];
+        var dis = st.season || auto;
+        return '<label class="cab-acc-task' + (checked ? ' checked' : '') + (st.season ? ' locked' : '') + '">' +
+          '<input type="checkbox" data-acc-task="' + esc(t.id) + '"' + (checked ? ' checked' : '') + (dis ? ' disabled' : '') + '>' +
+          '<span>' + esc(t.label) + '</span></label>';
+      }).join('');
+      var links = (st.links || []).map(function (l) {
+        return '<a class="cab-acc-link" href="' + esc(l.href) + '">' + esc(l.text) + '</a>';
+      }).join('');
+      var note = st.season ? '<p class="cab-hint" style="margin:0">Откроется с 27 июля — пока можно посмотреть инструменты:</p>' : '';
+      return '<div class="cab-acc-item' + (isOpen ? ' open' : '') + (isDone ? ' done' : '') + (st.season ? ' season' : '') + '">' +
+        '<button type="button" class="cab-acc-head" data-acc-step="' + esc(st.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        '<span class="cab-acc-badge">' + badge + '</span><span class="cab-acc-title">' + esc(st.title) + '</span>' +
+        '<span class="cab-acc-meta">' + meta + '<span class="cab-acc-arrow">' + (isOpen ? '▴' : '▾') + '</span></span></button>' +
+        '<div class="cab-acc-body"' + (isOpen ? '' : ' hidden') + '>' + note + tasks + (links ? '<div class="cab-acc-links">' + links + '</div>' : '') + '</div></div>';
+    }).join('');
+    box.innerHTML = html;
+  }
+  function accStepById(id) {
+    for (var i = 0; i < ACC_STEPS.length; i++) if (ACC_STEPS[i].id === id) return ACC_STEPS[i];
+    return null;
+  }
+
   function renderPath() {
     var active = activeStep();
     var doneCount = STEP_ORDER.filter(stepDone).length;
-    var pct = Math.round(doneCount / STEP_ORDER.length * 100);
+    var pct = accTotals().pct;
     var label = $('cabProgressLabel'), fill = $('cabProgressFill');
     if (label) label.textContent = pct + '%';
     if (fill) fill.style.width = pct + '%';
@@ -624,6 +719,9 @@
         cta: 'Чек-лист согласия →', href: '/soglasie.html'
       };
     }
+    if (accOpen === 'step6') info = { title: 'Проверь олимпиады и право БВИ', desc: 'Сверь дипломы с перечнем ОКСО и проверь, хватает ли баллов и условий для БВИ.', cta: 'Проверить право БВИ →', href: '/bvi-check.html' };
+    else if (accOpen === 'step7') info = { title: 'Подготовь документы и подай заявления', desc: 'Собери аттестат, паспорт и подтверждения ИД, подай заявления в выбранные вузы и расставь приоритеты.', cta: 'Правила приёма-2027 →', href: '/rules-2027.html' };
+    else if (accOpen === 'step8') info = { title: 'Контролируй списки, ОВП/ВВП и согласие', desc: 'С 27 июля следи за конкурсными списками и отметками ОВП/ВВП, подай согласие до 12:00 мск.', cta: 'Тренажёр ОВП / ВВП →', href: '/ovp-vpp.html' };
     titleEl.textContent = info.title;
     descEl.textContent = info.desc;
     linkEl.textContent = info.cta;
@@ -650,6 +748,7 @@
 
   function renderStatuses() {
     renderPath();
+    renderAccordion();
     renderChoice();
     renderProfileStatus();
     var st = $('cabExamsStatus');
@@ -835,6 +934,27 @@
       b.addEventListener('click', function () { scrollToStep(b.getAttribute('data-step')); });
     });
 
+    var accBox = $('cabAccordion');
+    if (accBox) {
+      accBox.addEventListener('click', function (e) {
+        var head = e.target.closest ? e.target.closest('[data-acc-step]') : null;
+        if (!head) return;
+        var id = head.getAttribute('data-acc-step');
+        accOpen = (accOpen === id) ? null : id;
+        var st = accStepById(id);
+        if (st && st.target) scrollToStep(st.target);
+        renderAccordion();
+        renderNextStep();
+      });
+      accBox.addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb || cb.getAttribute('data-acc-task') == null) return;
+        accState[cb.getAttribute('data-acc-task')] = !!cb.checked;
+        save(ACC_KEY, accState);
+        renderAccordion();
+        renderNextStep();
+      });
+    }
     var buildBtn = $('cabBuildBtn');
     if (buildBtn) buildBtn.addEventListener('click', function () {
       if (!state.data) return;
