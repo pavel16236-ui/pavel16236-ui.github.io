@@ -72,7 +72,7 @@
       if (items.length) {
         targets = '<div class="t-custs">' + items.map(function (it) {
           var label = it.name;
-          if (typeof it.agreements === 'number') label += ' · ' + nf.format(it.agreements) + ' ' + (it.agreements === 1 ? 'договор' : (it.agreements >= 2 && it.agreements <= 4 ? 'договора' : 'договоров')) + ' по плану';
+          if (typeof it.agreements === 'number') label += ' · ' + nf.format(it.agreements) + ' ' + plural(it.agreements, 'договор', 'договора', 'договоров') + ' по плану';
           var linkHtml = it.link ? '<a class="t-cust t-cust-link" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" title="Открыть предложение на Работе России">Работа России ↗</a>' : '';
           return '<span class="t-cust-wrap"><span class="t-cust">' + esc(label) + '</span>' + linkHtml +
             '<button type="button" class="t-offer-ai" data-row="' + esc(String(r.id)) + '" data-cust="' + esc(it.name) + '">Спросить ИИ →</button></span>';
@@ -88,10 +88,21 @@
       var placesText = (typeof r.places === 'number')
         ? '<b>' + nf.format(r.places) + '</b> ' + (r.places === 1 ? 'целевое место' : (r.places >= 2 && r.places <= 4 ? 'целевых места' : 'целевых мест'))
         : 'Число целевых мест не указано';
+      var offersCount = offers.length;
+      var agrSum = 0; var hasAgr = false;
+      offers.forEach(function (o) {
+        if (typeof o.agreements === 'number') { agrSum += o.agreements; hasAgr = true; }
+      });
+      var metrics = '<div class="t-metrics" aria-label="Места в конкурсе и предложения заказчиков">' +
+        '<div class="t-metric"><span>целевых мест в конкурсе</span><b>' + (typeof r.places === 'number' ? nf.format(r.places) : '—') + '</b></div>' +
+        '<div class="t-metric"><span>предложений от заказчиков</span><b>' + nf.format(offersCount) + '</b></div>' +
+        '<div class="t-metric"><span>плановых договоров</span><b>' + (hasAgr ? nf.format(agrSum) : '—') + '</b></div>' +
+        '</div>';
       return '<article class="t-card">' +
         '<h3>' + esc(r.p || 'Программа') + '</h3>' +
         '<p class="t-meta">' + meta + '</p>' +
         '<p class="t-places">' + placesText + '</p>' +
+        metrics +
         '<p class="t-cust-label">Заказчики</p>' + targets +
         '</article>';
     }).join('');
