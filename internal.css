@@ -127,3 +127,13 @@ footer{border-top:1px solid rgba(18,13,12,.15)!important;color:var(--muted)!impo
 .table-scroll{overflow-x:auto;border:1.5px solid var(--ink);border-radius:20px;background:var(--white);margin:10px 0 0;-webkit-overflow-scrolling:touch;box-shadow:0 8px 24px rgba(58,32,22,.06)}
 .legacy-prikazy table{min-width:820px;border:0!important;border-radius:0!important;margin:0!important;box-shadow:none!important;background:transparent!important}
 .legacy-prikazy th{background:var(--butter2)!important}
+
+/* Шапка: на широком экране логотип, меню и CTA в одну строку; меню скроллится при нехватке места */
+@media(min-width:801px){
+  .newtop-in{flex-wrap:nowrap}
+  .nlogo{font-size:14px;padding:9px 13px;flex-shrink:0}
+  .nlinks{flex-wrap:nowrap;min-width:0;overflow-x:auto;gap:0;scrollbar-width:none}
+  .nlinks::-webkit-scrollbar{display:none}
+  .nlinks a{padding:8px 7px;font-size:10px;letter-spacing:.03em}
+  .ncta{flex-shrink:0;padding:8px 11px!important;font-size:10px!important}
+}
