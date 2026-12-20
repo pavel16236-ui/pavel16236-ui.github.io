@@ -149,6 +149,7 @@
     onlyDorm: false,
     after9: prefs.after9 || '',
     after9Track: prefs.after9Track || '',
+    parentMode: load('pp_cab_parent_v1', '') === '1',
     featureMap: null,
     focusStep: null,
     loading: true
@@ -976,19 +977,64 @@
     } else fallback();
   }
 
-  function renderAiTip() {
-    var el = $('cabAiTipText');
-    if (!el) return;
-    var text;
-    if (state.loading) text = 'Загружаю данные приказов 2026 — подсказка появится через пару секунд.';
-    else if (!state.klass) text = 'Выбери класс — подскажу, какие шаги важны именно сейчас.';
-    else if (isAfter9()) text = state.after9 && state.after9Track ? ('После 9 класса: средний балл ' + state.after9 + '. Подскажу, какие колледжи и программы СПО имеют смысл.') : 'После 9 класса укажи средний балл аттестата и выбери трек: 10–11 класс или колледж.';
-    else if (state.subjects.size < 3 || !(Number(state.score) >= 100)) text = 'Отметь 3 предмета ЕГЭ и баллы — подберу направления, где ты выше минимума зачисленных 2026.';
-    else if (!state.route) text = 'С суммой ' + state.score + ' могу собрать маршрут 5×5: 5 вузов с приоритетами под твой набор ЕГЭ.';
-    else text = 'Маршрут собран. Следи за конкурсными списками и не пропусти согласие до 12:00 мск.';
-    el.textContent = text;
+  var genLoading = false;
+  var genCards = null;
+  var genSummaryText = '';
+  var genError = '';
+  var GENUI_API = 'https://pp-ai-api.pavel16236.workers.dev/api/genui';
+  function buildGenUiProfile() {
+    var top = [];
+    if (state.route && state.route.top5) {
+      state.route.top5.forEach(function (g) { if (g && g.vuz) top.push(g.vuz.vuz); });
+    }
+    return {
+      class: state.klass || '',
+      goal: state.goal || '',
+      score: state.score === '' ? null : Number(state.score),
+      after9: state.after9 || '',
+      after9Track: state.after9Track || '',
+      subjects: selectedSubjects().map(function (p) { return p[1]; }),
+      cities: Array.from(state.cities),
+      form: FORMS[state.form] || 'Любая',
+      basis: Array.from(state.basis).map(function (k) { return BASIS[k]; }),
+      onlyDorm: !!state.onlyDorm,
+      interests: Array.from(state.interests).map(function (k) { return INTERESTS[k].label; }),
+      strategy: STRAT_LABEL[state.strategy] || 'Баланс',
+      hasRoute: !!(state.route && state.route.top5 && state.route.top5.length),
+      routeVuzs: top,
+      planCount: readPlanItems().length
+    };
   }
   function renderGenPanel() {
+    var box = $('cabGenPanel');
+    if (!box) return;
+    var st = $('cabGenStatus');
+    var sumEl = $('cabGenSummary');
+    if (genLoading) {
+      if (st) st.textContent = 'ИИ собирает…';
+      if (sumEl) sumEl.hidden = true;
+      box.innerHTML = '<div class="cab-gen-loading"><i></i><span>ИИ собирает персональную панель под твой запрос…</span></div>';
+      return;
+    }
+    if (genCards && genCards.length) {
+      if (st) st.textContent = 'ИИ · персонально';
+      if (sumEl) {
+        sumEl.hidden = false;
+        sumEl.innerHTML = '<span>' + esc(genSummaryText || 'Персональная панель собрана по твоему запросу.') + '</span><button type="button" class="cab-gen-reset" id="cabGenReset">Авто</button>';
+      }
+      box.innerHTML = '<div class="cab-gen-list">' + genCards.map(function (c) {
+        var inner = '<span class="cab-gen-body"><b>' + esc(c.title) + '</b>' + (c.text ? '<small>' + esc(c.text) + '</small>' : '') + (c.meta ? '<em class="cab-gen-meta">' + esc(c.meta) + '</em>' : '') + '</span><span class="cab-gen-go">→</span>';
+        var cls = 'cab-gen-item' + (c.tone === 'accent' ? ' accent' : (c.tone === 'warn' ? ' warn' : ''));
+        return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>';
+      }).join('') + '</div>';
+      return;
+    }
+    if (genError) {
+      if (sumEl) { sumEl.hidden = false; sumEl.innerHTML = '<span>' + esc(genError) + '</span><button type="button" class="cab-gen-reset" id="cabGenReset">Сбросить</button>'; }
+    } else if (sumEl) sumEl.hidden = true;
+    renderAutoGenPanel();
+  }
+  function renderAutoGenPanel() {
     var box = $('cabGenPanel');
     if (!box) return;
     var cards = [];
@@ -1016,7 +1062,46 @@
     var st = $('cabGenStatus');
     if (st) st.textContent = 'персонально · ' + shown.length;
   }
-
+  function runGenUi() {
+    var input = $('cabGenQuery');
+    var q = input ? input.value.trim() : '';
+    if (!q) { genCards = null; genError = ''; genSummaryText = ''; genLoading = false; renderGenPanel(); return; }
+    genLoading = true; genError = ''; genCards = null; genSummaryText = '';
+    renderGenPanel();
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+    fetch(GENUI_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: q, profile: buildGenUiProfile() }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (res.ok && res.d && res.d.ok && Array.isArray(res.d.cards) && res.d.cards.length) {
+          genCards = res.d.cards; genSummaryText = res.d.summary || ''; genError = '';
+        } else {
+          genError = 'ИИ-панель сейчас недоступна — показываю авто-подбор.';
+        }
+        genLoading = false; renderGenPanel();
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        genLoading = false; genError = 'ИИ-панель не ответила — показываю авто-подбор.'; renderGenPanel();
+      });
+  }
+  function renderAiTip() {
+    var el = $('cabAiTipText');
+    if (!el) return;
+    var text;
+    if (state.loading) text = 'Загружаю данные приказов 2026 — подсказка появится через пару секунд.';
+    else if (!state.klass) text = 'Выбери класс — подскажу, какие шаги важны именно сейчас.';
+    else if (isAfter9()) text = state.after9 && state.after9Track ? ('После 9 класса: средний балл ' + state.after9 + '. Подскажу, какие колледжи и программы СПО имеют смысл.') : 'После 9 класса укажи средний балл аттестата и выбери трек: 10–11 класс или колледж.';
+    else if (state.subjects.size < 3 || !(Number(state.score) >= 100)) text = 'Отметь 3 предмета ЕГЭ и баллы — подберу направления, где ты выше минимума зачисленных 2026.';
+    else if (!state.route) text = 'С суммой ' + state.score + ' могу собрать маршрут 5×5: 5 вузов с приоритетами под твой набор ЕГЭ.';
+    else text = 'Маршрут собран. Следи за конкурсными списками и не пропусти согласие до 12:00 мск.';
+    el.textContent = text;
+  }
   function renderStatuses() {
     syncGradeMode();
     renderPath();
@@ -1214,6 +1299,29 @@
     if (tr9) tr9.addEventListener('change', function () {
       state.after9Track = this.value; saveDraft(); renderStatuses();
     });
+    var genForm = $('cabGenForm');
+    if (genForm) genForm.addEventListener('submit', function (e) { e.preventDefault(); runGenUi(); });
+    var genBox = $('cabGenCard');
+    if (genBox) genBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#cabGenReset') : null;
+      if (!b) return;
+      genCards = null; genError = ''; genSummaryText = ''; genLoading = false;
+      var qi = $('cabGenQuery'); if (qi) qi.value = '';
+      renderGenPanel();
+    });
+    var parentBtn = $('cabParentToggle');
+    function applyParentMode() {
+      document.body.classList.toggle('cab-parent-mode', !!state.parentMode);
+      if (parentBtn) parentBtn.textContent = state.parentMode ? 'Режим ученика' : 'Я родитель';
+      var lead = document.querySelector('.cab-lead');
+      if (lead) lead.textContent = state.parentMode ? 'Вид для родителя: прогресс, выбранные вузы, стоимость и сроки. Поля ввода скрыты — переключитесь в режим ученика, чтобы изменить баллы.' : 'Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.';
+    }
+    if (parentBtn) parentBtn.addEventListener('click', function () {
+      state.parentMode = !state.parentMode;
+      save('pp_cab_parent_v1', state.parentMode ? '1' : '');
+      applyParentMode();
+    });
+    applyParentMode();
     var copyBtn = $('cabCopyLink');
     if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
     var navAi = $('cabNavAi');
