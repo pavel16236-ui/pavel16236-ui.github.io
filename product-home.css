@@ -113,3 +113,30 @@ input,select,textarea{font-family:"Inter",sans-serif!important}
 .planbox .planmock .cap{color:#A1A1AA!important}
 
 @media(max-width:720px){.top{gap:10px!important}.top .logo .pp-logo-ext{font-size:12px!important;max-width:160px}}
+
+/* --- GenUI на главной --- */
+.genui-tile{grid-column:span 12!important;background:#fff!important;border:1px solid #E4E4E7!important;border-radius:16px!important;padding:26px!important;box-shadow:0 1px 2px rgba(9,9,11,.04)!important}
+.genui-tile h2{font-family:"Inter",sans-serif!important;font-weight:700!important;font-size:clamp(24px,3vw,34px)!important;letter-spacing:-.035em!important;line-height:1.08!important;margin:10px 0 8px!important;text-transform:none!important;color:#09090B!important}
+.genui-tile p{max-width:720px;margin:0 0 14px!important;color:#52525B!important;font-size:14px!important;line-height:1.5!important}
+.genui-tile form{display:flex;gap:8px;max-width:720px}
+.genui-tile input{flex:1;min-width:0;height:44px!important;padding:0 13px!important;border:1px solid #E4E4E7!important;border-radius:10px!important;background:#fff!important;color:#09090B!important;font:500 14px/1.3 "Inter",sans-serif!important;outline:none}
+.genui-tile input:focus{border-color:#4F46E5!important;box-shadow:0 0 0 3px rgba(79,70,229,.14)!important}
+.genui-tile form button{height:44px;padding:0 18px;border:0;border-radius:10px;background:#09090B;color:#fff;font:600 13px/1 "Inter",sans-serif;cursor:pointer}
+.genui-tile form button:hover{background:#27272A}
+.genui-tile form button:disabled{opacity:.55;cursor:wait}
+.genui-out{margin-top:14px}
+.genui-summary{margin:0 0 10px!important;font-size:13px!important;color:#3730A3!important;font-weight:500}
+.genui-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.genui-card{position:relative;display:flex;flex-direction:column;gap:5px;min-height:108px;padding:13px 34px 13px 13px;border:1px solid #E4E4E7;border-radius:12px;background:#FAFAFA;text-decoration:none;color:#09090B;transition:border-color .15s,background .15s,transform .16s cubic-bezier(.2,.8,.2,1)}
+.genui-card:hover{border-color:#C7D2FE;background:#EEF2FF;color:#09090B}
+.genui-card:active{transform:scale(.98)}
+.genui-card.accent{background:#EEF2FF;border-color:#C7D2FE}
+.genui-card b{font:650 13px/1.3 "Inter",sans-serif;color:#09090B}
+.genui-card span{font:400 11.5px/1.45 "Inter",sans-serif;color:#52525B}
+.genui-card em{align-self:flex-start;padding:2px 7px;border-radius:5px;background:#fff;border:1px solid #E4E4E7;font:600 9.5px/1.2 "JetBrains Mono",monospace;font-style:normal;color:#71717A}
+.genui-card i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:600;color:#4F46E5}
+.genui-loading{display:flex;align-items:center;gap:9px;padding:12px 13px;border:1px solid #E4E4E7;border-radius:11px;background:#FAFAFA;font:500 12.5px/1.4 "Inter",sans-serif;color:#71717A}
+.genui-loading i{width:14px;height:14px;border-radius:50%;border:2px solid #E4E4E7;border-top-color:#4F46E5;animation:genuiSpin .7s linear infinite}
+@keyframes genuiSpin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.genui-tile{padding:18px!important}.genui-tile form{flex-direction:column}.genui-tile form button{width:100%}.genui-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.genui-card,.genui-loading i{animation:none!important;transition:none!important}}
