@@ -59,3 +59,13 @@ html{scroll-behavior:smooth}
 .top nav a,.top .cta,.btn,.linkcard,.price-card .btn,.top .logo{-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s ease,border-color .16s ease,color .16s ease}
 .top .cta:active,.btn:active,.linkcard:active{transform:scale(.97);transition-duration:80ms}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* --- контраст карточек тарифов --- */
+.price-card ul{color:#3d3a33!important}
+.price-card.hot .name,.price-card.hot .amt,.price-card.hot .tag,.price-card.hot ul,.price-card.hot li{color:#F7F5EF!important}
+.price-card.hot .tag{border-color:rgba(247,245,239,.55)!important}
+.price-card.dark{background:#FCFAF5!important;color:#121312!important;border-color:#D9D4C7!important}
+.price-card.dark ul{color:#3d3a33!important}
+.price-card.dark .tag{border-color:#121312!important;color:#121312!important}
+.price-card.dark .btn.dark{background:#121312!important;color:#F7F5EF!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition-property:color,background-color,border-color,opacity!important;transition-duration:.01ms!important}.top .cta:active,.btn:active,.linkcard:active{transform:none!important}}

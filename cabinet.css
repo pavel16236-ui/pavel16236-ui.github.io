@@ -335,3 +335,8 @@ body.legacy-cabinet .cab-toast{position:fixed;left:50%;bottom:26px;z-index:300;m
 body.legacy-cabinet .cab-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){body.legacy-cabinet .cab-toast{bottom:86px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body.legacy-cabinet *{animation:none!important;transition:none!important}}
+
+/* --- анимация раскрытия только по клику (не при каждом перерендере) --- */
+body.legacy-cabinet .cab-acc-item.open .cab-acc-body{animation:none}
+body.legacy-cabinet .cab-acc-body.anim{animation:cabAccIn .2s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.legacy-cabinet *{animation:none!important;transition-property:color,background-color,border-color,opacity!important;transition-duration:.01ms!important}body.legacy-cabinet *:active{transform:none!important}}

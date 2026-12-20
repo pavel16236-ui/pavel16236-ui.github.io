@@ -348,6 +348,7 @@
   var accState = load(ACC_KEY, {});
   if (!accState || typeof accState !== 'object' || Array.isArray(accState)) accState = {};
   var accOpen = 'profile';
+  var accAnim = null;
   var ACC_STEPS = [
     { id: 'profile', num: '1', title: 'Профиль и цель', target: 'profile', tasks: [
       { id: 't_cls', label: 'Выбрать класс (8–11)', auto: function () { return !!state.klass; } },
@@ -430,7 +431,7 @@
         '<button type="button" class="cab-acc-head" data-acc-step="' + esc(st.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
         '<span class="cab-acc-badge">' + badge + '</span><span class="cab-acc-title">' + esc(st.title) + '</span>' +
         '<span class="cab-acc-meta">' + meta + '<span class="cab-acc-arrow">' + (isOpen ? '▴' : '▾') + '</span></span></button>' +
-        '<div class="cab-acc-body"' + (isOpen ? '' : ' hidden') + '>' + note + tasks + (links ? '<div class="cab-acc-links">' + links + '</div>' : '') + '</div></div>';
+        '<div class="cab-acc-body' + (isOpen && accAnim === st.id ? ' anim' : '') + '"' + (isOpen ? '' : ' hidden') + '>' + note + tasks + (links ? '<div class="cab-acc-links">' + links + '</div>' : '') + '</div></div>';
     }).join('');
     box.innerHTML = html;
   }
@@ -1185,6 +1186,8 @@
         if (!head) return;
         var id = head.getAttribute('data-acc-step');
         accOpen = (accOpen === id) ? null : id;
+        accAnim = accOpen;
+        setTimeout(function () { accAnim = null; }, 240);
         var st = accStepById(id);
         if (st && st.target) scrollToStep(st.target);
         renderAccordion();
