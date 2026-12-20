@@ -1026,7 +1026,43 @@
         '.pp-aiw-msgs{min-height:100px}' +
       '}' +
       '@media(max-width:360px){.pp-aiw-fab-label{display:none}.pp-aiw-fab{padding:12px 14px}}' +
-      '@media(prefers-reduced-motion:reduce){.pp-aiw-panel,.pp-aiw-fab{animation:none!important;transition:none!important}}';
+      '@media(prefers-reduced-motion:reduce){.pp-aiw-panel,.pp-aiw-fab{animation:none!important;transition:none!important}}'
+
+      /* Product 2027: светлая панель, индиго-акцент, Inter */
+      + '.pp-aiw{font-family:"Inter",system-ui,sans-serif!important;color:#09090B!important}'
+      + '.pp-aiw .pp-aiw-fab{background:#09090B!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(9,9,11,.18)!important;font:600 13px/1 "Inter",sans-serif!important;min-height:44px!important;padding:11px 16px!important}'
+      + '.pp-aiw .pp-aiw-fab:hover{background:#27272A!important;transform:translateY(-1px)!important}'
+      + '.pp-aiw .pp-aiw-fab .pp-aiw-spark{color:#C7D2FE!important}'
+      + '.pp-aiw .pp-aiw-panel{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;border-radius:16px!important;box-shadow:0 24px 60px rgba(9,9,11,.18)!important;animation:ppAiPop .22s cubic-bezier(.16,1,.3,1)!important}'
+      + '.pp-aiw .pp-aiw-head{background:#fff!important;border-bottom:1px solid #E4E4E7!important;padding:13px 14px 12px!important}'
+      + '.pp-aiw .pp-aiw-title{color:#09090B!important;font:650 13.5px/1.25 "Inter",sans-serif!important;display:flex;align-items:center;gap:6px}'
+      + '.pp-aiw .pp-aiw-title .pp-aiw-spark{color:#4F46E5!important;display:inline-flex}'
+      + '.pp-aiw .pp-aiw-badge{color:#71717A!important;font:500 10.5px/1.4 "Inter",sans-serif!important}'
+      + '.pp-aiw .pp-aiw-icon{background:#F4F4F5!important;color:#52525B!important;border-radius:8px!important;width:28px!important;height:28px!important}'
+      + '.pp-aiw .pp-aiw-icon:hover{background:#E4E4E7!important;color:#09090B!important}'
+      + '.pp-aiw .pp-aiw-ctx{background:#FAFAFA!important;border-bottom:1px solid #E4E4E7!important;color:#52525B!important}'
+      + '.pp-aiw .pp-aiw-ctx b{color:#09090B!important}'
+      + '.pp-aiw .pp-aiw-ctx-clear{color:#4F46E5!important}'
+      + '.pp-aiw .pp-aiw-chips{background:#fff!important;border-bottom:1px solid #F4F4F5!important}'
+      + '.pp-aiw .pp-aiw-chip{background:#FAFAFA!important;border:1px solid #E4E4E7!important;color:#3F3F46!important;border-radius:9px!important;font:500 11.5px/1.35 "Inter",sans-serif!important}'
+      + '.pp-aiw .pp-aiw-chip:hover{border-color:#C7D2FE!important;background:#EEF2FF!important;color:#3730A3!important}'
+      + '.pp-aiw .pp-aiw-msgs{background:#fff!important}'
+      + '.pp-aiw .pp-aiw-row.user .pp-aiw-msg{background:#09090B!important;color:#fff!important;border-radius:12px 12px 4px 12px!important}'
+      + '.pp-aiw .pp-aiw-row.assistant .pp-aiw-msg{background:#EEF2FF!important;color:#1E1B4B!important;border:1px solid #C7D2FE!important;border-radius:12px 12px 12px 4px!important}'
+      + '.pp-aiw .pp-aiw-row.error .pp-aiw-msg{background:#FEF2F2!important;color:#991B1B!important;border:1px solid #FECACA!important}'
+      + '.pp-aiw .pp-aiw-msg a{color:#4F46E5!important}'
+      + '.pp-aiw .pp-aiw-dots{color:#4F46E5!important}'
+      + '.pp-aiw .pp-aiw-form{background:#FAFAFA!important;border-top:1px solid #E4E4E7!important}'
+      + '.pp-aiw .pp-aiw-input{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;border-radius:9px!important;font:500 12.5px/1.35 "Inter",sans-serif!important}'
+      + '.pp-aiw .pp-aiw-input:focus{border-color:#4F46E5!important;box-shadow:0 0 0 3px rgba(79,70,229,.14)!important}'
+      + '.pp-aiw .pp-aiw-input::placeholder{color:#A1A1AA!important}'
+      + '.pp-aiw .pp-aiw-send{background:#4F46E5!important;border-radius:9px!important}'
+      + '.pp-aiw .pp-aiw-send:hover{background:#4338CA!important}'
+      + '.pp-aiw .pp-aiw-foot{background:#FAFAFA!important;color:#A1A1AA!important;padding:0 12px 11px!important}'
+      + '.pp-aiw .pp-aiw-foot a{color:#4F46E5!important}'
+      + '@media(max-width:600px){.pp-aiw .pp-aiw-panel{border-radius:18px 18px 0 0!important;left:0;right:0;bottom:0}.pp-aiw .pp-aiw-backdrop:not([hidden]){background:rgba(9,9,11,.35)!important}.pp-aiw .pp-aiw-head::before{background:#D4D4D8!important}}'
+      + '.pp-aiw button:focus-visible,.pp-aiw input:focus-visible,.pp-aiw a:focus-visible{outline:none!important;box-shadow:0 0 0 3px rgba(79,70,229,.25)!important}';
+
     document.head.appendChild(style);
 
     wrap = document.createElement('div');
@@ -1034,11 +1070,11 @@
     wrap.className = 'pp-aiw';
     wrap.innerHTML =
       '<div class="pp-aiw-backdrop" id="ppAiBackdrop" hidden></div>' +
-      '<button type="button" class="pp-aiw-fab" id="ppAiFab" aria-expanded="false" aria-controls="ppAiPanel"><span class="pp-aiw-spark" aria-hidden="true">✦</span><span class="pp-aiw-fab-label">Спросить ИИ</span></button>' +
+      '<button type="button" class="pp-aiw-fab" id="ppAiFab" aria-expanded="false" aria-controls="ppAiPanel"><span class="pp-aiw-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/></svg></span><span class="pp-aiw-fab-label">Спросить ИИ</span></button>' +
       '<section class="pp-aiw-panel" id="ppAiPanel" role="dialog" aria-modal="false" aria-label="ИИ-помощник по странице" hidden>' +
         '<div class="pp-aiw-head">' +
           '<div class="pp-aiw-head-text">' +
-            '<div class="pp-aiw-title"><span class="pp-aiw-spark" aria-hidden="true">✦</span> ИИ-помощник «Пять на пять»</div>' +
+            '<div class="pp-aiw-title"><span class="pp-aiw-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/></svg></span> ИИ-помощник «Пять на пять»</div>' +
             '<div class="pp-aiw-badge" id="ppAiBadge">Тема: ' + esc(pd.topic.replace(/:\s+/g, ' — ')) + '</div>' +
           '</div>' +
           '<div class="pp-aiw-head-actions">' +
