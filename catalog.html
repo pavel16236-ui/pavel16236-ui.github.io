@@ -240,6 +240,97 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 <link rel="stylesheet" href="/ui.css">
   <link rel="stylesheet" href="/mvp-limits.css">
 <link rel="stylesheet" href="/product-site.css?v=1">
+<style id="catalog-flip">
+/* ===== Каталог: компактные карточки с переворотом по клику (Product 2027) ===== */
+#list.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:40px;align-items:start}
+.flipcard{position:relative;height:240px;min-width:0;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.flipcard.is-flipped .flipcard-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
+.fc-front{cursor:pointer}
+.fc-back{transform:rotateY(180deg);background:#FAFAFA;cursor:default}
+@media(hover:hover){.flipcard:not(.is-flipped):hover .fc-front{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.06)}}
+.flipcard.is-flipped .fc-back{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.05)}
+.fc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+.fc-title{margin:0!important;font:650 14.5px/1.25 "Inter",sans-serif!important;letter-spacing:-.02em!important;color:#09090B!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.fc-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
+.fc-code{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #E4E4E7;border-radius:5px;background:#FAFAFA;color:#71717A;font:600 9.5px/1.25 "JetBrains Mono",monospace;white-space:nowrap}
+.fc-side .badge{font-size:8.5px!important;line-height:1.2!important;padding:2px 6px!important}
+.fc-sub{margin-top:6px;font:400 11.5px/1.4 "Inter",sans-serif;color:#71717A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.fc-city{color:#3F3F46;font-weight:600}
+.fc-sub .fc-prog{color:#52525B}
+.fc-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;max-height:21px;overflow:hidden}
+.fc-badge{display:inline-flex!important;align-items:center;padding:2px 7px!important;border:1px solid #C7D2FE!important;border-radius:99px!important;background:#EEF2FF!important;color:#4338CA!important;font:600 9.5px/1.3 "JetBrains Mono",monospace!important;white-space:nowrap}
+.fc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:8px}
+.fc-metric{min-width:0;padding:6px 8px;border:1px solid #E4E4E7;border-radius:9px;background:#FAFAFA}
+.fc-metric span{display:block;font:500 8px/1.2 "JetBrains Mono",monospace;letter-spacing:.02em;text-transform:uppercase;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-metric b{display:block;margin-top:3px;font:700 15px/1.1 "Inter",sans-serif;color:#09090B;letter-spacing:-.02em}
+.fc-foot{display:flex;align-items:center;gap:6px;margin-top:10px}
+.fc-flip,.fc-plan,.fc-star,.fc-back-btn{font-family:"Inter",sans-serif!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc-flip{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 11px;border:1px solid #E4E4E7;border-radius:9px;background:#fff;color:#3F3F46;font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;flex:1;min-width:0;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.fc-flip:hover{border-color:#C7D2FE;background:#EEF2FF;color:#4338CA}
+.fc-flip svg{width:13px;height:13px;flex:0 0 auto}
+.fc-plan{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;border:1px solid #E4E4E7;border-radius:9px;background:#fff;color:#3F3F46;font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.fc-plan:hover{border-color:#C7D2FE;background:#EEF2FF;color:#4338CA}
+.fc-plan.on{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.fc-plan.on:hover{background:#4338CA;border-color:#4338CA;color:#fff}
+.fc-star{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid #E4E4E7;border-radius:9px;background:#fff;color:#71717A;flex:0 0 auto;transition:background .15s,border-color .15s,color .15s}
+.fc-star:hover{border-color:#C7D2FE;background:#EEF2FF;color:#4F46E5}
+.fc-star.on{border-color:#C7D2FE;background:#EEF2FF;color:#4F46E5}
+.fc-star.on svg{fill:currentColor}
+.fc-star svg{width:15px;height:15px}
+.fc-flip:active,.fc-plan:active,.fc-star:active,.fc-back-btn:active{transform:scale(.96)}
+.fc-flip:focus-visible,.fc-plan:focus-visible,.fc-star:focus-visible,.fc-back-btn:focus-visible,.fc-back a:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.22)}
+/* обратная сторона */
+.fc-back-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #E4E4E7;flex:0 0 auto}
+.fc-back-title{min-width:0}
+.fc-overline{display:block;font:600 8.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#71717A;margin-bottom:3px}
+.fc-back-title b{display:block;font:650 12.5px/1.25 "Inter",sans-serif;color:#09090B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-back-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:8px 0 6px;padding-right:4px;scrollbar-width:thin;scrollbar-color:#D4D4D8 transparent}
+.fc-back-scroll::-webkit-scrollbar{width:4px}
+.fc-back-scroll::-webkit-scrollbar-thumb{background:#D4D4D8;border-radius:4px}
+.fc-sec{margin-bottom:9px}
+.fc-sec:last-child{margin-bottom:0}
+.fc-sec-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;font:600 8.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#71717A}
+.fc-src{display:inline-flex;align-items:center;gap:3px;font:500 8.5px/1.2 "JetBrains Mono",monospace;color:#4F46E5!important;text-decoration:none;white-space:nowrap}
+.fc-src:hover{text-decoration:underline}
+.fc-years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.fc-year{padding:5px 3px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;text-align:center;min-width:0}
+.fc-year i{display:block;font:500 8px/1.1 "JetBrains Mono",monospace;font-style:normal;color:#A1A1AA}
+.fc-year b{display:block;margin-top:2px;font:700 12.5px/1.1 "Inter",sans-serif;color:#09090B;letter-spacing:-.02em}
+.fc-year-now{border-color:#C7D2FE;background:#EEF2FF}
+.fc-year-now b{color:#3730A3}
+.fc-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.fc-facts>span{display:block;min-width:0;padding:5px 7px;border:1px solid #E4E4E7;border-radius:8px;background:#fff}
+.fc-facts i{display:block;font:500 8px/1.2 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#71717A}
+.fc-facts b{display:block;margin-top:2px;font:600 11px/1.35 "Inter",sans-serif;color:#09090B;word-break:break-word}
+.fc-text{padding:5px 7px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;margin-top:5px}
+.fc-text:first-of-type{margin-top:0}
+.fc-text i{display:block;font:500 8px/1.2 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#71717A;margin-bottom:2px}
+.fc-text span{display:block;font:500 11px/1.45 "Inter",sans-serif;color:#3F3F46;word-break:break-word}
+.fc-back .pp-note{margin:4px 0 0!important;padding:6px 8px!important;border:1px solid #C7D2FE!important;border-radius:8px!important;background:#EEF2FF!important;color:#3730A3!important;font:500 10.5px/1.4 "Inter",sans-serif!important}
+.fc-back .pp-note a{color:#4338CA!important;font-weight:600;text-decoration:none}
+.fc-back .pp-note.closed{background:#FEF2F2!important;border-color:#FECACA!important;color:#991B1B!important}
+.fc-back-foot{margin-top:0;padding-top:8px;border-top:1px solid #E4E4E7;flex:0 0 auto;gap:5px}
+.fc-back-foot a{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:32px;padding:0 9px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;color:#3F3F46;font:600 11px/1 "Inter",sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.fc-back-foot a:hover{border-color:#C7D2FE;background:#EEF2FF;color:#4338CA}
+.fc-back-foot a svg{width:11px;height:11px}
+.fc-back-btn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border:0;border-radius:8px;background:#09090B;color:#fff;font-size:11px;font-weight:600;line-height:1;white-space:nowrap;transition:background .15s,transform .12s}
+.fc-back-btn:hover{background:#27272A}
+.fc-back-btn svg{width:12px;height:12px}
+#listMoreBtn{border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;padding:10px 18px!important;font:600 12.5px/1 "Inter",sans-serif!important;cursor:pointer!important}
+#listMoreBtn:hover{background:#27272A!important}
+@media(max-width:980px){#list.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#list.grid{grid-template-columns:1fr}.flipcard{height:238px}.fc-face{padding:14px}.fc-title{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){.flipcard-inner{transition:none!important}.fc-face,.fc-flip,.fc-plan,.fc-star,.fc-back-btn,.fc-back-foot a{transition:none!important}.fc-flip:active,.fc-plan:active,.fc-star:active,.fc-back-btn:active{transform:none!important}}
+
+.region-notice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:9px 12px;border:1px solid #C7D2FE;border-radius:10px;background:#EEF2FF;color:#3730A3;font:500 12.5px/1.4 "Inter",sans-serif}
+.region-notice[hidden]{display:none!important}
+.region-notice b{color:#1E1B4B;font-weight:650}
+.region-notice button{border:1px solid #C7D2FE;border-radius:7px;background:#fff;color:#4338CA;padding:4px 9px;font:600 11.5px/1.2 "Inter",sans-serif;cursor:pointer}
+.region-notice button:hover{background:#fff;border-color:#818CF8}
+</style>
+
 </head>
 <body>
 <div class="pillwrap"><div class="pill">
@@ -272,6 +363,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   </div>
   <div class="stats"><span class="pill" id="count">—</span><span>проходной по годам; 2026 — текущая кампания</span><label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="onlyTop"> только мои 5 вузов</label>
   <button class="btn ghost" id="reset" style="padding:6px 14px;font-size:12.5px">Сбросить</button></div>
+  <div id="regionNotice" class="region-notice" hidden></div>
   <p style="margin:0 0 10px"><a class="btn ghost" href="/catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="/catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="/kalkulyator.html" style="margin-left:8px">План Б: платные места →</a> <a class="btn ghost" href="/tselevoe.html" style="margin-left:8px">Целевое обучение: заказчики →</a> <a class="btn ghost" href="/puls.html" style="margin-left:8px">Пульс конкурса 2026 →</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
   <div class="card" style="margin:0 0 16px;background:#fff">
     <h3 style="margin:0 0 6px">Симулятор: что если балл изменится</h3>
@@ -400,6 +492,7 @@ const VUZ = [];
 try{const c=document.getElementById('cnt');if(c)c.textContent=VUZ.length+' программ · UTF-8 · разделитель ;';}catch(e){}
 const saved = JSON.parse(localStorage.getItem('pp_plan')||'[]');
 let TOP = JSON.parse(localStorage.getItem('pp_top')||'[]');
+const FLIPPED = new Set();
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function zone(s,my){ if(!my) return ''; const d=s-my; if(d<=-15) return '<span class="badge b-green">резерв</span>'; if(d<15) return '<span class="badge b-yellow">борьба</span>'; return '<span class="badge b-red">амбиция</span>'; }
 function initFilters(){
@@ -423,7 +516,24 @@ function syncFeatureChips(){
     b.setAttribute('aria-pressed', ACTIVE_FEATS.has(k)?'true':'false');
   });
 }
-function featBadgesFor(vuz){
+const FC_ICON = {
+  rotate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>',
+  arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
+  external: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+};
+
+function normRegion(v){
+  return String(v||'').toLowerCase().replace(/ё/g,'е').replace(/^г\.\s*/,'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s*[-—–]\s*(кузбасс|чувашия|югра|алания).*$/,'').replace(/\s+/g,' ').trim();
+}
+function getRegionParam(){
+  try{return (new URLSearchParams(location.search).get('region')||'').trim();}catch(e){return '';}
+}
+function clearRegionParam(){
+  try{const u=new URL(location.href);if(u.searchParams.has('region')){u.searchParams.delete('region');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);}}catch(e){}
+}
+function fcVal(x){return (x===null||x===undefined||String(x).trim()==='')?'—':String(x);}
+function featBadgesFor(vuz,max){
   const f=FEATURES[vuz]; if(!f) return '';
   const list=[];
   if(f.hostel) list.push('Общежитие');
@@ -432,7 +542,9 @@ function featBadgesFor(vuz){
   if(f.employment) list.push('Трудоустройство');
   if(f.scientificLaboratory) list.push('Лаборатории');
   if(!list.length) return '';
-  return '<div class="f-badges" title="Признаки взяты из публичного API Госуслуг (2026); отмеченные означают, что вуз заявляет такую возможность. Условия уточняйте на сайте вуза.">'+list.map(x=>'<span class="f-badge">'+x+'</span>').join('')+'</div>';
+  const shown=max&&list.length>max?list.slice(0,max):list;
+  const extra=list.length-shown.length;
+  return '<div class="fc-badges" title="Признаки взяты из публичного API Госуслуг (2026); отмеченные означают, что вуз заявляет такую возможность. Условия уточняйте на сайте вуза.">'+shown.map(x=>'<span class="fc-badge">'+x+'</span>').join('')+(extra>0?'<span class="fc-badge fc-badge-more">+'+extra+'</span>':'')+'</div>';
 }
 let SHOWN=60;
 function render(){
@@ -441,71 +553,146 @@ function render(){
   const my=parseInt(document.getElementById('score').value,10)||0;
   const basis=document.getElementById('basis').value;
   const onlyTop=document.getElementById('onlyTop')&&document.getElementById('onlyTop').checked;
+  const regionParam=getRegionParam(), regionKey=regionParam?normRegion(regionParam):'';
   let rows=VUZ.filter(v=>{
     if(city!=='all'&&v[1]!==city) return false;
     if(dir!=='all'&&!v[2].toLowerCase().includes(dir.toLowerCase())) return false;
-    if(basis==='b'&&!v[8]) return false;
-    if(basis==='p'&&!v[6]&&!v[7]) return false;
+    if(basis==='b'&&!v[7]&&!v[9]) return false;
+    if(basis==='p'&&!v[8]&&!v[10]) return false;
     if(q && !(v[0]+' '+v[1]+' '+v[2]+' '+v[3]).toLowerCase().includes(q)) return false;
     if(!featureMatch(v[0])) return false;
+    if(regionKey){const rf=FEATURES[v[0]]; if(!rf||normRegion(rf.region)!==regionKey) return false;}
     if(onlyTop && !TOP.includes(v[0])) return false;
     return true;
   });
-  rows.sort((a,b)=>{const ta=TOP.includes(a[0]),tb=TOP.includes(b[0]); if(ta!==tb) return tb-ta; return ((b[6]||b[7]||0)-(a[6]||a[7]||0));});
+  rows.sort((a,b)=>{const ta=TOP.includes(a[0]),tb=TOP.includes(b[0]); if(ta!==tb) return tb-ta; return ((b[7]||b[6]||0)-(a[7]||a[6]||0));});
   document.getElementById('count').textContent=rows.length+' программ'+(rows.length>SHOWN?' · показано '+SHOWN:'');
+  const notice=document.getElementById('regionNotice');
+  if(notice){ if(regionParam){notice.hidden=false;notice.innerHTML='Регион: <b>'+esc(regionParam)+'</b><button type="button" id="regionClear">Показать все регионы</button>';} else {notice.hidden=true;notice.innerHTML='';} }
   const z=(score)=>{ if(!my||!score) return ''; const d=score-my; if(d<=-10) return '<span class="badge b-green">резерв</span>'; if(d<10) return '<span class="badge b-yellow">борьба</span>'; return '<span class="badge b-red">амбиция</span>'; };
   const shown=rows.slice(0,SHOWN);
   document.getElementById('list').innerHTML = shown.length? shown.map(v=>{
     const key=v[0]+'|'+v[2]+'|'+v[1];
-    ;
+    const fid=key+'|'+(v[3]||'');
+    const flipped=FLIPPED.has(fid);
     const on=saved.includes(key)?'on':'';
-    const srcUrl=PP_ORDER_URLS[v[0]]||SRCLINK[v[0]]||ADM[v[0]]||''; const ord=PP_ORDERS[v[0]]; const srcLabel=ord?('приказ № '+ord):'приказ № не указан';
-    const srcBadge=v[7]?(srcUrl?`<a class="src-badge" href="${srcUrl}" target="_blank" rel="noopener noreferrer" title="Первоисточник вуза">${srcLabel} ↗</a>`:`<span class="src-badge" title="Номер приказа в источнике не указан">${srcLabel}</span>`):'';
-    const yrs=[[v[4],'2023'],[v[5],'2024'],[v[6],'2025'],[v[7],'2026']].map(([s,y])=>`<span>${y}: <b>${s||'—'}</b>${y==='2026'&&srcBadge?' '+srcBadge:''}</span>`).join('');
-    const vpLink = VP[v[0]] ? '<a href="'+VP[v[0]]+'">О вузе</a>' : '';
-    const admLink = ADM[v[0]] ? '<a href="'+ADM[v[0]]+'" target="_blank" rel="noopener">Сайт вуза</a>' : '';
-    return `<div class="card">
-      <div class="top"><h3>${esc(v[0])}</h3><span class="code">${v[3]||''}</span></div>
-      <div class="city">${esc(v[1])} ${SRC[v[0]]?`<a href="${SRCLINK[v[0]]||'#'}" target="_blank" rel="noopener" style="text-decoration:none" title="Открыть первоисточник"><span class="badge ${SRC[v[0]][1]}">${SRC[v[0]][0]} ↗</span></a>`:''}</div>
-      <div class="prog">${esc(v[2])} ${z(v[6]||v[7])}</div>
-      ${featBadgesFor(v[0])}
-      <div class="rows">${yrs}</div>
-      <div class="rows"><span>Мест (план): <b>${v[9]||'—'}</b>${v[10]?` · платных ${v[10]}`:''}</span></div>
-      <div class="rows"><span>ЕГЭ: ${esc(v[14]||'—')}</span></div>
-      ${v[15]?`<div class="rows"><span>Внутренние испытания: ${esc(v[15])}</span></div>`:''}
-      ${v[16]?`<div class="rows"><span>Порог вуза: ${esc(v[16])}</span></div>`:''}
-      ${v[11]?`<div class="rows"><span>Подано и согласий в 2026: ${esc(v[11])} / ${esc(v[12]||'—')}</span></div>`:''}
-      ${v[13]?`<div class="rows"><span>Квоты 2026: ${esc(v[13])}</span></div>`:''}
-      ${BVI[v[0]]?`<div class="rows"><span>БВИ 2026: зачислено без испытаний — ${BVI[v[0]]}</span></div>`:''}
-      ${typeof ppEvidenceHTML==='function'?ppEvidenceHTML(key):''}
-      <div class="actions">${vpLink}${admLink}<button class="${on}" onclick="togglePlan('${key.replace(/'/g,"\\'")}',this)">${on?'В плане':'В план'}</button><button class="${TOP.includes(v[0])?'on':''}" title="Мой вуз (до 5)" onclick="toggleTop('${v[0].replace(/'/g,"\\'")}',this)">★</button></div>
-    </div>`;
+    const isTop=TOP.includes(v[0]);
+    const srcUrl=PP_ORDER_URLS[v[0]]||SRCLINK[v[0]]||ADM[v[0]]||'';
+    const ord=PP_ORDERS[v[0]];
+    const srcLabel=ord?('приказ № '+ord):'приказ № не указан';
+    const srcBadge=v[7]?(srcUrl?'<a class="fc-src" href="'+esc(srcUrl)+'" target="_blank" rel="noopener noreferrer" title="Первоисточник вуза">'+esc(srcLabel)+' '+FC_ICON.external+'</a>':'<span class="fc-src">'+esc(srcLabel)+'</span>'):'';
+    const vpLink = VP[v[0]] ? '<a href="'+esc(VP[v[0]])+'">О вузе</a>' : '';
+    const admLink = ADM[v[0]] ? '<a href="'+esc(ADM[v[0]])+'" target="_blank" rel="noopener">Сайт вуза '+FC_ICON.external+'</a>' : '';
+    const years=[[v[4],'2023'],[v[5],'2024'],[v[6],'2025'],[v[7],'2026']].map(([s,y])=>'<span class="fc-year'+(y==='2026'?' fc-year-now':'')+'"><i>'+y+'</i><b>'+esc(fcVal(s))+'</b></span>').join('');
+    return '<article class="flipcard'+(flipped?' is-flipped':'')+'" data-fid="'+esc(fid)+'" data-key="'+esc(key)+'">'
+      +'<div class="flipcard-inner">'
+      +'<section class="fc-face fc-front" aria-hidden="'+(flipped?'true':'false')+'"'+(flipped?' inert':'')+'>'
+        +'<div class="fc-head"><h3 class="fc-title" title="'+esc(v[0])+'">'+esc(v[0])+'</h3><div class="fc-side"><span class="fc-code">'+esc(fcVal(v[3]))+'</span>'+z(v[7]||v[6])+'</div></div>'
+        +'<div class="fc-sub"><span class="fc-city">'+esc(v[1])+'</span> · <span class="fc-prog" title="'+esc(v[2])+'">'+esc(v[2])+'</span></div>'
+        +featBadgesFor(v[0],3)
+        +'<div class="fc-metrics">'
+          +'<div class="fc-metric"><span>Бюджет 2026</span><b>'+esc(fcVal(v[7]))+'</b></div>'
+          +'<div class="fc-metric"><span>Мест (план)</span><b>'+esc(fcVal(v[9]))+'</b></div>'
+          +'<div class="fc-metric"><span>Платных</span><b>'+esc(fcVal(v[10]))+'</b></div>'
+        +'</div>'
+        +'<div class="fc-foot">'
+          +'<button type="button" class="fc-flip" data-flip="open" aria-expanded="'+(flipped?'true':'false')+'" aria-label="Подробнее о программе">Подробнее '+FC_ICON.rotate+'</button>'
+          +'<button type="button" class="fc-plan '+on+'" data-plan="'+esc(key)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'В плане':'В план')+'</button>'
+          +'<button type="button" class="fc-star'+(isTop?' on':'')+'" data-star="'+esc(v[0])+'" aria-label="Добавить вуз в мой список" aria-pressed="'+(isTop?'true':'false')+'" title="Мой вуз (до 5)">'+FC_ICON.star+'</button>'
+        +'</div>'
+      +'</section>'
+      +'<section class="fc-face fc-back" aria-hidden="'+(flipped?'false':'true')+'"'+(flipped?'':' inert')+'>'
+        +'<div class="fc-back-head"><div class="fc-back-title"><span class="fc-overline">Полная карточка</span><b>'+esc(v[0])+'</b></div><span class="fc-code">'+esc(fcVal(v[3]))+'</span></div>'
+        +'<div class="fc-back-scroll">'
+          +'<div class="fc-sec"><div class="fc-sec-head"><span>Динамика баллов</span>'+srcBadge+'</div><div class="fc-years">'+years+'</div></div>'
+          +'<div class="fc-sec"><div class="fc-sec-head"><span>Квоты и конкурс</span></div><div class="fc-facts">'
+            +'<span><i>Квоты 2026</i><b>'+esc(fcVal(v[14]))+'</b></span>'
+            +'<span><i>Подано / согласий</i><b>'+esc(fcVal(v[11]))+' / '+esc(fcVal(v[12]))+'</b></span>'
+            +'<span><i>Порог подачи</i><b>'+esc(fcVal(v[13]))+'</b></span>'
+            +(v[8]?'<span><i>Платно 2026</i><b>'+esc(fcVal(v[8]))+'</b></span>':'')
+          +'</div></div>'
+          +'<div class="fc-sec"><div class="fc-sec-head"><span>Экзамены и ДВИ</span></div>'
+            +'<div class="fc-text"><i>ЕГЭ</i><span>'+esc(fcVal(v[15]))+'</span></div>'
+            +'<div class="fc-text"><i>Внутренние испытания</i><span>'+esc(fcVal(v[16]))+'</span></div>'
+            +'<div class="fc-text"><i>Порог вуза</i><span>'+esc(fcVal(v[17]))+'</span></div>'
+            +(BVI[v[0]]?'<div class="fc-text"><i>БВИ 2026</i><span>зачислено без испытаний — '+BVI[v[0]]+'</span></div>':'')
+          +'</div>'
+          +(typeof ppEvidenceHTML==='function'?ppEvidenceHTML(key):'')
+        +'</div>'
+        +'<div class="fc-foot fc-back-foot">'+vpLink+admLink+'<button type="button" class="fc-back-btn" data-flip="close">'+FC_ICON.arrowLeft+' Назад</button></div>'
+      +'</section>'
+      +'</div>'
+    +'</article>';
   }).join('') : '<div class="empty">Ничего не найдено. Сбросьте фильтры.</div>';
   const more=document.getElementById('listMore');
   if(more){
     if(rows.length>SHOWN){
-      more.innerHTML='<button type="button" id="listMoreBtn" style="padding:11px 22px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;font:700 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer">Показать ещё '+Math.min(60, rows.length-SHOWN)+' из '+(rows.length-SHOWN)+'</button>';
+      more.innerHTML='<button type="button" id="listMoreBtn">Показать ещё '+Math.min(60, rows.length-SHOWN)+' из '+(rows.length-SHOWN)+'</button>';
       const mb=document.getElementById('listMoreBtn'); if(mb) mb.onclick=function(){ SHOWN+=60; render(); };
     } else more.innerHTML='';
   }
 }
+function toggleFlipCard(card,forceClose){
+  if(!card) return;
+  const fid=card.getAttribute('data-fid')||'';
+  const flipped=forceClose?false:!card.classList.contains('is-flipped');
+  card.classList.toggle('is-flipped',flipped);
+  if(fid){ if(flipped) FLIPPED.add(fid); else FLIPPED.delete(fid); }
+  const front=card.querySelector('.fc-front'), back=card.querySelector('.fc-back'), btn=card.querySelector('.fc-flip');
+  if(front){front.setAttribute('aria-hidden',flipped?'true':'false');if(flipped)front.setAttribute('inert','');else front.removeAttribute('inert');}
+  if(back){back.setAttribute('aria-hidden',flipped?'false':'true');if(flipped)back.removeAttribute('inert');else back.setAttribute('inert','');}
+  if(btn) btn.setAttribute('aria-expanded',flipped?'true':'false');
+}
 function toggleTop(vuz,btn){
   const i=TOP.indexOf(vuz);
-  if(i>=0){TOP.splice(i,1);btn.classList.remove('on');}
-  else { if(TOP.length>=5){alert('Можно выбрать не больше 5 вузов');return;} TOP.push(vuz);btn.classList.add('on'); }
+  if(i>=0){TOP.splice(i,1);btn.classList.remove('on');btn.setAttribute('aria-pressed','false');}
+  else { if(TOP.length>=5){alert('Можно выбрать не больше 5 вузов');return;} TOP.push(vuz);btn.classList.add('on');btn.setAttribute('aria-pressed','true'); }
   localStorage.setItem('pp_top',JSON.stringify(TOP));
   render();
 }
 function togglePlan(key,btn){
   const i=saved.indexOf(key);
-  if(i>=0){saved.splice(i,1);btn.classList.remove('on');btn.textContent='В план';}
-  else {saved.push(key);btn.classList.add('on');btn.textContent='В плане';}
+  if(i>=0){saved.splice(i,1);btn.classList.remove('on');btn.textContent='В план';btn.setAttribute('aria-pressed','false');}
+  else {saved.push(key);btn.classList.add('on');btn.textContent='В плане';btn.setAttribute('aria-pressed','true');}
   localStorage.setItem('pp_plan',JSON.stringify(saved));
 }
+(function bindFlipCards(){
+  const list=document.getElementById('list');
+  if(!list) return;
+  list.addEventListener('click',function(e){
+    const t=e.target;
+    const flipBtn=t.closest('[data-flip]');
+    if(flipBtn){e.preventDefault();toggleFlipCard(flipBtn.closest('.flipcard'));return;}
+    const planBtn=t.closest('[data-plan]');
+    if(planBtn){togglePlan(planBtn.getAttribute('data-plan'),planBtn);return;}
+    const starBtn=t.closest('[data-star]');
+    if(starBtn){toggleTop(starBtn.getAttribute('data-star'),starBtn);return;}
+    if(t.closest('a,button,input,select,textarea,label')) return;
+    const card=t.closest('.flipcard');
+    if(!card) return;
+    if(t.closest('.fc-front')){
+      if(window.getSelection && String(window.getSelection()).trim()) return;
+      toggleFlipCard(card);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    const card=document.querySelector('#list .flipcard.is-flipped');
+    if(card){toggleFlipCard(card,true);const b=card.querySelector('.fc-flip');if(b) b.focus();}
+  });
+})();
+
+(function bindRegionNotice(){
+  const rn=document.getElementById('regionNotice');
+  if(!rn) return;
+  rn.addEventListener('click',function(e){
+    if(e.target.closest('#regionClear')){clearRegionParam();SHOWN=60;render();}
+  });
+})();
 initFilters();
-["q","city","dir","score","basis"].forEach(id=>document.getElementById(id).addEventListener('input',function(){SHOWN=60;render();}));
-if(document.getElementById('onlyTop'))document.getElementById('onlyTop').addEventListener('change',function(){SHOWN=60;render();});
-document.getElementById('reset').onclick=()=>{document.getElementById('q').value='';document.getElementById('city').value='all';document.getElementById('dir').value='all';document.getElementById('score').value='';document.getElementById('basis').value='all';if(document.getElementById('onlyTop'))document.getElementById('onlyTop').checked=false;ACTIVE_FEATS.clear();syncFeatureChips();SHOWN=60;render();};
+["q","city","dir","score","basis"].forEach(id=>document.getElementById(id).addEventListener('input',function(){FLIPPED.clear();SHOWN=60;render();}));
+if(document.getElementById('onlyTop'))document.getElementById('onlyTop').addEventListener('change',function(){FLIPPED.clear();SHOWN=60;render();});
+document.getElementById('reset').onclick=()=>{document.getElementById('q').value='';document.getElementById('city').value='all';document.getElementById('dir').value='all';document.getElementById('score').value='';document.getElementById('basis').value='all';if(document.getElementById('onlyTop'))document.getElementById('onlyTop').checked=false;ACTIVE_FEATS.clear();syncFeatureChips();clearRegionParam();FLIPPED.clear();SHOWN=60;render();};
 render();
 (function bindFeatures(){
   const chips=document.getElementById('featChips');

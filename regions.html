@@ -48,6 +48,71 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 @media(max-width:640px){.reg-tools{gap:7px}.reg-count{white-space:normal;flex-basis:100%}.reg-hint{font-size:11px}}
 </style>
 <link rel="stylesheet" href="/product-site.css?v=1">
+<style id="regions-cards">
+/* ===== Регионы: карточки с переворотом по клику + таблица (Product 2027) ===== */
+.reg-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.reg-viewswitch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #E4E4E7;border-radius:10px;background:#F4F4F5}
+.reg-vbtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px;height:32px!important;padding:0 11px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#52525B!important;font:600 12px/1 "Inter",sans-serif!important;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.reg-vbtn:hover{color:#09090B!important}
+.reg-vbtn.is-active{background:#09090B!important;color:#fff!important;box-shadow:0 1px 2px rgba(9,9,11,.16)}
+.reg-vbtn svg{width:13px;height:13px}
+.reg-vbtn:focus-visible,.reg-select:focus-visible,.rgflip button:focus-visible,.rgflip a:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.24)!important}
+.reg-select{height:38px!important;padding:0 30px 0 11px!important;border:1px solid #E4E4E7!important;border-radius:10px!important;background-color:#fff!important;color:#09090B!important;font:500 12.5px/1.2 "Inter",sans-serif!important;cursor:pointer;max-width:100%}
+.reg-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 16px}
+.reg-cards-grid[hidden],.scroll[hidden]{display:none!important}
+.reg-cards-empty{grid-column:1/-1;padding:36px 16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;text-align:center;color:#71717A;font:500 13px/1.5 "Inter",sans-serif}
+.rgflip{position:relative;height:204px;min-width:0;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rgflip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.rgflip.is-flipped .rgflip-inner{transform:rotateY(180deg)}
+.rgface{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
+.rgfront{justify-content:space-between;cursor:pointer}
+.rgback{transform:rotateY(180deg);background:#FAFAFA;cursor:default}
+@media(hover:hover){.rgflip:not(.is-flipped):hover .rgfront{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.06)}}
+.rgflip.is-flipped .rgback{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.05)}
+.rghead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.rgname{font:650 15px/1.25 "Inter",sans-serif;letter-spacing:-.02em;color:#09090B;word-break:break-word}
+.rgrank{flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 7px;border:1px solid #E4E4E7;border-radius:99px;background:#F4F4F5;color:#52525B;font:600 10px/1.25 "JetBrains Mono",monospace}
+.rgmetrics{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rgbudget{font:700 25px/1 "Inter",sans-serif;letter-spacing:-.04em;color:#09090B;font-variant-numeric:tabular-nums}
+.rglabel{font:500 10.5px/1.3 "Inter",sans-serif;color:#71717A;margin-top:3px}
+.rgcomp{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid transparent;border-radius:8px;font:600 10.5px/1.2 "Inter",sans-serif;white-space:nowrap}
+.rg-comp-low{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.rg-comp-mid{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.rg-comp-high{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.rg-comp-na{background:#F4F4F5;border-color:#E4E4E7;color:#71717A}
+.rgfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 11px/1.2 "Inter",sans-serif;color:#71717A}
+.rgfoot strong{color:#3F3F46;font-weight:600}
+.rgflip-btn{display:inline-flex!important;align-items:center!important;gap:5px;height:28px!important;padding:0 9px!important;border:1px solid #E4E4E7!important;border-radius:8px!important;background:#fff!important;color:#4338CA!important;font:600 10.5px/1 "Inter",sans-serif!important;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.rgflip-btn:hover{background:#EEF2FF!important;border-color:#C7D2FE!important}
+.rgflip-btn svg{width:12px;height:12px}
+.rgback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:0 0 auto}
+.rgback-title{min-width:0}
+.rg-overline{display:block;font:600 8.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#71717A;margin-bottom:2px}
+.rgback-title b{display:block;font:650 12.5px/1.25 "Inter",sans-serif;color:#09090B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-unflip{display:inline-flex!important;align-items:center!important;gap:3px;height:26px!important;padding:0 8px!important;border:1px solid #E4E4E7!important;border-radius:8px!important;background:#fff!important;color:#3F3F46!important;font:600 10px/1 "Inter",sans-serif!important;white-space:nowrap;flex:0 0 auto;cursor:pointer;transition:background .15s,border-color .15s}
+.rg-unflip:hover{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#4338CA!important}
+.rg-unflip svg{width:11px;height:11px}
+.rgback-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:6px 0;padding-right:3px;scrollbar-width:thin;scrollbar-color:#D4D4D8 transparent}
+.rgback-scroll::-webkit-scrollbar{width:3px}
+.rgback-scroll::-webkit-scrollbar-thumb{background:#D4D4D8;border-radius:3px}
+.rgrows{display:flex;flex-direction:column;gap:4px}
+.rgrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.rgrow span{font:500 10.5px/1.35 "Inter",sans-serif;color:#71717A;min-width:0}
+.rgrow b{font:650 11.5px/1.3 "Inter",sans-serif;color:#09090B;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rgconclusion{margin-top:5px;font:600 10px/1.35 "Inter",sans-serif;color:#4338CA;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:7px;padding:4px 7px;display:inline-block;align-self:flex-start}
+.rgback-actions{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.rg-btn-go,.rg-btn-dorm{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:32px!important;padding:0 9px!important;border-radius:8px!important;font:600 10.5px/1 "Inter",sans-serif!important;text-decoration:none!important;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s}
+.rg-btn-go{flex:1;min-width:0;background:#09090B!important;color:#fff!important;border:1px solid #09090B!important}
+.rg-btn-go:hover{background:#27272A!important;border-color:#27272A!important;color:#fff!important}
+.rg-btn-dorm{flex:1.25;min-width:0;background:#fff!important;color:#3F3F46!important;border:1px solid #E4E4E7!important}
+.rg-btn-dorm:hover{background:#EEF2FF!important;border-color:#C7D2FE!important;color:#4338CA!important}
+.rg-btn-go svg{width:12px;height:12px;flex:0 0 auto}
+.rg-btn-go:active,.rg-btn-dorm:active,.rgflip-btn:active,.rg-unflip:active{transform:scale(.97)}
+@media(max-width:960px){.reg-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.reg-cards-grid{grid-template-columns:1fr}.rgflip{height:198px}.reg-toolbar{align-items:stretch}.reg-viewswitch{align-self:flex-start}.reg-select{width:100%}}
+@media(prefers-reduced-motion:reduce){.rgflip-inner{transition:none!important}.rgface,.rgflip-btn,.rg-unflip,.rg-btn-go,.rg-btn-dorm,.reg-vbtn{transition:none!important}.rg-btn-go:active,.rg-btn-dorm:active,.rgflip-btn:active,.rg-unflip:active{transform:none!important}}
+</style>
+
 </head><body class="legacy-page legacy-regions">
 <header class="newtop">
   <div class="newtop-in">
@@ -74,8 +139,25 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
   <button type="button" id="regReset" class="reg-reset" hidden>Сбросить</button>
   <span id="regCount" class="reg-count" role="status" aria-live="polite">Показаны все 82 региона</span>
 </div>
-<p class="reg-hint">Нажми на название столбца, чтобы отсортировать. № — исходное место региона по числу принятых на бюджет.</p>
-<div class="scroll"><table id="regionsTable"><thead><tr>
+<div class="reg-toolbar">
+  <div class="reg-viewswitch" role="group" aria-label="Вид данных">
+    <button type="button" class="reg-vbtn is-active" data-view="cards" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Карточки</button>
+    <button type="button" class="reg-vbtn" data-view="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>Таблица</button>
+  </div>
+  <select id="regSort" class="reg-select" aria-label="Сортировка регионов">
+    <option value="accepted_desc">Сначала больше бюджетных мест</option>
+    <option value="ratio_asc">Сначала ниже конкурс на место</option>
+    <option value="ratio_desc">Сначала выше конкурс на место</option>
+    <option value="paid_desc">Сначала больше платных мест</option>
+    <option value="apps_desc">Сначала больше заявлений</option>
+    <option value="rank_asc">По исходному месту (#)</option>
+    <option value="region_asc">По названию региона (А–Я)</option>
+    <option value="custom" hidden>Другой порядок</option>
+  </select>
+</div>
+<p class="reg-hint">Карточки переворачиваются по клику. В режиме таблицы можно нажать на название столбца, чтобы отсортировать. № — исходное место региона по числу принятых на бюджет.</p>
+<div id="regCards" class="reg-cards-grid" aria-live="polite"></div>
+<div class="scroll" id="regTableWrap"><div class="scroll"><table id="regionsTable"><thead><tr>
 <th class="sortable" data-sort="rank" tabindex="0" aria-sort="none">#<span class="sort-ind" aria-hidden="true">↕</span></th>
 <th class="sortable" data-sort="region" tabindex="0" aria-sort="none">Регион<span class="sort-ind" aria-hidden="true">↕</span></th>
 <th class="sortable" data-sort="apps" tabindex="0" aria-sort="none">Подано заявлений<span class="sort-ind" aria-hidden="true">↕</span></th>
@@ -100,9 +182,27 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
   var firstDir = { rank: 'asc', region: 'asc', apps: 'desc', accepted: 'desc', ratio: 'asc', paid: 'desc' };
   var sortKey = 'accepted', sortDir = 'desc';
   var emptyRow = null;
+  var grid = document.getElementById('regCards');
+  var tableWrap = document.getElementById('regTableWrap') || table.closest('.scroll');
+  var viewBtns = Array.prototype.slice.call(document.querySelectorAll('.reg-vbtn[data-view]'));
+  var sortSelect = document.getElementById('regSort');
+  var flippedRegions = new Set();
+  var mode = 'cards';
+  var infoByRow = new Map();
+
+  var ICON = {
+    rotate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+    arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
+    arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+  };
 
   function norm(v) {
     return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+  function escHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
   function pluralReg(n) {
     n = Math.abs(Number(n) || 0) % 100;
@@ -112,16 +212,56 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     if (n1 >= 2 && n1 <= 4) return 'региона';
     return 'регионов';
   }
+  function cellRaw(row, idx) {
+    var cell = row.cells[idx];
+    if (!cell) return '';
+    return String(cell.textContent || '').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function parseNum(txt) {
+    var n = parseFloat(String(txt || '').replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+    return isNaN(n) ? 0 : n;
+  }
   function num(row, key) {
     var cell = row.cells[cols[key]];
     if (!cell) return 0;
-    var n = parseFloat(String(cell.textContent).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
-    return isNaN(n) ? 0 : n;
+    return parseNum(cell.textContent);
   }
   function value(row, key) {
     if (key === 'region') return norm(row.cells[1].textContent);
     return num(row, key);
   }
+  function val(raw) {
+    return raw ? raw : '—';
+  }
+  function rowInfo(row) {
+    var name = cellRaw(row, 1);
+    return {
+      rank: parseInt(cellRaw(row, 0), 10) || 0,
+      name: name,
+      appsRaw: cellRaw(row, 2),
+      acceptedRaw: cellRaw(row, 3),
+      ratioRaw: cellRaw(row, 4),
+      paidRaw: cellRaw(row, 5),
+      apps: parseNum(cellRaw(row, 2)),
+      accepted: parseNum(cellRaw(row, 3)),
+      ratio: parseNum(cellRaw(row, 4)),
+      paid: parseNum(cellRaw(row, 5))
+    };
+  }
+  rows.forEach(function (r) { infoByRow.set(r, rowInfo(r)); });
+
+  function ratioClass(ratio) {
+    if (!ratio) return 'rg-comp-na';
+    if (ratio <= 12) return 'rg-comp-low';
+    if (ratio <= 20) return 'rg-comp-mid';
+    return 'rg-comp-high';
+  }
+  function ratioNote(info) {
+    if (info.accepted > info.paid) return 'Бюджетных мест больше, чем платных';
+    if (info.paid > info.accepted) return 'Платных мест больше, чем бюджетных';
+    return 'Бюджетных и платных мест поровну';
+  }
+
   function updateHeaders() {
     headers.forEach(function (th) {
       var k = th.getAttribute('data-sort');
@@ -135,6 +275,86 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       }
     });
   }
+  function syncSortSelect() {
+    if (!sortSelect) return;
+    var v = sortKey + '_' + sortDir;
+    var opt = sortSelect.querySelector('option[value="' + v + '"]');
+    sortSelect.value = opt ? v : 'custom';
+  }
+  function cardHtml(info) {
+    var flipped = flippedRegions.has(info.name);
+    var goHref = '/catalog.html?region=' + encodeURIComponent(info.name);
+    return '<article class="rgflip' + (flipped ? ' is-flipped' : '') + '" data-region="' + escHtml(info.name) + '">'
+      + '<div class="rgflip-inner">'
+      + '<section class="rgface rgfront" aria-hidden="' + (flipped ? 'true' : 'false') + '"' + (flipped ? ' inert' : '') + '>'
+        + '<div class="rghead"><div class="rgname">' + escHtml(info.name) + '</div><span class="rgrank">#' + info.rank + '</span></div>'
+        + '<div class="rgmetrics"><div><div class="rgbudget">' + escHtml(val(info.acceptedRaw)) + '</div><div class="rglabel">принято на бюджет</div></div>'
+          + '<span class="rgcomp ' + ratioClass(info.ratio) + '">' + escHtml(val(info.ratioRaw)) + ' заявл./место</span></div>'
+        + '<div class="rgfoot"><span>Платно: <strong>' + escHtml(val(info.paidRaw)) + '</strong></span>'
+          + '<button type="button" class="rgflip-btn" data-reg-flip="open" aria-expanded="' + (flipped ? 'true' : 'false') + '">Детали и вузы ' + ICON.rotate + '</button></div>'
+      + '</section>'
+      + '<section class="rgface rgback" aria-hidden="' + (flipped ? 'false' : 'true') + '"' + (flipped ? '' : ' inert') + '>'
+        + '<div class="rgback-head"><div class="rgback-title"><span class="rg-overline">#' + info.rank + ' · ВПО-1, 2025</span><b>' + escHtml(info.name) + '</b></div>'
+          + '<button type="button" class="rg-unflip" data-reg-flip="close" aria-label="Свернуть карточку">' + ICON.arrowLeft + ' Назад</button></div>'
+        + '<div class="rgback-scroll"><div class="rgrows">'
+          + '<div class="rgrow"><span>Подано заявлений на бюджет</span><b>' + escHtml(val(info.appsRaw)) + '</b></div>'
+          + '<div class="rgrow"><span>Принято на бюджет</span><b>' + escHtml(val(info.acceptedRaw)) + '</b></div>'
+          + '<div class="rgrow"><span>Принято платно</span><b>' + escHtml(val(info.paidRaw)) + '</b></div>'
+        + '</div><div class="rgconclusion">' + escHtml(ratioNote(info)) + '</div></div>'
+        + '<div class="rgback-actions">'
+          + '<a class="rg-btn-go" href="' + goHref + '">Вузы региона ' + ICON.arrowRight + '</a>'
+          + '<a class="rg-btn-dorm" href="/obshchezhitie.html" title="10 вопросов про общежитие перед подачей документов">Общежитие: 10 вопросов</a>'
+        + '</div>'
+      + '</section>'
+      + '</div>'
+      + '</article>';
+  }
+  function renderCards() {
+    if (!grid) return;
+    var visible = rows.filter(function (r) { return !r.hidden; });
+    if (!visible.length) {
+      grid.innerHTML = '<div class="reg-cards-empty">Регион не найден. Попробуй изменить запрос или сбросить поиск.</div>';
+      return;
+    }
+    grid.innerHTML = visible.map(function (r) { return cardHtml(infoByRow.get(r)); }).join('');
+  }
+  function toggleRegCard(card, forceClose) {
+    if (!card) return;
+    var name = card.getAttribute('data-region') || '';
+    var flipped = forceClose ? false : !card.classList.contains('is-flipped');
+    card.classList.toggle('is-flipped', flipped);
+    if (name) {
+      if (flipped) flippedRegions.add(name);
+      else flippedRegions.delete(name);
+    }
+    var front = card.querySelector('.rgfront');
+    var back = card.querySelector('.rgback');
+    var btn = card.querySelector('.rgflip-btn');
+    if (front) {
+      front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+      if (flipped) front.setAttribute('inert', ''); else front.removeAttribute('inert');
+    }
+    if (back) {
+      back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+      if (flipped) back.removeAttribute('inert'); else back.setAttribute('inert', '');
+    }
+    if (btn) btn.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+  }
+  function applyView(view, save) {
+    mode = view === 'table' ? 'table' : 'cards';
+    if (grid) grid.hidden = mode !== 'cards';
+    if (tableWrap) tableWrap.hidden = mode !== 'table';
+    viewBtns.forEach(function (b) {
+      var on = b.getAttribute('data-view') === mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (save) {
+      try { localStorage.setItem('pp_regions_view_v1', mode); } catch (e) {}
+    }
+    if (mode === 'cards') renderCards();
+  }
+
   function applySort() {
     rows.sort(function (a, b) {
       var va = value(a, sortKey), vb = value(b, sortKey), cmp;
@@ -146,12 +366,15 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
     rows.forEach(function (r) { tbody.appendChild(r); });
     if (emptyRow && emptyRow.parentNode === tbody) tbody.appendChild(emptyRow);
     updateHeaders();
+    syncSortSelect();
+    renderCards();
   }
   function applyFilter() {
     var q = norm(input ? input.value : '');
     var shown = 0;
     rows.forEach(function (r) {
-      var match = !q || norm(r.cells[1].textContent).indexOf(q) !== -1;
+      var info = infoByRow.get(r);
+      var match = !q || norm(info ? info.name : r.cells[1].textContent).indexOf(q) !== -1;
       r.hidden = !match;
       if (match) shown++;
     });
@@ -174,7 +397,9 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       else if (shown) count.textContent = 'Найдено: ' + shown + ' из ' + rows.length;
       else count.textContent = 'Ничего не найдено';
     }
+    renderCards();
   }
+
   headers.forEach(function (th) {
     function doSort() {
       var k = th.getAttribute('data-sort');
@@ -199,9 +424,57 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       if (input) input.focus();
     });
   }
+  if (sortSelect) {
+    sortSelect.addEventListener('change', function () {
+      var v = sortSelect.value;
+      if (v === 'custom') return;
+      var i = v.lastIndexOf('_');
+      if (i < 1) return;
+      sortKey = v.slice(0, i);
+      sortDir = v.slice(i + 1);
+      applySort();
+    });
+  }
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyView(b.getAttribute('data-view'), true); });
+  });
+  if (grid) {
+    grid.addEventListener('click', function (e) {
+      var flipBtn = e.target.closest('[data-reg-flip]');
+      if (flipBtn) {
+        e.preventDefault();
+        toggleRegCard(flipBtn.closest('.rgflip'));
+        return;
+      }
+      if (e.target.closest('a,button')) return;
+      var card = e.target.closest('.rgflip');
+      if (!card) return;
+      if (e.target.closest('.rgfront')) {
+        if (window.getSelection && String(window.getSelection()).trim()) return;
+        toggleRegCard(card);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var card = grid.querySelector('.rgflip.is-flipped');
+      if (card) {
+        toggleRegCard(card, true);
+        var btn = card.querySelector('.rgflip-btn');
+        if (btn) btn.focus();
+      }
+    });
+  }
+
+  var savedMode = 'cards';
+  try {
+    var m = localStorage.getItem('pp_regions_view_v1');
+    if (m === 'table' || m === 'cards') savedMode = m;
+  } catch (e) {}
   applySort();
   applyFilter();
+  applyView(savedMode, false);
 })();
+
 </script>
 <script src="/ai-widget.js?v=20261220prod2" defer></script>
 </body></html>
