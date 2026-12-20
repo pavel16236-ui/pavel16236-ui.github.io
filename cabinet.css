@@ -33,7 +33,7 @@ body.legacy-cabinet{background:#f6f4ec;color:#120d0c}
 .cab-path-step.active b{color:#0b5d56}
 .cab-path-step.active small{color:#356b62}
 /* --- сетка --- */
-.cab-grid{display:grid;grid-template-columns:220px minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start}
+.cab-grid{display:grid;grid-template-columns:220px minmax(0,380px) minmax(0,1fr);gap:14px;align-items:start}
 .cab-left,.cab-right{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .cab-card{min-width:0;padding:14px 15px;border:1.5px solid rgba(18,13,12,.22);border-radius:20px;background:#fffdf6;color:#120d0c;margin-bottom:12px}
 .cab-left .cab-card,.cab-right .cab-card{margin-bottom:0}
@@ -139,7 +139,7 @@ body.legacy-cabinet{background:#f6f4ec;color:#120d0c}
 .cab-foot{border-top:1px solid rgba(18,13,12,.12);margin-top:8px;padding:14px 0 28px;font-size:11.5px;line-height:1.45;color:#6f6259}
 .cab-foot .cab-wrap{padding-top:0;padding-bottom:0}
 @media(max-width:1180px){
-  .cab-grid{grid-template-columns:200px minmax(0,360px) minmax(0,1fr)}
+  .cab-grid{grid-template-columns:200px minmax(0,340px) minmax(0,1fr)}
 }
 @media(max-width:980px){
   .cab-grid{grid-template-columns:200px minmax(0,1fr)}
