@@ -1164,18 +1164,7 @@
 
     var subjBox = $('cabSubjects');
     if (subjBox) {
-      subjBox.addEventListener('change', function (e) {
-        var cb = e.target;
-        if (!cb || cb.getAttribute('data-subject-check') == null) return;
-        var key = cb.getAttribute('data-subject-check');
-        if (cb.checked) state.subjects.add(key); else state.subjects.delete(key);
-        updateSubjectClasses();
-        saveDraft();
-        syncScoreFromSubjects();
-        renderStatuses();
-      });
-      subjBox.addEventListener('input', function (e) {
-        var inp = e.target;
+      function applySubjectScore(inp) {
         if (!inp || inp.getAttribute('data-subject-score') == null) return;
         var key = inp.getAttribute('data-subject-score');
         if (inp.value === '') {
@@ -1195,6 +1184,22 @@
         saveDraft();
         syncScoreFromSubjects();
         renderStatuses();
+      }
+      subjBox.addEventListener('change', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-subject-score') != null) { applySubjectScore(t); return; }
+        var cb = t;
+        if (!cb || cb.getAttribute('data-subject-check') == null) return;
+        var key = cb.getAttribute('data-subject-check');
+        if (cb.checked) state.subjects.add(key); else state.subjects.delete(key);
+        updateSubjectClasses();
+        saveDraft();
+        syncScoreFromSubjects();
+        renderStatuses();
+      });
+      subjBox.addEventListener('input', function (e) { applySubjectScore(e.target); });
+      subjBox.addEventListener('focusout', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-subject-score') != null) applySubjectScore(e.target);
       });
     }
     var scoreEl = $('cabScore');
