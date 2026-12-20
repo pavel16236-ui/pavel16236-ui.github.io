@@ -1384,6 +1384,24 @@
     if (tr9) tr9.addEventListener('change', function () {
       state.after9Track = this.value; saveDraft(); renderStatuses();
     });
+    var rebuildPlan = $('cabRebuildPlan');
+    if (rebuildPlan) rebuildPlan.addEventListener('click', function () {
+      if (window.confirm && !window.confirm('Очистить план 5×5 и собрать заново?')) return;
+      save('pp_plan', []);
+      remove('pp_route_v1');
+      state.route = null;
+      renderRoute(); renderStatuses();
+      scrollToStep('profile');
+      showToast('План 5×5 очищен — собери заново');
+    });
+    var rebuildRoute = $('cabRebuildRoute');
+    if (rebuildRoute) rebuildRoute.addEventListener('click', function () {
+      if (!state.data) return;
+      state.route = buildRouteData();
+      save('pp_route_v1', state.route);
+      renderRoute(); renderStatuses();
+      showToast('Маршрут пересобран по текущим параметрам');
+    });
     var routeBox = $('cabRouteContent');
     if (routeBox) routeBox.addEventListener('click', function (e) {
       var add = e.target.closest ? e.target.closest('[data-plan-key]') : null;
