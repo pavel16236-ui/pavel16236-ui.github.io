@@ -99,3 +99,15 @@ input,select,textarea{font-family:"Inter",sans-serif!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
   .tile,.hero-pixels{animation:none!important}
 }
+
+/* --- логотип и читаемость блока «План 5×5» --- */
+.top .logo,.logo{display:flex!important;align-items:center!important;gap:9px!important;background:transparent!important;color:#09090B!important;padding:0!important;border-radius:0!important;box-shadow:none!important;font-family:"Inter",sans-serif!important;font-size:14px!important;font-weight:650!important;letter-spacing:-.02em!important;line-height:1!important}
+.top .logo .pp-logo-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:#09090B;color:#fff;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:-.02em;flex-shrink:0}
+.top .logo .pp-logo-ext{display:inline!important;color:#09090B!important;font-family:"Inter",sans-serif!important;font-size:14px!important;font-weight:650!important;letter-spacing:-.02em!important;background:transparent!important;padding:0!important}
+.top .logo .pp-logo-mob{display:none!important}
+.planbox .h2s,.planbox h2,.planbox h3{color:#09090B!important}
+.planbox .txt{color:#52525B!important}
+.planbox .bullet{color:#27272A!important}
+.planbox .bullet b{color:#4F46E5!important}
+.planbox .planmock .row span,.planbox .planmock .cap{color:#C9C4B7!important}
+.planbox .planmock .cap{color:#A1A1AA!important}
