@@ -13,7 +13,8 @@
     ['history', 'История'],
     ['literature', 'Литература'],
     ['geography', 'География'],
-    ['foreign', 'Иностранный язык']
+    ['foreign', 'Иностранный язык'],
+    ['chinese', 'Китайский язык']
   ];
   var INTERESTS = {
     it: { label: 'IT и цифра', kw: ['информат', 'программ', 'информационн', 'кибер', 'искусственн', 'данн', 'радио', 'связ', 'телеком', 'робот', 'мехатрон', 'автоматиз', 'вычислител'] },
@@ -26,6 +27,7 @@
     sport: { label: 'Спорт и сервис', kw: ['физическ', 'спорт', 'туризм', 'сервис', 'гостинич', 'гостин'] }
   };
   var FORMS = { any: 'Любая', 'очная': 'Очная', 'очно-заочная': 'Очно-заочная', 'заочная': 'Заочная' };
+  var BASIS = { 'бюджет': 'Бюджет', 'целевое': 'Целевое', 'платное': 'Платное' };
   var STRAT_LABEL = { 'надежно': 'Надёжно', 'баланс': 'Баланс', 'амбициозно': 'Амбициозно' };
   var STEP_ORDER = ['profile', 'exams', 'cities', 'interests', 'route'];
   var STEP_SECTION = { profile: 'cabSectionProfile', exams: 'cabSectionExams', cities: 'cabSectionCities', interests: 'cabSectionInterests', route: 'cabBuildBtn' };
@@ -92,6 +94,10 @@
     interests: new Set(),
     form: 'any',
     strategy: 'баланс',
+    preset: 80,
+    basis: new Set(['бюджет']),
+    onlyDorm: false,
+    featureMap: null,
     focusStep: null,
     loading: true
   };
@@ -119,6 +125,12 @@
     state.interests = new Set((Array.isArray(prefs.interests) ? prefs.interests : []).filter(function (k) { return INTERESTS[k]; }));
     state.form = FORMS[prefs.form] ? prefs.form : 'any';
     state.strategy = STRAT_LABEL[prefs.strategy] ? prefs.strategy : 'баланс';
+    if (Array.isArray(prefs.basis)) {
+      prefs.basis.forEach(function (b) { if (BASIS[b]) state.basis.add(b); });
+      if (!state.basis.size) state.basis.add('бюджет');
+    }
+    state.onlyDorm = !!prefs.onlyDorm;
+    if (prefs.preset === 55 || prefs.preset === 65 || prefs.preset === 75 || prefs.preset === 80) state.preset = prefs.preset;
   }
 
   function subjectName(key) {
@@ -129,13 +141,16 @@
     return EGE_SUBJECTS.filter(function (x) { return state.subjects.has(x[0]); });
   }
   function subjectSum() {
-    var sum = 0, any = false;
+    var vals = [];
     state.subjects.forEach(function (k) {
       var v = state.subjectScores[k];
-      if (typeof v === 'number' && isFinite(v)) { sum += v; any = true; }
+      if (typeof v === 'number' && isFinite(v) && v > 0) vals.push(v);
     });
-    return { sum: sum, any: any };
+    vals.sort(function (a, b) { return b - a; });
+    var top = vals.slice(0, 3);
+    return { sum: top.reduce(function (a, b) { return a + b; }, 0), any: top.length > 0, count: top.length };
   }
+  function normVuz(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, ''); }
   function cityList() {
     if (!state.data || !Array.isArray(state.data.vuzs)) return [];
     var set = {};
@@ -162,6 +177,10 @@
         if (!ok && INTERESTS[key].kw.some(function (k) { return n.indexOf(k) !== -1; })) ok = true;
       });
       if (!ok) return false;
+    }
+    if (state.onlyDorm) {
+      var feat = state.featureMap ? state.featureMap[normVuz(vuz.vuz)] : null;
+      if (!feat || feat.hostel !== true) return false;
     }
     return true;
   }
@@ -245,7 +264,10 @@
       cities: Array.from(state.cities),
       interests: Array.from(state.interests),
       form: state.form,
-      strategy: state.strategy
+      strategy: state.strategy,
+      basis: Array.from(state.basis),
+      onlyDorm: state.onlyDorm,
+      preset: state.preset
     });
   }
 
@@ -320,6 +342,12 @@
       st.textContent = has ? state.score + ' баллов' : 'баллы не указаны';
       st.className = 'cab-status ' + (has ? 'good' : 'muted');
     }
+    renderLevelPills();
+  }
+  function renderLevelPills() {
+    document.querySelectorAll('#cabLevelPills .cab-level-pill').forEach(function (b) {
+      b.classList.toggle('active', Number(b.getAttribute('data-preset')) === state.preset);
+    });
   }
   function updateSubjectClasses() {
     document.querySelectorAll('.cab-subject').forEach(function (row) {
@@ -370,6 +398,16 @@
       st.className = 'cab-status ' + ((state.cities.size || state.form !== 'any') ? 'good' : 'muted');
     }
   }
+  function renderBasis() {
+    var box = $('cabBasisChips');
+    if (!box) return;
+    box.innerHTML = Object.keys(BASIS).map(function (k) {
+      var on = state.basis.has(k);
+      return '<button type="button" class="cab-chip' + (on ? ' on' : '') + '" data-basis="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(BASIS[k]) + '</button>';
+    }).join('');
+    var dorm = $('cabOnlyDorm');
+    if (dorm) dorm.checked = !!state.onlyDorm;
+  }
   function renderForm() {
     var box = $('cabFormChips');
     if (!box) return;
@@ -419,6 +457,8 @@
     rows.push(row('Экзамены', subj.length ? subj.join(', ') : 'не выбраны', !subj.length));
     rows.push(row('Города', cities.length ? cities.join(', ') : 'Вся Россия', !cities.length));
     rows.push(row('Форма', FORMS[state.form] || 'Любая'));
+    rows.push(row('Основа', Array.from(state.basis).map(function (k) { return BASIS[k]; }).join(', ') || 'не выбрана', !state.basis.size));
+    rows.push(row('Общежитие', state.onlyDorm ? 'только с общежитием' : 'не обязательно'));
     rows.push(row('Интересы', ints.length ? ints.join(', ') : 'любые', !ints.length));
     rows.push(row('Стратегия', STRAT_LABEL[state.strategy] || 'Баланс'));
     box.innerHTML = rows.join('');
@@ -630,6 +670,8 @@
       '; предметы: ' + (subj.length ? subj.join(', ') : 'не выбраны') +
       '; города: ' + (state.cities.size ? Array.from(state.cities).join(', ') : 'вся Россия') +
       '; форма: ' + (FORMS[state.form] || 'Любая') +
+      '; основа: ' + (Array.from(state.basis).map(function (k) { return BASIS[k]; }).join(', ') || 'не выбрана') +
+      '; общежитие: ' + (state.onlyDorm ? 'только вузы с общежитием' : 'не обязательно') +
       '; интересы: ' + (state.interests.size ? Array.from(state.interests).map(function (k) { return INTERESTS[k].label; }).join(', ') : 'любые') +
       '; стратегия: ' + (STRAT_LABEL[state.strategy] || 'Баланс') + '.' + planTxt + routeTxt +
       ' Данные приказов и списков 2026 — ориентир, не гарантия поступления.';
@@ -638,6 +680,7 @@
   function renderAll() {
     renderSubjects();
     renderForm();
+    renderBasis();
     renderInterests();
     renderStrategy();
     renderRoute();
@@ -705,6 +748,35 @@
       renderStatuses();
     });
 
+    var levelPills = $('cabLevelPills');
+    if (levelPills) levelPills.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-preset]') : null;
+      if (!b) return;
+      var p = Number(b.getAttribute('data-preset')) || 80;
+      state.preset = p;
+      if (!state.subjects.size) {
+        state.subjects.add('russian'); state.subjects.add('math'); state.subjects.add('informatics');
+      }
+      state.subjects.forEach(function (k) { state.subjectScores[k] = p; });
+      saveDraft();
+      renderSubjects();
+      syncScoreFromSubjects();
+      renderStatuses();
+    });
+    var basisBox = $('cabBasisChips');
+    if (basisBox) basisBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-basis]') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-basis');
+      if (state.basis.has(k)) state.basis.delete(k); else state.basis.add(k);
+      if (!state.basis.size) state.basis.add('бюджет');
+      saveDraft(); renderBasis(); renderStatuses();
+    });
+    var dormCheck = $('cabOnlyDorm');
+    if (dormCheck) dormCheck.addEventListener('change', function () {
+      state.onlyDorm = !!this.checked;
+      saveDraft(); renderStatuses();
+    });
     var citySearch = $('cabCitySearch');
     if (citySearch) citySearch.addEventListener('input', renderCities);
     var cityBox = $('cabCityChips');
@@ -789,7 +861,7 @@
       state.klass = ''; state.goal = 'бюджет'; state.score = ''; state.id = 0;
       state.subjects = new Set(); state.subjectScores = {};
       state.cities = new Set(); state.interests = new Set();
-      state.form = 'any'; state.strategy = 'баланс'; state.route = null; state.focusStep = null;
+      state.form = 'any'; state.strategy = 'баланс'; state.preset = 80; state.basis = new Set(['бюджет']); state.onlyDorm = false; state.route = null; state.focusStep = null;
       remove('pp_route_v1'); remove('pp_cab_subject_scores_v1'); remove('pp_cab_prefs_v1');
       var p = load('pp_profile_v1', {}) || {};
       p.cls = ''; p.goal = 'бюджет'; p.score = ''; p.egeSubjects = []; p.extra = 0; p.city = '';
@@ -822,6 +894,17 @@
         renderCities();
         renderStatuses();
         renderRoute();
+        fetch('/vuz_features.json?v=20261220', { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (fd) {
+            if (!fd || !fd.items) return;
+            var map = {};
+            Object.keys(fd.items).forEach(function (name) { map[normVuz(name)] = fd.items[name]; });
+            state.featureMap = map;
+            renderStatuses();
+            renderRoute();
+          })
+          .catch(function () {});
       })
       .catch(function () {
         state.loading = false;

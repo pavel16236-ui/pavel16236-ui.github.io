@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
-<link rel="stylesheet" href="/cabinet.css?v=20261220cab3">
+<link rel="stylesheet" href="/cabinet.css?v=20261220cab6">
 </head>
 <body class="legacy-page legacy-cabinet">
 <header class="newtop">
@@ -148,13 +148,20 @@
           <div><span class="cab-kicker">Шаг 2</span><h2>Экзамены и баллы</h2></div>
           <span class="cab-status" id="cabExamsStatus">баллы не указаны</span>
         </div>
-        <p class="cab-hint">Отметь предметы ЕГЭ и впиши примерные баллы, если они уже есть. Остальное подберём по сумме.</p>
+        <p class="cab-hint">Отметь предметы ЕГЭ и впиши примерные баллы, если они уже есть. Сумма считается по трём лучшим предметам + ИД.</p>
+        <div class="cab-subhead"><b>Учусь примерно на</b><span>быстрый ориентир для отмеченных предметов</span></div>
+        <div class="cab-levels" id="cabLevelPills" role="group" aria-label="Быстрый уровень баллов">
+          <button type="button" class="cab-level-pill" data-preset="55">до 60</button>
+          <button type="button" class="cab-level-pill" data-preset="65">60–70</button>
+          <button type="button" class="cab-level-pill" data-preset="75">70–80</button>
+          <button type="button" class="cab-level-pill active" data-preset="80">80+</button>
+        </div>
         <div class="cab-subjects" id="cabSubjects"></div>
         <div class="cab-score-row">
-          <label class="cab-field"><span>Сумма баллов ЕГЭ + ИД</span><input type="number" id="cabScore" min="0" max="400" step="1" placeholder="например 247" inputmode="numeric"></label>
+          <label class="cab-field"><span>Сумма 3 лучших ЕГЭ + ИД</span><input type="number" id="cabScore" min="0" max="400" step="1" placeholder="например 247" inputmode="numeric"></label>
           <label class="cab-field cab-field-id"><span>Индивидуальные достижения</span><input type="number" id="cabId" min="0" max="10" step="1" placeholder="0–10" inputmode="numeric"></label>
         </div>
-        <p class="cab-hint" id="cabScoreHint">Если впишешь баллы по предметам, сумма посчитается автоматически. Можно ввести общую сумму вручную.</p>
+        <p class="cab-hint" id="cabScoreHint">Если впишешь баллы по предметам, сумма трёх лучших + ИД посчитается автоматически. Можно ввести общую сумму вручную.</p>
       </section>
 
       <section class="cab-card cab-panel" id="cabSectionCities" data-section="cities">
@@ -167,6 +174,10 @@
         <div class="cab-chips" id="cabCityChips" role="group" aria-label="Города"></div>
         <div class="cab-subhead"><b>Форма обучения</b><span>обычно выбирают очную</span></div>
         <div class="cab-chips cab-chips-form" id="cabFormChips" role="group" aria-label="Форма обучения"></div>
+        <div class="cab-subhead"><b>Основа обучения</b><span>можно несколько</span></div>
+        <div class="cab-chips" id="cabBasisChips" role="group" aria-label="Основа обучения"></div>
+        <label class="cab-check"><input type="checkbox" id="cabOnlyDorm"><span>Только вузы с общежитием</span></label>
+        <p class="cab-hint" id="cabDormHint">Фильтр по данным Госуслуг: если по вузу нет сведений об общежитии, он не попадёт в маршрут.</p>
       </section>
 
       <section class="cab-card cab-panel" id="cabSectionInterests" data-section="interests">
@@ -251,7 +262,7 @@
 
 <footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div></footer>
 
-<script src="/cabinet.js?v=20261220cab3"></script>
+<script src="/cabinet.js?v=20261220cab6"></script>
 <script src="/ai-widget.js?v=20261220cab" defer></script>
 </body>
 </html>
