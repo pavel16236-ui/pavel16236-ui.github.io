@@ -736,7 +736,8 @@
       return;
     }
     ctxEl.hidden = false;
-    ctxEl.innerHTML = '<span><b>Учтено:</b> ' + esc(text.slice(0, 130)) + (text.length > 130 ? '…' : '') + '</span>' +
+    var cleanText = text.replace(/Инструмент:\s*/gi, '');
+    ctxEl.innerHTML = '<span><b>Учтено:</b> ' + esc(cleanText.slice(0, 130)) + (cleanText.length > 130 ? '…' : '') + '</span>' +
       '<button type="button" class="pp-aiw-ctx-clear" id="ppAiCtxClear">Убрать</button>';
     var btn = ctxEl.querySelector('#ppAiCtxClear');
     if (btn) btn.addEventListener('click', function (e) {
