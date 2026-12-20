@@ -292,3 +292,5 @@ body.legacy-cabinet{background:#f6f4ec;color:#120d0c}
 .cab-match-row b{display:block;font:700 11.5px/1.3 "Onest",system-ui,sans-serif;color:#120d0c;overflow-wrap:anywhere}
 .cab-match-row small{display:block;margin-top:3px;font:500 10px/1.4 "Onest",system-ui,sans-serif;color:#6f6259}
 @media(max-width:600px){.cab-match-list{grid-template-columns:1fr}}
+
+.cab-save-hint{margin:7px 0 0;font:500 9.5px/1.4 "Onest",system-ui,sans-serif;color:#6f6259}

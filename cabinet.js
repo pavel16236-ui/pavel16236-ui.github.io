@@ -122,6 +122,7 @@
       if (d.checks && typeof d.checks === 'object') save('5x5_cab_steps_checklist_v1', d.checks);
       try { localStorage.removeItem('pp_route_v1'); } catch (e) {}
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      window.__cabRestoredFromLink = true;
     } catch (e) {}
   })();
 
@@ -875,6 +876,12 @@
   function stampSaved() {
     var el = $('cabSavedTime');
     if (!el) return;
+    if (window.__cabRestoredFromLink) {
+      window.__cabRestoredFromLink = false;
+      el.textContent = 'Кабинет загружен по ссылке';
+      setTimeout(function () { if (el) stampSaved(); }, 4000);
+      return;
+    }
     var d = new Date();
     var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
     el.textContent = 'Сохранено в ' + hh + ':' + mm;
