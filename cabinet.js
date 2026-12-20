@@ -808,6 +808,56 @@
     box.innerHTML = html;
   }
 
+  function renderPlanInsights() {
+    var box = $('cabPlanInsights');
+    if (!box) return;
+    var items = readPlanItems();
+    var tips = [];
+    if (!items.length) {
+      tips.push('Добавь программы из маршрута кнопкой «+ В план» — проверю баланс и подскажу, что поправить.');
+      tips.push('В 2026 пик согласий пришёлся на 4 августа (12 939 за день) — не откладывай согласие на последний день.');
+      box.innerHTML = tips.map(function (t) { return '<div class="cab-insight"><span>◆</span><p>' + esc(t) + '</p></div>'; }).join('');
+      return;
+    }
+    var vuzMap = {};
+    if (state.data && state.data.vuzs) state.data.vuzs.forEach(function (v) { vuzMap[normVuz(v.vuz)] = v; });
+    var score = Number(state.score) || 0;
+    var vuzSet = {}, ok = 0, real = 0, risk = 0, known = 0, noHostel = [], matched = [];
+    items.forEach(function (it) {
+      var k = parsePlanKey(it.key);
+      vuzSet[k.vuz] = true;
+      var v = vuzMap[normVuz(k.vuz)];
+      if (!v) return;
+      var p = null;
+      for (var i = 0; i < (v.programs || []).length; i++) { if (v.programs[i].n === k.program) { p = v.programs[i]; break; } }
+      if (p && score >= 100) {
+        known++;
+        matched.push({ vuz: k.vuz, p: p, d: score - p.md });
+        if (score >= p.md) ok++; else if (score >= p.mn) real++; else risk++;
+      }
+      if (state.featureMap && v) {
+        var f = state.featureMap[normVuz(k.vuz)];
+        if (!f || f.hostel !== true) noHostel.push(k.vuz);
+      }
+    });
+    var vc = Object.keys(vuzSet).length;
+    tips.push('В плане ' + vc + ' из 5 вузов и ' + items.length + ' ' + plural(items.length, ['программа', 'программы', 'программ']) + '. ' + (vc >= 5 ? '5 вузов выбраны — можно переходить к спискам и согласию.' : 'Добавь ещё ' + (5 - vc) + ' ' + plural(5 - vc, ['вуз', 'вуза', 'вузов']) + ', чтобы собрать план 5×5.'));
+    if (score >= 100 && known) {
+      tips.push('По баллам 2026: выше медианы — ' + ok + ', между минимумом и медианой — ' + real + ', ниже минимума — ' + risk + '.');
+      if (!ok) tips.push('Добавь хотя бы один вуз, где твой балл выше медианы 2026, — это запасной вариант.');
+      else if (risk && !real) tips.push('Есть рискованные программы — добавь сбалансированный вариант между минимумом и медианой.');
+      else if (!risk && vc >= 5) tips.push('Все программы выше минимума — можно добавить один амбициозный вуз для роста.');
+    } else if (score < 100) {
+      tips.push('Укажи сумму баллов ЕГЭ + ИД — покажу, где ты выше медианы 2026, а где нужен запас.');
+    }
+    if (noHostel.length) {
+      var uniq = noHostel.filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 2);
+      tips.push('По данным Госуслуг, общежитие не подтверждено: ' + uniq.join(', ') + '. Уточни в приёмной комиссии.');
+    }
+    tips.push('В 2026 пик согласий пришёлся на 4 августа (12 939 за день) — не откладывай согласие на последний день.');
+    box.innerHTML = tips.slice(0, 4).map(function (t) { return '<div class="cab-insight"><span>◆</span><p>' + esc(t) + '</p></div>'; }).join('');
+  }
+
   function renderNextStep() {
     var titleEl = $('cabNextTitle'), descEl = $('cabNextDesc'), linkEl = $('cabNextLink');
     if (!titleEl || !descEl || !linkEl) return;
@@ -1197,6 +1247,7 @@
     renderAiTip();
     renderGenPanel();
     renderPlanCard();
+    renderPlanInsights();
     renderNextStep();
     renderReadiness();
   }
