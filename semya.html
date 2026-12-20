@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Родитель и ребёнок: совпадают ли ожидания — семейный тест | Пять на пять</title>
+<meta name="description" content="Семейный тест «Родитель и ребёнок»: 10 утверждений для родителя и 10 для подростка. Сравните ожидания от профессии и вуза. Ответы передаются второму участнику по ссылке, всё считается в браузере.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/internal.css">
+<link rel="stylesheet" href="/legacy-pages.css">
+<link rel="stylesheet" href="/semya.css?v=20261220">
+</head>
+<body class="legacy-page legacy-semya">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+      <a href="/bvi-check.html">Проверка БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
+
+<main class="sem-wrap">
+  <header class="sem-hero">
+    <span class="sem-kicker">Семейный тест · 10 утверждений каждому</span>
+    <h1>Родитель и ребёнок:<br>совпадают ли ожидания</h1>
+    <p class="sem-lead">Родитель отвечает за себя, подросток — за себя. Потом сравниваем: где вы совпали, а где говорите о разном. Это не тест на профессию и не диагноз, а повод спокойно обсудить выбор.</p>
+    <div class="sem-note" role="note">
+      <b>Без сервера и без личных данных.</b> Ответы считаются прямо в браузере. Чтобы второй участник ответил на своём устройстве, ссылка с его ролью и вашими ответами (только цифры 0–3) формируется здесь же — в ней нет имён и она никуда не отправляется автоматически.
+    </div>
+  </header>
+
+  <div id="semyaInvite" class="sem-invite" hidden role="status"></div>
+
+  <section class="sem-card" id="semyaFormCard" aria-labelledby="semyaFormTitle">
+    <div class="sem-tabs" id="semyaTabs" role="tablist" aria-label="Кто отвечает">
+      <button type="button" class="sem-tab active" id="semyaTabParent" data-role="parent" role="tab" aria-selected="true">Я родитель <span class="sem-tab-count" id="semyaCountParent"></span></button>
+      <button type="button" class="sem-tab" id="semyaTabChild" data-role="child" role="tab" aria-selected="false">Я подросток <span class="sem-tab-count" id="semyaCountChild"></span></button>
+    </div>
+    <div class="sem-form-head">
+      <div>
+        <h2 id="semyaFormTitle">Вопросы для родителя</h2>
+        <p class="sem-hint" id="semyaFormHint">Отвечайте честно: не «как правильно», а как вы правда думаете.</p>
+      </div>
+      <div class="sem-progress-wrap" aria-live="polite">
+        <span id="semyaProgressText">Отвечено 0 из 10</span>
+        <div class="sem-progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="semyaBar"><i id="semyaBarFill"></i></div>
+      </div>
+    </div>
+    <div id="semyaQuestions" class="sem-questions"></div>
+    <div class="sem-actions">
+      <button type="button" class="sem-btn sem-btn-dark" id="semyaSave" disabled>Ответьте на все 10 (0/10)</button>
+      <button type="button" class="sem-btn sem-btn-light" id="semyaSwitch">Ответить за второго →</button>
+      <button type="button" class="sem-btn sem-btn-ghost" id="semyaResetForm">Сбросить</button>
+    </div>
+  </section>
+
+  <section class="sem-card sem-share" id="semyaShareCard" hidden aria-labelledby="semyaShareTitle">
+    <h2 id="semyaShareTitle">Передайте второму участнику</h2>
+    <p class="sem-hint">Скопируйте ссылку и отправьте родителю или подростку. Он ответит на 10 утверждений — и сразу увидит, где вы совпали, а где говорите о разном.</p>
+    <div class="sem-link-row">
+      <label class="sem-sr" for="semyaInviteLink">Ссылка для второго участника</label>
+      <input id="semyaInviteLink" class="sem-link-input" type="text" readonly value="">
+      <button type="button" class="sem-btn sem-btn-dark" id="semyaCopyLink">Скопировать ссылку</button>
+    </div>
+    <p class="sem-copy-status" id="semyaCopyStatus" role="status" aria-live="polite"></p>
+    <div class="sem-actions">
+      <button type="button" class="sem-btn sem-btn-light" id="semyaSameDevice">Ответить за второго на этом устройстве →</button>
+    </div>
+  </section>
+
+  <section class="sem-card sem-result" id="semyaResultCard" hidden aria-labelledby="semyaResultTitle">
+    <div class="sem-result-head">
+      <div>
+        <span class="sem-kicker">Результат</span>
+        <h2 id="semyaResultTitle">Что получилось</h2>
+      </div>
+      <div class="sem-score-box" aria-label="Совпадение ответов">
+        <b id="semyaScore">—</b>
+        <span>совпадение ответов</span>
+      </div>
+    </div>
+    <p class="sem-score-hint" id="semyaScoreHint"></p>
+    <div class="sem-summary" id="semyaSummary"></div>
+    <div id="semyaRows" class="sem-rows"></div>
+    <div class="sem-actions sem-result-actions">
+      <button type="button" class="sem-btn sem-btn-ai" id="semyaAskAi">✦ Обсудить с ИИ →</button>
+      <button type="button" class="sem-btn sem-btn-light" id="semyaCopyResult">Скопировать разбор</button>
+      <button type="button" class="sem-btn sem-btn-ghost" id="semyaReset">Пройти заново</button>
+    </div>
+    <p class="sem-copy-status" id="semyaResultStatus" role="status" aria-live="polite"></p>
+    <p class="sem-disclaimer">Совпадение — это доля близких ответов на 10 утверждений, а не вероятность поступления и не оценка ваших отношений. Используйте расхождения как список тем для разговора, а не как приговор.</p>
+  </section>
+
+  <section class="sem-info" aria-labelledby="semyaInfoTitle">
+    <h2 id="semyaInfoTitle">Как это работает</h2>
+    <div class="sem-info-grid">
+      <article class="sem-info-card"><b>10 утверждений</b><p>Каждый отвечает по шкале от «Не согласен» до «Согласен». Вопросы про престиж, доход, переезд, стабильность, творчество и помощь людям.</p></article>
+      <article class="sem-info-card"><b>Два способа</b><p>Можно ответить по очереди на одном устройстве или отправить второму ссылку: его ответы и ваши совпадут в одном результате.</p></article>
+      <article class="sem-info-card"><b>Без регистрации</b><p>Ничего не уходит на сервер. Черновик хранится только в этом браузере, ссылка содержит лишь последовательность цифр 0–3.</p></article>
+      <article class="sem-info-card"><b>Что дальше</b><p><a href="/catalog.html">Подобрать вуз</a> · <a href="/path.html">Собрать план 5×5</a> · <a href="/methodology.html">Методология</a> · <a href="/ai.html">Полный чат с ИИ</a></p></article>
+    </div>
+  </section>
+
+  <input type="hidden" id="semyaAiSelection" value="">
+</main>
+
+<footer class="sem-foot"><div class="sem-wrap">© 2026 «Пять на пять» · семейный тест «Родитель и ребёнок» · ответы не сохраняются на сервере · не тест на профессию и не гарантия поступления</div></footer>
+
+<script src="/semya.js?v=20261220" defer></script>
+<script src="/ai-widget.js?v=20261220semya" defer></script>
+</body>
+</html>

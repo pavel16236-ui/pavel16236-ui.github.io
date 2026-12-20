@@ -1,0 +1,100 @@
+body.legacy-semya{background:#f6f4ec;color:#120d0c}
+.sem-wrap{display:block;max-width:960px;margin:0 auto;padding:24px 20px 46px}
+.sem-hero{padding:12px 0 8px}
+.sem-kicker{display:inline-block;margin-bottom:8px;padding:5px 10px;border:1px solid rgba(18,13,12,.28);border-radius:999px;background:#e4d7ff;font:700 10px/1.2 "Onest",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#120d0c}
+.sem-hero h1{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(27px,4.7vw,43px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;color:#120d0c}
+.sem-lead{max-width:760px;margin:0 0 14px;font-size:15px;line-height:1.55;color:#3a332d}
+.sem-note{margin:0 0 16px;padding:12px 14px;border:1px dashed rgba(18,13,12,.35);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.55;color:#3a332d}
+.sem-invite{margin:0 0 16px;padding:12px 14px;border:1.5px solid #120d0c;border-radius:16px;background:#dcecff;font-size:12.5px;line-height:1.55;color:#120d0c}
+.sem-invite[hidden]{display:none}
+.sem-card{margin:0 0 16px;padding:16px 18px;border:1.5px solid #120d0c;border-radius:20px;background:#fffdf6;color:#120d0c}
+.sem-card[hidden]{display:none}
+.sem-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.sem-tab{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border:1px solid rgba(18,13,12,.28);border-radius:999px;background:#fff;color:#120d0c;font:600 12px/1.25 "Onest",system-ui,sans-serif;cursor:pointer}
+.sem-tab:hover{background:#f7edc9;border-color:#120d0c}
+.sem-tab.active{background:#120d0c;border-color:#120d0c;color:#fffdf6}
+.sem-tab-count{font-size:10.5px;font-weight:600;opacity:.8}
+.sem-form-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px}
+.sem-card h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(17px,2.3vw,22px);line-height:1.2;letter-spacing:-.02em;margin:0 0 5px}
+.sem-hint{margin:0;font-size:12.5px;line-height:1.5;color:#6f6259}
+.sem-progress-wrap{min-width:150px;text-align:right;font-size:11px;line-height:1.4;color:#6f6259}
+.sem-progress{height:7px;margin-top:5px;border-radius:999px;background:#efe8da;overflow:hidden}
+.sem-progress i{display:block;height:100%;width:0;border-radius:999px;background:#120d0c;transition:width .18s ease}
+.sem-questions{display:grid;gap:9px;margin:0 0 12px}
+.sem-q{padding:11px 12px;border:1px solid rgba(18,13,12,.16);border-radius:14px;background:#fffaf0;min-width:0}
+.sem-q-title{margin:0 0 8px;font-size:13px;line-height:1.45;font-weight:600;color:#120d0c}
+.sem-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sem-opt{position:relative;min-width:0}
+.sem-opt input{position:absolute;opacity:0;pointer-events:none}
+.sem-opt span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 7px;border:1px solid rgba(18,13,12,.2);border-radius:10px;background:#fff;color:#3a332d;font:500 11px/1.3 "Onest",system-ui,sans-serif;text-align:center;cursor:pointer}
+.sem-opt span:hover{border-color:#120d0c;background:#f7edc9}
+.sem-opt input:checked + span{border-color:#120d0c;background:#120d0c;color:#fffdf6;font-weight:700}
+.sem-opt input:focus-visible + span{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.sem-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.sem-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border-radius:999px;font:700 12.5px/1.2 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.sem-btn:disabled{opacity:.45;cursor:not-allowed}
+.sem-btn-dark{border:1.5px solid #120d0c;background:#120d0c;color:#fffdf6}
+.sem-btn-dark:hover:not(:disabled){opacity:.86}
+.sem-btn-light{border:1.5px solid #120d0c;background:#fffdf6;color:#120d0c}
+.sem-btn-light:hover{background:#f7edc9}
+.sem-btn-ghost{border:1.5px solid rgba(18,13,12,.25);background:transparent;color:#3a332d}
+.sem-btn-ghost:hover{background:#f3ede0;border-color:#120d0c}
+.sem-btn-ai{border:1.5px solid #120d0c;background:#e4d7ff;color:#120d0c}
+.sem-btn-ai:hover{background:#d8c6fb}
+.sem-btn:focus-visible,.sem-link-input:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.sem-share{background:#fffaf0}
+.sem-link-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 6px}
+.sem-link-input{flex:1 1 320px;min-width:0;min-height:42px;padding:8px 10px;border:1.5px solid rgba(18,13,12,.28);border-radius:11px;background:#fff;color:#120d0c;font:500 12px/1.35 "Onest",system-ui,sans-serif}
+.sem-copy-status{margin:4px 0 0;min-height:16px;font-size:11.5px;line-height:1.4;color:#3a332d}
+.sem-result-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 8px}
+.sem-score-box{flex-shrink:0;min-width:138px;padding:10px 13px;border:1.5px solid #120d0c;border-radius:16px;background:#e4d7ff;text-align:center}
+.sem-score-box b{display:block;font-family:"Unbounded","Onest",sans-serif;font-size:32px;line-height:1.05;color:#120d0c}
+.sem-score-box span{display:block;margin-top:3px;font-size:10px;line-height:1.3;text-transform:uppercase;letter-spacing:.03em;color:#3a332d}
+.sem-score-hint{margin:0 0 10px;font-size:13px;line-height:1.5;color:#3a332d}
+.sem-summary{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sem-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#f7edc9;font-size:11px;line-height:1.35;color:#3a332d}
+.sem-chip b{color:#120d0c}
+.sem-rows{display:grid;gap:7px;margin:0 0 4px}
+.sem-row{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid rgba(18,13,12,.14);border-radius:12px;background:#fff}
+.sem-badge{flex-shrink:0;display:inline-flex;align-items:center;min-height:23px;padding:3px 8px;border-radius:999px;font:700 10px/1.2 "Onest",system-ui,sans-serif;white-space:nowrap}
+.sem-badge-strong{background:#ffe3e3;color:#8a1c1c}
+.sem-badge-mid{background:#fff0c2;color:#7a4a00}
+.sem-badge-ok{background:#dcefe0;color:#1f5a2a}
+.sem-row-body{min-width:0}
+.sem-row-q{font-size:12px;line-height:1.4;font-weight:600;color:#120d0c;margin:0 0 3px}
+.sem-row-ans{font-size:11.5px;line-height:1.4;color:#6f6259}
+.sem-row-ans b{color:#3a332d;font-weight:600}
+.sem-disclaimer{margin:10px 0 0;font-size:10.5px;line-height:1.45;color:#6f6259}
+.sem-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sem-info{margin:18px 0 0;padding:16px 18px;border:1.5px solid rgba(18,13,12,.2);border-radius:18px;background:#fffdf6;color:#120d0c}
+.sem-info h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(17px,2.2vw,22px);line-height:1.2;margin:0 0 10px}
+.sem-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.sem-info-card{padding:11px 12px;border:1px solid rgba(18,13,12,.16);border-radius:13px;background:#fffaf0;min-width:0}
+.sem-info-card b{display:block;font-size:12px;line-height:1.35;margin-bottom:4px;color:#120d0c}
+.sem-info-card p{margin:0;font-size:11.5px;line-height:1.5;color:#3a332d}
+.sem-info-card a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.sem-foot{border-top:1px solid rgba(18,13,12,.12);margin-top:10px;padding:14px 0 28px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.sem-foot .sem-wrap{padding-top:0;padding-bottom:0}
+@media(max-width:820px){
+  .sem-info-grid{grid-template-columns:1fr 1fr}
+  .sem-opts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .sem-wrap{padding:16px 14px 34px}
+  .sem-card,.sem-info{padding:14px;border-radius:18px}
+  .sem-lead{font-size:14px}
+  .sem-tabs{gap:5px}
+  .sem-tab{flex:1 1 auto;justify-content:center;padding:7px 10px;font-size:11.5px}
+  .sem-form-head{gap:8px}
+  .sem-progress-wrap{width:100%;text-align:left;min-width:0}
+  .sem-info-grid{grid-template-columns:1fr}
+  .sem-actions .sem-btn{flex:1 1 140px}
+  .sem-result-head{gap:10px}
+  .sem-score-box{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+  .sem-score-box b{font-size:28px}
+  .sem-score-box span{margin-top:0;max-width:130px}
+  .sem-row{flex-direction:column;gap:5px}
+  .sem-link-row .sem-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.newtop,.sem-note,.sem-actions,.sem-info,.sem-foot,.sem-invite,.sem-share{display:none!important}.sem-wrap{max-width:none;padding:0}body.legacy-semya{background:#fff!important}}
