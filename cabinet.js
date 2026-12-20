@@ -1601,6 +1601,18 @@
   }
 
   function init() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var g = sp.get('grade');
+      if (g && ['8', '9', '10', '11'].indexOf(g) !== -1) {
+        state.klass = g;
+        state.focusStep = null;
+        saveDraft();
+        sp.delete('grade');
+        var qs = sp.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || ''));
+      }
+    } catch (e) {}
     var clsSel = $('cabClass'), goalSel = $('cabGoal');
     if (clsSel) clsSel.value = state.klass;
     if (goalSel) goalSel.value = state.goal;
