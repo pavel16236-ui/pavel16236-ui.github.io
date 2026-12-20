@@ -101,10 +101,10 @@
         if (action === 'profile' || action === 'scores') {
           openPanel('profile');
           if (action === 'scores') setTimeout(function () { var el = $('#pScore'); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 150);
-        } else if (action === 'route') location.href = '/route.html';
+        } else if (action === 'route') location.href = '/cabinet.html';
         else if (action === 'gaps') openPanel('gaps');
         else if (action === 'calendar') location.href = '/calendar.html';
-        else if (action === 'plan') location.href = '/path.html';
+        else if (action === 'plan') location.href = '/cabinet.html';
         else if (action === 'orders') location.href = '/prikazy/dvgups.html';
         return;
       }
@@ -115,7 +115,7 @@
       if (!def) return;
       if (def.auto) {
         if (id === 'profile' || id === 'scores') openPanel('profile');
-        else if (id === 'route') location.href = '/route.html';
+        else if (id === 'route') location.href = '/cabinet.html';
         else if (id === 'subjects') openPanel('gaps');
         return;
       }

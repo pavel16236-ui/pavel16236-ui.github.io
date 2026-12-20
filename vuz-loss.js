@@ -128,7 +128,7 @@
     if (!body) return;
     if (score === null) {
       scoreEl.textContent = 'Балл не указан';
-      body.innerHTML = '<div class="vloss-empty">Введи баллы в поле «Мои баллы» выше или собери маршрут — покажем, где не хватает до минимума и медианы, и какие предметы ЕГЭ не совпадают. <a href="/route.html">Собрать маршрут →</a></div>';
+      body.innerHTML = '<div class="vloss-empty">Введи баллы в поле «Мои баллы» выше или собери маршрут — покажем, где не хватает до минимума и медианы, и какие предметы ЕГЭ не совпадают. <a href="/cabinet.html">Собрать маршрут →</a></div>';
       return;
     }
     scoreEl.textContent = 'Твой балл: ' + score;

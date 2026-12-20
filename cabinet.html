@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
-<link rel="stylesheet" href="/cabinet.css?v=20261220cab6">
+<link rel="stylesheet" href="/cabinet.css?v=20261220cab8">
 </head>
 <body class="legacy-page legacy-cabinet">
 <header class="newtop">
@@ -18,9 +18,7 @@
     <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
     <nav class="nlinks" aria-label="Разделы сайта">
       <a href="/catalog.html">Подбор</a>
-      <a href="/route.html">Маршрут</a>
       <a href="/cabinet.html" aria-current="page">Кабинет</a>
-      <a href="/path.html">Мой план</a>
       <a href="/prikazy/dvgups.html">Приказы</a>
       <a href="/bvi.html">БВИ</a>
       <a href="/bvi-check.html">Проверка БВИ</a>
@@ -40,7 +38,7 @@
       <p class="cab-lead">Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
     </div>
     <div class="cab-head-actions">
-      <a class="cab-btn cab-btn-light" href="/path.html">Мой план 5×5</a>
+      <a class="cab-btn cab-btn-light" href="#cabPlanCard">Мой выбор</a>
       <a class="cab-btn cab-btn-dark" href="/catalog.html">Подобрать вуз →</a>
     </div>
   </header>
@@ -100,8 +98,7 @@
         <span class="cab-kicker">Ещё в кабинете</span>
         <h2>Инструменты</h2>
         <div class="cab-tools">
-          <a href="/path.html">Мой план 5×5 →</a>
-          <a href="/route.html">Подробный маршрут →</a>
+          <a href="#cabPlanCard">Мой выбор и программы →</a> <a href="#cabRouteCard">Маршрут 5×5 →</a>
           <a href="/spiski.html">Конкурсные списки →</a>
           <a href="/ai.html">ИИ-помощник →</a>
         </div>
@@ -112,7 +109,7 @@
         <h2>1 вуз бесплатно</h2>
         <p>Первый вуз маршрута открыт целиком. Остальные 4 вуза, PDF и «что если» — в тарифе «До приказа» <b>990 ₽</b>.</p>
         <p class="cab-access-note">Оплата скоро — пока всё открыто без ограничений.</p>
-        <a class="cab-link" href="/path.html?pro=1">Что входит →</a>
+        <a class="cab-link" href="/market.html">Что входит →</a>
       </section>
     </aside>
 
@@ -216,20 +213,20 @@
         <div class="cab-choice" id="cabChoiceSummary"></div>
       </section>
 
-      <section class="cab-card cab-plan-card">
+      <section class="cab-card cab-plan-card" id="cabPlanCard">
         <div class="cab-card-head">
           <div><span class="cab-kicker">Из плана 5×5</span><h2>Мой выбор и программы</h2></div>
           <span class="cab-status" id="cabPlanStatus">пусто</span>
         </div>
         <div id="cabPlanContent"></div>
-        <div class="cab-route-links"><a href="/path.html">Открыть мой план 5×5 →</a><a href="/catalog.html">Добавить из каталога →</a></div>
+        <div class="cab-route-links"><a href="/catalog.html">Подобрать программы в каталоге →</a></div>
       </section>
 
       <section class="cab-card cab-next-card">
         <span class="cab-kicker">Следующий шаг</span>
         <h2 id="cabNextTitle">Подбери 5 вузов под свой набор ЕГЭ</h2>
         <p id="cabNextDesc">Проверь ориентиры проходных баллов 2026 года и распредели программы на надёжные, сбалансированные и амбициозные.</p>
-        <a class="cab-btn cab-btn-dark" id="cabNextLink" href="/route.html">Собрать маршрут →</a>
+        <a class="cab-btn cab-btn-dark" id="cabNextLink" href="/catalog.html">Открыть каталог →</a>
       </section>
 
       <section class="cab-card cab-ready-card">
@@ -241,13 +238,13 @@
         <ul class="cab-ready-list" id="cabReadyList"></ul>
       </section>
 
-      <section class="cab-card cab-route-card">
+      <section class="cab-card cab-route-card" id="cabRouteCard">
         <div class="cab-card-head">
           <div><span class="cab-kicker">Результат</span><h2>Маршрут 5×5</h2></div>
           <span class="cab-status" id="cabRouteStatus">не собран</span>
         </div>
         <div id="cabRouteContent"></div>
-        <div class="cab-route-links"><a href="/route.html">Подробный маршрут →</a><a href="/path.html">Мой план 5×5 →</a></div>
+        <div class="cab-route-links"><a href="/spiski.html">Конкурсные списки →</a><a href="/soglasie.html">Согласие →</a></div>
       </section>
 
       <section class="cab-card cab-tip-card">
@@ -262,7 +259,7 @@
 
 <footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div></footer>
 
-<script src="/cabinet.js?v=20261220cab6"></script>
+<script src="/cabinet.js?v=20261220cab8"></script>
 <script src="/ai-widget.js?v=20261220cab" defer></script>
 </body>
 </html>

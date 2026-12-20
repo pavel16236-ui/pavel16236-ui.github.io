@@ -75,6 +75,20 @@
     });
     return out;
   }
+  function removePlanItem(key) {
+    var plans = load('pp_plan', []);
+    if (Array.isArray(plans)) save('pp_plan', plans.filter(function (k) { return k !== key; }));
+    var favs = load('pp_fav', []);
+    if (Array.isArray(favs)) save('pp_fav', favs.filter(function (k) { return k !== key; }));
+    var prio = load('pp_prio', {});
+    if (prio && prio.order && typeof prio.order === 'object') {
+      Object.keys(prio.order).forEach(function (vuz) {
+        if (Array.isArray(prio.order[vuz])) prio.order[vuz] = prio.order[vuz].filter(function (k) { return k !== key; });
+      });
+      save('pp_prio', prio);
+    }
+    renderStatuses();
+  }
 
   var savedRoute = load('pp_route_v1', null);
   var profile = Object.assign({ name: '', cls: '', score: '', city: '', goal: 'бюджет', egeSubjects: [], olympiads: [], extra: 0 }, load('pp_profile_v1', {}) || {});
@@ -556,7 +570,7 @@
     var items = readPlanItems();
     if (!items.length) {
       if (st) { st.textContent = 'пусто'; st.className = 'cab-status muted'; }
-      box.innerHTML = '<div class="cab-route-empty">Пока в кабинете нет сохранённых программ. Добавь их в <a href="/path.html">«Мой план 5×5»</a> или собери маршрут — они появятся здесь.</div>';
+      box.innerHTML = '<div class="cab-route-empty">Пока в кабинете нет сохранённых программ. Добавь их в <a href="/catalog.html">каталоге</a> или собери маршрут — они появятся здесь.</div>';
       return;
     }
     if (st) {
@@ -570,7 +584,7 @@
       if (it.prio) tags += '<span class="cab-plan-tag prio">приоритет ' + it.prio + '</span>';
       if (it.fav) tags += '<span class="cab-plan-tag fav">избранное</span>';
       if (p.city) tags += '<span class="cab-plan-tag">' + esc(p.city) + '</span>';
-      return '<div class="cab-plan-item"><b>' + esc(p.program || p.vuz || 'Программа') + '</b><small>' + esc(p.vuz || '—') + '</small>' +
+      return '<div class="cab-plan-item"><button type="button" class="cab-plan-remove" data-remove-key="' + esc(it.key) + '" aria-label="Убрать программу">×</button><b>' + esc(p.program || p.vuz || 'Программа') + '</b><small>' + esc(p.vuz || '—') + '</small>' +
         (tags ? '<div class="cab-plan-tags">' + tags + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     if (items.length > shown.length) html += '<p class="cab-hint" style="margin:7px 0 0">Ещё ' + (items.length - shown.length) + ' ' + plural(items.length - shown.length, ['программа', 'программы', 'программ']) + ' — в «Моём плане 5×5».</p>';
@@ -595,13 +609,13 @@
       info = {
         title: 'Подбери 5 вузов под свой набор ЕГЭ',
         desc: 'Проверь ориентиры проходных баллов 2026 года и распредели программы на надёжные, сбалансированные и амбициозные.',
-        cta: 'Собрать маршрут →', href: '/route.html'
+        cta: 'Открыть каталог →', href: '/catalog.html'
       };
     } else if (!items.length) {
       info = {
         title: 'Добавь программы в личный план 5×5',
         desc: 'Сохрани выбранные направления в «Мой план 5×5», чтобы видеть их в кабинете, расставлять приоритеты и проверять стратегию.',
-        cta: 'Открыть мой план →', href: '/path.html'
+        cta: 'Открыть каталог →', href: '/catalog.html'
       };
     } else {
       info = {
@@ -845,6 +859,12 @@
       if (rc && rc.scrollIntoView && window.innerWidth <= 1120) {
         try { rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
       }
+    });
+    var planBox = $('cabPlanContent');
+    if (planBox) planBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-remove-key]') : null;
+      if (!b) return;
+      removePlanItem(b.getAttribute('data-remove-key'));
     });
     window.addEventListener('storage', function (e) {
       if (!e.key || e.key === 'pp_plan' || e.key === 'pp_fav' || e.key === 'pp_prio') {

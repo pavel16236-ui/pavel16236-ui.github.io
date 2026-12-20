@@ -248,7 +248,7 @@
       cards.push({
         cls: 'id-far', title: 'ИД не закроет разрыв',
         text: gapScope + ': до <b>' + esc(far.target) + '</b> не хватает <b>+' + far.gap + '</b> — это больше 10 баллов. Нужно подтянуть ЕГЭ, ИД столько не добавит.',
-        action: '<a class="btn dark type-btn" href="/route.html">Пересобрать маршрут</a>'
+        action: '<a class="btn dark type-btn" href="/cabinet.html">Пересобрать маршрут</a>'
       });
     }
     if (gs.below > 0 && cards.length < 4) {

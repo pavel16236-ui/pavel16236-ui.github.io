@@ -9,9 +9,7 @@
 
   var links = [
     ['/catalog.html', 'Подбор'],
-    ['/route.html', 'Маршрут'],
     ['/cabinet.html', 'Кабинет'],
-    ['/path.html', 'Мой план'],
     ['/prikazy/dvgups.html', 'Приказы'],
     ['/bvi.html', 'БВИ'],
     ['/bvi-check.html', 'Проверка БВИ']

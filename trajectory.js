@@ -72,7 +72,7 @@
       {
         cls: '11 класс', title: '3 · Поступить', desc: 'маршрут 5×5, сроки, документы, приказ',
         status: s3.join(' · '), done: step3Done,
-        action: '<a class="btn dark traj-btn" href="/route.html">Собрать маршрут</a>'
+        action: '<a class="btn dark traj-btn" href="/cabinet.html">Собрать маршрут</a>'
       }
     ];
     var clsLabel = p.cls ? (p.cls + ' класс') : '';
@@ -101,7 +101,7 @@
           '</article>';
       }).join('') + '</div>' +
       '<p class="traj-note">Это шапка будущего «Паспорта абитуриента»: профиль, предметы ЕГЭ, олимпиады, баллы и маршрут сохраняются в этом браузере с 8 по 11 класс. ' +
-      '<a href="/plan-9.html">Календарь 9-классника</a> · <a href="/path.html">Мой план</a></p>';
+      '<a href="/plan-9.html">Календарь 9-классника</a> · <a href="/cabinet.html">Мой план</a></p>';
   }
   function ensureCard() {
     var host = $('#panel-plan');
