@@ -410,7 +410,7 @@
       var stats = accStepStats(st);
       var isDone = !st.season && stats.done === stats.total && stats.total > 0;
       var isOpen = accOpen === st.id;
-      var badge = st.season ? '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>' : (isDone ? '✓' : st.num);
+      var badge = st.season ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' : (isDone ? '✓' : st.num);
       var meta = st.season
         ? '<span class="cab-acc-season">сезон</span>'
         : '<span class="cab-acc-count">' + stats.done + '/' + stats.total + '</span>';
@@ -1178,6 +1178,12 @@
       e.preventDefault(); e.stopPropagation();
       var fab = document.getElementById('ppAiFab');
       if (fab) fab.click(); else window.location.href = '/ai.html';
+    });
+    var aiTip = $('cabAiTipBtn');
+    if (aiTip) aiTip.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var fab2 = document.getElementById('ppAiFab');
+      if (fab2) fab2.click(); else window.location.href = '/ai.html';
     });
     var accBox = $('cabAccordion');
     if (accBox) {
