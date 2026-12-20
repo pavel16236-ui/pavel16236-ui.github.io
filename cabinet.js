@@ -1,197 +1,709 @@
-const $ = s => document.querySelector(s);
-const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
-const plural = (n, forms) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? forms[2] : b > 1 && b < 5 ? forms[1] : b === 1 ? forms[0] : forms[2]; };
-const vuzTxt = n => `${n} ${plural(n, ['вуз','вуза','вузов'])}`;
-const progTxt = n => `${fmt(n)} ${plural(n, ['направление','направления','направлений'])}`;
-const FORMS = {any:'Любая', 'очная':'Очная', 'очно-заочная':'Очно-заочная', 'заочная':'Заочная'};
-const STRAT = {'надежно':'Надёжно','баланс':'Баланс','амбициозно':'Амбициозно'};
-const INTERESTS = {it:'IT и цифра',engineering:'Инженерия',medicine:'Медицина',economics:'Экономика и право',pedagogy:'Педагогика',science:'Наука',creative:'Творчество и медиа',sport:'Спорт и сервис'};
-const EGE_SUBJECTS = [
-  ['russian','Русский язык'],['math','Математика (профиль)'],['physics','Физика'],['chemistry','Химия'],['biology','Биология'],['informatics','Информатика'],['history','История'],['social','Обществознание'],['foreign','Иностранный язык'],['literature','Литература'],['geography','География']
-];
-const OLYMPIADS = [
-  ['vsosh','ВсОШ'],['vysshaya-proba','Высшая проба'],['lomonosov','Ломоносов'],['fizteh','Физтех'],['itmo','Олимпиада ИТМО'],['kutafina','Кутафинская'],['vsevolimp','Всесибирская'],['other','Другая / своя']
-];
-const QUESTS = [
-  {id:'profile', t:'Кто я', s:'класс, город, цель'},
-  {id:'scores', t:'ЕГЭ и баллы', s:'сумма баллов'},
-  {id:'route', t:'Маршрут', s:'5 вузов и направления'},
-  {id:'calc', t:'Калькулятор', s:'первичные → тестовые'},
-  {id:'id', t:'Достижения', s:'калькулятор ИД'},
-  {id:'done', t:'Первый шаг', s:'сохранить маршрут'}
-];
-function load(k, def){ try{ return JSON.parse(localStorage.getItem(k)) ?? def; }catch(e){ return def; } }
-function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function statusFor(score, mn, md){
-  if(score >= md) return {label:'Выше медианы', cls:'good', delta: score - md ? `+${score - md} к медиане` : 'на уровне медианы'};
-  if(score >= mn) return {label:'Ниже медианы', cls:'mid', delta:`${score - md} к медиане`};
-  return {label:`Нужно +${mn - score}`, cls:'risk', delta:'ниже минимума'};
-}
-function topStatus(g){
-  const p = g.programs && g.programs[0];
-  return p ? statusFor(route.score, p.mn, p.md) : {label:'Нет данных', cls:'', delta:''};
-}
+(function () {
+  'use strict';
 
-const route = load('pp_route_v1', null);
-let profile = Object.assign({name:'', cls:'', score:'', city:'', goal:'бюджет', egeSubjects:[], olympiads:[]}, load('pp_profile_v1', {}) || {});
-let quest = load('pp_quest_v1', {});
-if(route && !profile.score) profile.score = route.score || '';
-
-function renderQuest(){
-  const done = {
-    profile: !!(profile.cls || profile.city),
-    scores: !!profile.score,
-    route: !!(route && route.top5 && route.top5.length),
-    calc: !!quest.calc,
-    id: !!quest.id,
-    done: !!quest.done || !!(route && route.top5 && route.top5.length)
+  var ROUTE_DATA_URL = '/route_data.json?v=20261220';
+  var EGE_SUBJECTS = [
+    ['russian', 'Русский язык'],
+    ['math', 'Математика (профиль)'],
+    ['informatics', 'Информатика'],
+    ['physics', 'Физика'],
+    ['chemistry', 'Химия'],
+    ['biology', 'Биология'],
+    ['social', 'Обществознание'],
+    ['history', 'История'],
+    ['literature', 'Литература'],
+    ['geography', 'География'],
+    ['foreign', 'Иностранный язык']
+  ];
+  var INTERESTS = {
+    it: { label: 'IT и цифра', kw: ['информат', 'программ', 'информационн', 'кибер', 'искусственн', 'данн', 'радио', 'связ', 'телеком', 'робот', 'мехатрон', 'автоматиз', 'вычислител'] },
+    engineering: { label: 'Инженерия', kw: ['строител', 'машиностро', 'энерг', 'нефтегаз', 'транспорт', 'технолог', 'материал', 'металл', 'геодез', 'горн', 'авиа', 'самолет', 'ракет', 'корабл', 'техносфер', 'биотех', 'химич', 'машино', 'приборо', 'электро', 'тепло', 'атом', 'свар', 'дорож'] },
+    medicine: { label: 'Медицина', kw: ['лечеб', 'педиатр', 'стоматолог', 'фармац', 'медицин', 'сестрин', 'клиническ', 'биоинж', 'биоинформ'] },
+    economics: { label: 'Экономика и право', kw: ['эконом', 'менеджмент', 'финанс', 'бизнес', 'торгов', 'таможен', 'юриспрусп', 'юриспруд', 'право', 'управлен', 'государственн', 'социолог', 'политолог', 'международн'] },
+    pedagogy: { label: 'Педагогика', kw: ['педагог', 'образовани', 'дефектолог', 'логопед', 'учител', 'психолого'] },
+    science: { label: 'Наука', kw: ['математ', 'физик', 'хими', 'биолог', 'эколог', 'географ', 'геолог', 'статистик', 'геоинформ', 'картограф'] },
+    creative: { label: 'Творчество и медиа', kw: ['дизайн', 'архитектур', 'искусств', 'журналист', 'реклам', 'медиа', 'хореограф', 'музык', 'филолог', 'лингвист', 'график', 'театр'] },
+    sport: { label: 'Спорт и сервис', kw: ['физическ', 'спорт', 'туризм', 'сервис', 'гостинич', 'гостин'] }
   };
-  $('#questSteps').innerHTML = QUESTS.map(q => `
-    <button type="button" class="step ${done[q.id]?'done':''}" data-quest="${q.id}" style="text-align:left;cursor:pointer;font:inherit;color:inherit;border:1px solid ${done[q.id]?'transparent':'var(--line)'};${done[q.id]?'background:var(--ok)':''}">
-      <b>${done[q.id]?'✓ ':''}${q.t}</b><small>${q.s}</small>
-    </button>`).join('');
-  document.querySelectorAll('[data-quest]').forEach(b => {
-    b.onclick = () => {
-      const id = b.dataset.quest;
-      if(['calc','id'].includes(id)){ quest[id] = !quest[id]; save('pp_quest_v1', quest); renderQuest(); }
-      else if(id === 'profile'){ showPanel('profile'); }
-      else if(id === 'scores'){ showPanel('profile'); $('#pScore').focus(); }
-      else if(id === 'route'){ showPanel('route'); }
-    };
-  });
-  const n = Object.values(done).filter(Boolean).length;
-  const pct = Math.round(n / QUESTS.length * 100);
-  const todo = !done.profile ? 'Заполни профиль: класс и город — это займёт минуту.' : !done.scores ? 'Укажи сумму баллов ЕГЭ — маршрут станет точнее.' : !done.route ? 'Собери маршрут из 5 вузов: баллы уже есть.' : 'Маршрут сохранён. Следующий шаг — выбрать 1–3 приоритетных вуза и следить за сроками подачи.';
-  $('#todoNote').textContent = todo;
-  return pct;
-}
+  var FORMS = { any: 'Любая', 'очная': 'Очная', 'очно-заочная': 'Очно-заочная', 'заочная': 'Заочная' };
+  var STRAT_LABEL = { 'надежно': 'Надёжно', 'баланс': 'Баланс', 'амбициозно': 'Амбициозно' };
+  var STEP_ORDER = ['profile', 'exams', 'cities', 'interests', 'route'];
+  var STEP_SECTION = { profile: 'cabSectionProfile', exams: 'cabSectionExams', cities: 'cabSectionCities', interests: 'cabSectionInterests', route: 'cabBuildBtn' };
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return new Intl.NumberFormat('ru-RU').format(n); };
+  var plural = function (n, forms) {
+    var a = Math.abs(n) % 100, b = a % 10;
+    return a > 10 && a < 20 ? forms[2] : b > 1 && b < 5 ? forms[1] : b === 1 ? forms[0] : forms[2];
+  };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  function load(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-function pwTerm(){
-  if (window.PPPaywall && window.PPPaywall.term) return window.PPPaywall.term();
-  return { cls:'11', known:true, year:2027, years:1, perYear:false, yearsTxt:'1 год', planTag:'До приказа · 990 ₽ разово', badgePro:'Все 5 вузов — 990 ₽ до приказа', cta:'Открыть все 5 вузов — 990 ₽ до приказа' };
-}
+  var savedRoute = load('pp_route_v1', null);
+  var profile = Object.assign({ name: '', cls: '', score: '', city: '', goal: 'бюджет', egeSubjects: [], olympiads: [], extra: 0 }, load('pp_profile_v1', {}) || {});
+  var prefs = load('pp_cab_prefs_v1', {}) || {};
+  var savedScores = load('pp_cab_subject_scores_v1', {}) || {};
 
-function renderPlan(){
-  const has = !!(route && route.top5 && route.top5.length);
-  $('#planStatus').textContent = has ? 'Маршрут собран' : 'Маршрут не собран';
-  $('#planStatus').className = 'status ' + (has ? 'good' : '');
-  $('#nextTitle').textContent = has ? 'Маршрут готов' : (!profile.cls ? 'Расскажи о себе' : 'Собери маршрут');
-  $('#nextText').textContent = has ? `${vuzTxt(route.top5.length)} · ${progTxt(route.n)} · ${route.score} баллов · стратегия «${STRAT[route.strategy] || 'Баланс'}»` : 'Укажи класс, баллы и город — соберём маршрут из 5 вузов.';
-  $('#nextBtn').textContent = has ? 'Пересобрать маршрут →' : 'Найти направление →';
-  const pct = has ? 100 : (profile.cls || profile.city ? 35 : 0);
-  $('#routeProgress').style.width = pct + '%';
-  $('#routeProgressLabel').textContent = pct + '%';
-  $('#routeSummary').textContent = has ? `Балл ${route.score} · ${(route.cities||[]).length ? route.cities.join(', ') : 'Вся Россия'} · ${STRAT[route.strategy]||'Баланс'}` : 'Маршрут ещё не собран. Это займёт пару минут: баллы, города, интересы, форма и стратегия.';
-  $('#planActions').hidden = !has;
-  const pwt = pwTerm();
-  const planPwLock = `<span class="pw-badge pw-badge-lock">${pwt.planTag}</span>`;
-  const planNote = `Оплата скоро — пока доступ открыт. Остальные 4 вуза, PDF и «что если» войдут в тариф «До приказа»${pwt.perYear ? ': 990 ₽ в год до приказа-' + pwt.year + ' (' + pwt.yearsTxt + ')' : ''}.`;
-  $('#planVuzList').innerHTML = has ? route.top5.map((g,i) => { const st = topStatus(g); const pw = i===0 ? '<span class="pw-badge pw-badge-free">Бесплатно · открыт целиком</span>' : planPwLock; return `<div class="prog"><div><div class="n">${i+1}. ${esc(g.vuz.vuz)}</div><div class="d">${esc(g.vuz.city||'—')} · направлений: ${g.programs.length}</div><div style="margin-top:5px">${pw}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('') + `<div class="pw-cab-note"><span class="pw-badge pw-badge-free">1 вуз бесплатно</span><span class="pw-badge pw-badge-lock">${pwt.badgePro}</span><span class="pw-note" style="margin:0;flex:1 1 100%">${planNote}</span><button type="button" class="pw-link-btn" data-pw-open="cabinet">Что входит →</button></div>` : '';
-}
+  var state = {
+    data: null,
+    route: (savedRoute && Array.isArray(savedRoute.top5)) ? savedRoute : null,
+    klass: profile.cls || '',
+    goal: profile.goal || 'бюджет',
+    score: '',
+    id: Number.isFinite(Number(profile.extra)) ? Math.max(0, Math.min(10, Number(profile.extra))) : 0,
+    subjects: new Set(),
+    subjectScores: {},
+    cities: new Set(),
+    interests: new Set(),
+    form: 'any',
+    strategy: 'баланс',
+    focusStep: null,
+    loading: true
+  };
 
-function renderRoute(){
-  const has = !!(route && route.top5 && route.top5.length);
-  $('#routeEmpty').hidden = has;
-  $('#routeFull').hidden = !has;
-  if(!has) return;
-  $('#routeBig').textContent = `${vuzTxt(route.top5.length)} · ${progTxt(route.n)}`;
-  $('#routeSub').textContent = `${route.score} баллов · ${(route.cities||[]).length ? route.cities.join(', ') : 'Вся Россия'} · ${FORMS[route.form]||'Любая'} · ${STRAT[route.strategy]||'Баланс'}`;
-  const ints = (route.interests||[]).map(k => INTERESTS[k] || k);
-  $('#routeChips').innerHTML = (ints.length ? ints : ['Любые интересы']).map(x => `<span class="chip on">${esc(x)}</span>`).join('');
-  const pwt = pwTerm();
-  const lockedBadge = `<span class="pw-badge pw-badge-lock">Платно · ${pwt.planTag}</span>`;
-  const freeBadge = '<div class="pw-free-head"><span class="pw-badge pw-badge-free">Бесплатно · полный разбор</span><span class="pw-free-count">все направления — на странице маршрута</span></div>';
-  const lockedHead = `<div class="pw-free-head" style="background:#fdf7e4">${lockedBadge}<span class="pw-free-count">бесплатно — только первый вуз</span></div>`;
-  const lockEm = `Оплата скоро — пока доступ открыт${pwt.perYear ? ' · для ' + pwt.cls + ' класса 990 ₽ в год до приказа-' + pwt.year + ' (' + pwt.yearsTxt + ')' : ''}.`;
-  $('#vuzList').innerHTML = route.top5.map((g,i) => {
-    const top = topStatus(g);
-    const pwHead = i===0 ? freeBadge : lockedHead;
-    const pwFoot = i===0 ? '' : `<div class="pw-lockbar"><div><b>Полный разбор этого вуза — в «До приказа»</b><span>Остальные 4 вуза маршрута, все направления, PDF и «что если».</span><em>${lockEm}</em></div><button type="button" class="pw-btn-dark" data-pw-open="cabinet">${pwt.cta}</button></div>`;
-    return `
-    <article class="vuz">
-      <div class="vh">
-        <div><h4>${i+1}. ${esc(g.vuz.vuz)}</h4><div class="meta">${esc(g.vuz.city||'—')} · приоритет ${i+1}${i===0?' · лучший выбор':''}</div>${pwHead}</div>
-        <div style="text-align:right"><span class="status ${top.cls}">${top.label}</span><div class="meta" style="margin-top:3px">${top.delta}</div></div>
-      </div>
-      ${(g.programs||[]).map(p => { const st = statusFor(route.score, p.mn, p.md); return `<div class="prog"><div><div class="n">${esc(p.name)}</div><div class="d">${p.code ? esc(p.code) + ' · ' : ''}${esc(p.form)} · минимум ${p.mn} · медиана ${p.md}${p.k ? ' · зачислено ' + p.k : ''}</div></div><div style="text-align:right"><span class="status ${st.cls}">${st.label}</span><div class="meta" style="margin-top:3px">${st.delta}</div></div></div>`; }).join('')}
-      ${pwFoot}
-    </article>`;
-  }).join('');
-}
-
-function chipList(container, items, selected){
-  if(!container) return;
-  var sel = Array.isArray(selected) ? selected : [];
-  container.innerHTML = items.map(function(it){
-    var on = sel.indexOf(it[0]) !== -1;
-    return `<button type="button" class="chip${on?' on':''}" data-chip-value="${esc(it[0])}" aria-pressed="${on?'true':'false'}">${esc(it[1])}</button>`;
-  }).join('');
-}
-function selectedChips(container){
-  return container ? Array.prototype.slice.call(container.querySelectorAll('.chip.on')).map(function(b){ return b.dataset.chipValue; }) : [];
-}
-function renderProfileChips(){
-  chipList($('#pEgeSubjects'), EGE_SUBJECTS, profile.egeSubjects || []);
-  chipList($('#pOlympiads'), OLYMPIADS, profile.olympiads || []);
-  [['#pEgeSubjects'], ['#pOlympiads']].forEach(function(pair){
-    var c = $(pair[0]);
-    if(c && !c.dataset.bound){
-      c.dataset.bound = '1';
-      c.addEventListener('click', function(e){
-        var b = e.target.closest('.chip'); if(!b) return;
-        b.classList.toggle('on');
-        b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
-      });
+  if (Array.isArray(profile.egeSubjects)) {
+    profile.egeSubjects.forEach(function (k) { if (EGE_SUBJECTS.some(function (x) { return x[0] === k; })) state.subjects.add(k); });
+  }
+  EGE_SUBJECTS.forEach(function (pair) {
+    var v = savedScores[pair[0]];
+    if (v !== null && v !== undefined && v !== '') {
+      var n = Number(v);
+      if (isFinite(n)) state.subjectScores[pair[0]] = Math.max(0, Math.min(100, n));
     }
   });
-}
-function renderProfile(){
-  $('#pName').value = profile.name || '';
-  $('#pClass').value = profile.cls || '';
-  $('#pScore').value = profile.score || '';
-  $('#pCity').value = profile.city || '';
-  $('#pGoal').value = profile.goal || 'бюджет';
-  renderProfileChips();
-}
 
-function showPanel(id){
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + id));
-  document.querySelectorAll('aside.menu a[data-panel]').forEach(a => a.classList.toggle('on', a.dataset.panel === id));
-  document.querySelectorAll('[data-goto]').forEach(b => { if(b.dataset.goto === id) b.classList.add('on'); });
-  if(id === 'profile') renderProfile();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
+  if (state.route) {
+    state.score = Number(state.route.score) || Number(profile.score) || '';
+    state.cities = new Set(Array.isArray(state.route.cities) ? state.route.cities : []);
+    state.interests = new Set((Array.isArray(state.route.interests) ? state.route.interests : []).filter(function (k) { return INTERESTS[k]; }));
+    state.form = state.route.form || 'any';
+    state.strategy = state.route.strategy || 'баланс';
+  } else {
+    state.score = profile.score ? Number(profile.score) : '';
+    state.cities = new Set(Array.isArray(prefs.cities) ? prefs.cities : (profile.city ? [profile.city] : []));
+    state.interests = new Set((Array.isArray(prefs.interests) ? prefs.interests : []).filter(function (k) { return INTERESTS[k]; }));
+    state.form = FORMS[prefs.form] ? prefs.form : 'any';
+    state.strategy = STRAT_LABEL[prefs.strategy] ? prefs.strategy : 'баланс';
+  }
 
-document.querySelectorAll('aside.menu a[data-panel]').forEach(a => {
-  a.onclick = e => { e.preventDefault(); showPanel(a.dataset.panel); };
-});
-document.querySelectorAll('[data-goto]').forEach(b => {
-  b.onclick = e => {
-    if(b.tagName === 'A'){ e.preventDefault(); }
-    showPanel(b.dataset.goto);
-  };
-});
-$('#saveProfile').onclick = () => {
-  profile = {
-    name:$('#pName').value.trim(),
-    cls:$('#pClass').value,
-    score:$('#pScore').value ? Math.max(100, Math.min(310, +$('#pScore').value)) : '',
-    city:$('#pCity').value.trim(),
-    goal:$('#pGoal').value,
-    egeSubjects: selectedChips($('#pEgeSubjects')),
-    olympiads: selectedChips($('#pOlympiads'))
-  };
-  save('pp_profile_v1', profile);
-  $('#profileMsg').textContent = 'Сохранено ✓';
-  renderPlan(); renderQuest(); renderProfile();
-  window.dispatchEvent(new CustomEvent('pp:profile-updated'));
-  setTimeout(() => { $('#profileMsg').textContent = ''; }, 2500);
-};
-window.addEventListener('pp:profile-updated', function(){
-  profile = Object.assign({name:'', cls:'', score:'', city:'', goal:'бюджет', egeSubjects:[], olympiads:[]}, load('pp_profile_v1', {}) || {});
-  renderProfile(); renderPlan(); renderRoute(); renderQuest();
-});
-if(window.PPHints) window.PPHints.bind($('#hintChips'), $('#hintAnswer'), () => route);
-renderProfile(); renderPlan(); renderRoute(); renderQuest();
-if(location.hash){ const id = location.hash.slice(1); if(document.getElementById('panel-' + id)) showPanel(id); }
+  function subjectName(key) {
+    var f = EGE_SUBJECTS.filter(function (x) { return x[0] === key; })[0];
+    return f ? f[1] : key;
+  }
+  function selectedSubjects() {
+    return EGE_SUBJECTS.filter(function (x) { return state.subjects.has(x[0]); });
+  }
+  function subjectSum() {
+    var sum = 0, any = false;
+    state.subjects.forEach(function (k) {
+      var v = state.subjectScores[k];
+      if (typeof v === 'number' && isFinite(v)) { sum += v; any = true; }
+    });
+    return { sum: sum, any: any };
+  }
+  function cityList() {
+    if (!state.data || !Array.isArray(state.data.vuzs)) return [];
+    var set = {};
+    state.data.vuzs.forEach(function (v) { if (v && v.city) set[v.city] = true; });
+    return Object.keys(set).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+  }
+
+  // --- логика маршрута (совместима с /route.html и pp_route_v1) ---
+  function eligible(score, p) {
+    if (state.strategy === 'надежно') return score >= p.md;
+    if (state.strategy === 'баланс') return score >= p.mn;
+    return score >= p.mn - 15;
+  }
+  function marginTo(score, p) {
+    return state.strategy === 'надежно' ? score - p.md : score - p.mn;
+  }
+  function programMatches(p, vuz) {
+    if (state.cities.size && !state.cities.has(vuz.city)) return false;
+    if (state.form !== 'any' && p.f !== state.form) return false;
+    if (state.interests.size) {
+      var n = String(p.n || '').toLowerCase();
+      var ok = false;
+      state.interests.forEach(function (key) {
+        if (!ok && INTERESTS[key].kw.some(function (k) { return n.indexOf(k) !== -1; })) ok = true;
+      });
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function basePool() {
+    var pool = [];
+    if (!state.data || !Array.isArray(state.data.vuzs)) return pool;
+    state.data.vuzs.forEach(function (v) {
+      (v.programs || []).forEach(function (p) {
+        if (programMatches(p, v)) pool.push({ vuz: v, p: p });
+      });
+    });
+    return pool;
+  }
+  function countEligibleAt(score) {
+    return basePool().filter(function (x) { return eligible(score, x.p); }).length;
+  }
+  function buildRouteData() {
+    var score = Number(state.score) || 0;
+    var pool = basePool();
+    var passing = pool.filter(function (x) { return eligible(score, x.p); });
+    var byVuz = new Map();
+    passing.forEach(function (x) {
+      var k = x.vuz.slug;
+      if (!byVuz.has(k)) byVuz.set(k, { vuz: x.vuz, items: [] });
+      byVuz.get(k).items.push(x);
+    });
+    var order = [];
+    byVuz.forEach(function (g) {
+      g.items.sort(function (a, b) { return marginTo(score, b.p) - marginTo(score, a.p) || b.p.md - a.p.md; });
+      g.best = marginTo(score, g.items[0].p);
+      g.top = g.items[0].p.md;
+      order.push(g);
+    });
+    order.sort(function (a, b) { return b.best - a.best || b.top - a.top; });
+    var top5 = order.slice(0, 5).map(function (g) {
+      return {
+        vuz: g.vuz,
+        programs: g.items.slice(0, 5).map(function (x) {
+          return { code: x.p.c, name: x.p.n, form: x.p.f, mn: x.p.mn, md: x.p.md, mx: x.p.mx, k: x.p.k };
+        })
+      };
+    });
+    var n = top5.reduce(function (s, g) { return s + g.programs.length; }, 0);
+    var now = countEligibleAt(score);
+    return {
+      score: score,
+      cities: Array.from(state.cities),
+      interests: Array.from(state.interests),
+      form: state.form,
+      strategy: state.strategy,
+      top5: top5,
+      n: n,
+      gain10: Math.max(0, countEligibleAt(score + 10) - now),
+      gain15: Math.max(0, countEligibleAt(score + 15) - now),
+      now: now,
+      matching: pool.length,
+      savedAt: Date.now()
+    };
+  }
+  function statusOf(score, mn, md) {
+    if (score >= md) {
+      var d = score - md;
+      return { k: 'ok', t: 'Выше медианы', d: d ? '+' + d + ' к медиане' : 'на уровне медианы' };
+    }
+    if (score >= mn) return { k: 'real', t: 'Ниже медианы', d: (score - md) + ' к медиане' };
+    return { k: 'dream', t: 'Нужно +' + (mn - score), d: 'ниже минимума' };
+  }
+
+  // --- сохранение ---
+  function saveDraft() {
+    var p = load('pp_profile_v1', {}) || {};
+    p.cls = state.klass;
+    p.goal = state.goal;
+    p.score = state.score === '' ? '' : Number(state.score);
+    p.egeSubjects = Array.from(state.subjects);
+    p.extra = Number(state.id) || 0;
+    if (state.cities.size) p.city = Array.from(state.cities)[0];
+    save('pp_profile_v1', p);
+    save('pp_cab_subject_scores_v1', state.subjectScores);
+    save('pp_cab_prefs_v1', {
+      cities: Array.from(state.cities),
+      interests: Array.from(state.interests),
+      form: state.form,
+      strategy: state.strategy
+    });
+  }
+
+  // --- шаги и верхняя линия ---
+  function stepDone(step) {
+    if (step === 'profile') return !!state.klass;
+    if (step === 'exams') return state.score !== '' && Number(state.score) >= 100;
+    if (step === 'cities') return state.cities.size > 0 || state.form !== 'any';
+    if (step === 'interests') return state.interests.size > 0 || state.strategy !== 'баланс';
+    if (step === 'route') return !!(state.route && state.route.top5 && state.route.top5.length);
+    return false;
+  }
+  function activeStep() {
+    if (state.focusStep) return state.focusStep;
+    for (var i = 0; i < STEP_ORDER.length; i++) if (!stepDone(STEP_ORDER[i])) return STEP_ORDER[i];
+    return 'route';
+  }
+  function renderPath() {
+    var active = activeStep();
+    var doneCount = STEP_ORDER.filter(stepDone).length;
+    var pct = Math.round(doneCount / STEP_ORDER.length * 100);
+    var label = $('cabProgressLabel'), fill = $('cabProgressFill');
+    if (label) label.textContent = pct + '%';
+    if (fill) fill.style.width = pct + '%';
+    var pathFill = $('cabPathFill');
+    if (pathFill) pathFill.style.width = (doneCount <= 1 ? 0 : Math.min(100, (doneCount - 1) / (STEP_ORDER.length - 1) * 100)) + '%';
+    document.querySelectorAll('.cab-path-step, .cab-step').forEach(function (b) {
+      var step = b.getAttribute('data-step');
+      var done = stepDone(step);
+      b.classList.toggle('done', done);
+      b.classList.toggle('active', step === active);
+      if (b.classList.contains('cab-path-step')) {
+        b.setAttribute('aria-current', step === active ? 'step' : 'false');
+        var num = b.querySelector('.cab-path-num');
+        if (num) num.textContent = done ? '' : String(STEP_ORDER.indexOf(step) + 1);
+      } else {
+        var sn = b.querySelector('.cab-step-num');
+        if (sn) sn.textContent = done ? '' : String(STEP_ORDER.indexOf(step) + 1);
+      }
+    });
+  }
+  function scrollToStep(step) {
+    state.focusStep = step;
+    renderPath();
+    var id = STEP_SECTION[step];
+    var el = id ? $(id) : null;
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+  }
+
+  // --- рендер экзаменов ---
+  function renderSubjects() {
+    var box = $('cabSubjects');
+    if (!box) return;
+    box.innerHTML = EGE_SUBJECTS.map(function (pair) {
+      var key = pair[0], name = pair[1];
+      var on = state.subjects.has(key);
+      var v = state.subjectScores[key];
+      return '<div class="cab-subject' + (on ? ' on' : '') + '" data-subject="' + key + '">' +
+        '<label class="cab-subject-check"><input type="checkbox" data-subject-check="' + key + '"' + (on ? ' checked' : '') + '><span class="cab-subject-box" aria-hidden="true"></span><b>' + esc(name) + '</b></label>' +
+        '<input class="cab-subject-score" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—" value="' + (typeof v === 'number' ? esc(v) : '') + '" data-subject-score="' + key + '" aria-label="Балл: ' + esc(name) + '">' +
+        '</div>';
+    }).join('');
+    var scoreEl = $('cabScore');
+    if (scoreEl) scoreEl.value = state.score === '' ? '' : state.score;
+    var idEl = $('cabId');
+    if (idEl) idEl.value = state.id || '';
+    var st = $('cabExamsStatus');
+    if (st) {
+      var has = state.score !== '' && Number(state.score) >= 100;
+      st.textContent = has ? state.score + ' баллов' : 'баллы не указаны';
+      st.className = 'cab-status ' + (has ? 'good' : 'muted');
+    }
+  }
+  function updateSubjectClasses() {
+    document.querySelectorAll('.cab-subject').forEach(function (row) {
+      var key = row.getAttribute('data-subject');
+      row.classList.toggle('on', state.subjects.has(key));
+    });
+  }
+  function syncScoreFromSubjects() {
+    var s = subjectSum();
+    if (s.any) {
+      state.score = Math.min(400, Math.round(s.sum + (Number(state.id) || 0)));
+      var el = $('cabScore');
+      if (el) el.value = state.score;
+    }
+    saveDraft();
+    renderStatuses();
+  }
+
+  // --- города, форма, интересы, стратегия ---
+  function renderCities() {
+    var selBox = $('cabSelectedCities'), chipsBox = $('cabCityChips');
+    if (!selBox || !chipsBox) return;
+    var selected = Array.from(state.cities);
+    selBox.innerHTML = selected.length
+      ? selected.map(function (c) {
+          return '<span class="cab-sel-chip">' + esc(c) + '<button type="button" data-remove-city="' + esc(c) + '" aria-label="Убрать город ' + esc(c) + '">×</button></span>';
+        }).join('')
+      : '<span>Вся Россия — город можно не выбирать</span>';
+    var all = cityList();
+    if (!state.data) {
+      chipsBox.innerHTML = '<span class="cab-hint" style="margin:0">Загружаем города…</span>';
+      return;
+    }
+    var q = String(($('cabCitySearch') || {}).value || '').trim().toLowerCase().replace(/ё/g, 'е');
+    var filtered = q ? all.filter(function (c) { return c.toLowerCase().replace(/ё/g, 'е').indexOf(q) !== -1; }) : all;
+    if (!filtered.length) {
+      chipsBox.innerHTML = '<span class="cab-hint" style="margin:0">Город не найден — попробуй другое название.</span>';
+      return;
+    }
+    chipsBox.innerHTML = filtered.map(function (c) {
+      return '<button type="button" class="cab-chip' + (state.cities.has(c) ? ' on' : '') + '" data-city="' + esc(c) + '" aria-pressed="' + (state.cities.has(c) ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    }).join('');
+    var st = $('cabCitiesStatus');
+    if (st) {
+      var txt = state.cities.size ? (state.cities.size + ' ' + plural(state.cities.size, ['город', 'города', 'городов'])) : 'вся Россия';
+      if (state.form !== 'any') txt += ' · ' + FORMS[state.form];
+      st.textContent = txt;
+      st.className = 'cab-status ' + ((state.cities.size || state.form !== 'any') ? 'good' : 'muted');
+    }
+  }
+  function renderForm() {
+    var box = $('cabFormChips');
+    if (!box) return;
+    box.innerHTML = Object.keys(FORMS).map(function (k) {
+      return '<button type="button" class="cab-chip' + (state.form === k ? ' on' : '') + '" data-form="' + esc(k) + '" aria-pressed="' + (state.form === k ? 'true' : 'false') + '">' + esc(FORMS[k]) + '</button>';
+    }).join('');
+  }
+  function renderInterests() {
+    var box = $('cabInterestChips');
+    if (!box) return;
+    box.innerHTML = Object.keys(INTERESTS).map(function (k) {
+      var on = state.interests.has(k);
+      return '<button type="button" class="cab-chip' + (on ? ' on' : '') + '" data-interest="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(INTERESTS[k].label) + '</button>';
+    }).join('');
+    var st = $('cabInterestsStatus');
+    if (st) {
+      var txt = state.interests.size ? state.interests.size + ' ' + plural(state.interests.size, ['сфера', 'сферы', 'сфер']) : 'любые интересы';
+      st.textContent = txt + ' · ' + STRAT_LABEL[state.strategy];
+      st.className = 'cab-status ' + ((state.interests.size || state.strategy !== 'баланс') ? 'good' : 'muted');
+    }
+  }
+  function renderStrategy() {
+    document.querySelectorAll('#cabStrategy button').forEach(function (b) {
+      var on = b.getAttribute('data-v') === state.strategy;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  // --- правый столбец ---
+  function renderChoice() {
+    var box = $('cabChoiceSummary');
+    if (!box) return;
+    var subj = selectedSubjects().map(function (p) {
+      var v = state.subjectScores[p[0]];
+      return p[1] + (typeof v === 'number' ? ' — ' + v : '');
+    });
+    var cities = Array.from(state.cities);
+    var ints = Array.from(state.interests).map(function (k) { return INTERESTS[k].label; });
+    function row(label, value, empty) {
+      return '<div class="cab-choice-row"><span>' + esc(label) + '</span><b' + (empty ? ' class="empty-val"' : '') + '>' + esc(value) + '</b></div>';
+    }
+    var rows = [];
+    rows.push(row('Класс', state.klass ? state.klass + ' класс' : 'не указан', !state.klass));
+    rows.push(row('Цель', state.goal === 'бюджет' ? 'Бюджет' : (state.goal === 'платно' ? 'Платное' : 'Бюджет / платно')));
+    rows.push(row('Баллы', state.score !== '' ? state.score + ' (ИД ' + (state.id || 0) + ')' : 'не указаны', state.score === ''));
+    rows.push(row('Экзамены', subj.length ? subj.join(', ') : 'не выбраны', !subj.length));
+    rows.push(row('Города', cities.length ? cities.join(', ') : 'Вся Россия', !cities.length));
+    rows.push(row('Форма', FORMS[state.form] || 'Любая'));
+    rows.push(row('Интересы', ints.length ? ints.join(', ') : 'любые', !ints.length));
+    rows.push(row('Стратегия', STRAT_LABEL[state.strategy] || 'Баланс'));
+    box.innerHTML = rows.join('');
+    var st = $('cabChoiceStatus');
+    if (st) {
+      var hasRoute = !!(state.route && state.route.top5 && state.route.top5.length);
+      var any = state.klass || state.score !== '' || state.subjects.size || state.cities.size || state.interests.size || state.form !== 'any' || state.strategy !== 'баланс';
+      st.textContent = hasRoute ? 'маршрут собран' : (any ? 'черновик' : 'пусто');
+      st.className = 'cab-status ' + (hasRoute ? 'good' : (any ? '' : 'muted'));
+    }
+    var ai = $('cabAiSelection');
+    if (ai) ai.value = buildAiSummary();
+  }
+  function renderRoute() {
+    var box = $('cabRouteContent'), st = $('cabRouteStatus');
+    if (!box) return;
+    var r = state.route;
+    if (!r) {
+      if (st) { st.textContent = 'не собран'; st.className = 'cab-status muted'; }
+      box.innerHTML = '<div class="cab-route-empty">Пока маршрут не собран. Заполни шаги слева и нажми «Собрать маршрут» — здесь появятся 5 вузов с приоритетами.</div>';
+      return;
+    }
+    if (!r.top5 || !r.top5.length) {
+      if (st) { st.textContent = 'ничего не подошло'; st.className = 'cab-status'; }
+      box.innerHTML = '<div class="cab-route-empty">Под эти условия направлений не нашлось. Попробуй стратегию «Амбициозно», добавь города или выбери форму «Любая».</div>';
+      return;
+    }
+    if (st) { st.textContent = 'собран'; st.className = 'cab-status good'; }
+    var summary = '<div class="cab-route-summary">' +
+      '<span class="cab-mini-tag">' + esc(r.score) + ' баллов</span>' +
+      '<span class="cab-mini-tag">' + esc(STRAT_LABEL[r.strategy] || 'Баланс') + '</span>' +
+      '<span class="cab-mini-tag">' + esc((r.cities || []).length ? r.cities.join(', ') : 'Вся Россия') + '</span>' +
+      '<span class="cab-mini-tag">' + esc(FORMS[r.form] || 'Любая') + '</span>' +
+      '<span class="cab-mini-tag">' + esc(r.n || 0) + ' ' + plural(r.n || 0, ['направление', 'направления', 'направлений']) + '</span>' +
+      '</div>';
+    var list = r.top5.map(function (g, i) {
+      var p = g.programs && g.programs[0];
+      if (!p) return '';
+      var s = statusOf(Number(r.score) || 0, p.mn, p.md);
+      var cls = s.k === 'ok' ? 'good' : (s.k === 'real' ? 'mid' : 'risk');
+      return '<article class="cab-route-vuz">' +
+        '<div class="cab-route-vuz-head"><span class="cab-route-num">' + (i + 1) + '</span><div><b>' + esc(g.vuz.vuz) + '</b><small>' + esc(g.vuz.city || '—') + ' · направлений: ' + ((g.programs || []).length) + '</small></div>' +
+        '<span class="cab-route-pill ' + cls + '">' + esc(s.t) + '</span></div>' +
+        '<p class="cab-route-prog">' + esc(p.name) + '</p>' +
+        '<p class="cab-route-meta">' + (p.code ? esc(p.code) + ' · ' : '') + esc(p.form || '') + ' · мин ' + esc(p.mn) + ' · медиана ' + esc(p.md) + (p.k ? ' · зачислено ' + esc(p.k) : '') + ' · ' + esc(s.d) + '</p>' +
+        '</article>';
+    }).join('');
+    box.innerHTML = summary + list;
+  }
+  function renderTip() {
+    var el = $('cabTipText');
+    if (!el) return;
+    var tip;
+    if (state.loading) tip = 'Загружаем данные приказов 2026…';
+    else if (!state.data) tip = 'Не удалось загрузить данные приказов. Проверь соединение и обнови страницу — сохранённый маршрут останется.';
+    else if (!state.klass) tip = 'Начни с класса и цели — затем добавь баллы и города.';
+    else if (state.score === '' || Number(state.score) < 100) tip = 'Добавь сумму баллов ЕГЭ + ИД (минимум 100) — без неё маршрут не собрать.';
+    else if (!state.cities.size) tip = 'Города не выбраны — покажем всю Россию. Можно выбрать 1–2 города, чтобы сузить подбор.';
+    else if (!state.interests.size) tip = 'Интересы не выбраны — покажем любые направления. Отметь 1–2 сферы, если хочешь точнее.';
+    else if (state.route && state.route.top5 && state.route.top5.length) tip = 'Маршрут сохранён в браузере. Открой подробный маршрут или собери личный план 5×5.';
+    else tip = 'Всё готово — нажми «Собрать маршрут», и справа появятся 5 вузов с приоритетами.';
+    el.textContent = tip;
+  }
+  function renderLive() {
+    var countEl = $('cabLiveCount'), hint = $('cabBuildHint'), btn = $('cabBuildBtn');
+    if (btn) btn.disabled = !state.data;
+    if (!countEl) return;
+    if (state.loading) {
+      countEl.textContent = 'Загружаем данные приказов…';
+      if (hint) hint.textContent = 'Это займёт пару секунд.';
+      return;
+    }
+    if (!state.data) {
+      countEl.textContent = 'Данные приказов не загрузились';
+      if (hint) hint.textContent = 'Проверь соединение и обнови страницу.';
+      return;
+    }
+    var score = Number(state.score) || 0;
+    var n = score > 0 ? countEligibleAt(score) : 0;
+    countEl.textContent = 'Подходит направлений: ' + fmt(n);
+    if (hint) {
+      var rule = state.strategy === 'надежно' ? 'балл не ниже медианы' : (state.strategy === 'баланс' ? 'балл не ниже минимума' : 'можно ниже минимума на 15');
+      hint.textContent = 'Стратегия «' + STRAT_LABEL[state.strategy] + '»: ' + rule + '. Это сравнение с баллами зачисленных 2026, а не гарантия поступления.';
+    }
+  }
+  function renderProfileStatus() {
+    var st = $('cabProfileStatus');
+    if (!st) return;
+    st.textContent = state.klass ? 'заполнен' : 'не заполнен';
+    st.className = 'cab-status ' + (state.klass ? 'good' : 'muted');
+  }
+  function renderStatuses() {
+    renderPath();
+    renderChoice();
+    renderProfileStatus();
+    var st = $('cabExamsStatus');
+    if (st) {
+      var has = state.score !== '' && Number(state.score) >= 100;
+      st.textContent = has ? state.score + ' баллов' : 'баллы не указаны';
+      st.className = 'cab-status ' + (has ? 'good' : 'muted');
+    }
+    renderCities();
+    renderInterests();
+    renderLive();
+    renderTip();
+  }
+  function buildAiSummary() {
+    var subj = selectedSubjects().map(function (p) {
+      var v = state.subjectScores[p[0]];
+      return p[1] + (typeof v === 'number' ? ' ' + v : '');
+    });
+    var r = state.route;
+    var routeTxt = '';
+    if (r && r.top5 && r.top5.length) {
+      routeTxt = ' Маршрут: ' + r.top5.length + ' ' + plural(r.top5.length, ['вуз', 'вуза', 'вузов']) + ', ' + (r.n || 0) + ' ' + plural(r.n || 0, ['направление', 'направления', 'направлений']) +
+        '. Вузы по приоритетам: ' + r.top5.map(function (g, i) { return (i + 1) + ') ' + g.vuz.vuz + ' (' + (g.vuz.city || '') + ')'; }).join('; ') + '.';
+    }
+    return 'Личный кабинет «Пять на пять». Класс: ' + (state.klass || 'не указан') + '; цель: ' + state.goal +
+      '; баллы ЕГЭ + ИД: ' + (state.score === '' ? 'не указаны' : state.score) + ' (ИД ' + (state.id || 0) + ')' +
+      '; предметы: ' + (subj.length ? subj.join(', ') : 'не выбраны') +
+      '; города: ' + (state.cities.size ? Array.from(state.cities).join(', ') : 'вся Россия') +
+      '; форма: ' + (FORMS[state.form] || 'Любая') +
+      '; интересы: ' + (state.interests.size ? Array.from(state.interests).map(function (k) { return INTERESTS[k].label; }).join(', ') : 'любые') +
+      '; стратегия: ' + (STRAT_LABEL[state.strategy] || 'Баланс') + '.' + routeTxt +
+      ' Данные приказов и списков 2026 — ориентир, не гарантия поступления.';
+  }
+
+  function renderAll() {
+    renderSubjects();
+    renderForm();
+    renderInterests();
+    renderStrategy();
+    renderRoute();
+    renderStatuses();
+  }
+
+  // --- события ---
+  function bind() {
+    var clsSel = $('cabClass');
+    if (clsSel) clsSel.addEventListener('change', function () { state.klass = this.value; saveDraft(); renderStatuses(); });
+    var goalSel = $('cabGoal');
+    if (goalSel) goalSel.addEventListener('change', function () { state.goal = this.value; saveDraft(); renderStatuses(); });
+
+    var subjBox = $('cabSubjects');
+    if (subjBox) {
+      subjBox.addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb || cb.getAttribute('data-subject-check') == null) return;
+        var key = cb.getAttribute('data-subject-check');
+        if (cb.checked) state.subjects.add(key); else state.subjects.delete(key);
+        updateSubjectClasses();
+        saveDraft();
+        syncScoreFromSubjects();
+        renderStatuses();
+      });
+      subjBox.addEventListener('input', function (e) {
+        var inp = e.target;
+        if (!inp || inp.getAttribute('data-subject-score') == null) return;
+        var key = inp.getAttribute('data-subject-score');
+        if (inp.value === '') {
+          delete state.subjectScores[key];
+        } else {
+          var n = Math.max(0, Math.min(100, Number(inp.value)));
+          if (isFinite(n)) {
+            state.subjectScores[key] = n;
+            if (n > 0 && !state.subjects.has(key)) {
+              state.subjects.add(key);
+              var cb = subjBox.querySelector('input[data-subject-check="' + key + '"]');
+              if (cb) cb.checked = true;
+            }
+          }
+        }
+        updateSubjectClasses();
+        saveDraft();
+        syncScoreFromSubjects();
+        renderStatuses();
+      });
+    }
+    var scoreEl = $('cabScore');
+    if (scoreEl) scoreEl.addEventListener('input', function () {
+      if (this.value === '') state.score = '';
+      else {
+        var n = Number(this.value);
+        state.score = isFinite(n) ? Math.max(0, Math.min(400, Math.round(n))) : '';
+      }
+      saveDraft();
+      renderStatuses();
+    });
+    var idEl = $('cabId');
+    if (idEl) idEl.addEventListener('input', function () {
+      var n = this.value === '' ? 0 : Math.max(0, Math.min(10, Math.round(Number(this.value) || 0)));
+      state.id = n;
+      saveDraft();
+      if (subjectSum().any) syncScoreFromSubjects();
+      renderStatuses();
+    });
+
+    var citySearch = $('cabCitySearch');
+    if (citySearch) citySearch.addEventListener('input', renderCities);
+    var cityBox = $('cabCityChips');
+    if (cityBox) cityBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-city]') : null;
+      if (!b) return;
+      var c = b.getAttribute('data-city');
+      if (state.cities.has(c)) state.cities.delete(c); else state.cities.add(c);
+      saveDraft(); renderCities(); renderStatuses();
+    });
+    var selCityBox = $('cabSelectedCities');
+    if (selCityBox) selCityBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-remove-city]') : null;
+      if (!b) return;
+      state.cities.delete(b.getAttribute('data-remove-city'));
+      saveDraft(); renderCities(); renderStatuses();
+    });
+    var formBox = $('cabFormChips');
+    if (formBox) formBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-form]') : null;
+      if (!b) return;
+      state.form = b.getAttribute('data-form');
+      saveDraft(); renderForm(); renderStatuses();
+    });
+    var intBox = $('cabInterestChips');
+    if (intBox) intBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-interest]') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-interest');
+      if (state.interests.has(k)) state.interests.delete(k); else state.interests.add(k);
+      saveDraft(); renderInterests(); renderStatuses();
+    });
+    var strat = $('cabStrategy');
+    if (strat) strat.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-v]') : null;
+      if (!b) return;
+      state.strategy = b.getAttribute('data-v');
+      saveDraft(); renderStrategy(); renderStatuses();
+    });
+
+    document.querySelectorAll('.cab-path-step, .cab-step').forEach(function (b) {
+      b.addEventListener('click', function () { scrollToStep(b.getAttribute('data-step')); });
+    });
+
+    var buildBtn = $('cabBuildBtn');
+    if (buildBtn) buildBtn.addEventListener('click', function () {
+      if (!state.data) return;
+      var score = Number(state.score);
+      if (!isFinite(score) || score < 100) {
+        var hint = $('cabBuildHint');
+        if (hint) hint.textContent = 'Сначала укажи сумму баллов ЕГЭ + ИД (минимум 100).';
+        scrollToStep('exams');
+        var el = $('cabScore');
+        if (el) { try { el.focus(); } catch (e) {} }
+        return;
+      }
+      var route = buildRouteData();
+      state.route = route;
+      save('pp_route_v1', route);
+      saveDraft();
+      state.focusStep = null;
+      renderAll();
+      var hint2 = $('cabBuildHint');
+      if (hint2) hint2.textContent = route.top5.length ? 'Маршрут сохранён — смотри правую колонку.' : 'Под эти условия ничего не подошло — попробуй изменить стратегию или города.';
+      var rc = $('cabRouteContent');
+      if (rc && rc.scrollIntoView && window.innerWidth <= 1120) {
+        try { rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+    });
+    var resetBtn = $('cabResetBtn');
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      var hasAnything = state.route || state.score !== '' || state.subjects.size || state.cities.size || state.interests.size || state.klass;
+      if (hasAnything && !window.confirm('Сбросить выбранные параметры и маршрут?')) return;
+      state.klass = ''; state.goal = 'бюджет'; state.score = ''; state.id = 0;
+      state.subjects = new Set(); state.subjectScores = {};
+      state.cities = new Set(); state.interests = new Set();
+      state.form = 'any'; state.strategy = 'баланс'; state.route = null; state.focusStep = null;
+      remove('pp_route_v1'); remove('pp_cab_subject_scores_v1'); remove('pp_cab_prefs_v1');
+      var p = load('pp_profile_v1', {}) || {};
+      p.cls = ''; p.goal = 'бюджет'; p.score = ''; p.egeSubjects = []; p.extra = 0; p.city = '';
+      save('pp_profile_v1', p);
+      if (clsSel) clsSel.value = '';
+      if (goalSel) goalSel.value = 'бюджет';
+      if (scoreEl) scoreEl.value = '';
+      if (idEl) idEl.value = '';
+      if (citySearch) citySearch.value = '';
+      state.focusStep = null;
+      renderAll();
+      var hint = $('cabBuildHint');
+      if (hint) hint.textContent = 'Правки сброшены. Начни с класса и цели.';
+    });
+  }
+
+  function init() {
+    var clsSel = $('cabClass'), goalSel = $('cabGoal');
+    if (clsSel) clsSel.value = state.klass;
+    if (goalSel) goalSel.value = state.goal;
+    renderAll();
+    renderCities();
+    bind();
+    fetch(ROUTE_DATA_URL, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        state.data = data;
+        state.loading = false;
+        window.PP_ROUTE_DATA = data;
+        renderCities();
+        renderStatuses();
+        renderRoute();
+      })
+      .catch(function () {
+        state.loading = false;
+        state.data = null;
+        renderStatuses();
+        renderRoute();
+      });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

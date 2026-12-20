@@ -1,14 +1,232 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Личный кабинет — мой маршрут поступления | Пять на пять</title><meta name="description" content="Личный кабинет абитуриента: сохранённый маршрут из 5 вузов, баллы, шаги поступления и ближайшие действия."><style>:root{--paper:#f6f4ec;--ink:#191914;--muted:#6f6b5e;--line:#e6e2d4;--white:#fff;--rose:#f3d2cf;--lav:#e7e0f6;--blue:#d9eaf6;--butter:#f5e7b8;--wine:#6b2c3a;--ok:#dcefe0;--warn:#f7e6c4;--bad:#f7d7d7}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Onest,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.45}a{color:var(--ink)}.wrap{max-width:1180px;margin:0 auto;padding:0 18px}.top{display:flex;align-items:center;gap:14px;margin:18px 0 10px;flex-wrap:wrap}.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:16px;text-decoration:none}.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.top nav a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px}.top nav a:hover{background:#efeadb;color:var(--ink)}.cta{background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:13.5px;text-decoration:none}h1{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;margin:24px 0 6px}.sub{color:var(--muted);font-size:15.5px;max-width:720px;margin:0 0 20px}.cab{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}aside.menu{display:flex;flex-direction:column;gap:10px;position:sticky;top:14px}aside.menu .box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px}aside.menu a,aside.menu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:9px 11px;font:600 14px Onest,sans-serif;color:var(--muted);text-decoration:none;cursor:pointer}aside.menu a.on{background:var(--lav);color:var(--ink)}aside.menu a:hover,aside.menu button:hover{background:#f4f0e6;color:var(--ink)}aside.menu a.on:hover{background:var(--lav)}aside.menu .sep{height:1px;background:var(--line);margin:6px 4px}aside.menu .lock{font-size:12px;color:var(--muted);padding:6px 11px 2px}aside.menu .price{font-size:12px;color:var(--muted);padding:2px 11px}aside.menu .price b{font-family:Unbounded,sans-serif;font-size:18px;color:var(--ink)}.panel{display:none}.panel.on{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}.card.hero{background:linear-gradient(135deg,#f1eafb,#fff 55%,#fdf1e6);position:relative;overflow:hidden}.card h2{font-family:Unbounded,sans-serif;font-size:20px;margin:0 0 4px}.card h3{font-family:Unbounded,sans-serif;font-size:15px;margin:0 0 8px}.card .hint{color:var(--muted);font-size:13.5px;margin:0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.big{font-family:Unbounded,sans-serif;font-size:30px;font-weight:900;letter-spacing:-.02em}.label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}.btn{border:0;border-radius:999px;padding:12px 20px;font:800 14px Onest,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.btn.dark{background:var(--ink);color:#fff}.btn.light{background:var(--paper);color:var(--ink);border:1px solid var(--line)}.btn.wine{background:var(--wine);color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:600 13px Onest,sans-serif}.chip.on{background:var(--lav);border-color:#cfc2ee}.progress{height:9px;border-radius:999px;background:#efeadd;overflow:hidden;margin:10px 0 6px}.progress i{display:block;height:100%;background:var(--wine);border-radius:999px;transition:width .2s}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.step{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.step b{font-size:13.5px}.step small{color:var(--muted);font-size:11.5px}.step.done{background:var(--ok);border-color:transparent}.step.done small{color:#315640}.step.active{background:var(--butter);border-color:transparent}.step.active small{color:#5a4b1f}.field{margin:12px 0}.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}input[type=number],input[type=text],select{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:#fff}.vuz{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;margin:10px 0}.vuz .vh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.vuz h4{margin:0;font-size:16.5px}.vuz .meta{font-size:12.5px;color:var(--muted)}.prog{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:9px 0;border-top:1px dashed var(--line);align-items:center}.prog .n{font-weight:700;font-size:14px}.prog .d{font-size:12px;color:var(--muted)}.chance{font-family:Unbounded,sans-serif;font-weight:800;font-size:16px}.status{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--warn)}.status.good{background:var(--ok)}.status.mid{background:var(--butter)}.status.risk{background:var(--bad)}.empty{border:1px dashed var(--line);background:#fff;border-radius:18px;padding:24px;text-align:center}.empty h3{margin:0 0 6px}.empty p{color:var(--muted);margin:0 auto 14px;max-width:480px;font-size:14px}.note{background:var(--paper);border-radius:14px;padding:11px 13px;font-size:13px;color:var(--muted)}.hint-box{border:1px solid #dfd3c2;background:linear-gradient(135deg,#fff8e8,#fff);border-radius:18px;padding:14px}.hint-answer{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:13.5px;margin-top:10px;min-height:22px;color:var(--muted)}.hint-result .hint-title{display:block;font-family:Unbounded,sans-serif;font-size:14px;margin-bottom:5px;color:var(--ink)}.hint-result .hint-text{margin:0 0 8px;color:var(--ink)}.hint-result .hint-list{margin:8px 0;padding-left:20px;color:var(--ink);display:flex;flex-direction:column;gap:4px}.hint-result .hint-note{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px;color:var(--muted);font-size:12.5px}@media(max-width:860px){.cab{grid-template-columns:1fr}aside.menu{position:static;flex-direction:row;overflow:auto}aside.menu .box{min-width:230px}.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}.big{font-size:24px}}
-</style><link rel="stylesheet" href="/fonts.css">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — мой маршрут поступления | Пять на пять</title>
+<meta name="description" content="Личный кабинет абитуриента: шаги маршрута, выбор экзаменов и баллов, города и форма обучения, интересы и стратегия, готовый маршрут из 5 вузов. Без регистрации, данные в браузере.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
-<link rel="stylesheet" href="/student-tools.css">
-<script src="/paywall.js"></script>
-  <link rel="stylesheet" href="/spiski-entry.css">
-</head><body><div class="wrap"><div class="top"><a class="logo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a><nav><a href="/catalog.html">Подбор</a><a href="/route.html">Маршрут</a><a href="/navigator.html?tab=calc">Калькулятор</a><a href="/bvi.html">БВИ</a></nav><a class="cta" href="/route.html">Собрать маршрут</a></div><h1>Личный кабинет</h1><p class="sub">Твой маршрут, баллы и следующие шаги. Пока без регистрации: всё хранится в этом браузере.</p><div class="cab"><aside class="menu"><div class="box"><a href="#plan" class="on" data-panel="plan">Мой план</a><a href="#route" data-panel="route">Маршрут 5 вузов</a><a href="#profile" data-panel="profile">Профиль и баллы</a><a href="#steps" data-panel="steps">Шаги поступления</a><a href="#hints" data-panel="hints">Наставник</a><div class="sep"></div><a href="#access" data-panel="access">Доступ</a></div><div class="box"><div class="price" data-pw-plan-name>До приказа</div><div class="price"><b data-pw-price>990 ₽</b> <span data-pw-price-unit>разово</span></div><div class="lock" data-pw-sidebar-note>1 вуз маршрута — бесплатно целиком. Все 5 вузов — 990 ₽ до приказа. Оплата скоро — доступ открыт.</div></div></aside><main><section class="panel on" id="panel-plan"><div class="card hero"><div class="row between"><div><div class="label">сейчас</div><h2 id="nextTitle" style="margin-top:6px">Расскажи о себе</h2><p class="hint" id="nextText">Укажи класс, баллы и город — соберём маршрут из 5 вузов.</p></div><span class="status" id="planStatus">Маршрут не собран</span></div><div class="row" style="margin-top:14px"><a class="btn dark" href="/route.html" id="nextBtn">Найти направление →</a><button class="btn light" type="button" data-goto="profile">Заполнить профиль</button></div></div><div class="card"><div class="row between"><h2>Мой маршрут</h2><span class="label" id="routeProgressLabel">0%</span></div><div class="progress"><i id="routeProgress" style="width:0%"></i></div><p class="hint" id="routeSummary">Маршрут ещё не собран. Это займёт пару минут: баллы, города, интересы, форма и стратегия.</p><div id="planVuzList"></div><div class="row" style="margin-top:12px" id="planActions" hidden><a class="btn dark" href="#route" data-goto="route">Открыть маршрут →</a><a class="btn light" href="/route.html">Пересобрать</a></div></div><div class="card"><h2>План на бюджет</h2><p class="hint">Как только маршрут сохранён, здесь появится сводка: вузы, направления, сравнение с баллами зачисленных и что подтянуть.</p><div class="row" style="margin-top:10px"><a class="btn light" href="/route.html">Собрать маршрут</a><a class="btn light" href="/catalog.html">Подобрать вуз</a></div></div></section><section class="panel" id="panel-route"><div class="card" id="routeEmpty"><div class="empty"><h3>Маршрут не собран</h3><p>Введи баллы, выбери города и интересы — покажем 5 вузов, направления и сравнение с баллами зачисленных по приказам 2026.</p><a class="btn dark" href="/route.html">Собрать маршрут →</a></div></div><div class="card" id="routeFull" hidden><div class="row between"><div><div class="label">твой маршрут</div><div class="big" id="routeBig">—</div><p class="hint" id="routeSub"></p></div><div class="row"><a class="btn light" href="/route.html">Изменить баллы</a><button class="btn light" type="button" onclick="window.print()">Скачать / PDF</button></div></div><div class="chips" id="routeChips"></div><div id="vuzList" style="margin-top:12px"></div></div></section><section class="panel" id="panel-profile"><div class="card"><h2>Профиль и баллы</h2><p class="hint">Данные сохраняются в этом браузере. Их можно изменить в любой момент.</p><div class="field"><label for="pName">Имя (необязательно)</label><input type="text" id="pName" placeholder="Как к тебе обращаться"></div><div class="field"><label for="pClass">Класс</label><select id="pClass"><option value="">Выбери класс</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div><div class="field"><label id="pEgeLabel">Предметы ЕГЭ</label><div class="chips" id="pEgeSubjects" role="group" aria-labelledby="pEgeLabel"></div><p class="hint" style="margin:4px 0 0">Отметь предметы, которые планируешь сдавать — они понадобятся для подбора и карты пробелов.</p></div><div class="field"><label id="pOlympLabel">Олимпиады и достижения</label><div class="chips" id="pOlympiads" role="group" aria-labelledby="pOlympLabel"></div></div><div class="field"><label for="pScore">Сумма баллов ЕГЭ</label><input type="number" id="pScore" min="100" max="310" placeholder="240"></div><div class="field"><label for="pCity">Город / регион</label><input type="text" id="pCity" placeholder="Москва"></div><div class="field"><label for="pGoal">Цель</label><select id="pGoal"><option value="бюджет">Бюджет</option><option value="бюджет-и-платно">Бюджет, но рассмотрю платно</option><option value="платно">Платное</option></select></div><div class="row" style="margin-top:14px"><button class="btn dark" type="button" id="saveProfile">Сохранить профиль</button><span class="hint" id="profileMsg" style="color:#315640"></span></div></div><div class="card"><h3>Калькуляторы</h3><p class="hint">Перевести первичные баллы в тестовые и добавить индивидуальные достижения.</p><div class="row" style="margin-top:10px"><a class="btn light" href="/navigator.html?tab=calc">Калькулятор ЕГЭ</a><a class="btn light" href="/id.html">Калькулятор ИД</a></div></div></section><section class="panel" id="panel-steps"><div class="card"><h2>Шаги поступления</h2><p class="hint">Отметь то, что уже сделано. Прогресс сохраняется в браузере.</p><div id="questSteps" class="steps"></div></div><div class="card"><h3>Ближайшие действия</h3><div class="note" id="todoNote">Начни с профиля и маршрута — дальше подскажем, что важно на этой неделе.</div></div></section><section class="panel" id="panel-hints"><div class="card"><h2>Наставник</h2><p class="hint">Короткие подсказки по твоему маршруту — без чата и без процентов. Считаются прямо в браузере по приказам 2026.</p><div class="hint-box"><b>Выбери вопрос</b><div class="chips" id="hintChips" style="margin-top:10px"></div><div class="hint-answer" id="hintAnswer">Выбери вопрос — ответ появится здесь.</div></div></div></section><section class="panel" id="panel-access"><div class="card"><h2>Доступ</h2><div class="row between"><span class="status good">1 вуз маршрута — бесплатно целиком</span><span class="label">оплата скоро</span></div><p class="hint" style="margin-top:10px" data-pw-access-text>Бесплатно — полный разбор одного вуза из маршрута: все его направления, баллы зачисленных и сравнение с твоими баллами. Остальные 4 вуза, PDF и «что если» — 990 ₽ до приказа. Сейчас оплата не подключена, поэтому доступ открыт без ограничений.</p><p class="hint" data-pw-class-note style="margin-top:6px"></p><div class="row" style="margin-top:12px"><a class="btn dark" href="/route.html">Собрать маршрут</a><a class="btn light" href="/path.html?pro=1">Посмотреть, что входит</a></div></div></section></main></div></div><footer><div class="wrap">© 2026 «Пять на пять» · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div></footer><script>(function(E){"use strict";var o="Источник: приказы и конкурсные списки 2026. Это сравнение с баллами зачисленных, а не вероятность поступления и не гарантия.",h=[{id:"where",label:"Куда я прохожу?"},{id:"why",label:"Почему первый вуз?"},{id:"improve",label:"Что подтянуть?"},{id:"plus10",label:"Что даст +10 баллов?"},{id:"week",label:"Что делать на этой неделе?"},{id:"order",label:"Как читать приказ?"},{id:"honesty",label:"Насколько это надёжно?"}],C={надежно:"Надёжно",баланс:"Баланс",амбициозно:"Амбициозно"};function p(t){return new Intl.NumberFormat("ru-RU").format(t)}function s(t,n){var e=Math.abs(t)%100,a=e%10;return e>10&&e<20?n[2]:a>1&&a<5?n[1]:a===1?n[0]:n[2]}function k(t){return t+" "+s(t,["вуз","вуза","вузов"])}function g(t){return p(t)+" "+s(t,["направление","направления","направлений"])}function v(t){return C[t]||"Баланс"}function L(t){return!!(t&&Array.isArray(t.top5)&&t.top5.length&&t.top5[0].programs&&t.top5[0].programs.length)}function m(t,n,e){if(t>=e){var a=t-e;return{label:"Выше медианы",cls:"good",delta:a?"+"+a+" к медиане":"на уровне медианы"}}return t>=n?{label:"Ниже медианы",cls:"mid",delta:t-e+" к медиане"}:{label:"Нужно +"+(n-t),cls:"risk",delta:"ниже минимума"}}function f(t){return t.programs&&t.programs.length?t.programs[0]:null}function d(t,n){var e=f(n);return e?m(Number(t.score)||0,e.mn,e.md):{label:"Нет данных",cls:"",delta:""}}function x(t){return t==="надежно"?"балл не ниже медианы зачисленных 2026":t==="амбициозно"?"балл не ниже минимума зачисленных минус 15 баллов — это рискованный вариант":"балл не ниже минимума зачисленных 2026"}function b(t){var n=typeof t.now=="number"?t.now:null;return{now:n,gain10:Math.max(0,Number(t.gain10)||0),gain15:Math.max(0,Number(t.gain15)||0)}}function S(t){var n=[];return t.top5.forEach(function(e){(e.programs||[]).forEach(function(a){n.push({vuz:e.vuz,p:a})})}),n}var w={where:function(t){var n=Number(t.score)||0,e=v(t.strategy),a=b(t),r=t.top5[0],l=d(t,r),i="С баллом "+n+" по стратегии «"+e+"»"+(a.now===null?". ":": подходит "+g(a.now)+". ")+"Первый приоритет — "+r.vuz.vuz+(r.vuz.city?" ("+r.vuz.city+")":"")+": "+l.label.toLowerCase()+", "+l.delta+".";return{title:"Куда ты проходишь",text:i,bullets:t.top5.map(function(u,c){var z=d(t,u);return c+1+". "+u.vuz.vuz+(u.vuz.city?" ("+u.vuz.city+")":"")+" — "+z.label.toLowerCase()+", "+z.delta}),note:"Стратегия «"+e+"»: "+x(t.strategy)+". "+o}},why:function(t){var n=Number(t.score)||0,e=v(t.strategy),a=t.top5[0],r=f(a),l=m(n,r.mn,r.md);return{title:"Почему "+a.vuz.vuz+"?",text:"В этом вузе лучше всего с твоим баллом выглядит направление «"+r.name+"»"+(r.code?" ("+r.code+")":"")+": балл "+n+" — "+l.label.toLowerCase()+", "+l.delta+".",bullets:["Минимум зачисленных 2026: "+r.mn,"Медиана зачисленных: "+r.md,"Максимум зачисленных: "+(r.mx!=null?r.mx:"—"),"Зачислено человек: "+(r.k||"—"),"Форма обучения: "+(r.form||"—")],note:"Стратегия «"+e+"»: "+x(t.strategy)+". Вуз занимает первое место по запасу балла среди направлений, прошедших фильтры. "+o}},improve:function(t){var n=Number(t.score)||0,e=b(t),a;e.gain10||e.gain15?a="Главный рычаг — баллы. Прибавка к ЕГЭ расширяет выбор сильнее, чем смена фильтров.":a="В текущих фильтрах прибавка баллов не добавляет подходящих направлений. Попробуй расширить города или интересы либо сменить стратегию.";var r=[],l=S(t).filter(function(u){return n<u.p.mn});if(l.length){l.sort(function(u,c){return u.p.mn-c.p.mn});var i=l[0].p.mn-n;r.push("Минимально добрать: +"+i+" "+s(i,["балл","балла","баллов"])+" — "+l[0].vuz.vuz+", «"+l[0].p.name+"».")}return e.gain10&&r.push("+10 баллов → ещё "+p(e.gain10)+" "+s(e.gain10,["направление","направления","направлений"])+" по твоей стратегии."),e.gain15&&r.push("+15 баллов → ещё "+p(e.gain15)+" "+s(e.gain15,["направление","направления","направлений"])+" по твоей стратегии."),r.length||r.push("Все направления в маршруте уже не ниже минимума зачисленных — можно расширять список городов и интересов."),r.push("Проверь, какие предметы ЕГЭ дают наибольший прирост, и пересчитай маршрут."),{title:"Что подтянуть",text:a,bullets:r,note:o}},plus10:function(t){var n=Number(t.score)||0,e=b(t),a=v(t.strategy),r;e.gain10?r="С баллом "+(n+10)+" по стратегии «"+a+"» подойдёт на "+p(e.gain10)+" "+s(e.gain10,["направление","направления","направлений"])+" больше"+(e.now!==null?": всего "+g(e.now+e.gain10):"")+".":r="Прибавка 10 баллов в текущих фильтрах не добавляет направлений по стратегии «"+a+"».";var l=[];return e.gain15&&l.push("Если прибавить 15 баллов, прирост составит "+p(e.gain15)+" "+s(e.gain15,["направление","направления","направлений"])+"."),l.push("Точный пересчёт — кнопкой «Изменить баллы» на странице маршрута."),{title:"Что даст +10 баллов",text:r,bullets:l,note:"Считаем, сколько направлений в текущих фильтрах перестанут быть ниже границы стратегии. "+o}},week:function(t){return{title:"Что делать на этой неделе",text:"План на неделю по твоему маршруту:",bullets:["1. Открой карточки 5 вузов и выбери 1–3 приоритетных — куда подавать в первую очередь.","2. Выпиши сроки подачи документов, вступительных испытаний и дни открытых дверей.","3. Сверь предметы ЕГЭ по выбранным направлениям: все ли предметы ты сдаёшь.","4. Если есть олимпиады, ГТО или аттестат с отличием — прикинь доп. баллы в калькуляторе ИД."],note:o}},order:function(t){var n=["Минимум — самый низкий балл среди зачисленных в 2026 году.","Медиана — середина списка: половина зачисленных выше, половина ниже.","Максимум — верхняя граница списка зачисленных.","Балл выше медианы — ты был бы в верхней половине зачисленных 2026 года. Ниже минимума — нужно добрать баллы."],e=f(t.top5[0]);return e&&n.push("Пример из маршрута: «"+e.name+"» — минимум "+e.mn+", медиана "+e.md+", максимум "+(e.mx!=null?e.mx:"—")+"."),{title:"Как читать приказ",text:"В приказе о зачислении смотри на баллы зачисленных по выбранной программе:",bullets:n,note:o}},honesty:function(t){return{title:"Насколько это надёжно",text:"Это сравнение с баллами зачисленных в 2026 году, а не вероятность поступления.",bullets:["В 2027 году изменятся число мест, конкурс, квоты и баллы — цифры 2026 года остаются ориентиром, а не гарантией.","Мы не показываем проценты «шанса поступить»: их нельзя честно посчитать по прошлогоднему приказу.","Если проверенных данных по направлению нет, мы пишем об этом прямо, а не подставляем оценку."],note:o}}};function T(){return{title:"Маршрут не собран",text:"Сначала собери маршрут из 5 вузов — после этого подсказки посчитаются по твоим баллам и выбранным направлениям.",bullets:[],note:""}}function y(t,n){return L(n)?w[t]?w[t](n):{title:"Нет такой подсказки",text:"Выбери один из вопросов выше.",bullets:[],note:""}:T()}function N(t,n){if(t){t.textContent="";var e=document.createElement("div");e.className="hint-result";var a=document.createElement("strong");if(a.className="hint-title",a.textContent=n.title,e.appendChild(a),n.text){var r=document.createElement("p");r.className="hint-text",r.textContent=n.text,e.appendChild(r)}if(n.bullets&&n.bullets.length){var l=document.createElement("ul");l.className="hint-list",n.bullets.forEach(function(u){var c=document.createElement("li");c.textContent=u,l.appendChild(c)}),e.appendChild(l)}if(n.note){var i=document.createElement("div");i.className="hint-note",i.textContent=n.note,e.appendChild(i)}t.appendChild(e)}}function A(t,n,e){!t||!n||(t.textContent="",h.forEach(function(a){var r=document.createElement("button");r.type="button",r.className="chip",r.dataset.hint=a.id,r.textContent=a.label,r.addEventListener("click",function(){t.querySelectorAll(".chip").forEach(function(l){l.classList.toggle("on",l===r)}),N(n,y(a.id,e()))}),t.appendChild(r)}),n.textContent="Выбери вопрос — ответ появится здесь.")}E.PPHints={list:h,answer:y,render:N,bind:A,statusFor:m,topStatus:d}})(window);
-</script><script src="/cabinet.js"></script><script src="/ui.js?v=20261219ai"></script>
-<script src="/engagement.js"></script>
-<script src="/gaps-progress.js"></script><script src="/trajectory.js"></script><script src="/type-cards.js"></script>
-<script src="/sources.js"></script>
-  <script src="/spiski-entry.js"></script>
-<script src="/ai-widget.js?v=20261220semya" defer></script>
-</body></html>
+<link rel="stylesheet" href="/internal.css">
+<link rel="stylesheet" href="/legacy-pages.css">
+<link rel="stylesheet" href="/cabinet.css?v=20261220">
+</head>
+<body class="legacy-page legacy-cabinet">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html" aria-current="page">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+      <a href="/bvi-check.html">Проверка БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
+
+<main class="cab-wrap">
+  <header class="cab-head">
+    <div>
+      <span class="cab-kicker">Личный кабинет · без регистрации</span>
+      <h1>Мой маршрут поступления</h1>
+      <p class="cab-lead">Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
+    </div>
+    <div class="cab-head-actions">
+      <a class="cab-btn cab-btn-light" href="/path.html">Мой план 5×5</a>
+      <a class="cab-btn cab-btn-dark" href="/catalog.html">Подобрать вуз →</a>
+    </div>
+  </header>
+
+  <nav class="cab-path" aria-label="Весь путь поступления">
+    <div class="cab-path-inner">
+      <div class="cab-path-lead"><b>Путь поступления</b><small>5 шагов до маршрута</small></div>
+      <div class="cab-path-steps">
+        <div class="cab-path-track" aria-hidden="true"><i id="cabPathFill"></i></div>
+        <button type="button" class="cab-path-step" data-step="profile">
+          <span class="cab-path-num">1</span>
+          <b>Профиль</b>
+          <small>класс и цель</small>
+        </button>
+        <button type="button" class="cab-path-step" data-step="exams">
+          <span class="cab-path-num">2</span>
+          <b>Экзамены и баллы</b>
+          <small>предметы, ЕГЭ, ИД</small>
+        </button>
+        <button type="button" class="cab-path-step" data-step="cities">
+          <span class="cab-path-num">3</span>
+          <b>Города и форма</b>
+          <small>где и как учиться</small>
+        </button>
+        <button type="button" class="cab-path-step" data-step="interests">
+          <span class="cab-path-num">4</span>
+          <b>Интересы и стратегия</b>
+          <small>что важно</small>
+        </button>
+        <button type="button" class="cab-path-step" data-step="route">
+          <span class="cab-path-num">5</span>
+          <b>Маршрут 5×5</b>
+          <small>выбор и приоритеты</small>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cab-grid">
+    <aside class="cab-left" aria-label="Шаги маршрута">
+      <section class="cab-card cab-steps-card">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Шаги маршрута</span><h2>Твой путь</h2></div>
+          <span class="cab-progress-label" id="cabProgressLabel">0%</span>
+        </div>
+        <div class="cab-progress" aria-hidden="true"><i id="cabProgressFill"></i></div>
+        <div class="cab-steps" id="cabStepsList">
+          <button type="button" class="cab-step" data-step="profile"><span class="cab-step-num">1</span><span class="cab-step-body"><b>Профиль</b><small>класс и цель</small></span></button>
+          <button type="button" class="cab-step" data-step="exams"><span class="cab-step-num">2</span><span class="cab-step-body"><b>Экзамены и баллы</b><small>предметы, ЕГЭ, ИД</small></span></button>
+          <button type="button" class="cab-step" data-step="cities"><span class="cab-step-num">3</span><span class="cab-step-body"><b>Города и форма</b><small>где и как учиться</small></span></button>
+          <button type="button" class="cab-step" data-step="interests"><span class="cab-step-num">4</span><span class="cab-step-body"><b>Интересы и стратегия</b><small>что важно</small></span></button>
+          <button type="button" class="cab-step" data-step="route"><span class="cab-step-num">5</span><span class="cab-step-body"><b>Маршрут 5×5</b><small>твой выбор</small></span></button>
+        </div>
+      </section>
+
+      <section class="cab-card cab-tools-card">
+        <span class="cab-kicker">Ещё в кабинете</span>
+        <h2>Инструменты</h2>
+        <div class="cab-tools">
+          <a href="/path.html">Мой план 5×5 →</a>
+          <a href="/route.html">Подробный маршрут →</a>
+          <a href="/spiski.html">Конкурсные списки →</a>
+          <a href="/ai.html">ИИ-помощник →</a>
+        </div>
+      </section>
+
+      <section class="cab-card cab-access-card">
+        <span class="cab-kicker">Доступ</span>
+        <h2>1 вуз бесплатно</h2>
+        <p>Первый вуз маршрута открыт целиком. Остальные 4 вуза, PDF и «что если» — в тарифе «До приказа» <b>990 ₽</b>.</p>
+        <p class="cab-access-note">Оплата скоро — пока всё открыто без ограничений.</p>
+        <a class="cab-link" href="/path.html?pro=1">Что входит →</a>
+      </section>
+    </aside>
+
+    <section class="cab-mid" aria-label="Настройки маршрута">
+      <section class="cab-card cab-panel" id="cabSectionProfile" data-section="profile">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Шаг 1</span><h2>Профиль и цель</h2></div>
+          <span class="cab-status" id="cabProfileStatus">не заполнен</span>
+        </div>
+        <div class="cab-row">
+          <label class="cab-field"><span>Класс</span>
+            <select id="cabClass">
+              <option value="">Выбери класс</option>
+              <option value="8">8 класс</option>
+              <option value="9">9 класс</option>
+              <option value="10">10 класс</option>
+              <option value="11">11 класс</option>
+            </select>
+          </label>
+          <label class="cab-field"><span>Цель поступления</span>
+            <select id="cabGoal">
+              <option value="бюджет">Бюджет</option>
+              <option value="бюджет-и-платно">Бюджет, но рассмотрю платно</option>
+              <option value="платно">Платное</option>
+            </select>
+          </label>
+        </div>
+        <p class="cab-hint">Класс нужен, чтобы подсказки и сроки были по твоей кампании. Цель помогает выбрать стратегию.</p>
+      </section>
+
+      <section class="cab-card cab-panel" id="cabSectionExams" data-section="exams">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Шаг 2</span><h2>Экзамены и баллы</h2></div>
+          <span class="cab-status" id="cabExamsStatus">баллы не указаны</span>
+        </div>
+        <p class="cab-hint">Отметь предметы ЕГЭ и впиши примерные баллы, если они уже есть. Остальное подберём по сумме.</p>
+        <div class="cab-subjects" id="cabSubjects"></div>
+        <div class="cab-score-row">
+          <label class="cab-field"><span>Сумма баллов ЕГЭ + ИД</span><input type="number" id="cabScore" min="0" max="400" step="1" placeholder="например 247" inputmode="numeric"></label>
+          <label class="cab-field cab-field-id"><span>Индивидуальные достижения</span><input type="number" id="cabId" min="0" max="10" step="1" placeholder="0–10" inputmode="numeric"></label>
+        </div>
+        <p class="cab-hint" id="cabScoreHint">Если впишешь баллы по предметам, сумма посчитается автоматически. Можно ввести общую сумму вручную.</p>
+      </section>
+
+      <section class="cab-card cab-panel" id="cabSectionCities" data-section="cities">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Шаг 3</span><h2>Города и форма обучения</h2></div>
+          <span class="cab-status" id="cabCitiesStatus">вся Россия</span>
+        </div>
+        <label class="cab-field cab-field-wide"><span>Найти город</span><input type="search" id="cabCitySearch" placeholder="Город… (пусто — любой)" autocomplete="off"></label>
+        <div class="cab-selected" id="cabSelectedCities" aria-live="polite"></div>
+        <div class="cab-chips" id="cabCityChips" role="group" aria-label="Города"></div>
+        <div class="cab-subhead"><b>Форма обучения</b><span>обычно выбирают очную</span></div>
+        <div class="cab-chips cab-chips-form" id="cabFormChips" role="group" aria-label="Форма обучения"></div>
+      </section>
+
+      <section class="cab-card cab-panel" id="cabSectionInterests" data-section="interests">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Шаг 4</span><h2>Интересы и стратегия</h2></div>
+          <span class="cab-status" id="cabInterestsStatus">любые интересы</span>
+        </div>
+        <p class="cab-hint">Можно выбрать несколько сфер или не выбирать ничего — тогда покажем любые направления.</p>
+        <div class="cab-chips" id="cabInterestChips" role="group" aria-label="Интересы"></div>
+        <div class="cab-subhead"><b>Стратегия</b><span>насколько рисковать</span></div>
+        <div class="cab-strategy" id="cabStrategy" role="group" aria-label="Стратегия">
+          <button type="button" data-v="надежно"><b>Надёжно</b><small>балл не ниже медианы</small></button>
+          <button type="button" data-v="баланс"><b>Баланс</b><small>балл не ниже минимума</small></button>
+          <button type="button" data-v="амбициозно"><b>Амбициозно</b><small>можно ниже минимума на 15</small></button>
+        </div>
+      </section>
+
+      <section class="cab-card cab-buildbar">
+        <div class="cab-build-info">
+          <b id="cabLiveCount">Загружаем данные приказов…</b>
+          <span id="cabBuildHint">Выбери параметры — и соберём маршрут из 5 вузов.</span>
+        </div>
+        <div class="cab-build-actions">
+          <button type="button" class="cab-btn cab-btn-dark" id="cabBuildBtn" disabled>Собрать маршрут →</button>
+          <button type="button" class="cab-btn cab-btn-light" id="cabResetBtn">Сбросить правки</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="cab-right" aria-label="Твой выбор">
+      <section class="cab-card cab-choice-card">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Твой выбор</span><h2>Что выбрано</h2></div>
+          <span class="cab-status" id="cabChoiceStatus">черновик</span>
+        </div>
+        <div class="cab-choice" id="cabChoiceSummary"></div>
+      </section>
+
+      <section class="cab-card cab-route-card">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Результат</span><h2>Маршрут 5×5</h2></div>
+          <span class="cab-status" id="cabRouteStatus">не собран</span>
+        </div>
+        <div id="cabRouteContent"></div>
+        <div class="cab-route-links"><a href="/route.html">Подробный маршрут →</a><a href="/path.html">Мой план 5×5 →</a></div>
+      </section>
+
+      <section class="cab-card cab-tip-card">
+        <span class="cab-kicker">Подсказка</span>
+        <p id="cabTipText">Начни с класса и цели — затем добавь баллы и города.</p>
+      </section>
+    </aside>
+  </div>
+
+  <input type="hidden" id="cabAiSelection" value="">
+</main>
+
+<footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div></footer>
+
+<script src="/cabinet.js?v=20261220"></script>
+<script src="/ai-widget.js?v=20261220cab" defer></script>
+</body>
+</html>
