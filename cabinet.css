@@ -400,3 +400,6 @@ body.legacy-cabinet.cab-parent-mode .cab-grid{grid-template-columns:232px minmax
 @media(max-width:1180px){body.legacy-cabinet.cab-parent-mode .cab-grid{grid-template-columns:204px minmax(0,1fr)}}
 @media(max-width:720px){body.legacy-cabinet.cab-parent-mode .cab-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){body.legacy-cabinet .cab-gen-loading i{animation:none}}
+
+/* на странице кабинета оставляем встроенные кнопки ИИ, плавающую убираем */
+body.legacy-cabinet #ppAiFab{display:none!important}
