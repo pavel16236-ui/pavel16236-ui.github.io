@@ -976,6 +976,47 @@
     } else fallback();
   }
 
+  function renderAiTip() {
+    var el = $('cabAiTipText');
+    if (!el) return;
+    var text;
+    if (state.loading) text = 'Загружаю данные приказов 2026 — подсказка появится через пару секунд.';
+    else if (!state.klass) text = 'Выбери класс — подскажу, какие шаги важны именно сейчас.';
+    else if (isAfter9()) text = state.after9 && state.after9Track ? ('После 9 класса: средний балл ' + state.after9 + '. Подскажу, какие колледжи и программы СПО имеют смысл.') : 'После 9 класса укажи средний балл аттестата и выбери трек: 10–11 класс или колледж.';
+    else if (state.subjects.size < 3 || !(Number(state.score) >= 100)) text = 'Отметь 3 предмета ЕГЭ и баллы — подберу направления, где ты выше минимума зачисленных 2026.';
+    else if (!state.route) text = 'С суммой ' + state.score + ' могу собрать маршрут 5×5: 5 вузов с приоритетами под твой набор ЕГЭ.';
+    else text = 'Маршрут собран. Следи за конкурсными списками и не пропусти согласие до 12:00 мск.';
+    el.textContent = text;
+  }
+  function renderGenPanel() {
+    var box = $('cabGenPanel');
+    if (!box) return;
+    var cards = [];
+    if (!state.klass) cards.push({ t: 'Выбери класс и цель', d: 'Подсказки и сроки зависят от класса и цели поступления.', href: '#cabSectionProfile' });
+    if (isAfter9()) {
+      if (!(state.after9 !== '' && Number(state.after9) >= 3) || !state.after9Track) cards.push({ t: 'Укажи средний балл и трек', d: 'После 9 класса: 10–11 класс или колледж (СПО).', href: '#cabSectionExams' });
+    } else if (state.klass && (state.subjects.size < 3 || !(Number(state.score) >= 100))) {
+      cards.push({ t: 'Собери ЕГЭ и баллы', d: 'Нужно 3+ предмета и сумма 100+, чтобы считать маршрут.', href: '#cabSectionExams' });
+    }
+    var score = Number(state.score) || 0;
+    if (!isAfter9() && score >= 100 && state.data && state.data.vuzs) {
+      var n = countEligibleAt(score);
+      cards.push({ t: 'Выше минимума: ' + fmt(n) + ' ' + plural(n, ['направление', 'направления', 'направлений']), d: 'Сравнение с баллами зачисленных 2026 по твоим фильтрам.', href: '#cabScoreCard' });
+    }
+    if (state.route && state.route.top5 && state.route.top5.length) cards.push({ t: 'Маршрут собран: ' + state.route.top5.length + ' вузов', d: 'Проверь списки, ОВП/ВВП и срок согласия.', href: '#cabRouteCard' });
+    else if (state.klass && (isAfter9() || score >= 100)) cards.push({ t: 'Собери маршрут 5×5', d: '5 вузов с приоритетами под твой профиль.', href: '#cabBuildBtn' });
+    var planCount = readPlanItems().length;
+    if (planCount) cards.push({ t: 'В плане ' + planCount + ' ' + plural(planCount, ['программа', 'программы', 'программ']), d: 'Проверь приоритеты и добавь ещё направления.', href: '#cabPlanCard' });
+    else if (state.klass) cards.push({ t: 'Добавь программы в «Мой выбор»', d: 'Сохрани направления из каталога — они появятся в кабинете.', href: '/catalog.html' });
+    cards.push({ t: 'Дедлайны приёма-2027', d: '25 июля — заявления; 1 и 5 августа — согласие до 12:00 мск.', href: '/rules-2027.html' });
+    var shown = cards.slice(0, 3);
+    box.innerHTML = '<div class="cab-gen-list">' + shown.map(function (c) {
+      return '<a class="cab-gen-item" href="' + esc(c.href) + '"><span class="cab-gen-body"><b>' + esc(c.t) + '</b><small>' + esc(c.d) + '</small></span><span class="cab-gen-go">→</span></a>';
+    }).join('') + '</div>';
+    var st = $('cabGenStatus');
+    if (st) st.textContent = 'персонально · ' + shown.length;
+  }
+
   function renderStatuses() {
     syncGradeMode();
     renderPath();
@@ -988,6 +1029,8 @@
     renderInterests();
     renderLive();
     renderTip();
+    renderAiTip();
+    renderGenPanel();
     renderPlanCard();
     renderNextStep();
     renderReadiness();
