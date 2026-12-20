@@ -90,6 +90,41 @@
     renderStatuses();
   }
 
+  // --- восстановление кабинета из ссылки #state=... ---
+  (function restoreShare() {
+    try {
+      var h = location.hash || '';
+      if (h.indexOf('#state=') !== 0) return;
+      var raw = decodeURIComponent(h.slice(7));
+      var json = decodeURIComponent(escape(atob(raw)));
+      var d = JSON.parse(json);
+      if (!d || typeof d !== 'object') return;
+      var prof = load('pp_profile_v1', {}) || {};
+      prof.cls = d.cls || '';
+      prof.goal = d.goal || 'бюджет';
+      prof.score = (d.score === '' || d.score === null || d.score === undefined) ? '' : Number(d.score);
+      prof.egeSubjects = Array.isArray(d.ege) ? d.ege : [];
+      prof.extra = Number(d.id) || 0;
+      prof.city = (Array.isArray(d.cities) && d.cities[0]) || '';
+      save('pp_profile_v1', prof);
+      save('pp_cab_subject_scores_v1', (d.scores && typeof d.scores === 'object') ? d.scores : {});
+      save('pp_cab_prefs_v1', {
+        cities: Array.isArray(d.cities) ? d.cities : [],
+        interests: Array.isArray(d.interests) ? d.interests : [],
+        form: d.form || 'any',
+        strategy: d.strategy || 'баланс',
+        basis: (Array.isArray(d.basis) && d.basis.length) ? d.basis : ['бюджет'],
+        onlyDorm: !!d.onlyDorm,
+        preset: d.preset || 80,
+        after9: d.after9 || '',
+        after9Track: d.after9Track || ''
+      });
+      if (d.checks && typeof d.checks === 'object') save('5x5_cab_steps_checklist_v1', d.checks);
+      try { localStorage.removeItem('pp_route_v1'); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    } catch (e) {}
+  })();
+
   var savedRoute = load('pp_route_v1', null);
   var profile = Object.assign({ name: '', cls: '', score: '', city: '', goal: 'бюджет', egeSubjects: [], olympiads: [], extra: 0 }, load('pp_profile_v1', {}) || {});
   var prefs = load('pp_cab_prefs_v1', {}) || {};
@@ -111,6 +146,8 @@
     preset: 80,
     basis: new Set(['бюджет']),
     onlyDorm: false,
+    after9: prefs.after9 || '',
+    after9Track: prefs.after9Track || '',
     featureMap: null,
     focusStep: null,
     loading: true
@@ -281,14 +318,20 @@
       strategy: state.strategy,
       basis: Array.from(state.basis),
       onlyDorm: state.onlyDorm,
-      preset: state.preset
+      preset: state.preset,
+      after9: state.after9,
+      after9Track: state.after9Track
     });
   }
 
   // --- шаги и верхняя линия ---
+  function isAfter9() { return state.klass === '8' || state.klass === '9'; }
   function stepDone(step) {
     if (step === 'profile') return !!state.klass;
-    if (step === 'exams') return state.score !== '' && Number(state.score) >= 100;
+    if (step === 'exams') {
+      if (isAfter9()) return state.after9 !== '' && Number(state.after9) >= 3 && !!state.after9Track;
+      return state.score !== '' && Number(state.score) >= 100;
+    }
     if (step === 'cities') return state.cities.size > 0 || state.form !== 'any';
     if (step === 'interests') return state.interests.size > 0 || state.strategy !== 'баланс';
     if (step === 'route') return !!(state.route && state.route.top5 && state.route.top5.length);
@@ -310,10 +353,10 @@
       { id: 't_goal', label: 'Определить цель: бюджет или платное', auto: function () { return !!state.goal; } }
     ] },
     { id: 'exams', num: '2', title: 'Экзамены и баллы', target: 'exams', tasks: [
-      { id: 't_ege3', label: 'Отметить 3+ предмета ЕГЭ', auto: function () { return state.subjects.size >= 3; } },
-      { id: 't_score', label: 'Вписать баллы или ориентир', auto: function () { return state.score !== '' && Number(state.score) >= 100; } },
-      { id: 't_id', label: 'Учесть доп. баллы (ИД)', auto: function () { return Number(state.id) > 0; } },
-      { id: 't_combo', label: 'Проверить комбинации в каталоге' }
+      { id: 't_ege3', label: function () { return isAfter9() ? 'Указать средний балл аттестата (3.0–5.0)' : 'Отметить 3+ предмета ЕГЭ'; }, auto: function () { return isAfter9() ? (state.after9 !== '' && Number(state.after9) >= 3) : state.subjects.size >= 3; } },
+      { id: 't_score', label: function () { return isAfter9() ? 'Выбрать трек: 10–11 класс или колледж' : 'Вписать баллы или ориентир'; }, auto: function () { return isAfter9() ? !!state.after9Track : (state.score !== '' && Number(state.score) >= 100); } },
+      { id: 't_id', label: function () { return isAfter9() ? 'Учесть индивидуальные достижения' : 'Учесть доп. баллы (ИД)'; }, auto: function () { return !isAfter9() && Number(state.id) > 0; } },
+      { id: 't_combo', label: function () { return isAfter9() ? 'Посмотреть колледжи и программы СПО' : 'Проверить комбинации в каталоге'; } }
     ], links: [{ text: 'Калькулятор ИД (+10) →', href: '/id.html' }, { text: 'Подбор направлений →', href: '/catalog.html' }] },
     { id: 'cities', num: '3', title: 'Города и форма', target: 'cities', tasks: [
       { id: 't_city', label: 'Выбрать города поступления', auto: function () { return state.cities.size > 0; } },
@@ -373,9 +416,10 @@
         var auto = accAuto(t);
         var checked = auto || !!accState[t.id];
         var dis = st.season || auto;
+        var lbl = typeof t.label === 'function' ? t.label() : t.label;
         return '<label class="cab-acc-task' + (checked ? ' checked' : '') + (st.season ? ' locked' : '') + '">' +
           '<input type="checkbox" data-acc-task="' + esc(t.id) + '"' + (checked ? ' checked' : '') + (dis ? ' disabled' : '') + '>' +
-          '<span>' + esc(t.label) + '</span></label>';
+          '<span>' + esc(lbl) + '</span></label>';
       }).join('');
       var links = (st.links || []).map(function (l) {
         return '<a class="cab-acc-link" href="' + esc(l.href) + '">' + esc(l.text) + '</a>';
@@ -447,9 +491,15 @@
     if (idEl) idEl.value = state.id || '';
     var st = $('cabExamsStatus');
     if (st) {
-      var has = state.score !== '' && Number(state.score) >= 100;
-      st.textContent = has ? state.score + ' баллов' : 'баллы не указаны';
-      st.className = 'cab-status ' + (has ? 'good' : 'muted');
+      if (isAfter9()) {
+        var hasA = state.after9 !== '' && Number(state.after9) >= 3;
+        st.textContent = hasA ? 'ср. ' + state.after9 : 'после 9 класса';
+        st.className = 'cab-status ' + (hasA ? 'good' : 'muted');
+      } else {
+        var has = state.score !== '' && Number(state.score) >= 100;
+        st.textContent = has ? state.score + ' баллов' : 'баллы не указаны';
+        st.className = 'cab-status ' + (has ? 'good' : 'muted');
+      }
     }
     renderLevelPills();
   }
@@ -690,12 +740,17 @@
     var titleEl = $('cabNextTitle'), descEl = $('cabNextDesc'), linkEl = $('cabNextLink');
     if (!titleEl || !descEl || !linkEl) return;
     var items = readPlanItems();
-    var hasExams = state.subjects.size >= 3;
-    var hasScore = Number(state.score) >= 100;
+    var after9 = isAfter9();
+    var hasExams = after9 ? (state.after9 !== '' && Number(state.after9) >= 3) : state.subjects.size >= 3;
+    var hasScore = after9 ? !!state.after9Track : Number(state.score) >= 100;
     var hasRoute = !!(state.route && state.route.top5 && state.route.top5.length);
     var info;
     if (!state.klass || !hasExams || !hasScore) {
-      info = {
+      info = after9 ? {
+        title: 'Укажи средний балл аттестата и выбери трек',
+        desc: 'После 9 класса можно остаться в 10–11 и сдавать ЕГЭ или поступать в колледж по среднему баллу аттестата.',
+        cta: 'Открыть каталог →', href: '/catalog.html'
+      } : {
         title: 'Зафиксируй баллы ЕГЭ и индивидуальные достижения',
         desc: 'Если ЕГЭ ещё не сданы, введи ориентир пробников и проверь, сколько дополнительных баллов (до +10) дадут аттестат, ГТО или волонтёрство.',
         cta: 'Открыть калькулятор ИД →', href: '/id.html'
@@ -746,17 +801,158 @@
     }).join('');
   }
 
-  function renderStatuses() {
-    renderPath();
-    renderAccordion();
-    renderChoice();
-    renderProfileStatus();
+  function syncGradeMode() {
+    var after9 = isAfter9();
+    var ege = $('cabEgeBlock'), alt = $('cabAfter9');
+    if (ege) ege.hidden = after9;
+    if (alt) alt.hidden = !after9;
+    var a9 = $('cabAfter9Score');
+    if (a9 && document.activeElement !== a9) a9.value = state.after9 === '' ? '' : state.after9;
+    var tr = $('cabAfter9Track');
+    if (tr) tr.value = state.after9Track || '';
+    var kicker = $('cabExamsKicker');
+    if (kicker) kicker.textContent = after9 ? 'Шаг 2 · после 9 класса' : 'Шаг 2';
     var st = $('cabExamsStatus');
     if (st) {
-      var has = state.score !== '' && Number(state.score) >= 100;
-      st.textContent = has ? state.score + ' баллов' : 'баллы не указаны';
-      st.className = 'cab-status ' + (has ? 'good' : 'muted');
+      if (after9) {
+        var hasA = state.after9 !== '' && Number(state.after9) >= 3;
+        st.textContent = hasA ? 'ср. ' + state.after9 : 'после 9 класса';
+        st.className = 'cab-status ' + (hasA ? 'good' : 'muted');
+      } else {
+        var hasS = state.score !== '' && Number(state.score) >= 100;
+        st.textContent = hasS ? state.score + ' баллов' : 'баллы не указаны';
+        st.className = 'cab-status ' + (hasS ? 'good' : 'muted');
+      }
     }
+  }
+  function renderScoreMatch() {
+    var box = $('cabScoreMatch'), st = $('cabScoreMatchStatus');
+    if (!box) return;
+    if (!state.data || !Array.isArray(state.data.vuzs)) {
+      if (st) { st.textContent = 'загрузка'; st.className = 'cab-status muted'; }
+      box.innerHTML = '<p class="cab-hint" style="margin:0">Загружаем данные приказов 2026…</p>';
+      return;
+    }
+    var score = Number(state.score) || 0;
+    if (score < 100) {
+      if (st) { st.textContent = 'нет баллов'; st.className = 'cab-status muted'; }
+      box.innerHTML = '<p class="cab-hint" style="margin:0">Укажи сумму баллов ЕГЭ + ИД — покажем, по каким направлениям в 2026 году зачисляли с похожим баллом.</p>';
+      return;
+    }
+    var pool = basePool();
+    if (!pool.length) {
+      if (st) { st.textContent = 'нет направлений'; st.className = 'cab-status muted'; }
+      box.innerHTML = '<p class="cab-hint" style="margin:0">Под выбранные фильтры направлений нет — попробуй снять часть фильтров.</p>';
+      return;
+    }
+    var aboveMin = pool.filter(function (x) { return score >= x.p.mn; });
+    var aboveMed = pool.filter(function (x) { return score >= x.p.md; });
+    if (st) {
+      st.textContent = 'выше минимума: ' + fmt(aboveMin.length) + ' из ' + fmt(pool.length);
+      st.className = 'cab-status ' + (aboveMin.length ? 'good' : 'muted');
+    }
+    if (!aboveMin.length) {
+      box.innerHTML = '<p class="cab-hint" style="margin:0">С суммой <b>' + score + '</b> пока ни одна программа из ' + fmt(pool.length) + ' не попадает даже в минимум зачисленных 2026. Попробуй другую стратегию или города.</p>';
+      return;
+    }
+    function dirOf(p) { return String(p.n || '').split(',')[0].trim() || 'Направление'; }
+    var groups = {};
+    aboveMin.forEach(function (x) {
+      var k = dirOf(x.p);
+      if (!groups[k]) groups[k] = { name: k, n: 0, md: 0, vuzs: {} };
+      groups[k].n++;
+      if (score >= x.p.md) groups[k].md++;
+      groups[k].vuzs[x.vuz.vuz] = 1;
+    });
+    var list = Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) { return b.md - a.md || b.n - a.n; }).slice(0, 4);
+    var rows = list.map(function (g) {
+      return '<div class="cab-match-row"><b>' + esc(g.name) + '</b><small>' + g.n + ' ' + plural(g.n, ['программа', 'программы', 'программ']) + ' · выше медианы: ' + g.md + ' · вузов: ' + Object.keys(g.vuzs).length + '</small></div>';
+    }).join('');
+    box.innerHTML = '<p class="cab-score-lead">С суммой <b>' + score + '</b> выше минимума зачисленных 2026 — <b>' + fmt(aboveMin.length) + '</b> из ' + fmt(pool.length) + ' направлений, выше медианы — <b>' + fmt(aboveMed.length) + '</b>.</p>' +
+      '<div class="cab-match-list">' + rows + '</div>' +
+      '<p class="cab-hint" style="margin:7px 0 0">Сравнение с баллами зачисленных 2026 по данным приказов. Это ориентир, а не гарантия поступления.</p>';
+  }
+  function stampSaved() {
+    var el = $('cabSavedTime');
+    if (!el) return;
+    var d = new Date();
+    var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+    el.textContent = 'Сохранено в ' + hh + ':' + mm;
+  }
+  function renderQuickNav() {
+    var planCount = readPlanItems().length;
+    var planEl = $('cabNavPlan');
+    if (planEl) planEl.textContent = planCount + ' ' + plural(planCount, ['программа', 'программы', 'программ']);
+    var profEl = $('cabNavProfile');
+    if (profEl) {
+      if (isAfter9()) {
+        profEl.textContent = state.after9 ? (state.klass + ' кл. · ср. ' + state.after9) : (state.klass + ' класс');
+      } else {
+        var parts = [];
+        if (state.subjects.size) parts.push(state.subjects.size + ' предм.');
+        if (state.score !== '' && Number(state.score) > 0) parts.push(String(state.score));
+        profEl.textContent = parts.length ? parts.join(' · ') : 'не заполнено';
+      }
+    }
+    var catEl = $('cabNavCatalog');
+    if (catEl) catEl.textContent = (state.score !== '' && Number(state.score) > 0) ? ('по баллам ' + state.score) : 'каталог';
+    stampSaved();
+  }
+  function cabShareUrl() {
+    var payload = {
+      v: 1,
+      cls: state.klass,
+      goal: state.goal,
+      ege: Array.from(state.subjects),
+      scores: state.subjectScores,
+      id: state.id,
+      score: state.score,
+      cities: Array.from(state.cities),
+      form: state.form,
+      strategy: state.strategy,
+      basis: Array.from(state.basis),
+      onlyDorm: state.onlyDorm,
+      preset: state.preset,
+      interests: Array.from(state.interests),
+      after9: state.after9,
+      after9Track: state.after9Track,
+      checks: accState
+    };
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    return location.origin + location.pathname + '#state=' + encodeURIComponent(b64);
+  }
+  function copyShareLink() {
+    var url = cabShareUrl();
+    var btn = $('cabCopyLink');
+    function ok() {
+      if (!btn) return;
+      btn.textContent = '✓ Ссылка скопирована';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = 'Скопировать ссылку'; btn.classList.remove('copied'); }, 2200);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        ok();
+      } catch (e) {
+        if (window.prompt) window.prompt('Скопируй ссылку:', url);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, fallback);
+    } else fallback();
+  }
+
+  function renderStatuses() {
+    syncGradeMode();
+    renderPath();
+    renderAccordion();
+    renderQuickNav();
+    renderScoreMatch();
+    renderChoice();
+    renderProfileStatus();
     renderCities();
     renderInterests();
     renderLive();
@@ -934,6 +1130,24 @@
       b.addEventListener('click', function () { scrollToStep(b.getAttribute('data-step')); });
     });
 
+    var a9 = $('cabAfter9Score');
+    if (a9) a9.addEventListener('input', function () {
+      var v = this.value === '' ? '' : Math.max(3, Math.min(5, Number(this.value)));
+      state.after9 = (v === '' || !isFinite(v)) ? '' : Math.round(v * 100) / 100;
+      saveDraft(); renderStatuses();
+    });
+    var tr9 = $('cabAfter9Track');
+    if (tr9) tr9.addEventListener('change', function () {
+      state.after9Track = this.value; saveDraft(); renderStatuses();
+    });
+    var copyBtn = $('cabCopyLink');
+    if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
+    var navAi = $('cabNavAi');
+    if (navAi) navAi.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var fab = document.getElementById('ppAiFab');
+      if (fab) fab.click(); else window.location.href = '/ai.html';
+    });
     var accBox = $('cabAccordion');
     if (accBox) {
       accBox.addEventListener('click', function (e) {
@@ -951,6 +1165,7 @@
         if (!cb || cb.getAttribute('data-acc-task') == null) return;
         accState[cb.getAttribute('data-acc-task')] = !!cb.checked;
         save(ACC_KEY, accState);
+        stampSaved();
         renderAccordion();
         renderNextStep();
       });

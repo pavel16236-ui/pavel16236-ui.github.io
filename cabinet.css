@@ -268,3 +268,27 @@ body.legacy-cabinet{background:#f6f4ec;color:#120d0c}
 .cab-acc-links{margin-top:5px;padding-top:5px;border-top:1px dashed rgba(18,13,12,.12);gap:2px}
 .cab-acc-link{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 7px;border-radius:8px;font-size:10px;text-decoration:none;color:#0d6b63;background:#f2f7f4}
 .cab-acc-link:hover{background:#dcece6;color:#0b5d56}
+
+/* --- разделы кабинета, сохранение и ссылка --- */
+.cab-nav-card h2{margin-bottom:8px}
+.cab-links-list{display:flex;flex-direction:column;gap:2px}
+.cab-nav-row{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:7px 6px;border:0;border-radius:9px;background:transparent;color:#120d0c;font:600 11px/1.25 "Onest",system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.cab-nav-row:hover{background:#f7edc9}
+.cab-nav-row span:first-child{min-width:0;overflow-wrap:anywhere}
+.cab-nav-meta{flex-shrink:0;max-width:92px;font:600 9.5px/1.25 "Onest",system-ui,sans-serif;color:#6f6259;text-align:right;white-space:normal}
+.cab-nav-btn{font-family:"Onest",system-ui,sans-serif}
+.cab-save-footer{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(18,13,12,.18)}
+.cab-saved-status{margin-bottom:8px;font:700 10.5px/1.3 "Onest",system-ui,sans-serif;color:#15803d}
+.cab-share-btn{display:block;width:100%;min-height:36px;padding:8px 12px;border:1.5px solid #0d6b63;border-radius:999px;background:#0d6b63;color:#fff;font:700 11.5px/1.2 "Onest",system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.cab-share-btn:hover{background:#0b5d56}
+.cab-share-btn.copied{background:#15803d;border-color:#15803d}
+
+/* --- сценарий после 9 класса и блок «Куда проходили с таким баллом» --- */
+#cabAfter9[hidden],#cabEgeBlock[hidden]{display:none}
+.cab-score-card{grid-column:1/-1}
+.cab-score-lead{margin:0;font:600 11.5px/1.45 "Onest",system-ui,sans-serif;color:#3a332d}
+.cab-match-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.cab-match-row{padding:8px 10px;border:1px solid rgba(18,13,12,.14);border-radius:11px;background:#fffaf0;min-width:0}
+.cab-match-row b{display:block;font:700 11.5px/1.3 "Onest",system-ui,sans-serif;color:#120d0c;overflow-wrap:anywhere}
+.cab-match-row small{display:block;margin-top:3px;font:500 10px/1.4 "Onest",system-ui,sans-serif;color:#6f6259}
+@media(max-width:600px){.cab-match-list{grid-template-columns:1fr}}

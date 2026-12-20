@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
-<link rel="stylesheet" href="/cabinet.css?v=20261220cab12">
+<link rel="stylesheet" href="/cabinet.css?v=20261220cab15">
 </head>
 <body class="legacy-page legacy-cabinet">
 <header class="newtop">
@@ -88,13 +88,22 @@
         <div class="cab-acc" id="cabAccordion"></div>
       </section>
 
-      <section class="cab-card cab-tools-card">
-        <span class="cab-kicker">Ещё в кабинете</span>
-        <h2>Инструменты</h2>
-        <div class="cab-tools">
-          <a href="#cabPlanCard">Мой выбор и программы →</a> <a href="#cabRouteCard">Маршрут 5×5 →</a>
-          <a href="/spiski.html">Конкурсные списки →</a>
-          <a href="/ai.html">ИИ-помощник →</a>
+      <section class="cab-card cab-nav-card">
+        <span class="cab-kicker">Навигация</span>
+        <h2>Разделы кабинета</h2>
+        <nav class="cab-links-list" id="cabQuickNav" aria-label="Разделы кабинета">
+          <a href="/catalog.html" class="cab-nav-row"><span>🎯 Подбор под профиль</span><span class="cab-nav-meta" id="cabNavCatalog">каталог</span></a>
+          <a href="#cabPlanCard" class="cab-nav-row"><span>📋 Мой план 5×5</span><span class="cab-nav-meta" id="cabNavPlan">0 программ</span></a>
+          <a href="#cabSectionExams" class="cab-nav-row" id="cabNavProfileRow"><span>👤 Профиль и баллы</span><span class="cab-nav-meta" id="cabNavProfile">не заполнено</span></a>
+          <a href="/rules-2027.html" class="cab-nav-row"><span>📅 Календарь и правила</span><span class="cab-nav-meta">20 янв. / 1 фев.</span></a>
+          <a href="/olimpiady.html" class="cab-nav-row"><span>🏅 Олимпиады и БВИ</span><span class="cab-nav-meta">ОКСО · проверка</span></a>
+          <a href="/obshchezhitie.html" class="cab-nav-row"><span>🏠 Общежитие</span><span class="cab-nav-meta">10 вопросов</span></a>
+          <button type="button" class="cab-nav-row cab-nav-btn" id="cabNavAi"><span>✦ Спросить ИИ</span><span class="cab-nav-meta">по кабинету</span></button>
+          <a href="/market.html" class="cab-nav-row"><span>⚡ Доступ «До приказа»</span><span class="cab-nav-meta">990 ₽</span></a>
+        </nav>
+        <div class="cab-save-footer">
+          <div class="cab-saved-status" id="cabSavedTime">Сохранено в браузере</div>
+          <button type="button" class="cab-share-btn" id="cabCopyLink">Скопировать ссылку</button>
         </div>
       </section>
 
@@ -136,9 +145,10 @@
 
       <section class="cab-card cab-panel" id="cabSectionExams" data-section="exams">
         <div class="cab-card-head">
-          <div><span class="cab-kicker">Шаг 2</span><h2>Экзамены и баллы</h2></div>
+          <div><span class="cab-kicker" id="cabExamsKicker">Шаг 2</span><h2>Экзамены и баллы</h2></div>
           <span class="cab-status" id="cabExamsStatus">баллы не указаны</span>
         </div>
+        <div id="cabEgeBlock">
         <p class="cab-hint">Отметь предметы ЕГЭ и впиши примерные баллы, если они уже есть. Сумма считается по трём лучшим предметам + ИД.</p>
         <div class="cab-subhead"><b>Учусь примерно на</b><span>быстрый ориентир для отмеченных предметов</span></div>
         <div class="cab-levels" id="cabLevelPills" role="group" aria-label="Быстрый уровень баллов">
@@ -153,6 +163,21 @@
           <label class="cab-field cab-field-id"><span>Индивидуальные достижения</span><input type="number" id="cabId" min="0" max="10" step="1" placeholder="0–10" inputmode="numeric"></label>
         </div>
         <p class="cab-hint" id="cabScoreHint">Если впишешь баллы по предметам, сумма трёх лучших + ИД посчитается автоматически. Можно ввести общую сумму вручную.</p>
+        </div>
+        <div id="cabAfter9" hidden>
+          <p class="cab-hint"><b>После 9 класса</b> ЕГЭ не нужен: можно остаться в 10–11 классе или поступать в колледж по среднему баллу аттестата.</p>
+          <div class="cab-row">
+            <label class="cab-field"><span>Средний балл аттестата</span><input type="number" id="cabAfter9Score" min="3" max="5" step="0.1" placeholder="например 4.5" inputmode="decimal"></label>
+            <label class="cab-field"><span>Мой трек после 9 класса</span>
+              <select id="cabAfter9Track">
+                <option value="">Выбери трек</option>
+                <option value="10-11">Остаться в 10–11 классе и сдавать ЕГЭ</option>
+                <option value="spo">Поступать в колледж (СПО)</option>
+              </select>
+            </label>
+          </div>
+          <p class="cab-hint">Для колледжей ориентир — средний балл аттестата; условия и сроки уточняй на сайте колледжа. Для 10–11 класса вернись к предметам ЕГЭ выше.</p>
+        </div>
       </section>
 
       <section class="cab-card cab-panel" id="cabSectionCities" data-section="cities">
@@ -216,6 +241,15 @@
         <div class="cab-route-links"><a href="/catalog.html">Подобрать программы в каталоге →</a></div>
       </section>
 
+      <section class="cab-card cab-score-card">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Ориентир 2026</span><h2>Куда проходили с таким баллом</h2></div>
+          <span class="cab-status muted" id="cabScoreMatchStatus">нет баллов</span>
+        </div>
+        <div id="cabScoreMatch"></div>
+      </section>
+
+
       <section class="cab-card cab-next-card">
         <span class="cab-kicker">Следующий шаг</span>
         <h2 id="cabNextTitle">Подбери 5 вузов под свой набор ЕГЭ</h2>
@@ -251,9 +285,9 @@
   <input type="hidden" id="cabAiSelection" value="">
 </main>
 
-<footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div></footer>
+<footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления · <a href="mailto:hello@pyatnapyat.ru?subject=%D0%9E%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%B4%D0%B5%D1%8F%20%D0%B2%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%D0%B5">Нашли ошибку / предложить идею</a></div></footer>
 
-<script src="/cabinet.js?v=20261220cab12"></script>
+<script src="/cabinet.js?v=20261220cab15"></script>
 <script src="/ai-widget.js?v=20261220cab" defer></script>
 </body>
 </html>
