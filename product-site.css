@@ -97,3 +97,16 @@ td{border-color:#E4E4E7!important}
 [class$="-hero"] p,[class$="-hero"] .sub,[class$="-hero"] .lead{color:#52525B!important}
 .vc-hero{background:#fff!important;background-image:none!important}
 .vc-pill,.vc-badge,.puls-stat,.sg-step-deadline{background:#FAFAFA!important;border-color:#E4E4E7!important;color:#3F3F46!important}
+/* --- слоган в шапке на всех страницах: мобильная посадка --- */
+body{margin:0!important}
+@media(max-width:720px){
+  body .newtop-in,body .pillwrap .pill,body > .pill,body [class$="-top"]:not(.newtop):not(.cab-top){gap:10px!important}
+  body .newtop .nlogo,body [class$="-top"] [class$="-logo"]{gap:8px!important;min-width:0}
+  body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{display:inline-block!important;vertical-align:middle;max-width:172px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body .pill .logo,body > .pill .logo{font-size:12.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;min-width:0}
+  body .newtop .ncta,body .pill .cta,body [class$="-top"] [class$="-cta"]{height:34px!important;padding:0 11px!important;font-size:12px!important;white-space:nowrap}
+}
+@media(max-width:380px){
+  body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{max-width:138px}
+  body .pill .logo,body > .pill .logo{max-width:168px!important}
+}

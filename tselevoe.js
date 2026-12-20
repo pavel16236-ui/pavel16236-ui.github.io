@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var LIMIT_STEP = 30;
-  var state = { meta: null, rows: [], top: [], q: '', region: '', level: '', customer: '', limit: LIMIT_STEP, ready: false };
+  var state = { meta: null, rows: [], top: [], q: '', region: '', level: '', customer: '', orgId: '', vuzName: '', limit: LIMIT_STEP, ready: false };
   var nf = new Intl.NumberFormat('ru-RU');
   function plural(n, one, few, many) {
     n = Math.abs(Number(n) || 0) % 100;
@@ -33,6 +33,7 @@
   function filteredRows() {
     var q = norm(state.q);
     return state.rows.filter(function (r) {
+      if (state.orgId && String(r.orgId) !== String(state.orgId)) return false;
       if (state.region && r.r !== state.region) return false;
       if (state.level && r.lvl !== state.level) return false;
       if (state.customer && customerNames(r).indexOf(state.customer) === -1) return false;
@@ -230,6 +231,36 @@
     window.location.href = '/ai.html';
   }
 
+  function showOrgNotice() {
+    var host = $('tList'); if (!host) return;
+    var old = document.getElementById('tOrgNotice'); if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!state.orgId) return;
+    var note = document.createElement('div');
+    note.id = 'tOrgNotice';
+    note.className = 't-org-notice';
+    note.innerHTML = 'Вуз: <b>' + esc(state.vuzName || ('ID ' + state.orgId)) + '</b><button type="button" id="tOrgClear">Показать все вузы</button>';
+    host.parentNode.insertBefore(note, host);
+    var btn = note.querySelector('#tOrgClear');
+    if (btn) btn.addEventListener('click', function () {
+      state.orgId = ''; state.vuzName = ''; state.limit = LIMIT_STEP;
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('orgId'); u.searchParams.delete('vuz');
+        history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+      } catch (e) {}
+      if (note.parentNode) note.parentNode.removeChild(note);
+      render();
+    });
+  }
+  function applyOrgFromUrl() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var oid = (sp.get('orgId') || '').trim();
+      var vn = (sp.get('vuz') || '').trim();
+      if (oid) { state.orgId = oid; state.vuzName = vn; }
+    } catch (e) {}
+  }
+
   function init() {
     $('tList').innerHTML = '<div class="t-empty">Загружаем целевые конкурсы…</div>';
     fetch('/target-data.json?v=20261220').then(function (r) {
@@ -243,6 +274,8 @@
       renderStats(state.meta);
       populateFilters();
       renderTop();
+      applyOrgFromUrl();
+      showOrgNotice();
       render();
     }).catch(function () {
       state.ready = false;
@@ -270,7 +303,9 @@
       askAiOffer(row, cust);
     });
     $('tReset').addEventListener('click', function () {
-      state.q = ''; state.region = ''; state.level = ''; state.customer = ''; state.limit = LIMIT_STEP;
+      state.q = ''; state.region = ''; state.level = ''; state.customer = ''; state.orgId = ''; state.vuzName = ''; state.limit = LIMIT_STEP;
+      var on = document.getElementById('tOrgNotice'); if (on && on.parentNode) on.parentNode.removeChild(on);
+      try { var u = new URL(location.href); u.searchParams.delete('orgId'); u.searchParams.delete('vuz'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } catch (e) {}
       $('tQuery').value = ''; $('tRegion').value = ''; $('tLevel').value = '';
       if ($('tCustomer')) $('tCustomer').value = '';
       render();

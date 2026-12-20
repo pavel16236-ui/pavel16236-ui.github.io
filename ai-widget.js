@@ -777,14 +777,14 @@
 
   function currentContextText() {
     var parts = [];
-    if (!state.autoContextOff) {
-      var auto = collectPageContext();
-      if (auto) parts.push(auto);
-    }
     var ctx = getStoredContext();
     if (ctx) {
       if (ctx.context) parts.push(String(ctx.context).replace(/\s+/g, ' ').trim());
       else if (ctx.catalog_rows && ctx.catalog_rows.length) parts.push('Передано строк каталога: ' + ctx.catalog_rows.length);
+    }
+    if (!state.autoContextOff) {
+      var auto = collectPageContext();
+      if (auto) parts.push(auto);
     }
     return parts.join(' ').replace(/\s+/g, ' ').trim();
   }

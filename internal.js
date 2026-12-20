@@ -26,7 +26,7 @@
   var top = document.createElement('header');
   top.className = 'newtop';
   top.innerHTML = '<div class="newtop-in">' +
-    '<a class="nlogo" href="/">5×5 · Пять на пять</a>' +
+    '<a class="nlogo" href="/" aria-label="5×5 · От пробников до приказа"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>' +
     '<nav class="nlinks" aria-label="Разделы сайта">' + nav + '</nav>' +
     '<a class="ncta" href="/catalog.html">Подобрать вуз</a>' +
     '</div>';

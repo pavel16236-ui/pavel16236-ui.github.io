@@ -62,7 +62,7 @@
 
     // шапка
     x.font = '900 30px Unbounded, sans-serif'; x.textBaseline = 'middle';
-    var brand = '5×5 · Пять на пять';
+    var brand = '5×5 · От пробников до приказа';
     var bw = x.measureText(brand).width + 56;
     box(x, 64, 64, bw, 68, 34, '#120d0c');
     x.fillStyle = '#fffdf6'; x.fillText(brand, 64 + 28, 99);

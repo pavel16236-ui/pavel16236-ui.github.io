@@ -239,14 +239,14 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
   <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=1">
+<link rel="stylesheet" href="/product-site.css?v=2">
 <style id="catalog-flip">
 /* ===== Каталог: компактные карточки с переворотом по клику (Product 2027) ===== */
 #list.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:40px;align-items:start}
-.flipcard{position:relative;height:240px;min-width:0;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flipcard{position:relative;height:286px;min-width:0;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .flipcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .flipcard.is-flipped .flipcard-inner{transform:rotateY(180deg)}
-.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:14px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
 .fc-front{cursor:pointer}
 .fc-back{transform:rotateY(180deg);background:#FAFAFA;cursor:default}
 @media(hover:hover){.flipcard:not(.is-flipped):hover .fc-front{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.06)}}
@@ -261,6 +261,9 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .fc-sub .fc-prog{color:#52525B}
 .fc-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;max-height:21px;overflow:hidden}
 .fc-badge{display:inline-flex!important;align-items:center;padding:2px 7px!important;border:1px solid #C7D2FE!important;border-radius:99px!important;background:#EEF2FF!important;color:#4338CA!important;font:600 9.5px/1.3 "JetBrains Mono",monospace!important;white-space:nowrap}
+.fc-ege-line{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.fc-ege-line i{flex:0 0 auto;font:600 8px/1.2 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#A1A1AA}
+.fc-ege-line span{min-width:0;font:500 10.5px/1.35 "Inter",sans-serif;color:#52525B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:8px}
 .fc-metric{min-width:0;padding:6px 8px;border:1px solid #E4E4E7;border-radius:9px;background:#FAFAFA}
 .fc-metric span{display:block;font:500 8px/1.2 "JetBrains Mono",monospace;letter-spacing:.02em;text-transform:uppercase;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -282,7 +285,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .fc-flip:active,.fc-plan:active,.fc-star:active,.fc-back-btn:active{transform:scale(.96)}
 .fc-flip:focus-visible,.fc-plan:focus-visible,.fc-star:focus-visible,.fc-back-btn:focus-visible,.fc-back a:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.22)}
 /* обратная сторона */
-.fc-back-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #E4E4E7;flex:0 0 auto}
+.fc-back-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid #E4E4E7;flex:0 0 auto}
 .fc-back-title{min-width:0}
 .fc-overline{display:block;font:600 8.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#71717A;margin-bottom:3px}
 .fc-back-title b{display:block;font:650 12.5px/1.25 "Inter",sans-serif;color:#09090B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -301,9 +304,15 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .fc-year-now{border-color:#C7D2FE;background:#EEF2FF}
 .fc-year-now b{color:#3730A3}
 .fc-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.fc-facts>span{display:block;min-width:0;padding:5px 7px;border:1px solid #E4E4E7;border-radius:8px;background:#fff}
+.fc-facts>span{display:block;min-width:0;padding:4px 7px;border:1px solid #E4E4E7;border-radius:8px;background:#fff}
 .fc-facts i{display:block;font:500 8px/1.2 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#71717A}
-.fc-facts b{display:block;margin-top:2px;font:600 11px/1.35 "Inter",sans-serif;color:#09090B;word-break:break-word}
+.fc-facts b{display:block;margin-top:1px;font:600 10.5px/1.3 "Inter",sans-serif;color:#09090B;word-break:break-word}
+
+.fc-facts>span.fc-fact-wide{grid-column:1/-1}
+.fc-quota-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fc-quota{display:inline-flex;align-items:center;gap:6px;padding:2px 7px;border:1px solid #E4E4E7;border-radius:6px;background:#F4F4F5;white-space:nowrap}
+.fc-quota span{font:500 9.5px/1.2 "Inter",sans-serif;color:#71717A}
+.fc-quota strong{font:700 10.5px/1.2 "JetBrains Mono",monospace;color:#09090B}
 .fc-text{padding:5px 7px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;margin-top:5px}
 .fc-text:first-of-type{margin-top:0}
 .fc-text i{display:block;font:500 8px/1.2 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#71717A;margin-bottom:2px}
@@ -311,7 +320,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .fc-back .pp-note{margin:4px 0 0!important;padding:6px 8px!important;border:1px solid #C7D2FE!important;border-radius:8px!important;background:#EEF2FF!important;color:#3730A3!important;font:500 10.5px/1.4 "Inter",sans-serif!important}
 .fc-back .pp-note a{color:#4338CA!important;font-weight:600;text-decoration:none}
 .fc-back .pp-note.closed{background:#FEF2F2!important;border-color:#FECACA!important;color:#991B1B!important}
-.fc-back-foot{margin-top:0;padding-top:8px;border-top:1px solid #E4E4E7;flex:0 0 auto;gap:5px}
+.fc-back-foot{margin-top:0;padding-top:6px;border-top:1px solid #E4E4E7;flex:0 0 auto;gap:5px}
 .fc-back-foot a{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:32px;padding:0 9px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;color:#3F3F46;font:600 11px/1 "Inter",sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .fc-back-foot a:hover{border-color:#C7D2FE;background:#EEF2FF;color:#4338CA}
 .fc-back-foot a svg{width:11px;height:11px}
@@ -321,7 +330,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 #listMoreBtn{border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;padding:10px 18px!important;font:600 12.5px/1 "Inter",sans-serif!important;cursor:pointer!important}
 #listMoreBtn:hover{background:#27272A!important}
 @media(max-width:980px){#list.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){#list.grid{grid-template-columns:1fr}.flipcard{height:238px}.fc-face{padding:14px}.fc-title{font-size:14px!important}}
+@media(max-width:640px){#list.grid{grid-template-columns:1fr}.flipcard{height:278px}.fc-face{padding:14px}.fc-title{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){.flipcard-inner{transition:none!important}.fc-face,.fc-flip,.fc-plan,.fc-star,.fc-back-btn,.fc-back-foot a{transition:none!important}.fc-flip:active,.fc-plan:active,.fc-star:active,.fc-back-btn:active{transform:none!important}}
 
 .region-notice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:9px 12px;border:1px solid #C7D2FE;border-radius:10px;background:#EEF2FF;color:#3730A3;font:500 12.5px/1.4 "Inter",sans-serif}
@@ -329,12 +338,53 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .region-notice b{color:#1E1B4B;font-weight:650}
 .region-notice button{border:1px solid #C7D2FE;border-radius:7px;background:#fff;color:#4338CA;padding:4px 9px;font:600 11.5px/1.2 "Inter",sans-serif;cursor:pointer}
 .region-notice button:hover{background:#fff;border-color:#818CF8}
+
+/* --- обратная сторона: 3 мини-вкладки (Баллы и ЕГЭ / Места и квоты / О вузе) --- */
+.fc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;margin-top:6px;border:1px solid #E4E4E7;border-radius:9px;background:#F4F4F5;flex:0 0 auto}
+.fc-tab{height:24px;padding:0 4px;border:0;border-radius:7px;background:transparent;color:#52525B;font:600 10px/1 "Inter",sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s,box-shadow .15s}
+.fc-tab:hover{color:#09090B}
+.fc-tab.is-active{background:#fff;color:#09090B;box-shadow:0 1px 2px rgba(9,9,11,.10)}
+.fc-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.22)}
+.fc-pane[hidden]{display:none!important}
+.fc-back .fc-back-scroll{margin:6px 0 5px}
+.fc-muted{font:500 10.5px/1.4 "Inter",sans-serif;color:#A1A1AA}
+.fc-subj-list{display:flex;flex-wrap:wrap;gap:4px}
+.fc-subj{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border:1px solid #E4E4E7;border-radius:6px;background:#fff;font:500 10px/1.3 "Inter",sans-serif;color:#3F3F46}
+.fc-subj em{font:600 8px/1 "JetBrains Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.03em;color:#4F46E5}
+.fc-subj-var{border-style:dashed;color:#71717A}
+.fc-org-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.fc-org-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid #E4E4E7;border-radius:6px;background:#fff;font:600 9.5px/1.3 "Inter",sans-serif;color:#3F3F46;white-space:nowrap}
+.fc-org-tag.on{border-color:#C7D2FE;background:#EEF2FF;color:#3730A3}
+.fc-org-tag b{font:700 9.5px/1.3 "JetBrains Mono",monospace;color:#1E1B4B}
+.fc-contact{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.fc-contact>div{padding:4px 7px;border:1px solid #E4E4E7;border-radius:8px;background:#fff}
+.fc-contact i{font:500 8px/1.2 "JetBrains Mono",monospace;font-style:normal;text-transform:uppercase;letter-spacing:.03em;color:#A1A1AA;display:block;margin-bottom:1px}
+.fc-contact span,.fc-contact a{display:block;font:500 10.5px/1.4 "Inter",sans-serif;color:#3F3F46;text-decoration:none;word-break:break-word}
+.fc-contact a:hover{color:#4F46E5;text-decoration:underline}
+.fc-org-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.fc-org-links a{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 8px;border:1px solid #E4E4E7;border-radius:7px;background:#fff;color:#4338CA;font:600 10px/1 "Inter",sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.fc-org-links a:hover{background:#EEF2FF;border-color:#C7D2FE;color:#3730A3}
+.fc-org-links a svg{width:11px;height:11px}
+.fc-org-note{font:500 9.5px/1.4 "Inter",sans-serif;color:#A1A1AA}
+.fc-target-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:6px 8px;border:1px solid #C7D2FE;border-radius:8px;background:#EEF2FF;color:#3730A3;font:600 10.5px/1.35 "Inter",sans-serif;text-decoration:none;transition:background .15s}
+.fc-target-link:hover{background:#E0E7FF;color:#312E81}
+.fc-target-link span{min-width:0}
+.fc-target-link svg{width:12px;height:12px;flex:0 0 auto}
+.fc-back-plan{display:inline-flex;align-items:center;justify-content:center;flex:1;min-width:0;height:32px;padding:0 10px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;color:#3F3F46;font:600 11px/1 "Inter",sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.fc-back-plan:hover{border-color:#C7D2FE;background:#EEF2FF;color:#4338CA}
+.fc-back-plan.on{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.fc-back-plan.on:hover{background:#4338CA;border-color:#4338CA;color:#fff}
+.fc-back-ai{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border:1px solid #C7D2FE;border-radius:8px;background:#EEF2FF;color:#3730A3;font:600 11px/1 "Inter",sans-serif;white-space:nowrap;flex:0 0 auto;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.fc-back-ai:hover{background:#E0E7FF;border-color:#A5B4FC}
+.fc-back-ai svg{width:12px;height:12px}
+.fc-back-ai:focus-visible,.fc-back-plan:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.22)}
+.fc-back-ai:active,.fc-back-plan:active{transform:scale(.96)}
 </style>
 
 </head>
 <body>
 <div class="pillwrap"><div class="pill">
-  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Пять на пять</a>
+  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>От пробников до приказа</a>
   <nav aria-label="Разделы сайта"><a href="catalog.html" aria-current="page">Подбор</a><a href="porogi.html">Пороги</a><a href="bvi.html">БВИ</a><a href="navigator.html">Инструменты</a><a href="calendar.html">Календарь</a> <a href="/cabinet.html">Кабинет</a></nav>
   <a class="pillcta" href="/cabinet.html">Мой план →</a>
 </div></div>
@@ -493,6 +543,7 @@ try{const c=document.getElementById('cnt');if(c)c.textContent=VUZ.length+' пр�
 const saved = JSON.parse(localStorage.getItem('pp_plan')||'[]');
 let TOP = JSON.parse(localStorage.getItem('pp_top')||'[]');
 const FLIPPED = new Set();
+const FID_ROWS = new Map();
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function zone(s,my){ if(!my) return ''; const d=s-my; if(d<=-15) return '<span class="badge b-green">резерв</span>'; if(d<15) return '<span class="badge b-yellow">борьба</span>'; return '<span class="badge b-red">амбиция</span>'; }
 function initFilters(){
@@ -520,8 +571,131 @@ const FC_ICON = {
   rotate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
   star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>',
   arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
-  external: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+  external: '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/></svg>'
 };
+
+
+const ACTIVE_TAB = new Map();
+let TARGET_COUNTS = {};
+const FC_NF = (typeof Intl !== 'undefined' && Intl.NumberFormat) ? new Intl.NumberFormat('ru-RU') : { format: function(n){ return String(n); } };
+fetch('/target-counts.json?v=20261220tc').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  if(!d || !d.byOrgId) return;
+  TARGET_COUNTS = d.byOrgId;
+  if(VUZ.length){ try{ render(); }catch(e){} }
+}).catch(function(){});
+function targetInfoFor(vuz){
+  const f = FEATURES[vuz]; if(!f || !f.uid) return null;
+  return TARGET_COUNTS[String(f.uid)] || null;
+}
+function hoursText(hours){
+  if(!Array.isArray(hours) || !hours.length) return '';
+  const days = { 1:'Пн', 2:'Вт', 3:'Ср', 4:'Чт', 5:'Пт', 6:'Сб', 7:'Вс' };
+  const map = {};
+  hours.forEach(function(h){
+    if(!Array.isArray(h) || h.length < 3) return;
+    const d = Number(h[0]), a = String(h[1] || ''), b = String(h[2] || '');
+    if(!days[d] || !a || !b) return;
+    const t = a + '–' + b;
+    (map[t] = map[t] || []).push(d);
+  });
+  const keys = Object.keys(map);
+  if(!keys.length) return '';
+  keys.sort(function(x, y){ return Math.min.apply(null, map[x]) - Math.min.apply(null, map[y]); });
+  return keys.map(function(t){
+    const ds = map[t].slice().sort(function(a, b){ return a - b; });
+    const parts = []; let start = ds[0], prev = ds[0];
+    for(let i = 1; i < ds.length; i++){
+      if(ds[i] === prev + 1){ prev = ds[i]; }
+      else { parts.push(start === prev ? days[start] : days[start] + '–' + days[prev]); start = prev = ds[i]; }
+    }
+    parts.push(start === prev ? days[start] : days[start] + '–' + days[prev]);
+    return parts.join(', ') + ' ' + t;
+  }).join(' · ');
+}
+function phoneHref(p){ return 'tel:' + String(p || '').replace(/[^\d+]/g, ''); }
+function siteHost(url){
+  try { return String(url || '').replace(/^https?:\/\//, '').replace(/\/+$/, '').replace(/^www\./, '').split('/')[0]; }
+  catch(e){ return ''; }
+}
+function subjectChips(raw){
+  const s = String(raw == null ? '' : raw).trim();
+  if(!s) return '<span class="fc-muted">не указано</span>';
+  return '<div class="fc-subj-list">' + s.split(/\s*·\s*/).filter(Boolean).map(function(x){
+    const varr = x.charAt(x.length - 1) === '*';
+    const name = varr ? x.slice(0, -1) : x;
+    return '<span class="fc-subj' + (varr ? ' fc-subj-var' : '') + '" title="' + (varr ? 'Предмет по выбору (звёздочка в источнике)' : 'Обязательный предмет') + '">' + esc(name) + (varr ? ' <em>выбор</em>' : '') + '</span>';
+  }).join('') + '</div>';
+}
+function orgTagsHtml(f){
+  if(!f) return '';
+  const tags = [];
+  function add(on, label, extra){ if(on) tags.push('<span class="fc-org-tag on">' + esc(label) + (extra ? ' <b>' + esc(extra) + '</b>' : '') + '</span>'); }
+  add(!!f.hostel, 'Общежитие', f.hostelCapacity ? FC_NF.format(f.hostelCapacity) + ' мест' : '');
+  add(!!f.militaryDepartment, 'ВУЦ');
+  add(!!f.specialScholarships, 'Спецстипендии');
+  add(!!f.employment, 'Трудоустройство');
+  add(!!f.scientificLaboratory, 'Лаборатории');
+  add(!!f.internship, 'Стажировки');
+  add(!!f.partnerProjects, 'Партнёрские проекты');
+  add(!!f.havePracticEmpliyers, 'Практика у работодателей');
+  add(!!f.haveNecessaryEquipment, 'Оборудование');
+  add(!!f.haveAdditionalQualifications, 'Доп. квалификации');
+  add(!!f.haveFinancialSocialSupport, 'Финподдержка');
+  add(!!f.haveClubAssociation, 'Клубы и объединения');
+  return tags.length ? '<div class="fc-org-tags">' + tags.join('') + '</div>' : '<div class="fc-muted">Признаки вуза в API Госуслуг не заполнены.</div>';
+}
+function aiContextFor(v){
+  const f = FEATURES[v[0]] || null;
+  const tinfo = targetInfoFor(v[0]);
+  const lines = [
+    'Инструмент: каталог вузов и программ (карточка программы, данные 2026).',
+    'Вуз: ' + v[0] + (v[1] ? ', ' + v[1] : '') + '.',
+    'Программа: ' + (v[2] || '—') + (v[3] ? ', код ' + v[3] : '') + '.',
+    'Баллы зачисленных: 2023 — ' + fcVal(v[4]) + ', 2024 — ' + fcVal(v[5]) + ', 2025 — ' + fcVal(v[6]) + ', 2026 — ' + fcVal(v[7]) + (v[8] ? ' (платно 2026 — ' + v[8] + ')' : '') + '.',
+    'Места 2026: план ' + fcVal(v[9]) + ', платных ' + fcVal(v[10]) + '. Подано ' + fcVal(v[11]) + ', согласий ' + fcVal(v[12]) + '. Порог подачи: ' + fcVal(v[13]) + '.',
+    'Квоты 2026: ' + fcVal(v[14]) + '.',
+    'ЕГЭ: ' + fcVal(v[15]) + '.',
+    v[16] ? 'Внутренние испытания: ' + v[16] + '.' : '',
+    v[17] ? 'Порог вуза: ' + v[17] + '.' : '',
+    BVI[v[0]] ? 'БВИ 2026: зачислено без испытаний — ' + BVI[v[0]] + '.' : '',
+    f ? ('Вуз по данным Госуслуг: общежитие — ' + (f.hostel ? 'да' + (f.hostelCapacity ? ', ' + f.hostelCapacity + ' мест' : '') : 'нет/не указано') + '; ВУЦ — ' + (f.militaryDepartment ? 'да' : 'нет') + '; спецстипендии — ' + (f.specialScholarships ? 'да' : 'нет') + '; лаборатории — ' + (f.scientificLaboratory ? 'да' : 'нет') + '; трудоустройство — ' + (f.employment ? 'да' : 'нет') + '; адрес: ' + (f.address || 'не указан') + '; приёмная комиссия: ' + (hoursText(f.hours) || 'часы не указаны') + (f.phone ? '; тел. ' + f.phone : '') + '.') : 'Признаки вуза в выгрузке Госуслуг не найдены.',
+    tinfo && tinfo.customers ? ('Целевое обучение 2026: заказчиков — ' + tinfo.customers + ', конкурсов — ' + tinfo.competitions + ', целевых мест — ' + tinfo.places + '.') : ''
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+function askAiAboutCard(v){
+  const q = 'Что проверить по программе «' + (v[2] || '') + '» в ' + v[0] + ' перед подачей: баллы, квоты, ЕГЭ/ДВИ, общежитие и риски?';
+  const payload = { created_at: Date.now(), source: 'catalog_card', context: aiContextFor(v).slice(0, 2000), question: q, default_prompt: q };
+  try {
+    const raw = JSON.stringify(payload);
+    sessionStorage.setItem('pp_ai_context_v1', raw);
+    sessionStorage.setItem('5x5_ai_context', raw);
+  } catch(e){}
+  const fab = document.getElementById('ppAiFab'), panel = document.getElementById('ppAiPanel');
+  if(fab && panel){
+    if(panel.hidden) fab.click();
+    const inp = document.getElementById('ppAiInput');
+    if(inp){ inp.value = q; inp.dispatchEvent(new Event('input', { bubbles: true })); try{ inp.focus(); }catch(e){} }
+    document.dispatchEvent(new Event('input', { bubbles: true }));
+  } else {
+    window.location.href = '/ai.html';
+  }
+}
+
+function quotaListHtml(raw){
+  const s=String(raw==null?'':raw).trim();
+  if(!s) return '<b>—</b>';
+  const parts=s.split(/\s*[·;,]+\s*/).filter(Boolean);
+  if(!parts.length) return '<b>'+esc(s)+'</b>';
+  return parts.map(function(part){
+    const m=part.match(/^([^\d]+?)\s*(\d+)\s*$/);
+    if(!m) return '<span class="fc-quota"><span>'+esc(part)+'</span></span>';
+    const label=m[1].trim(), cap=label?label.charAt(0).toUpperCase()+label.slice(1):label;
+    return '<span class="fc-quota"><span>'+esc(cap)+'</span><strong>'+esc(m[2])+'</strong></span>';
+  }).join('');
+}
 
 function normRegion(v){
   return String(v||'').toLowerCase().replace(/ё/g,'е').replace(/^г\.\s*/,'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s*[-—–]\s*(кузбасс|чувашия|югра|алания).*$/,'').replace(/\s+/g,' ').trim();
@@ -571,9 +745,11 @@ function render(){
   if(notice){ if(regionParam){notice.hidden=false;notice.innerHTML='Регион: <b>'+esc(regionParam)+'</b><button type="button" id="regionClear">Показать все регионы</button>';} else {notice.hidden=true;notice.innerHTML='';} }
   const z=(score)=>{ if(!my||!score) return ''; const d=score-my; if(d<=-10) return '<span class="badge b-green">резерв</span>'; if(d<10) return '<span class="badge b-yellow">борьба</span>'; return '<span class="badge b-red">амбиция</span>'; };
   const shown=rows.slice(0,SHOWN);
+  FID_ROWS.clear();
   document.getElementById('list').innerHTML = shown.length? shown.map(v=>{
     const key=v[0]+'|'+v[2]+'|'+v[1];
     const fid=key+'|'+(v[3]||'');
+    FID_ROWS.set(fid,v);
     const flipped=FLIPPED.has(fid);
     const on=saved.includes(key)?'on':'';
     const isTop=TOP.includes(v[0]);
@@ -584,12 +760,20 @@ function render(){
     const vpLink = VP[v[0]] ? '<a href="'+esc(VP[v[0]])+'">О вузе</a>' : '';
     const admLink = ADM[v[0]] ? '<a href="'+esc(ADM[v[0]])+'" target="_blank" rel="noopener">Сайт вуза '+FC_ICON.external+'</a>' : '';
     const years=[[v[4],'2023'],[v[5],'2024'],[v[6],'2025'],[v[7],'2026']].map(([s,y])=>'<span class="fc-year'+(y==='2026'?' fc-year-now':'')+'"><i>'+y+'</i><b>'+esc(fcVal(s))+'</b></span>').join('');
+    const tab=ACTIVE_TAB.get(fid)||'scores';
+    const f=FEATURES[v[0]]||null;
+    const tinfo=targetInfoFor(v[0]);
+    const egeChips=subjectChips(v[15]);
+    const internalHtml=v[16]?'<div class="fc-text"><i>Внутренние испытания (ДВИ)</i><span>'+esc(v[16])+'</span></div>':'';
+    const minHtml=v[17]?'<div class="fc-text"><i>Порог вуза (мин. баллы)</i><span>'+esc(v[17])+'</span></div>':'';
+    const bviHtml=BVI[v[0]]?'<div class="fc-text"><i>БВИ 2026</i><span>зачислено без испытаний — '+BVI[v[0]]+'</span></div>':'';
     return '<article class="flipcard'+(flipped?' is-flipped':'')+'" data-fid="'+esc(fid)+'" data-key="'+esc(key)+'">'
       +'<div class="flipcard-inner">'
       +'<section class="fc-face fc-front" aria-hidden="'+(flipped?'true':'false')+'"'+(flipped?' inert':'')+'>'
         +'<div class="fc-head"><h3 class="fc-title" title="'+esc(v[0])+'">'+esc(v[0])+'</h3><div class="fc-side"><span class="fc-code">'+esc(fcVal(v[3]))+'</span>'+z(v[7]||v[6])+'</div></div>'
         +'<div class="fc-sub"><span class="fc-city">'+esc(v[1])+'</span> · <span class="fc-prog" title="'+esc(v[2])+'">'+esc(v[2])+'</span></div>'
         +featBadgesFor(v[0],3)
+        +(v[15]?'<div class="fc-ege-line"><i>ЕГЭ</i><span title="'+esc(v[15])+'">'+esc(v[15].replace(/\*/g,''))+'</span></div>':'')
         +'<div class="fc-metrics">'
           +'<div class="fc-metric"><span>Бюджет 2026</span><b>'+esc(fcVal(v[7]))+'</b></div>'
           +'<div class="fc-metric"><span>Мест (план)</span><b>'+esc(fcVal(v[9]))+'</b></div>'
@@ -602,24 +786,52 @@ function render(){
         +'</div>'
       +'</section>'
       +'<section class="fc-face fc-back" aria-hidden="'+(flipped?'false':'true')+'"'+(flipped?'':' inert')+'>'
-        +'<div class="fc-back-head"><div class="fc-back-title"><span class="fc-overline">Полная карточка</span><b>'+esc(v[0])+'</b></div><span class="fc-code">'+esc(fcVal(v[3]))+'</span></div>'
-        +'<div class="fc-back-scroll">'
-          +'<div class="fc-sec"><div class="fc-sec-head"><span>Динамика баллов</span>'+srcBadge+'</div><div class="fc-years">'+years+'</div></div>'
-          +'<div class="fc-sec"><div class="fc-sec-head"><span>Квоты и конкурс</span></div><div class="fc-facts">'
-            +'<span><i>Квоты 2026</i><b>'+esc(fcVal(v[14]))+'</b></span>'
-            +'<span><i>Подано / согласий</i><b>'+esc(fcVal(v[11]))+' / '+esc(fcVal(v[12]))+'</b></span>'
-            +'<span><i>Порог подачи</i><b>'+esc(fcVal(v[13]))+'</b></span>'
-            +(v[8]?'<span><i>Платно 2026</i><b>'+esc(fcVal(v[8]))+'</b></span>':'')
-          +'</div></div>'
-          +'<div class="fc-sec"><div class="fc-sec-head"><span>Экзамены и ДВИ</span></div>'
-            +'<div class="fc-text"><i>ЕГЭ</i><span>'+esc(fcVal(v[15]))+'</span></div>'
-            +'<div class="fc-text"><i>Внутренние испытания</i><span>'+esc(fcVal(v[16]))+'</span></div>'
-            +'<div class="fc-text"><i>Порог вуза</i><span>'+esc(fcVal(v[17]))+'</span></div>'
-            +(BVI[v[0]]?'<div class="fc-text"><i>БВИ 2026</i><span>зачислено без испытаний — '+BVI[v[0]]+'</span></div>':'')
-          +'</div>'
-          +(typeof ppEvidenceHTML==='function'?ppEvidenceHTML(key):'')
+        +'<div class="fc-back-head"><div class="fc-back-title"><span class="fc-overline">Полная карточка · 2026</span><b title="'+esc(v[0])+'">'+esc(v[0])+'</b></div><span class="fc-code">'+esc(fcVal(v[3]))+'</span></div>'
+        +'<div class="fc-tabs" role="tablist" aria-label="Разделы карточки">'
+          +'<button type="button" class="fc-tab'+(tab==='scores'?' is-active':'')+'" role="tab" aria-selected="'+(tab==='scores'?'true':'false')+'" data-fc-tab="scores">Баллы и ЕГЭ</button>'
+          +'<button type="button" class="fc-tab'+(tab==='places'?' is-active':'')+'" role="tab" aria-selected="'+(tab==='places'?'true':'false')+'" data-fc-tab="places">Места и квоты</button>'
+          +'<button type="button" class="fc-tab'+(tab==='org'?' is-active':'')+'" role="tab" aria-selected="'+(tab==='org'?'true':'false')+'" data-fc-tab="org">О вузе</button>'
         +'</div>'
-        +'<div class="fc-foot fc-back-foot">'+vpLink+admLink+'<button type="button" class="fc-back-btn" data-flip="close">'+FC_ICON.arrowLeft+' Назад</button></div>'
+        +'<div class="fc-back-scroll">'
+          +'<div class="fc-pane" data-pane="scores"'+(tab==='scores'?'':' hidden')+'>'
+            +'<div class="fc-sec"><div class="fc-sec-head"><span>Динамика баллов</span>'+srcBadge+'</div><div class="fc-years">'+years+'</div></div>'
+            +'<div class="fc-sec"><div class="fc-sec-head"><span>ЕГЭ</span><span>'+esc(v[18]?'проверено':'не проверено')+'</span></div>'+egeChips+'</div>'
+            +(internalHtml||minHtml||bviHtml?'<div class="fc-sec"><div class="fc-sec-head"><span>Испытания и пороги</span></div>'+internalHtml+minHtml+bviHtml+'</div>':'')
+          +'</div>'
+          +'<div class="fc-pane" data-pane="places"'+(tab==='places'?'':' hidden')+'>'
+            +'<div class="fc-sec"><div class="fc-sec-head"><span>Места и конкурс 2026</span></div><div class="fc-facts">'
+              +'<span><i>Мест КЦП (план)</i><b>'+esc(fcVal(v[9]))+'</b></span>'
+              +'<span><i>Платных мест</i><b>'+esc(fcVal(v[10]))+'</b></span>'
+              +'<span><i>Бюджет 2026</i><b>'+esc(fcVal(v[7]))+'</b></span>'
+              +'<span><i>Платно 2026</i><b>'+esc(fcVal(v[8]))+'</b></span>'
+              +'<span><i>Подано / согласий</i><b>'+esc(fcVal(v[11]))+' / '+esc(fcVal(v[12]))+'</b></span>'
+              +'<span><i>Порог подачи</i><b>'+esc(fcVal(v[13]))+'</b></span>'
+            +'</div></div>'
+            +'<div class="fc-sec"><div class="fc-sec-head"><span>Квоты 2026</span></div><div class="fc-quota-list">'+quotaListHtml(v[14])+'</div></div>'
+            +(tinfo&&tinfo.customers?'<a class="fc-target-link" href="/tselevoe.html?orgId='+encodeURIComponent(f.uid)+'&vuz='+encodeURIComponent(v[0])+'"><span>Целевое обучение: '+tinfo.customers+' заказч. · '+tinfo.competitions+' конкурсов</span>'+FC_ICON.arrowRight+'</a>':'')
+            +(typeof ppEvidenceHTML==='function'?ppEvidenceHTML(key):'')
+          +'</div>'
+          +'<div class="fc-pane" data-pane="org"'+(tab==='org'?'':' hidden')+'>'
+            +orgTagsHtml(f)
+            +((f&&(f.address||f.hours||f.phone||f.email))?'<div class="fc-contact">'
+              +(f.address?'<div><i>Адрес</i><span>'+esc(f.address)+'</span></div>':'')
+              +(hoursText(f.hours)?'<div><i>Приёмная комиссия · часы</i><span>'+esc(hoursText(f.hours))+'</span></div>':'')
+              +(f.phone?'<div><i>Телефон</i><a href="'+esc(phoneHref(f.phone))+'">'+esc(f.phone)+'</a></div>':'')
+              +(f.email?'<div><i>Email</i><a href="mailto:'+esc(f.email)+'">'+esc(f.email)+'</a></div>':'')
+            +'</div>':'')
+            +'<div class="fc-org-links">'
+              +(VP[v[0]]?'<a href="'+esc(VP[v[0]])+'">О вузе '+FC_ICON.arrowRight+'</a>':'')
+              +(f&&f.site?'<a href="'+esc(f.site)+'" target="_blank" rel="noopener">Сайт '+esc(siteHost(f.site))+' '+FC_ICON.external+'</a>':(ADM[v[0]]?'<a href="'+esc(ADM[v[0]])+'" target="_blank" rel="noopener">Сайт вуза '+FC_ICON.external+'</a>':''))
+              +(f&&f.hostelRules?'<a href="'+esc(f.hostelRules)+'" target="_blank" rel="noopener">Правила общежития '+FC_ICON.external+'</a>':'')
+            +'</div>'
+            +'<div class="fc-org-note">'+(f?'Признаки и контакты — публичный API Госуслуг, 2026. Уточняйте на сайте вуза.':'Вуз ещё не сопоставлен с выгрузкой Госуслуг — данные о вузе появятся позже.')+'</div>'
+          +'</div>'
+        +'</div>'
+        +'<div class="fc-foot fc-back-foot">'
+          +'<button type="button" class="fc-back-plan'+(on?' on':'')+'" data-plan="'+esc(key)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'В плане 5×5':'В план 5×5')+'</button>'
+          +'<button type="button" class="fc-back-ai" data-ai="1" aria-label="Спросить ИИ об этой программе" title="Спросить ИИ об этой программе">'+FC_ICON.spark+' ИИ</button>'
+          +'<button type="button" class="fc-back-btn" data-flip="close">'+FC_ICON.arrowLeft+' Назад</button>'
+        +'</div>'
       +'</section>'
       +'</div>'
     +'</article>';
@@ -652,9 +864,16 @@ function toggleTop(vuz,btn){
 }
 function togglePlan(key,btn){
   const i=saved.indexOf(key);
-  if(i>=0){saved.splice(i,1);btn.classList.remove('on');btn.textContent='В план';btn.setAttribute('aria-pressed','false');}
-  else {saved.push(key);btn.classList.add('on');btn.textContent='В плане';btn.setAttribute('aria-pressed','true');}
+  const on=i<0;
+  if(on) saved.push(key); else saved.splice(i,1);
   localStorage.setItem('pp_plan',JSON.stringify(saved));
+  document.querySelectorAll('[data-plan]').forEach(function(b){
+    if(b.getAttribute('data-plan')!==key) return;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+    if(b.classList.contains('fc-plan')) b.textContent=on?'В плане':'В план';
+    else if(b.classList.contains('fc-back-plan')) b.textContent=on?'В плане 5×5':'В план 5×5';
+  });
 }
 (function bindFlipCards(){
   const list=document.getElementById('list');
@@ -663,6 +882,33 @@ function togglePlan(key,btn){
     const t=e.target;
     const flipBtn=t.closest('[data-flip]');
     if(flipBtn){e.preventDefault();toggleFlipCard(flipBtn.closest('.flipcard'));return;}
+    const tabBtn=t.closest('[data-fc-tab]');
+    if(tabBtn){
+      e.preventDefault();
+      const card=tabBtn.closest('.flipcard'); if(!card) return;
+      const fid=card.getAttribute('data-fid')||'';
+      const target=tabBtn.getAttribute('data-fc-tab')||'scores';
+      ACTIVE_TAB.set(fid,target);
+      card.querySelectorAll('.fc-tab').forEach(function(b){
+        const on=b===tabBtn;
+        b.classList.toggle('is-active',on);
+        b.setAttribute('aria-selected',on?'true':'false');
+      });
+      card.querySelectorAll('.fc-pane').forEach(function(pane){
+        if(pane.getAttribute('data-pane')===target) pane.removeAttribute('hidden');
+        else pane.setAttribute('hidden','');
+      });
+      const sc=card.querySelector('.fc-back-scroll'); if(sc) sc.scrollTop=0;
+      return;
+    }
+    const aiBtn=t.closest('[data-ai]');
+    if(aiBtn){
+      e.preventDefault(); e.stopPropagation();
+      const card=aiBtn.closest('.flipcard');
+      const vv=card?FID_ROWS.get(card.getAttribute('data-fid')||''):null;
+      if(vv) setTimeout(function(){askAiAboutCard(vv);},0);
+      return;
+    }
     const planBtn=t.closest('[data-plan]');
     if(planBtn){togglePlan(planBtn.getAttribute('data-plan'),planBtn);return;}
     const starBtn=t.closest('[data-star]');
@@ -1360,9 +1606,9 @@ Promise.all([fetch('/catalog_ege.json?v=2026-12-19').then(r=>{if(!r.ok)throw new
 });
 })();
 </script>
-<script src="/internal.js?v=20261220cab7"></script>
+<script src="/internal.js?v=20261220slogan1"></script>
 <script src="/ui.js?v=20261220cab7"></script>
   <script src="/mvp-limits.js"></script>
-<script src="/ai-widget.js?v=20261220prod2" defer></script>
+<script src="/ai-widget.js?v=20261220prod3" defer></script>
 </body>
 </html>
