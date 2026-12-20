@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var LIMIT_STEP = 30;
-  var state = { meta: null, rows: [], top: [], q: '', region: '', level: '', limit: LIMIT_STEP, ready: false };
+  var state = { meta: null, rows: [], top: [], q: '', region: '', level: '', customer: '', limit: LIMIT_STEP, ready: false };
   var nf = new Intl.NumberFormat('ru-RU');
 
   function $(id) { return document.getElementById(id); }
@@ -13,8 +13,13 @@
   function fmt(n) { return n == null ? '—' : nf.format(n); }
   function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
 
+  function customerNames(r) {
+    var offers = Array.isArray(r.offers) ? r.offers : [];
+    if (offers.length) return offers.map(function (o) { return o.name; });
+    return Array.isArray(r.targets) ? r.targets : [];
+  }
   function rowSearchText(r) {
-    return norm([r.v, r.c, r.r, r.code, r.p, (r.targets || []).join(' '), (r.prof || []).join(' ')].join(' '));
+    return norm([r.v, r.c, r.r, r.code, r.p, customerNames(r).join(' '), (r.prof || []).join(' ')].join(' '));
   }
 
   function filteredRows() {
@@ -22,6 +27,7 @@
     return state.rows.filter(function (r) {
       if (state.region && r.r !== state.region) return false;
       if (state.level && r.lvl !== state.level) return false;
+      if (state.customer && customerNames(r).indexOf(state.customer) === -1) return false;
       if (q && rowSearchText(r).indexOf(q) === -1) return false;
       return true;
     });
@@ -47,18 +53,21 @@
     $('tList').innerHTML = shown.map(function (r) {
       var meta = [r.v, r.c, r.code, r.lvl, r.form].filter(Boolean).map(esc).join(' · ');
       var offers = Array.isArray(r.offers) ? r.offers : [];
-      var targets = '';
+      var items = [];
       if (offers.length) {
-        targets = '<div class="t-custs">' + offers.map(function (o) {
-          var label = o.name;
-          if (typeof o.agreements === 'number') label += ' · ' + nf.format(o.agreements) + ' ' + (o.agreements === 1 ? 'договор' : (o.agreements >= 2 && o.agreements <= 4 ? 'договора' : 'договоров')) + ' по плану';
-          if (o.link) {
-            return '<a class="t-cust t-cust-link" href="' + esc(o.link) + '" target="_blank" rel="noopener noreferrer" title="Открыть предложение на Работе России">' + esc(label) + ' ↗</a>';
-          }
-          return '<span class="t-cust">' + esc(label) + '</span>';
-        }).join('') + '</div>';
+        offers.forEach(function (o) { items.push({ name: o.name, agreements: o.agreements, link: o.link }); });
       } else if (r.targets && r.targets.length) {
-        targets = '<div class="t-custs">' + r.targets.map(function (t) { return '<span class="t-cust">' + esc(t) + '</span>'; }).join('') + '</div>';
+        r.targets.forEach(function (n) { items.push({ name: n }); });
+      }
+      var targets = '';
+      if (items.length) {
+        targets = '<div class="t-custs">' + items.map(function (it) {
+          var label = it.name;
+          if (typeof it.agreements === 'number') label += ' · ' + nf.format(it.agreements) + ' ' + (it.agreements === 1 ? 'договор' : (it.agreements >= 2 && it.agreements <= 4 ? 'договора' : 'договоров')) + ' по плану';
+          var linkHtml = it.link ? '<a class="t-cust t-cust-link" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" title="Открыть предложение на Работе России">Работа России ↗</a>' : '';
+          return '<span class="t-cust-wrap"><span class="t-cust">' + esc(label) + '</span>' + linkHtml +
+            '<button type="button" class="t-offer-ai" data-row="' + esc(String(r.id)) + '" data-cust="' + esc(it.name) + '">Спросить ИИ →</button></span>';
+        }).join('') + '</div>';
       } else {
         targets = '<div class="t-cust-none">Заказчик не указан в данных Госуслуг — уточните в правилах вуза.</div>';
       }
@@ -95,6 +104,20 @@
     $('tLevel').innerHTML = '<option value="">Все уровни</option>' + levels.map(function (l) {
       return '<option value="' + esc(l) + '">' + esc(l) + '</option>';
     }).join('');
+    var customers = [], seenCust = {};
+    state.rows.forEach(function (r) {
+      customerNames(r).forEach(function (n) {
+        if (n && !seenCust[n]) { seenCust[n] = true; customers.push(n); }
+      });
+    });
+    customers.sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+    var custSel = $('tCustomer');
+    if (custSel) {
+      custSel.innerHTML = '<option value="">Все заказчики</option>' + customers.map(function (c) {
+        var label = c.length > 110 ? c.slice(0, 109) + '…' : c;
+        return '<option value="' + esc(c) + '">' + esc(label) + '</option>';
+      }).join('');
+    }
   }
 
   function renderTop() {
@@ -133,7 +156,7 @@
     }).join('\n');
     var ctx = [
       'Инструмент: страница «Целевое обучение: заказчики и целевые места» (данные публичного API Госуслуг, приём-2026).',
-      'Фильтры пользователя: запрос «' + (state.q || '') + '»; регион: ' + (state.region || 'любой') + '; уровень: ' + (state.level || 'любой') + '.',
+      'Фильтры пользователя: запрос «' + (state.q || '') + '»; регион: ' + (state.region || 'любой') + '; уровень: ' + (state.level || 'любой') + '; заказчик: ' + (state.customer || 'любой') + '.',
       'Найдено целевых конкурсов: ' + rows.length + '; сумма целевых мест: ' + places +
         '; с предложениями заказчиков (customers): ' + rows.filter(function (r) { return Array.isArray(r.offers) && r.offers.length; }).length + '.',
       examples ? ('Примеры из выдачи:\n' + examples) : 'По фильтрам ничего не найдено.',
@@ -147,6 +170,32 @@
       question: question,
       default_prompt: question
     };
+    try {
+      var raw = JSON.stringify(payload);
+      sessionStorage.setItem('pp_ai_context_v1', raw);
+      sessionStorage.setItem('5x5_ai_context', raw);
+    } catch (e) {}
+    window.location.href = '/ai.html';
+  }
+
+  function askAiOffer(row, custName) {
+    if (!row) return;
+    var offers = Array.isArray(row.offers) ? row.offers : [];
+    var off = null;
+    offers.forEach(function (o) { if (!off && o.name === custName) off = o; });
+    var lines = [
+      'Инструмент: страница «Целевое обучение: заказчики и целевые места» (данные публичного API Госуслуг, приём-2026).',
+      'Выбранное предложение: ' + row.v + ' — ' + (row.p || '') +
+        (row.c ? ', ' + row.c : '') + (row.code ? ', код ' + row.code : '') +
+        (row.lvl ? ', ' + row.lvl : '') + (row.form ? ', ' + row.form : '') + '.',
+      'Целевых мест по конкурсу: ' + (typeof row.places === 'number' ? row.places : 'не указано') + '.',
+      'Заказчик: ' + custName + '.' + (off && typeof off.agreements === 'number' ? ' Плановых договоров: ' + off.agreements + '.' : ''),
+      off && off.link ? 'Ссылка на предложение: ' + off.link + '.' : '',
+      offers.length ? 'Всего предложений по конкурсу: ' + offers.length + '.' : '',
+      'Ограничение: данные 2026 года; это не гарантия заключения договора. В приёме-2027 целевой конкурс идёт на основном этапе вместе с общим, согласие по целевой квоте — до 5 августа 12:00 мск. Условия договора, отработку и места сверяйте у заказчика и в правилах вуза.'
+    ].filter(Boolean).join('\n').slice(0, 2300);
+    var question = 'Что проверить по этому целевому предложению перед подачей и какие риски?';
+    var payload = { source: 'target_education', created_at: Date.now(), context: lines, question: question, default_prompt: question };
     try {
       var raw = JSON.stringify(payload);
       sessionStorage.setItem('pp_ai_context_v1', raw);
@@ -184,17 +233,31 @@
     $('tLevel').addEventListener('change', function () {
       state.level = this.value; state.limit = LIMIT_STEP; render();
     });
+    var custSelect = $('tCustomer');
+    if (custSelect) custSelect.addEventListener('change', function () {
+      state.customer = this.value; state.limit = LIMIT_STEP; render();
+    });
+    $('tList').addEventListener('click', function (e) {
+      var b = e.target.closest('.t-offer-ai'); if (!b) return;
+      var rid = b.getAttribute('data-row'), cust = b.getAttribute('data-cust');
+      var row = state.rows.find(function (r) { return String(r.id) === String(rid); });
+      askAiOffer(row, cust);
+    });
     $('tReset').addEventListener('click', function () {
-      state.q = ''; state.region = ''; state.level = ''; state.limit = LIMIT_STEP;
+      state.q = ''; state.region = ''; state.level = ''; state.customer = ''; state.limit = LIMIT_STEP;
       $('tQuery').value = ''; $('tRegion').value = ''; $('tLevel').value = '';
+      if ($('tCustomer')) $('tCustomer').value = '';
       render();
     });
     $('tTopChips').addEventListener('click', function (e) {
       var b = e.target.closest('[data-cust]'); if (!b) return;
-      state.q = b.getAttribute('data-cust');
-      $('tQuery').value = state.q;
+      var name = b.getAttribute('data-cust');
       state.region = ''; $('tRegion').value = '';
       state.level = ''; $('tLevel').value = '';
+      var cs = $('tCustomer'), hasOpt = false;
+      if (cs) { for (var i = 0; i < cs.options.length; i++) { if (cs.options[i].value === name) { hasOpt = true; break; } } }
+      if (hasOpt) { state.customer = name; cs.value = name; state.q = ''; $('tQuery').value = ''; }
+      else { state.customer = ''; if (cs) cs.value = ''; state.q = name; $('tQuery').value = name; }
       state.limit = LIMIT_STEP;
       render();
       $('tList').scrollIntoView({ behavior: 'smooth', block: 'start' });

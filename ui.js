@@ -107,19 +107,6 @@
       if (topCta) { topCta.setAttribute('href', '/catalog.html'); topCta.textContent = 'Подобрать вуз'; }
     }
 
-    // Плавающая кнопка «Спросить ИИ» на всех страницах, кроме самого чата
-    if (location.pathname !== '/ai.html' && !document.querySelector('.pp-ai-fab')) {
-      var fab = document.createElement('a');
-      fab.href = '/ai.html';
-      fab.className = 'pp-ai-fab';
-      fab.setAttribute('aria-label', 'Спросить ИИ-помощника');
-      fab.innerHTML = '<span aria-hidden="true" style="font-size:15px;line-height:1">✦</span> Спросить ИИ';
-      fab.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2500;display:inline-flex;align-items:center;gap:7px;padding:12px 16px;border-radius:999px;background:#120d0c;color:#fffdf6!important;border:1.5px solid #120d0c;box-shadow:0 8px 22px rgba(18,13,12,.28);font:700 13px/1 Onest,system-ui,sans-serif;text-decoration:none;white-space:nowrap;';
-      fab.addEventListener('mouseenter', function () { fab.style.background = '#2c211e'; });
-      fab.addEventListener('mouseleave', function () { fab.style.background = '#120d0c'; });
-      document.body.appendChild(fab);
-    }
-
     // Подписи для полей без видимого <label>
     var range = document.getElementById('scoreRange');
     if (range && !range.getAttribute('aria-label')) range.setAttribute('aria-label', 'Сумма баллов ЕГЭ');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Целевое обучение: заказчики и целевые места — 2026 | Пять на пять</title>
-<meta name="description" content="Целевое обучение в вузах 2026: целевые места, программы и организации-заказчики из публичного API Госуслуг. Поиск по вузу, программе и заказчику.">
+<meta name="description" content="Целевое обучение в вузах 2026: целевые места, программы и организации-заказчики из публичного API Госуслуг. Фильтры по региону, уровню и заказчику, передача выбранного предложения в ИИ-помощник.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
@@ -23,7 +23,7 @@ body{background:#f6f4ec}
 .t-stat span{display:block;font-size:10.5px;line-height:1.35;text-transform:uppercase;letter-spacing:.03em;color:#6f6259}
 .t-stat b{display:block;margin-top:4px;font-family:"Unbounded","Onest",sans-serif;font-size:clamp(18px,2.4vw,26px);line-height:1.15;color:#120d0c;overflow-wrap:anywhere}
 .t-panel{max-width:100%;margin:0 0 16px;padding:16px 18px;border:1.5px solid #120d0c;border-radius:20px;background:#fffdf6;color:#120d0c}
-.t-search-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.t-search-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:end}
 .t-field{min-width:0}
 .t-label{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#6f6259;margin-bottom:5px}
 .t-input,.t-select{display:block;width:100%;min-height:44px;padding:9px 11px;border:1.5px solid rgba(18,13,12,.28);border-radius:12px;background:#fff;color:#120d0c;font:500 13.5px/1.4 "Onest",system-ui,sans-serif}
@@ -52,6 +52,10 @@ body{background:#f6f4ec}
 .t-cust-link{text-decoration:none;border-color:#120d0c;background:#f3e3a4;font-weight:600}
 .t-cust-link:hover{background:#ecd77e}
 .t-cust-none{font-size:12px;line-height:1.45;color:#6f6259}
+.t-cust-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:100%}
+.t-offer-ai{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 9px;border:1px solid #120d0c;border-radius:999px;background:#e4d7ff;color:#120d0c;font:700 10.5px/1.2 "Onest",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.t-offer-ai:hover{background:#d8c6fb}
+.t-rules{margin-top:16px;border-color:#120d0c;background:#fffaf0}
 .t-more-wrap{display:flex;justify-content:center;margin:16px 0 0}
 .t-more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1.5px solid #120d0c;border-radius:999px;background:#120d0c;color:#fffdf6;font:700 13px/1.3 "Onest",system-ui,sans-serif;cursor:pointer}
 .t-more:hover{opacity:.86}
@@ -70,6 +74,7 @@ body{background:#f6f4ec}
   .t-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .t-search-row{grid-template-columns:1fr 1fr}
   .t-search-row .t-field:first-child{grid-column:1/-1}
+  .t-search-row .t-field:nth-child(3){grid-column:1/-1}
 }
 @media(max-width:600px){
   .wrap{padding:16px 14px 34px}
@@ -128,6 +133,10 @@ body{background:#f6f4ec}
         <select class="t-select" id="tRegion"><option value="">Все регионы</option></select>
       </div>
       <div class="t-field">
+        <label class="t-label" for="tCustomer">Заказчик</label>
+        <select class="t-select" id="tCustomer"><option value="">Все заказчики</option></select>
+      </div>
+      <div class="t-field">
         <label class="t-label" for="tLevel">Уровень</label>
         <select class="t-select" id="tLevel"><option value="">Все уровни</option></select>
       </div>
@@ -147,6 +156,17 @@ body{background:#f6f4ec}
   <section class="t-list" id="tList" aria-live="polite"></section>
   <div class="t-more-wrap" id="tMoreWrap" hidden><button type="button" class="t-more" id="tMore">Показать ещё</button></div>
 
+  <section class="t-info t-rules">
+    <h2>Целевая квота в приёме-2027: что важно</h2>
+    <ul>
+      <li><b>Целевой конкурс — отдельный.</b> В приёме-2027 целевая квота (включая БВИ на целевые места) зачисляется на <b>основном этапе вместе с общим конкурсом</b> 5–7 августа, а не на приоритетном этапе.</li>
+      <li><b>Согласие по целевой квоте — до 5 августа 12:00 мск.</b> На приоритетном этапе (до 1 августа 12:00 мск / 3 августа) идут БВИ и квоты, кроме целевой.</li>
+      <li><b>Договор о целевом обучении.</b> Условия поступления, отработки и обязательств перед заказчиком прописываются в договоре и правилах вуза; наличие заказчика в таблице не гарантирует заключение договора.</li>
+      <li><b>Данные на странице — приём-2026</b> из публичного API Госуслуг; количество мест и правила на 2027 год сверяйте на сайте вуза и у заказчика.</li>
+    </ul>
+    <p><a href="/rules-2027.html">Правила приёма-2027 →</a> · <a href="/soglasie.html">Чек-лист согласия →</a> · <a href="/kalkulyator.html">Калькулятор бюджет / целевое / платное →</a> · <a href="/ai.html">ИИ-помощник →</a></p>
+  </section>
+
   <section class="t-info">
     <h2>Как читать эти данные</h2>
     <ul>
@@ -154,6 +174,7 @@ body{background:#f6f4ec}
       <li><b>Заказчик</b> — организация из данных Госуслуг. У части целевых конкурсов заказчик в выгрузке не указан; вуз мог опубликовать его в своих правилах.</li>
       <li><b>Места</b> — суммарное число мест по целевому конкурсу из Госуслуг. Распределение по конкретным заказчикам и условия отработки смотрите в договоре и на сайте вуза / «Работе России».</li>
       <li>Если в данных Госуслуг уже есть предложения <code>customers</code>, у заказчика показываются число плановых договоров и ссылка на предложение на «Работе России»; по мере добора этих данных карточки пополняются.</li>
+      <li>Кнопка <b>«Спросить ИИ →»</b> у конкретного заказчика передаёт в <a href="/ai.html">/ai.html</a> только выбранное предложение: вуз, программу, места, заказчика, число договоров и ссылку — без имён и контактов.</li>
     </ul>
     <p>Связанные разделы: <a href="/catalog.html">каталог вузов</a> · <a href="/kalkulyator.html">калькулятор бюджет / целевое / платное</a> · <a href="/soglasie.html">чек-лист согласия</a> · <a href="/rules-2027.html">правила приёма-2027</a> · <a href="/ai.html">ИИ-помощник</a>.</p>
   </section>
@@ -161,5 +182,6 @@ body{background:#f6f4ec}
 
 <footer class="site-foot"><div class="wrap">© 2026 «Пять на пять» · целевое обучение по данным публичного API Госуслуг (2026) · не официальный сервис и не гарантия заключения договора</div></footer>
 <script src="/tselevoe.js?v=20261220"></script>
+<script src="/ai-widget.js?v=20261220" defer></script>
 </body>
 </html>
