@@ -44,6 +44,36 @@
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function remove(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
+  function parsePlanKey(key) {
+    var p = String(key || '').split('|');
+    return { vuz: p[0] || '', program: p[1] || '', city: p[2] || '' };
+  }
+  function readPlanItems() {
+    var plans = load('pp_plan', []);
+    if (!Array.isArray(plans)) plans = [];
+    var favs = load('pp_fav', []);
+    if (!Array.isArray(favs)) favs = [];
+    var prio = load('pp_prio', {});
+    var order = (prio && prio.order && typeof prio.order === 'object') ? prio.order : {};
+    var out = [], seen = {};
+    plans.forEach(function (k) {
+      if (typeof k !== 'string' || k.indexOf('|') === -1 || seen[k]) return;
+      seen[k] = true;
+      var pr = 0;
+      Object.keys(order).forEach(function (vuz) {
+        var arr = order[vuz];
+        if (Array.isArray(arr) && arr.indexOf(k) !== -1) pr = arr.indexOf(k) + 1;
+      });
+      out.push({ key: k, fav: false, prio: pr });
+    });
+    favs.forEach(function (k) {
+      if (typeof k !== 'string' || k.indexOf('|') === -1 || seen[k]) return;
+      seen[k] = true;
+      out.push({ key: k, fav: true, prio: 0 });
+    });
+    return out;
+  }
+
   var savedRoute = load('pp_route_v1', null);
   var profile = Object.assign({ name: '', cls: '', score: '', city: '', goal: 'бюджет', egeSubjects: [], olympiads: [], extra: 0 }, load('pp_profile_v1', {}) || {});
   var prefs = load('pp_cab_prefs_v1', {}) || {};
@@ -480,6 +510,90 @@
     st.textContent = state.klass ? 'заполнен' : 'не заполнен';
     st.className = 'cab-status ' + (state.klass ? 'good' : 'muted');
   }
+  function renderPlanCard() {
+    var box = $('cabPlanContent'), st = $('cabPlanStatus');
+    if (!box) return;
+    var items = readPlanItems();
+    if (!items.length) {
+      if (st) { st.textContent = 'пусто'; st.className = 'cab-status muted'; }
+      box.innerHTML = '<div class="cab-route-empty">Пока в кабинете нет сохранённых программ. Добавь их в <a href="/path.html">«Мой план 5×5»</a> или собери маршрут — они появятся здесь.</div>';
+      return;
+    }
+    if (st) {
+      st.textContent = items.length + ' ' + plural(items.length, ['программа', 'программы', 'программ']);
+      st.className = 'cab-status good';
+    }
+    var shown = items.slice(0, 12);
+    var html = '<div class="cab-plan-list">' + shown.map(function (it) {
+      var p = parsePlanKey(it.key);
+      var tags = '';
+      if (it.prio) tags += '<span class="cab-plan-tag prio">приоритет ' + it.prio + '</span>';
+      if (it.fav) tags += '<span class="cab-plan-tag fav">избранное</span>';
+      if (p.city) tags += '<span class="cab-plan-tag">' + esc(p.city) + '</span>';
+      return '<div class="cab-plan-item"><b>' + esc(p.program || p.vuz || 'Программа') + '</b><small>' + esc(p.vuz || '—') + '</small>' +
+        (tags ? '<div class="cab-plan-tags">' + tags + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+    if (items.length > shown.length) html += '<p class="cab-hint" style="margin:7px 0 0">Ещё ' + (items.length - shown.length) + ' ' + plural(items.length - shown.length, ['программа', 'программы', 'программ']) + ' — в «Моём плане 5×5».</p>';
+    box.innerHTML = html;
+  }
+
+  function renderNextStep() {
+    var titleEl = $('cabNextTitle'), descEl = $('cabNextDesc'), linkEl = $('cabNextLink');
+    if (!titleEl || !descEl || !linkEl) return;
+    var items = readPlanItems();
+    var hasExams = state.subjects.size >= 3;
+    var hasScore = Number(state.score) >= 100;
+    var hasRoute = !!(state.route && state.route.top5 && state.route.top5.length);
+    var info;
+    if (!state.klass || !hasExams || !hasScore) {
+      info = {
+        title: 'Зафиксируй баллы ЕГЭ и индивидуальные достижения',
+        desc: 'Если ЕГЭ ещё не сданы, введи ориентир пробников и проверь, сколько дополнительных баллов (до +10) дадут аттестат, ГТО или волонтёрство.',
+        cta: 'Открыть калькулятор ИД →', href: '/id.html'
+      };
+    } else if (!hasRoute) {
+      info = {
+        title: 'Подбери 5 вузов под свой набор ЕГЭ',
+        desc: 'Проверь ориентиры проходных баллов 2026 года и распредели программы на надёжные, сбалансированные и амбициозные.',
+        cta: 'Собрать маршрут →', href: '/route.html'
+      };
+    } else if (!items.length) {
+      info = {
+        title: 'Добавь программы в личный план 5×5',
+        desc: 'Сохрани выбранные направления в «Мой план 5×5», чтобы видеть их в кабинете, расставлять приоритеты и проверять стратегию.',
+        cta: 'Открыть мой план →', href: '/path.html'
+      };
+    } else {
+      info = {
+        title: 'Проверь списки, ОВП/ВВП и согласие',
+        desc: 'Сверь отметки ОВП/ВВП в своей строке и пройди чек-лист за 48 часов до закрытия приёма согласий в 12:00 мск.',
+        cta: 'Чек-лист согласия →', href: '/soglasie.html'
+      };
+    }
+    titleEl.textContent = info.title;
+    descEl.textContent = info.desc;
+    linkEl.textContent = info.cta;
+    linkEl.href = info.href;
+  }
+
+  function renderReadiness() {
+    var pctEl = $('cabReadyPct'), ring = $('cabReadyRing'), list = $('cabReadyList');
+    if (!pctEl || !ring || !list) return;
+    var items = readPlanItems();
+    var checks = [
+      [state.subjects.size >= 3, 'Выбраны 3+ предмета ЕГЭ'],
+      [Number(state.score) >= 100, 'Указана сумма баллов ЕГЭ + ИД'],
+      [state.cities.size > 0, 'Выбран город поступления'],
+      [items.length > 0 || !!(state.route && state.route.top5 && state.route.top5.length), 'Добавлены программы в план 5×5']
+    ];
+    var pct = checks.filter(function (x) { return x[0]; }).length * 25;
+    pctEl.textContent = pct + '%';
+    ring.style.setProperty('--p', pct + '%');
+    list.innerHTML = checks.map(function (x) {
+      return '<li class="' + (x[0] ? 'ok' : '') + '"><span class="cab-ready-mark">' + (x[0] ? '✓' : '') + '</span><span>' + esc(x[1]) + '</span></li>';
+    }).join('');
+  }
+
   function renderStatuses() {
     renderPath();
     renderChoice();
@@ -494,6 +608,9 @@
     renderInterests();
     renderLive();
     renderTip();
+    renderPlanCard();
+    renderNextStep();
+    renderReadiness();
   }
   function buildAiSummary() {
     var subj = selectedSubjects().map(function (p) {
@@ -501,6 +618,8 @@
       return p[1] + (typeof v === 'number' ? ' ' + v : '');
     });
     var r = state.route;
+    var planItems = readPlanItems();
+    var planTxt = planItems.length ? (' В плане 5×5 сохранено программ: ' + planItems.length + ' (' + planItems.slice(0, 5).map(function (x) { var p = parsePlanKey(x.key); return p.vuz + ' — ' + p.program; }).join('; ') + ').') : ' В плане 5×5 пока нет сохранённых программ.';
     var routeTxt = '';
     if (r && r.top5 && r.top5.length) {
       routeTxt = ' Маршрут: ' + r.top5.length + ' ' + plural(r.top5.length, ['вуз', 'вуза', 'вузов']) + ', ' + (r.n || 0) + ' ' + plural(r.n || 0, ['направление', 'направления', 'направлений']) +
@@ -512,7 +631,7 @@
       '; города: ' + (state.cities.size ? Array.from(state.cities).join(', ') : 'вся Россия') +
       '; форма: ' + (FORMS[state.form] || 'Любая') +
       '; интересы: ' + (state.interests.size ? Array.from(state.interests).map(function (k) { return INTERESTS[k].label; }).join(', ') : 'любые') +
-      '; стратегия: ' + (STRAT_LABEL[state.strategy] || 'Баланс') + '.' + routeTxt +
+      '; стратегия: ' + (STRAT_LABEL[state.strategy] || 'Баланс') + '.' + planTxt + routeTxt +
       ' Данные приказов и списков 2026 — ориентир, не гарантия поступления.';
   }
 
@@ -653,6 +772,14 @@
       var rc = $('cabRouteContent');
       if (rc && rc.scrollIntoView && window.innerWidth <= 1120) {
         try { rc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+    });
+    window.addEventListener('storage', function (e) {
+      if (!e.key || e.key === 'pp_plan' || e.key === 'pp_fav' || e.key === 'pp_prio') {
+        renderPlanCard();
+        renderNextStep();
+        renderReadiness();
+        renderChoice();
       }
     });
     var resetBtn = $('cabResetBtn');

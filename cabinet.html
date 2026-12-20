@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/internal.css">
 <link rel="stylesheet" href="/legacy-pages.css">
-<link rel="stylesheet" href="/cabinet.css?v=20261220cab2">
+<link rel="stylesheet" href="/cabinet.css?v=20261220cab3">
 </head>
 <body class="legacy-page legacy-cabinet">
 <header class="newtop">
@@ -205,6 +205,31 @@
         <div class="cab-choice" id="cabChoiceSummary"></div>
       </section>
 
+      <section class="cab-card cab-plan-card">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Из плана 5×5</span><h2>Мой выбор и программы</h2></div>
+          <span class="cab-status" id="cabPlanStatus">пусто</span>
+        </div>
+        <div id="cabPlanContent"></div>
+        <div class="cab-route-links"><a href="/path.html">Открыть мой план 5×5 →</a><a href="/catalog.html">Добавить из каталога →</a></div>
+      </section>
+
+      <section class="cab-card cab-next-card">
+        <span class="cab-kicker">Следующий шаг</span>
+        <h2 id="cabNextTitle">Подбери 5 вузов под свой набор ЕГЭ</h2>
+        <p id="cabNextDesc">Проверь ориентиры проходных баллов 2026 года и распредели программы на надёжные, сбалансированные и амбициозные.</p>
+        <a class="cab-btn cab-btn-dark" id="cabNextLink" href="/route.html">Собрать маршрут →</a>
+      </section>
+
+      <section class="cab-card cab-ready-card">
+        <span class="cab-kicker">Готовность плана</span>
+        <div class="cab-ready-head">
+          <div class="cab-ready-ring" id="cabReadyRing" style="--p:0%"><i><b id="cabReadyPct">0%</b><span>заполнено</span></i></div>
+          <p>Считаем только заполненные шаги кабинета, без «шансов поступления».</p>
+        </div>
+        <ul class="cab-ready-list" id="cabReadyList"></ul>
+      </section>
+
       <section class="cab-card cab-route-card">
         <div class="cab-card-head">
           <div><span class="cab-kicker">Результат</span><h2>Маршрут 5×5</h2></div>
@@ -226,7 +251,7 @@
 
 <footer class="cab-foot"><div class="cab-wrap">© 2026 «Пять на пять» · Личный кабинет · Данные: приказы и конкурсные списки 2026 · Это сравнение с баллами зачисленных, а не гарантия поступления</div></footer>
 
-<script src="/cabinet.js?v=20261220cab2"></script>
+<script src="/cabinet.js?v=20261220cab3"></script>
 <script src="/ai-widget.js?v=20261220cab" defer></script>
 </body>
 </html>
