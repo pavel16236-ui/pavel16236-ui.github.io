@@ -213,6 +213,12 @@
     if (!summary && !rows.length) {
       aiContext = null;
       showContext();
+      var onlyQuestion = String(data.question || data.default_prompt || '').trim().slice(0, 280);
+      if (onlyQuestion && input) {
+        input.value = onlyQuestion;
+        updateCount();
+        try { input.focus(); } catch (e) {}
+      }
       return;
     }
     aiContext = {
@@ -231,6 +237,56 @@
     }
   }
 
+  function normalizeHandoffHistory(list) {
+    var out = [];
+    if (!Array.isArray(list)) return out;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!m || typeof m !== 'object') continue;
+      var role = m.role === 'user' ? 'user' : (m.role === 'assistant' ? 'assistant' : null);
+      if (!role) continue;
+      var content = String(m.content != null ? m.content : (m.text != null ? m.text : '')).trim();
+      if (!content) continue;
+      if (content.length > 2000) content = content.slice(0, 2000);
+      out.push({ role: role, content: content });
+    }
+    return out.slice(-HISTORY_LIMIT);
+  }
+
+  function restoreHandoffConversation(data) {
+    var list = Array.isArray(data.messages) ? data.messages : (Array.isArray(data.conversation) ? data.conversation : []);
+    var shown = 0;
+    for (var i = 0; i < list.length && shown < 20; i++) {
+      var m = list[i];
+      if (!m || typeof m !== 'object') continue;
+      var role = m.role === 'user' ? 'user' : (m.role === 'assistant' ? 'assistant' : null);
+      if (!role) continue;
+      var text = String(m.text != null ? m.text : (m.content != null ? m.content : '')).trim();
+      if (!text) continue;
+      if (text.length > 2000) text = text.slice(0, 2000);
+      addMessage(role, text);
+      shown++;
+    }
+    var restoredHistory = normalizeHandoffHistory(data.history);
+    if (restoredHistory.length) {
+      history = restoredHistory;
+      if (!shown) {
+        restoredHistory.forEach(function (h) { addMessage(h.role, h.content); });
+      }
+    } else if (shown) {
+      var pairs = [];
+      for (var j = 0; j < list.length; j++) {
+        var item = list[j];
+        if (!item || typeof item !== 'object') continue;
+        var r = item.role === 'user' ? 'user' : (item.role === 'assistant' ? 'assistant' : null);
+        var t = String(item.text != null ? item.text : (item.content != null ? item.content : '')).trim();
+        if (!r || !t) continue;
+        pairs.push({ role: r, content: t.slice(0, 2000) });
+      }
+      history = pairs.slice(-HISTORY_LIMIT);
+    }
+  }
+
   function loadHandoff() {
     try {
       var raw = sessionStorage.getItem(CONTEXT_KEY) || sessionStorage.getItem(ALT_CONTEXT_KEY);
@@ -242,7 +298,10 @@
         try { sessionStorage.removeItem(CONTEXT_KEY); sessionStorage.removeItem(ALT_CONTEXT_KEY); } catch (e) {}
         return;
       }
-      if (data.context || data.default_prompt || (data.catalog_rows && data.catalog_rows.length)) setAiContext(data);
+      var hasRows = !!(data.catalog_rows && data.catalog_rows.length);
+      var hasCtx = !!(data.context || data.question || data.default_prompt || hasRows);
+      restoreHandoffConversation(data);
+      if (hasCtx) setAiContext(data);
     } catch (e) {}
   }
 
