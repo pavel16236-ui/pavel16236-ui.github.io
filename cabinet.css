@@ -1,4 +1,5 @@
 /* ===== Кабинет · Product 2027 / AI-native ===== */
+html{background:#FAFAFA!important}
 body.legacy-cabinet{background:#FAFAFA!important;background-image:none!important;color:#09090B;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
 body.legacy-cabinet *{box-sizing:border-box}
 body.legacy-cabinet [hidden]{display:none!important}
@@ -330,8 +331,8 @@ body.legacy-cabinet #cabEgeBlock[hidden],body.legacy-cabinet #cabAfter9[hidden]{
   body.legacy-cabinet .cab-toast{bottom:86px}
 }
 @media(max-width:420px){
-  body.legacy-cabinet .newtop .nlogo .pp-logo-ext{display:none!important}
-  body.legacy-cabinet .newtop .nlogo .pp-logo-mob{display:inline!important;color:#09090B!important;font:650 14px/1 "Inter",sans-serif!important}
+  body.legacy-cabinet .newtop .nlogo .pp-logo-ext{display:inline!important;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+  body.legacy-cabinet .newtop .nlogo .pp-logo-mob{display:none!important}
   body.legacy-cabinet .cab-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
