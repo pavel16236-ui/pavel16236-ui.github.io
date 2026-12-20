@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс конкурса 2026: график согласий и горячие программы | Пять на пять</title>
+<meta name="description" content="Пульс конкурса 2026 по официальным спискам Госуслуг: когда абитуриенты подают согласия на бюджет, пики приоритетного и основного этапов, горячие программы по заявлениям, конкурсу и согласиям, доля БВИ.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/internal.css">
+<link rel="stylesheet" href="/legacy-pages.css">
+<link rel="stylesheet" href="/puls.css?v=20261220">
+</head>
+<body class="legacy-page legacy-puls">
+<header class="newtop">
+  <div class="newtop-in">
+    <a class="nlogo" href="/"><span class="pp-logo-ext">5×5 · 5 вузов × 5 направлений</span><span class="pp-logo-mob">5×5 · Пять на пять</span></a>
+    <nav class="nlinks" aria-label="Разделы сайта">
+      <a href="/catalog.html">Подбор</a>
+      <a href="/route.html">Маршрут</a>
+      <a href="/cabinet.html">Кабинет</a>
+      <a href="/path.html">Мой план</a>
+      <a href="/prikazy/dvgups.html">Приказы</a>
+      <a href="/bvi.html">БВИ</a>
+      <a href="/bvi-check.html">Проверка БВИ</a>
+      <a href="/ovp-vpp.html">ОВП/ВВП</a>
+      <a href="/soglasie.html">Согласие</a>
+      <a href="/ai.html">ИИ-помощник</a>
+    </nav>
+    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+  </div>
+</header>
+
+<main class="puls-wrap">
+  <header class="puls-hero">
+    <span class="puls-kicker">Пульс конкурса · приём-2026</span>
+    <h1>Пульс конкурса 2026</h1>
+    <p class="puls-lead">Как абитуриенты вели себя перед дедлайнами: когда подавали согласия на бюджет, где был пик, какие программы собрали больше всего заявлений и согласий и где высока доля БВИ. Только официальные списки Госуслуг — без прогнозов и гарантий.</p>
+  </header>
+
+  <div class="puls-note" id="pulsSourceNote">
+    <b>Честно о данных.</b> Источник — публичный API Госуслуг «Поступление в вуз онлайн» (приём-2026): конкурсные списки, число мест и параметры программ. На графике — <b>уникальные заявления с согласием</b> в бюджетных списках (основные места и квоты; платные места не входят): один и тот же <code>idApplication</code> не суммируется в разных списках, при разных датах берётся самая ранняя. Даты вне окна «июнь–август 2026» отброшены. Топы — только по <b>основным бюджетным местам</b>; это срез 2026 года и не гарантия поступления в 2027-м.
+  </div>
+
+  <section class="puls-stats" aria-label="Сводка по конкурсу 2026">
+    <div class="puls-stat"><span>уникальных заявлений с согласием</span><b id="psUnique">…</b><small>бюджетные списки, без платных</small></div>
+    <div class="puls-stat"><span>заявлений в основных списках</span><b id="psApps">…</b><small>строки списков; один человек — несколько программ</small></div>
+    <div class="puls-stat"><span>основных бюджетных мест</span><b id="psPlaces">…</b><small>по программам с набором &gt; 0</small></div>
+    <div class="puls-stat"><span>программ с основным набором</span><b id="psPrograms">…</b><small>конкурсные списки Госуслуг, 2026</small></div>
+  </section>
+
+  <section class="puls-panel" aria-labelledby="pulsChartTitle">
+    <div class="puls-sec-head">
+      <div>
+        <h2 id="pulsChartTitle">Когда подают согласия</h2>
+        <p class="puls-sec-sub">Уникальные заявления с согласием ONLINE / OFFLINE по дням. Нажми на уровень, чтобы сравнить.</p>
+      </div>
+      <div class="puls-tabs" id="pulsLevelTabs" role="tablist" aria-label="Уровень образования на графике">
+        <button type="button" class="puls-tab active" data-level="all" role="tab" aria-selected="true">Все</button>
+        <button type="button" class="puls-tab" data-level="bachelor" role="tab" aria-selected="false">Бакалавриат</button>
+        <button type="button" class="puls-tab" data-level="specialist" role="tab" aria-selected="false">Специалитет</button>
+        <button type="button" class="puls-tab" data-level="master" role="tab" aria-selected="false">Магистратура</button>
+        <button type="button" class="puls-tab" data-level="other" role="tab" aria-selected="false">Другое</button>
+      </div>
+    </div>
+
+    <div class="puls-peaks" id="pulsPeaks"></div>
+    <div class="puls-chart-wrap" id="pulsChartWrap">
+      <div id="pulsChart" class="puls-chart" role="img" aria-label="График подачи согласий по датам"></div>
+      <div id="pulsTip" class="puls-tip" hidden></div>
+    </div>
+    <div class="puls-chart-legend">
+      <span class="puls-lg-item"><i class="puls-lg-line"></i> согласия по дням</span>
+      <span class="puls-lg-item"><i class="puls-lg-dash"></i> дедлайны этапов: 1 августа (приоритетный) и 5 августа (основной), 12:00 мск</span>
+      <span class="puls-lg-item"><i class="puls-lg-dot"></i> фактические пики 2026 года</span>
+    </div>
+    <p class="puls-chart-note" id="pulsChartNote" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="puls-panel" aria-labelledby="pulsTopTitle">
+    <div class="puls-sec-head">
+      <div>
+        <h2 id="pulsTopTitle">Горячие программы</h2>
+        <p class="puls-sec-sub">Основные бюджетные места. Рейтинги независимые: по массе заявлений, по конкурсу (только программы от 10 мест) и по согласиям.</p>
+      </div>
+      <div class="puls-tabs" id="pulsRankTabs" role="tablist" aria-label="Рейтинг программ">
+        <button type="button" class="puls-tab active" data-rank="mass" role="tab" aria-selected="true">По заявлениям</button>
+        <button type="button" class="puls-tab" data-rank="competition" role="tab" aria-selected="false">По конкурсу (10+ мест)</button>
+        <button type="button" class="puls-tab" data-rank="consents" role="tab" aria-selected="false">По согласиям</button>
+      </div>
+    </div>
+    <div class="puls-tab-label" id="pulsTabLabel">Рейтинг: по заявлениям</div>
+
+    <div class="puls-filters">
+      <label class="puls-field"><span>Уровень</span><select id="pulsLevel"><option value="">Все уровни</option></select></label>
+      <label class="puls-field"><span>Регион</span><select id="pulsRegion"><option value="">Все регионы</option></select></label>
+      <label class="puls-field"><span>Вуз</span><select id="pulsVuz"><option value="">Все вузы (топ-60)</option></select></label>
+      <label class="puls-field"><span>Поиск</span><input id="pulsSearch" type="search" placeholder="вуз, программа или код" autocomplete="off"></label>
+    </div>
+    <div class="puls-filter-row">
+      <button type="button" class="puls-reset" id="pulsReset">Сбросить фильтры</button>
+      <span class="puls-count" id="pulsCount" role="status" aria-live="polite"></span>
+    </div>
+    <div id="pulsList" class="puls-list" aria-live="polite"></div>
+    <div class="puls-more-wrap" id="pulsMoreWrap" hidden><button type="button" class="puls-more" id="pulsMore">Показать ещё</button></div>
+    <input type="hidden" id="pulsAiSelection" value="">
+    <p class="puls-mini-note">Рейтинги — топ-80 по каждому показателю (объединённый список программ), поэтому фильтры по региону и вузу применяются к этим спискам. «Согласия» в карточке — согласия в списке конкретной программы; один человек может иметь согласие в нескольких списках.</p>
+  </section>
+
+  <section class="puls-info" aria-labelledby="pulsReadTitle">
+    <h2 id="pulsReadTitle">Как читать «Пульс»</h2>
+    <div class="puls-info-grid">
+      <article class="puls-info-card"><b>Заявления ≠ согласия</b><p>Заявление — участие в конкурсе. Согласие — подтверждение выбора вуза. Высокий конкурс заявлений ещё не значит, что все дошли до согласия: смотрите оба числа.</p></article>
+      <article class="puls-info-card"><b>Почему пик в последние дни</b><p>Большинство согласий подаётся в последние 24–48 часов перед дедлайном этапа: люди ждут обновления списков. Поэтому до самого конца сохраняется движение вниз по списку.</p></article>
+      <article class="puls-info-card"><b>Конкурс на место</b><p>Заявления делим на число основных бюджетных мест. Для рейтинга по конкурсу берём программы от 10 мест: иначе программы с 1 местом дают выбросы.</p></article>
+      <article class="puls-info-card"><b>Доля БВИ (withoutTests)</b><p>Если в списке много согласий с признаком БВИ, часть мест может закрываться олимпиадниками и льготниками. Это не гарантия и не точный прогноз: проверяйте правила вуза.</p></article>
+    </div>
+    <div class="puls-links">
+      <b>Что делать дальше:</b>
+      <a href="/soglasie.html">Чек-лист согласия: 48 часов →</a>
+      <a href="/ovp-vpp.html">Проверить строку ОВП/ВПП →</a>
+      <a href="/bvi-check.html">Проверить право БВИ →</a>
+      <a href="/calendar.html">Календарь приёма →</a>
+      <a href="/spiski.html">Найти код в списках →</a>
+    </div>
+  </section>
+
+  <p class="puls-meta" id="pulsMeta"></p>
+</main>
+
+<footer class="puls-foot"><div class="puls-wrap">© 2026 «Пять на пять» · «Пульс конкурса 2026» по официальным данным публичного API Госуслуг (2026) · не гарантия поступления и не официальный прогноз</div></footer>
+
+<script src="/puls.js?v=20261220" defer></script>
+<script src="/ai-widget.js?v=20261220puls" defer></script>
+</body>
+</html>

@@ -43,6 +43,15 @@
         ['Что с целевым?', 'Как в каталоге найти программы с целевым обучением?']
       ]
     },
+    'puls.html': {
+      topic: 'пульс конкурса-2026: график согласий и горячие программы',
+      questions: [
+        ['Почему пик в последний день?', 'Почему пик подачи согласий приходится на последние дни перед дедлайном?'],
+        ['Заявления vs согласия', 'Как читать конкурс заявлений и реальные согласия в «Пульсе конкурса 2026»?'],
+        ['Что значит доля БВИ?', 'Что значит высокая доля БВИ (withoutTests) в горячей программе?'],
+        ['Как использовать в 2027?', 'Как использовать график согласий 2026 года для своего плана поступления в 2027 году?']
+      ]
+    },
     'path.html': {
       topic: 'личный план 5×5: матрица вузов, приоритеты и проверка',
       questions: [
@@ -592,6 +601,24 @@
         if (tc) parts.push('Заказчик: ' + tc.slice(0, 160));
         if (tl) parts.push('Уровень: ' + tl);
         if (tcount) parts.push('Результат фильтра: ' + tcount);
+      } else if (f === 'puls.html') {
+        var pChart = txt('#pulsLevelTabs .puls-tab.active', 40) || 'Все';
+        var pRank = txt('#pulsTabLabel', 120);
+        var pLevel = selectedText('#pulsLevel');
+        var pRegion = selectedText('#pulsRegion');
+        var pVuz = selectedText('#pulsVuz');
+        var pSearch = val('#pulsSearch');
+        var pSel = val('#pulsAiSelection');
+        var meaningful = !!(pSel || pLevel || pRegion || pVuz || pSearch || (pChart && pChart !== 'Все') || (pRank && pRank.indexOf('по заявлениям') === -1));
+        if (!meaningful) return '';
+        parts.push('Инструмент: страница «Пульс конкурса 2026» (официальные конкурсные списки Госуслуг, 2026)');
+        if (pChart) parts.push('График согласий: уровень «' + pChart.slice(0, 40) + '»');
+        if (pRank) parts.push(pRank);
+        if (pLevel) parts.push('Фильтр уровня: ' + pLevel);
+        if (pRegion) parts.push('Фильтр региона: ' + pRegion);
+        if (pVuz) parts.push('Фильтр вуза: ' + pVuz);
+        if (pSearch) parts.push('Поиск: «' + pSearch.slice(0, 80) + '»');
+        if (pSel) parts.push(pSel.slice(0, 900));
       } else if (f === 'route.html') {
         var route = lsJson('pp_route_v1', null);
         var scoreInput = val('#score');

@@ -271,7 +271,7 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
   </div>
   <div class="stats"><span class="pill" id="count">—</span><span>проходной по годам; 2026 — текущая кампания</span><label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="onlyTop"> только мои 5 вузов</label>
   <button class="btn ghost" id="reset" style="padding:6px 14px;font-size:12.5px">Сбросить</button></div>
-  <p style="margin:0 0 10px"><a class="btn ghost" href="/catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="/catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="/kalkulyator.html" style="margin-left:8px">План Б: платные места →</a> <a class="btn ghost" href="/tselevoe.html" style="margin-left:8px">Целевое обучение: заказчики →</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
+  <p style="margin:0 0 10px"><a class="btn ghost" href="/catalog.csv" download>Скачать CSV</a> <a class="btn ghost" href="/catalog.xlsx" download style="margin-left:8px">Скачать Excel (XLSX)</a> <a class="btn ghost" href="/kalkulyator.html" style="margin-left:8px">План Б: платные места →</a> <a class="btn ghost" href="/tselevoe.html" style="margin-left:8px">Целевое обучение: заказчики →</a> <a class="btn ghost" href="/puls.html" style="margin-left:8px">Пульс конкурса 2026 →</a> <span style="font-size:12px;color:#6b7280" id="cnt"></span></p>
   <div class="card" style="margin:0 0 16px;background:#fff">
     <h3 style="margin:0 0 6px">Симулятор: что если балл изменится</h3>
     <p style="margin:0 0 8px;color:#4A5266;font-size:13px">Введите балл — увидим, сколько программ в резерве, борьбе и амбиции.</p>
@@ -1166,6 +1166,6 @@ Promise.all([fetch('/catalog_ege.json?v=2026-12-19').then(r=>{if(!r.ok)throw new
 <script src="/internal.js"></script>
 <script src="/ui.js?v=20261219ai"></script>
   <script src="/mvp-limits.js"></script>
-<script src="/ai-widget.js?v=20261220dock" defer></script>
+<script src="/ai-widget.js?v=20261220puls" defer></script>
 </body>
 </html>

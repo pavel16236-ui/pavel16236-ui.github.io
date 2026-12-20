@@ -1,0 +1,113 @@
+body.legacy-puls{background:#f6f4ec;color:#120d0c}
+.puls-wrap{display:block;max-width:1060px;margin:0 auto;padding:24px 20px 46px}
+.puls-hero{padding:12px 0 8px}
+.puls-kicker{display:inline-block;margin-bottom:8px;padding:5px 10px;border:1px solid rgba(18,13,12,.28);border-radius:999px;background:#e4d7ff;font:700 10px/1.2 "Onest",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#120d0c}
+.puls-hero h1{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(28px,4.8vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;color:#120d0c}
+.puls-lead{max-width:820px;margin:0 0 14px;font-size:15px;line-height:1.55;color:#3a332d}
+.puls-note{margin:0 0 16px;padding:12px 14px;border:1px dashed rgba(18,13,12,.35);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.55;color:#3a332d}
+.puls-note code{font-family:"PT Mono",ui-monospace,monospace;font-size:11.5px;background:rgba(18,13,12,.06);padding:1px 4px;border-radius:4px}
+.puls-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.puls-stat{padding:13px 14px;border:1.5px solid rgba(18,13,12,.28);border-radius:16px;background:#fffdf6;min-width:0}
+.puls-stat span{display:block;font-size:10.5px;line-height:1.35;text-transform:uppercase;letter-spacing:.03em;color:#6f6259}
+.puls-stat b{display:block;margin-top:4px;font-family:"Unbounded","Onest",sans-serif;font-size:clamp(19px,2.5vw,27px);line-height:1.15;color:#120d0c;overflow-wrap:anywhere}
+.puls-stat small{display:block;margin-top:3px;font-size:10.5px;line-height:1.35;color:#6f6259}
+.puls-panel{max-width:100%;margin:0 0 16px;padding:16px 18px;border:1.5px solid #120d0c;border-radius:20px;background:#fffdf6;color:#120d0c}
+.puls-sec-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 10px}
+.puls-sec-head h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(18px,2.4vw,25px);line-height:1.15;letter-spacing:-.02em;margin:0 0 5px}
+.puls-sec-sub{margin:0;max-width:600px;font-size:12.5px;line-height:1.45;color:#6f6259}
+.puls-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.puls-tab{min-height:34px;padding:6px 11px;border:1px solid rgba(18,13,12,.28);border-radius:999px;background:#fff;color:#120d0c;font:600 11.5px/1.25 "Onest",system-ui,sans-serif;cursor:pointer}
+.puls-tab:hover{background:#f7edc9;border-color:#120d0c}
+.puls-tab.active{background:#120d0c;border-color:#120d0c;color:#fffdf6}
+.puls-tab:focus-visible,.puls-chip:focus-visible,.puls-ask:focus-visible,.puls-more:focus-visible,.puls-reset:focus-visible{outline:none;box-shadow:0 0 0 3px #cdb8f5,0 0 0 5px #120d0c}
+.puls-peaks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.puls-peak{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:7px 10px;border:1px solid rgba(18,13,12,.2);border-radius:12px;background:#f7edc9;font-size:11.5px;line-height:1.35;color:#3a332d}
+.puls-peak b{font-family:"Unbounded","Onest",sans-serif;font-size:12px;color:#120d0c}
+.puls-peak.main{background:#e4d7ff}
+.puls-chart-wrap{position:relative;width:100%;min-height:230px}
+.puls-chart{width:100%;line-height:0}
+.puls-chart svg{display:block;width:100%;height:auto;overflow:visible;font-family:"Onest",system-ui,sans-serif}
+.puls-tip{position:absolute;z-index:5;min-width:160px;max-width:min(270px,calc(100vw - 40px));padding:8px 10px;border:1px solid #120d0c;border-radius:11px;background:#120d0c;color:#fffdf6;font:500 11.5px/1.4 "Onest",system-ui,sans-serif;pointer-events:none;box-shadow:0 8px 22px rgba(18,13,12,.25)}
+.puls-tip b{display:block;font-family:"Unbounded","Onest",sans-serif;font-size:12px;margin-bottom:2px}
+.puls-tip[hidden]{display:none}
+.puls-chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;font-size:11px;line-height:1.4;color:#6f6259}
+.puls-lg-item{display:inline-flex;align-items:center;gap:6px}
+.puls-lg-line,.puls-lg-dash,.puls-lg-dot{display:inline-block;flex-shrink:0}
+.puls-lg-line{width:22px;height:3px;border-radius:2px;background:#120d0c}
+.puls-lg-dash{width:22px;height:0;border-top:2px dashed #b45309}
+.puls-lg-dot{width:8px;height:8px;border-radius:50%;background:#120d0c;box-shadow:0 0 0 2px #f3e3a4}
+.puls-chart-note{margin:8px 0 0;font-size:11.5px;line-height:1.45;color:#6f6259}
+.puls-tab-label{font-size:11.5px;line-height:1.4;color:#6f6259;margin:0 0 8px}
+.puls-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end;margin:0 0 10px}
+.puls-field{min-width:0;display:block}
+.puls-field span{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#6f6259}
+.puls-field select,.puls-field input{display:block;width:100%;min-height:42px;padding:8px 10px;border:1.5px solid rgba(18,13,12,.26);border-radius:11px;background:#fff;color:#120d0c;font:500 12.5px/1.35 "Onest",system-ui,sans-serif}
+.puls-field select:focus,.puls-field input:focus{outline:none;border-color:#120d0c;box-shadow:0 0 0 3px rgba(205,184,245,.7)}
+.puls-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.puls-reset{min-height:36px;padding:7px 12px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;color:#120d0c;font:700 11.5px/1.2 "Onest",system-ui,sans-serif;cursor:pointer}
+.puls-reset:hover{background:#f7edc9}
+.puls-count{margin-left:auto;font-size:11.5px;line-height:1.4;color:#6f6259}
+.puls-list{display:grid;gap:11px}
+.puls-card{padding:14px 15px;border:1.5px solid rgba(18,13,12,.22);border-radius:18px;background:#fffdf6;color:#120d0c;min-width:0}
+.puls-card.is-selected{border-color:#120d0c;box-shadow:0 0 0 2px #e4d7ff}
+.puls-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:6px}
+.puls-rank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:24px;padding:2px 7px;border-radius:8px;background:#120d0c;color:#fffdf6;font:700 11px/1 "Onest",system-ui,sans-serif}
+.puls-code{padding:3px 7px;border:1px solid rgba(18,13,12,.2);border-radius:7px;background:#fff;font:600 10.5px/1.2 "Onest",system-ui,sans-serif;color:#3a332d}
+.puls-level-tag{padding:3px 7px;border-radius:7px;background:#f7edc9;font:600 10.5px/1.2 "Onest",system-ui,sans-serif;color:#3a332d}
+.puls-card h3{font-family:"Unbounded","Onest",sans-serif;font-size:14px;line-height:1.35;letter-spacing:-.01em;margin:0 0 5px;overflow-wrap:anywhere}
+.puls-vuz{margin:0 0 9px;font-size:11.5px;line-height:1.45;color:#6f6259;overflow-wrap:anywhere}
+.puls-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 9px}
+.puls-metric{padding:8px 9px;border:1px solid rgba(18,13,12,.14);border-radius:11px;background:#fffaf0;min-width:0}
+.puls-metric span{display:block;font-size:9.5px;line-height:1.3;text-transform:uppercase;letter-spacing:.02em;color:#6f6259}
+.puls-metric b{display:block;margin-top:2px;font-family:"Unbounded","Onest",sans-serif;font-size:14px;line-height:1.15;color:#120d0c;overflow-wrap:anywhere}
+.puls-bvi{margin:0 0 9px;font-size:11.5px;line-height:1.45;color:#3a332d}
+.puls-bvi b{color:#120d0c}
+.puls-bvi .puls-bvi-tag{display:inline-block;margin-right:4px;padding:2px 6px;border-radius:6px;background:#e4d7ff;font-weight:700;color:#120d0c;font-size:10.5px}
+.puls-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.puls-share{font-size:11px;line-height:1.4;color:#6f6259}
+.puls-ask{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 11px;border:1px solid #120d0c;border-radius:999px;background:#e4d7ff;color:#120d0c;font:700 11px/1.2 "Onest",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.puls-ask:hover{background:#d8c6fb}
+.puls-more-wrap{display:flex;justify-content:center;margin:14px 0 0}
+.puls-more{min-height:42px;padding:9px 17px;border:1.5px solid #120d0c;border-radius:999px;background:#120d0c;color:#fffdf6;font:700 12.5px/1.2 "Onest",system-ui,sans-serif;cursor:pointer}
+.puls-more:hover{opacity:.86}
+.puls-empty{padding:20px 15px;border:1.5px dashed rgba(18,13,12,.3);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.5;color:#3a332d;text-align:center}
+.puls-mini-note{margin:11px 0 0;font-size:10.5px;line-height:1.45;color:#6f6259}
+.puls-info{max-width:1060px;margin:18px auto 0;padding:16px 18px;border:1.5px solid rgba(18,13,12,.2);border-radius:18px;background:#fffdf6;color:#120d0c}
+.puls-info h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(17px,2.2vw,22px);line-height:1.2;margin:0 0 10px}
+.puls-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.puls-info-card{padding:11px 12px;border:1px solid rgba(18,13,12,.16);border-radius:13px;background:#fffaf0;min-width:0}
+.puls-info-card b{display:block;font-size:12px;line-height:1.35;margin-bottom:4px;color:#120d0c}
+.puls-info-card p{margin:0;font-size:11.5px;line-height:1.5;color:#3a332d}
+.puls-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px 9px;font-size:12px;line-height:1.45;color:#3a332d}
+.puls-links b{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#6f6259;font-weight:700}
+.puls-links a{display:inline-flex;align-items:center;min-height:32px;padding:5px 10px;border:1px solid rgba(18,13,12,.25);border-radius:999px;background:#fff;color:#120d0c;font-weight:700;text-decoration:none;font-size:11.5px}
+.puls-links a:hover{background:#f3e3a4;border-color:#120d0c}
+.puls-meta{margin:12px 0 0;font-size:10.5px;line-height:1.45;color:#6f6259}
+.puls-foot{border-top:1px solid rgba(18,13,12,.12);margin-top:10px;padding:14px 0 28px;font-size:11.5px;line-height:1.45;color:#6f6259}
+.puls-foot .puls-wrap{padding-top:0;padding-bottom:0}
+
+@media(max-width:900px){
+  .puls-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .puls-filters{grid-template-columns:1fr 1fr}
+  .puls-info-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .puls-wrap{padding:16px 14px 34px}
+  .puls-panel,.puls-info{padding:14px;border-radius:18px}
+  .puls-lead{font-size:14px}
+  .puls-tabs{gap:5px}
+  .puls-tab{min-height:32px;padding:5px 9px;font-size:10.5px}
+  .puls-filters{grid-template-columns:1fr}
+  .puls-count{margin-left:0;flex-basis:100%}
+  .puls-metrics{grid-template-columns:1fr 1fr}
+  .puls-card{padding:13px}
+  .puls-card h3{font-size:13px}
+  .puls-info-grid{grid-template-columns:1fr}
+  .puls-chart-wrap{min-height:210px}
+  .puls-sec-head{gap:8px}
+  .puls-ask{width:100%}
+  .puls-card-foot{flex-direction:column;align-items:stretch}
+  .puls-share{order:2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.newtop,.puls-panel,.puls-info,.puls-foot,.puls-note{display:none!important}.puls-wrap{max-width:none;padding:0}body.legacy-puls{background:#fff!important}}
