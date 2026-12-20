@@ -250,7 +250,8 @@
   function countEligibleAt(score) {
     return basePool().filter(function (x) { return eligible(score, x.p); }).length;
   }
-  function buildRouteData() {
+  function buildRouteData(limit) {
+    var lim = Math.max(5, Number(limit) || 5);
     var score = Number(state.score) || 0;
     var pool = basePool();
     var passing = pool.filter(function (x) { return eligible(score, x.p); });
@@ -268,7 +269,7 @@
       order.push(g);
     });
     order.sort(function (a, b) { return b.best - a.best || b.top - a.top; });
-    var top5 = order.slice(0, 5).map(function (g) {
+    var top5 = order.slice(0, lim).map(function (g) {
       return {
         vuz: g.vuz,
         programs: g.items.slice(0, 5).map(function (x) {
@@ -285,6 +286,8 @@
       form: state.form,
       strategy: state.strategy,
       top5: top5,
+      vuzCount: order.length,
+      limit: lim,
       n: n,
       gain10: Math.max(0, countEligibleAt(score + 10) - now),
       gain15: Math.max(0, countEligibleAt(score + 15) - now),
@@ -655,6 +658,7 @@
       '<span class="cab-mini-tag">' + esc((r.cities || []).length ? r.cities.join(', ') : 'Вся Россия') + '</span>' +
       '<span class="cab-mini-tag">' + esc(FORMS[r.form] || 'Любая') + '</span>' +
       '<span class="cab-mini-tag">' + esc(r.n || 0) + ' ' + plural(r.n || 0, ['направление', 'направления', 'направлений']) + '</span>' +
+      '<span class="cab-mini-tag">подходит ' + esc(r.vuzCount || r.top5.length) + ' ' + plural(r.vuzCount || r.top5.length, ['вуз', 'вуза', 'вузов']) + ' · показаны ' + esc(r.top5.length) + '</span>' +
       '</div>';
     var list = r.top5.map(function (g, i) {
       var p = g.programs && g.programs[0];
@@ -668,7 +672,14 @@
         '<p class="cab-route-meta">' + (p.code ? esc(p.code) + ' · ' : '') + esc(p.form || '') + ' · мин ' + esc(p.mn) + ' · медиана ' + esc(p.md) + (p.k ? ' · зачислено ' + esc(p.k) : '') + ' · ' + esc(s.d) + '</p>' +
         '</article>';
     }).join('');
-    box.innerHTML = summary + list;
+    var vuzTotal = Number(r.vuzCount) || r.top5.length;
+    var more = '';
+    if (vuzTotal > r.top5.length) {
+      more = '<div class="cab-route-more"><button type="button" class="cab-btn cab-btn-light" id="cabRouteMore">Показать ещё 5 вузов</button><span>Показано ' + esc(r.top5.length) + ' из ' + esc(vuzTotal) + '</span></div>';
+    } else if (r.top5.length > 5) {
+      more = '<div class="cab-route-more"><span>Показаны все ' + esc(vuzTotal) + ' ' + plural(vuzTotal, ['вуз', 'вуза', 'вузов']) + '</span></div>';
+    }
+    box.innerHTML = summary + list + more;
   }
   function renderTip() {
     var el = $('cabTipText');
@@ -1303,6 +1314,16 @@
     var tr9 = $('cabAfter9Track');
     if (tr9) tr9.addEventListener('change', function () {
       state.after9Track = this.value; saveDraft(); renderStatuses();
+    });
+    var routeBox = $('cabRouteContent');
+    if (routeBox) routeBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#cabRouteMore') : null;
+      if (!b) return;
+      var cur = (state.route && state.route.top5) ? state.route.top5.length : 5;
+      state.route = buildRouteData(cur + 5);
+      save('pp_route_v1', state.route);
+      renderRoute();
+      renderStatuses();
     });
     var genForm = $('cabGenForm');
     if (genForm) genForm.addEventListener('submit', function (e) { e.preventDefault(); runGenUi(); });
