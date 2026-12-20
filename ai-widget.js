@@ -190,7 +190,16 @@
       ]
     },
     'olimpiady.html': {
-      topic: 'олимпиады и льготы при поступлении',
+      topic: 'справочник олимпиад по ОКСО: предметы, вузы и официальные положения',
+      questions: [
+        ['Даёт ли олимпиада БВИ?', 'Даёт ли эта олимпиада БВИ или 100 баллов за ЕГЭ?'],
+        ['Сколько нужно ЕГЭ?', 'Сколько баллов ЕГЭ нужно для подтверждения диплома РСОШ?'],
+        ['Как проверить профиль?', 'Как проверить соответствие профиля олимпиады и направления в вузе?'],
+        ['Когда согласие по олимпиаде?', 'Когда подавать согласие на зачисление по олимпиаде в 2027 году?']
+      ]
+    },
+    'olimpiady-vuzy.html': {
+      topic: 'олимпиадные вузы и льготы: кто засчитывает олимпиады и сколько мест отдал БВИ',
       questions: [
         ['Какие олимпиады дают льготы?', 'Какие олимпиады дают БВИ или 100 баллов?'],
         ['Как проверить льготу?', 'Как проверить, действует ли льгота в моём вузе?'],
@@ -601,6 +610,20 @@
         if (tc) parts.push('Заказчик: ' + tc.slice(0, 160));
         if (tl) parts.push('Уровень: ' + tl);
         if (tcount) parts.push('Результат фильтра: ' + tcount);
+      } else if (f === 'olimpiady.html') {
+        var oSearch = val('#oly-search');
+        var oSubj = selectedText('#oly-subject');
+        var oLevel = selectedText('#oly-level');
+        var oVuz = selectedText('#oly-vuz');
+        var oSel = val('#olyAiSelection');
+        var oMeaning = !!(oSel || oSearch || oSubj || oLevel || oVuz);
+        if (!oMeaning) return '';
+        parts.push('Инструмент: страница «Олимпиады по направлениям (ОКСО)» (справочник связей ОКСО × предмет × вуз × официальное положение, 2026)');
+        if (oSearch) parts.push('Поиск: «' + oSearch.slice(0, 80) + '»');
+        if (oSubj) parts.push('Фильтр предмета: ' + oSubj);
+        if (oLevel) parts.push('Фильтр уровня: ' + oLevel);
+        if (oVuz) parts.push('Фильтр вуза: ' + oVuz);
+        if (oSel) parts.push(oSel.slice(0, 1000));
       } else if (f === 'puls.html') {
         var pChart = txt('#pulsLevelTabs .puls-tab.active', 40) || 'Все';
         var pRank = txt('#pulsTabLabel', 120);
