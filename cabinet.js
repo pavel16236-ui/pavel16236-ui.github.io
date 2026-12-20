@@ -1232,6 +1232,17 @@
     else text = 'Маршрут собран. Следи за конкурсными списками и не пропусти согласие до 12:00 мск.';
     el.textContent = text;
   }
+  var LIVE_CONSENTS = [['18',4414],['19',2621],['20',7537],['21',6960],['22',7298],['23',7350],['24',8315],['25',6249],['26',3310],['27',9592],['28',10021],['29',7678],['30',6743],['31',6675],['1',4303],['2',3174],['3',5016],['4',12939],['5',7264],['6',1269]];
+  function renderLiveChart() {
+    var box = $('cabLiveChart');
+    if (!box) return;
+    var max = 12939;
+    box.innerHTML = '<div class="cab-live-bars">' + LIVE_CONSENTS.map(function (d) {
+      var h = Math.max(4, Math.round(d[1] / max * 100));
+      var cls = d[1] >= 10000 ? ' peak' : (d[0] === '5' ? ' deadline' : '');
+      return '<i class="' + cls.trim() + '" style="height:' + h + '%" title="' + d[0] + ' августа 2026: ' + d[1] + ' согласий"></i>';
+    }).join('') + '</div>';
+  }
   function renderStatuses() {
     syncGradeMode();
     renderPath();
@@ -1595,6 +1606,7 @@
     if (goalSel) goalSel.value = state.goal;
     renderAll();
     renderCities();
+    renderLiveChart();
     bind();
     fetch(ROUTE_DATA_URL, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
