@@ -175,6 +175,10 @@ a.gcard:active{transform:scale(.985)}
 
 /* ---------- остальные карточки: лёгкие оттенки стекла ---------- */
 .tile-parents{background:radial-gradient(70% 60% at 90% 0%,rgba(167,139,250,.2),transparent 70%),linear-gradient(155deg,rgba(255,255,255,.72) 0%,rgba(245,243,255,.56) 100%);border-color:rgba(255,255,255,.85)}
+/* матрица 5×5 на карточке «Родителям»: фиолетовый, спокойный (без дыхания) */
+.tile-parents .pixel-grid i{background:rgba(139,92,246,.2)}
+.tile-parents .pixel-grid i:nth-child(2),.tile-parents .pixel-grid i:nth-child(4),.tile-parents .pixel-grid i:nth-child(7),.tile-parents .pixel-grid i:nth-child(9),.tile-parents .pixel-grid i:nth-child(12),.tile-parents .pixel-grid i:nth-child(14),.tile-parents .pixel-grid i:nth-child(17),.tile-parents .pixel-grid i:nth-child(19),.tile-parents .pixel-grid i:nth-child(22),.tile-parents .pixel-grid i:nth-child(24){background:rgba(139,92,246,.42);box-shadow:0 0 0 1px rgba(255,255,255,.55) inset}
+.tile-parents > *:not(.pixel-grid){position:relative;z-index:1}
 .tile-rules{background:radial-gradient(70% 70% at 92% 4%,rgba(129,140,248,.14),transparent 70%),linear-gradient(155deg,rgba(255,255,255,.72) 0%,rgba(244,244,245,.56) 100%);border-color:rgba(255,255,255,.85)}
 .tile-ovp{background:radial-gradient(80% 80% at 0% 0%,rgba(199,210,254,.44),transparent 60%),linear-gradient(150deg,rgba(255,255,255,.68),rgba(238,242,255,.5));border-color:rgba(255,255,255,.85)}
 .tile-ovp .ovp-mark{display:block;margin-top:14px;font:800 clamp(34px,3.1vw,44px)/.9 var(--font-display);letter-spacing:-.05em;color:var(--ink)}
