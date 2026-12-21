@@ -15,14 +15,17 @@
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
 <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-home.css?v=13">
+<link rel="stylesheet" href="/product-home.css?v=14">
 </head>
 <body class="home-glass">
 <div class="bg-aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
 <div class="wrap">
+  <div class="corner-brand">
+    <a class="logo" href="/" aria-label="5×5 — от пробников до приказа"><span class="logo-mark" aria-hidden="true">5×5</span></a>
+  </div>
+
   <main id="ppMain">
     <section class="hero-glass" aria-labelledby="heroTitle">
-      <div class="orb-stage" aria-hidden="true"><span class="orb-halo"></span><span class="hero-orb"><span class="orb-text">5×5</span></span></div>
       <h1 id="heroTitle">Навигатор поступления <span class="h1-in">в</span> <span class="h1-accent">5×5</span></h1>
       <p class="hero-lead">От пробников до приказа: каталог вузов, баллы, целевое и «Пульс конкурса» — на официальных данных. Без паники и выдуманных гарантий.</p>
       <div class="hero-actions">
@@ -39,7 +42,7 @@
         <h3 id="entry11">Баллы есть —<br>куда подавать?</h3>
         <p>Покажем, где ты правда проходишь, где рискуешь и сколько баллов не хватает. Без воды.</p>
         <div class="chips"><span>профиль</span><span>предметы</span><span>баллы</span></div>
-        <a class="gbtn gbtn-primary entry-btn" href="/cabinet.html?grade=11">Начать маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="gbtn gbtn-primary card-btn" href="/cabinet.html?grade=11">Начать маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </section>
 
       <section class="gcard entry entry-9" aria-labelledby="entry9">
@@ -48,123 +51,98 @@
         <h3 id="entry9">До ЕГЭ ещё<br>далеко? Разберёмся</h3>
         <p>Поможем выбрать предметы, олимпиады и направление — спокойно, без гонки за баллами.</p>
         <div class="chips"><span>профиль</span><span>олимпиады</span><span>маршрут</span></div>
-        <a class="gbtn gbtn-primary entry-btn" href="/cabinet.html?grade=9">Начать маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="gbtn gbtn-primary card-btn" href="/cabinet.html?grade=9">Начать маршрут <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </section>
 
-      <section class="gcard full parents" aria-labelledby="parentsTitle">
-        <div class="parents-head">
-          <div>
-            <span class="tag">Родителям</span>
-            <h2 id="parentsTitle">Родителю: коротко о главном</h2>
-          </div>
-          <p class="parents-note">без процентов и обещаний<br>«гарантированно поступим»</p>
-        </div>
-        <div class="parent-grid">
-          <div class="parent-card"><span class="pnum">1</span><h3>Хватит ли баллов на бюджет?</h3><p>Сравним баллы ребёнка с баллами тех, кто уже зачислен по приказам 2026: минимум, медиана, максимум.</p></div>
-          <div class="parent-card"><span class="pnum">2</span><h3>Куда ещё подать?</h3><p>Соберём маршрут 5×5: 5 вузов, до 5 направлений в каждом, приоритеты и запасные варианты.</p></div>
-          <div class="parent-card"><span class="pnum">3</span><h3>Что делать дальше?</h3><p>Покажем, где не хватает баллов и что подтянуть. Без гарантий поступления и без продажи курсов.</p></div>
-        </div>
-        <div class="parents-foot">
-          <a class="gbtn gbtn-primary" href="/cabinet.html">Проверить шанс ребёнка <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <span class="foot-note">Бесплатно · без регистрации · данные остаются в браузере</span>
-        </div>
+      <section class="gcard tile tile-parents" aria-labelledby="parentsTitle">
+        <span class="tag">Родителям</span>
+        <h3 id="parentsTitle">Родителю: коротко о главном</h3>
+        <p>Хватит ли баллов на бюджет? Куда ещё подать? Что делать дальше? Ответим без процентов и обещаний «гарантированно поступим».</p>
+        <div class="chips"><span>баллы</span><span>маршрут 5×5</span><span>план</span></div>
+        <a class="gbtn gbtn-primary card-btn" href="/cabinet.html">Проверить шанс ребёнка <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </section>
 
-      <a class="gcard half ovp" href="/ovp-vpp.html" aria-label="ОВП или ВПП — разобрать пометки конкурсного списка">
+      <section class="gcard tile tile-rules" aria-labelledby="rulesTitle">
+        <span class="tag">2027 · приказ № 1088</span>
+        <h3 id="rulesTitle">Правила приёма-2027 и изменения</h3>
+        <p>Конкурсные группы, целевая квота, +15…+25 баллов за 4-й ЕГЭ в 17 пилотных вузах и даты приёма.</p>
+        <a class="gbtn gbtn-glass card-btn" href="/rules-2027.html">Смотреть изменения <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </section>
+
+      <a class="gcard tile tile-ovp" href="/ovp-vpp.html" aria-label="ОВП или ВВП — разобрать пометки конкурсного списка">
+        <span class="tag">Пометки в списке</span>
         <span class="ovp-mark" aria-hidden="true">ОВП<br>ВПП</span>
-        <span class="ovp-body">
-          <strong>Что значат пометки в конкурсном списке</strong>
-          <span class="gcard-text">Кто проходит сейчас и зачем нужно согласие. Разбери свою строку <span class="arrow">→</span></span>
-        </span>
+        <strong class="card-title">Что значат пометки в конкурсном списке</strong>
+        <span class="card-text">Кто проходит сейчас и зачем нужно согласие. Разбери свою строку в списке.</span>
+        <span class="gbtn gbtn-primary card-btn">Разобрать свою строку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
-      <a class="gcard half read-lists" href="/kak-chitat-spiski.html" aria-label="Как читать конкурсные списки — открыть разбор">
+      <a class="gcard tile tile-read" href="/kak-chitat-spiski.html" aria-label="Как читать конкурсные списки — открыть разбор">
         <span class="tag">11 класс · приём-2027</span>
-        <strong class="gcard-title">Как читать конкурсные списки</strong>
-        <span class="gcard-text">ОВП и ВПП, согласие, приоритеты и даты — разбери свою строку в списке за пару минут.</span>
-        <span class="gbtn gbtn-primary card-cta">Открыть разбор <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <strong class="card-title">Как читать конкурсные списки</strong>
+        <span class="card-text">ОВП и ВПП, согласие, приоритеты и даты — разбери свою строку в списке за пару минут.</span>
+        <span class="gbtn gbtn-primary card-btn">Открыть разбор <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
-      <a class="gcard full row-card dorm" href="/obshchezhitie.html" aria-label="Общежитие: 10 вопросов в приёмную комиссию — открыть чек-лист">
-        <span class="row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
-        <span class="row-body">
-          <span class="tag">Общежитие · чек-лист</span>
-          <strong class="gcard-title">Общежитие: 10 вопросов в приёмную комиссию</strong>
-          <span class="gcard-text">Наличие мест, стоимость и правила — плюс самопроверка «подойдёт ли тебе жизнь в общежитии» и разбор с ИИ. Без регистрации.</span>
-        </span>
-        <span class="gbtn gbtn-dark row-cta">Открыть чек-лист <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <a class="gcard tile tile-dorm" href="/obshchezhitie.html" aria-label="Общежитие: 10 вопросов в приёмную комиссию — открыть чек-лист">
+        <span class="tag">Общежитие · чек-лист</span>
+        <strong class="card-title">Общежитие: 10 вопросов в приёмную комиссию</strong>
+        <span class="card-text">Наличие мест, стоимость и правила — плюс самопроверка «подойдёт ли тебе жизнь в общежитии» и разбор с ИИ. Без регистрации.</span>
+        <span class="gbtn gbtn-dark card-btn">Открыть чек-лист <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
-      <a class="gcard full row-card ai-card" href="/ai.html" aria-label="Спросить ИИ-помощника по поступлению — открыть чат">
-        <span class="row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-        <span class="row-body">
-          <span class="tag">ИИ-помощник · бета · бесплатно</span>
-          <strong class="gcard-title">Спроси ИИ, как читать списки и что проверить</strong>
-          <span class="gcard-text">Объяснит ОВП и ВВП, согласие, приоритеты, минимальные баллы-2027 и с чего начать. Не заменяет правила вуза и не считает твои шансы.</span>
-        </span>
-        <span class="gbtn gbtn-primary row-cta">Открыть ИИ-помощника <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-
-      <section class="gcard half fork" aria-labelledby="forkTitle">
+      <section class="gcard tile tile-fork" aria-labelledby="forkTitle">
         <span class="tag">Развилка выбора</span>
         <h3 id="forkTitle">Платное, целевое или бюджет?</h3>
         <p>Сравни три пути по баллам и местам в калькуляторе — или ответь на 5 вопросов и получи персональную стратегию. Без гарантий и выдуманных процентов.</p>
-        <div class="stack-actions">
+        <div class="card-actions">
           <a class="gbtn gbtn-primary" href="/kalkulyator.html">Калькулятор: платное, целевое или бюджет? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="gbtn gbtn-glass" href="/strategiya.html">5 вопросов: какая стратегия подходит? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
       </section>
 
-      <section class="gcard half consent" aria-labelledby="consentTitle">
+      <section class="gcard tile tile-consent" aria-labelledby="consentTitle">
         <span class="tag">Согласие · чек-лист</span>
         <h3 id="consentTitle">Согласие: 5 ошибок за 48 часов до дедлайна</h3>
         <p>Чек-лист с таймлайном этапов и действиями «подать / переложить / не тянуть до 12:00». Без согласия место в списке не становится зачислением.</p>
         <div class="chips chips-line"><span>T−48 ч</span><span>T−24 ч</span><span>до 12:00 мск</span></div>
-        <a class="gbtn gbtn-primary entry-btn" href="/soglasie.html">Открыть чек-лист <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="gbtn gbtn-primary card-btn" href="/soglasie.html">Открыть чек-лист <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </section>
 
-      <section class="gcard full pricing" aria-labelledby="pricingTitle">
-        <span class="tag">Цены</span>
-        <h2 id="pricingTitle">Начать можно бесплатно</h2>
-        <div class="price-grid">
-          <div class="price-card price-free">
-            <span class="p-tag">1 вуз целиком — бесплатно</span>
-            <div class="p-name">Бесплатно</div>
-            <div class="p-amt">0 ₽</div>
-            <ul>
-              <li>Узнай шанс за 3 минуты — без регистрации</li>
-              <li>Маршрут из 5 вузов и подбор направлений — сразу</li>
-              <li>Один вуз из маршрута — полный разбор бесплатно</li>
-              <li>Все его направления, баллы зачисленных и сравнение с твоими баллами</li>
-              <li>Никаких курсов и звонков</li>
-            </ul>
-            <a class="gbtn gbtn-light" href="/cabinet.html">Узнать шанс за 3 минуты <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-          <div class="price-card price-paid">
-            <span class="p-tag">скоро · оплату ещё не подключили</span>
-            <div class="p-name">До приказа</div>
-            <div class="p-amt">990 ₽ <small>в год</small></div>
-            <ul>
-              <li>Остальные 4 вуза маршрута — все направления</li>
-              <li>11 класс — 990 ₽ разово до приказа-2027 · 9–10 класс — 990 ₽ в год до приказа твоего года</li>
-              <li>PDF и полная карта поступления</li>
-              <li>Сравнение «что если»: +10 / +15 баллов</li>
-              <li>Прошлые проходные, тренд и напоминания</li>
-            </ul>
-            <a class="gbtn gbtn-glass" href="/cabinet.html#proPanel">Что входит <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </div>
-      </section>
-
-      <a class="gcard full row-card rules-row" href="/rules-2027.html" aria-label="Правила приёма-2027 и изменения — смотреть изменения">
-        <span class="row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/></svg></span>
-        <span class="row-body">
-          <span class="tag">2027 · приказ № 1088</span>
-          <strong class="gcard-title">Правила приёма-2027 и изменения</strong>
-          <span class="gcard-text">Конкурсные группы, целевая квота, +15…+25 баллов за 4-й ЕГЭ в 17 пилотных вузах и даты приёма.</span>
-        </span>
-        <span class="gbtn gbtn-primary row-cta">Смотреть изменения <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <a class="gcard tile tile-ai" href="/ai.html" aria-label="Спросить ИИ-помощника по поступлению — открыть чат">
+        <span class="tag">ИИ-помощник · бета · бесплатно</span>
+        <strong class="card-title">Спроси ИИ, как читать списки и что проверить</strong>
+        <span class="card-text">Объяснит ОВП и ВВП, согласие, приоритеты, минимальные баллы-2027 и с чего начать. Не заменяет правила вуза и не считает твои шансы.</span>
+        <span class="gbtn gbtn-primary card-btn">Открыть ИИ-помощника <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
+
+      <section class="gcard tile price-free" aria-labelledby="priceFreeTitle">
+        <span class="p-tag">1 вуз целиком — бесплатно</span>
+        <h3 id="priceFreeTitle" class="p-name">Бесплатно</h3>
+        <div class="p-amt">0 ₽</div>
+        <ul class="price-list">
+          <li>Узнай шанс за 3 минуты — без регистрации</li>
+          <li>Маршрут из 5 вузов и подбор направлений — сразу</li>
+          <li>Один вуз из маршрута — полный разбор бесплатно</li>
+          <li>Все его направления, баллы зачисленных и сравнение с твоими баллами</li>
+          <li>Никаких курсов и звонков</li>
+        </ul>
+        <a class="gbtn gbtn-light card-btn" href="/cabinet.html">Узнать шанс за 3 минуты <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </section>
+
+      <section class="gcard tile price-paid" aria-labelledby="pricePaidTitle">
+        <span class="p-tag">скоро · оплату ещё не подключили</span>
+        <h3 id="pricePaidTitle" class="p-name">До приказа</h3>
+        <div class="p-amt">990 ₽ <small>в год</small></div>
+        <ul class="price-list">
+          <li>Остальные 4 вуза маршрута — все направления</li>
+          <li>11 класс — 990 ₽ разово до приказа-2027 · 9–10 класс — 990 ₽ в год до приказа твоего года</li>
+          <li>PDF и полная карта поступления</li>
+          <li>Сравнение «что если»: +10 / +15 баллов</li>
+          <li>Прошлые проходные, тренд и напоминания</li>
+        </ul>
+        <a class="gbtn gbtn-glass card-btn" href="/cabinet.html#proPanel">Что входит <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </section>
     </div>
   </main>
 
