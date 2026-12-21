@@ -133,9 +133,6 @@ body.home-glass{
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero-lead{max-width:700px;margin:20px auto 0!important;font-size:clamp(15.5px,1.35vw,19px);line-height:1.55;letter-spacing:-.01em;color:var(--muted);font-weight:450;animation:rise .7s .1s var(--ease) both}
-.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;animation:rise .7s .16s var(--ease) both}
-.hero-actions .gbtn{min-height:48px;padding:0 24px;font-size:15px}
-.hero-note{margin-top:14px!important;font:500 12.5px/1.4 var(--font);color:var(--muted)}
 
 /* ---------- сетка 3 × 4: двенадцать стеклянных карточек ---------- */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding-top:6px}
@@ -178,9 +175,9 @@ a.gcard:active{transform:scale(.985)}
 .tile-fork{background:radial-gradient(70% 60% at 0% 0%,rgba(221,214,254,.24),transparent 70%),linear-gradient(155deg,rgba(255,255,255,.72) 0%,rgba(250,250,255,.52) 100%);border-color:rgba(255,255,255,.85)}
 .tile-consent{background:radial-gradient(70% 100% at 100% 0%,rgba(251,207,232,.28),transparent 62%),linear-gradient(120deg,rgba(255,255,255,.7) 0%,rgba(243,232,255,.52) 55%,rgba(255,241,242,.55) 100%);border-color:rgba(255,255,255,.85)}
 .tile-consent .chips-line{margin:0 0 18px}
-.tile-ai{background:linear-gradient(120deg,rgba(237,233,254,.78) 0%,rgba(255,255,255,.58) 48%,rgba(255,255,255,.5) 100%);border-color:rgba(255,255,255,.85)}
 
-/* ---------- цены: два отдельных прямоугольника в конце ---------- */
+/* ---------- цены: два прямоугольника внизу, на всю ширину ряда ---------- */
+.gcard.price-wide{grid-column:span 6}
 .gcard.price-free{color:#fff;border-color:rgba(255,255,255,.22);background:radial-gradient(90% 90% at 15% 0%,rgba(129,140,248,.55),transparent 60%),linear-gradient(150deg,#4F46E5 0%,#4338CA 55%,#3730A3 100%);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 24px 44px -22px rgba(67,56,202,.65)}
 .gcard.price-paid{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5));border-color:rgba(255,255,255,.85);box-shadow:0 1px 0 #fff inset,0 16px 30px -22px rgba(15,23,42,.2)}
 .p-tag{align-self:flex-start;display:inline-flex;font:600 10.5px/1.3 var(--font);letter-spacing:.03em;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:rgba(255,255,255,.92);background:rgba(255,255,255,.12)}
@@ -209,6 +206,7 @@ a.gcard:active{transform:scale(.985)}
 /* ---------- адаптив ---------- */
 @media (max-width:980px){
   .gcard{grid-column:span 6}
+  .tile-consent{grid-column:span 12}
 }
 @media (max-width:760px){
   .hero-glass{padding:82px 6px 36px}
@@ -221,11 +219,9 @@ a.gcard:active{transform:scale(.985)}
   .hero-glass{padding:70px 2px 30px}
   .hero-glass h1{font-size:clamp(31px,9vw,40px);letter-spacing:-.045em}
   .hero-lead{font-size:15px;line-height:1.5;padding:0 6px}
-  .hero-actions{flex-direction:column;width:100%;max-width:340px;margin-left:auto;margin-right:auto;margin-top:24px;gap:10px}
-  .hero-actions .gbtn{width:100%}
-  .hero-note{font-size:11.5px;padding:0 8px}
   .bento{gap:14px;padding-top:4px}
   .gcard{grid-column:span 12;padding:20px;border-radius:22px}
+  .gcard.price-wide{grid-column:span 12}
   .gcard h3,.gcard .card-title{font-size:23px}
   .pixel-grid{top:14px;right:14px;grid-template-columns:repeat(5,10px);grid-auto-rows:10px;gap:6px;opacity:.6}
   .price-free,.price-paid{padding:22px 20px}
