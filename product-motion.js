@@ -275,11 +275,37 @@
     '::view-transition-new(root){animation:pp-vt-in .3s cubic-bezier(.2,.8,.2,1) both}' +
     '@keyframes pp-vt-out{to{opacity:0}}' +
     '@keyframes pp-vt-in{from{opacity:0;transform:translateY(6px)}}' +
+    '/* стартовая карточка → первый шаг кабинета */' +
+    '::view-transition-group(pp-entry-11),::view-transition-group(pp-entry-9),::view-transition-group(pp-entry-parents){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}' +
+    '::view-transition-old(pp-entry-11),::view-transition-old(pp-entry-9),::view-transition-old(pp-entry-parents){animation:pp-vt-card-out .3s ease-out both}' +
+    '::view-transition-new(pp-entry-11),::view-transition-new(pp-entry-9),::view-transition-new(pp-entry-parents){animation:pp-vt-card-in .3s .08s ease-in both}' +
+    '@keyframes pp-vt-card-out{to{opacity:0}}' +
+    '@keyframes pp-vt-card-in{from{opacity:0}}' +
     '::view-transition-group(pp-logo){animation-duration:.36s;animation-timing-function:cubic-bezier(.3,1.18,.5,1)}' +
     '::view-transition-old(pp-logo),::view-transition-new(pp-logo){animation-duration:.2s}' +
+    '/* горизонтальные ленты: нативная прокрутка с мягкой доводкой к элементам */' +
+    '.cab-path,.newtop .nlinks,.pp-head .pp-nav,.pill nav{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}' +
+    '.cab-path .cab-path-step,.newtop .nlinks a,.pp-head .pp-nav a,.pill nav a{scroll-snap-align:start}' +
     '@media print{.pp-rv{opacity:1}}' +
     '@media (prefers-reduced-motion:reduce){.pp-rv{opacity:1}.pp-press{transform:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}';
   (doc.head || doc.documentElement).appendChild(style);
+
+  /* Переход между страницами браузер может отменить (например, страница ещё не готова).
+     Обещания такого перехода обязаны быть обработаны, иначе отмена всплывает как ошибка страницы. */
+  function guardVT(e) {
+    var vt = e && e.viewTransition;
+    if (!vt) return;
+    ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (vt[k] && vt[k].catch) vt[k].catch(function () {}); });
+  }
+  win.addEventListener('pageswap', guardVT);
+  win.addEventListener('pagereveal', guardVT);
+  /* Браузер иногда отменяет межстраничный переход до события pagereveal (состояние страницы ещё не готово)
+     и сообщает об этом необработанным отказом обещания. Переход по ссылке при этом работает как обычно,
+     просто без анимации. Гасим именно этот отказ, остальные ошибки не трогаем. */
+  win.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason;
+    if (r && r.name === 'InvalidStateError' && /ViewTransition|view transition/i.test(String(r.message || ''))) e.preventDefault();
+  });
 
   function init() {
     var list = doc.querySelectorAll('.newtop,.pillwrap,[class$="-top"]');

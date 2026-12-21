@@ -71,8 +71,9 @@ table.open-table{width:100%;border-collapse:collapse;min-width:880px;font-size:1
 .open-info-card span{display:block;padding:9px 11px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 @media(max-width:700px){.open-info-grid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="/product-site.css?v=4">
-<script src="/product-motion.js?v=1" defer></script>
+<link rel="stylesheet" href="/product-site.css?v=5">
+<script src="/product-motion.js?v=2" defer></script>
+<script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
 <body class="vuz-light openness-page">
 <header class="newtop">
@@ -259,6 +260,6 @@ table.open-table{width:100%;border-collapse:collapse;min-width:880px;font-size:1
   }).catch(function(){ rows.innerHTML = '<tr><td colspan="6">Не удалось загрузить openness.json — обновите страницу.</td></tr>'; });
 })();
 </script>
-<script src="/ai-widget.js?v=20261221fluid1" defer></script>
+<script src="/ai-widget.js?v=20261221fluid2" defer></script>
 </body>
 </html>

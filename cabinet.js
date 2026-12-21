@@ -1169,6 +1169,13 @@
     var body = '<span class="cab-gen-body"><b>' + esc(c.title) + '</b>';
     if (kind === 'stat' && c.value) body += '<em class="cab-gen-value">' + esc(String(c.value).slice(0, 40)) + '</em>';
     if (c.text) body += '<small>' + esc(c.text) + '</small>';
+    if (kind === 'table' && Array.isArray(c.columns) && c.columns.length && Array.isArray(c.rows)) {
+      var cols = c.columns.slice(0, 3).map(function (x) { return esc(String(x).slice(0, 24)); });
+      var rows = c.rows.slice(0, 4).filter(function (r) { return Array.isArray(r) && r.length; }).map(function (r) {
+        return '<tr>' + cols.map(function (_, i) { return '<td>' + esc(String(r[i] == null ? '—' : r[i]).slice(0, 28)) + '</td>'; }).join('') + '</tr>';
+      });
+      body += '<span class="cab-gen-tablewrap"><table class="cab-gen-table"><thead><tr>' + cols.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></span>';
+    }
     if (Array.isArray(c.items) && c.items.length) body += '<span class="cab-gen-checks">' + c.items.slice(0, 4).map(function (it) { return '<span><i aria-hidden="true"></i>' + esc(String(it).slice(0, 90)) + '</span>'; }).join('') + '</span>';
     if (c.meta) body += '<em class="cab-gen-meta">' + esc(c.meta) + '</em>';
     body += '</span>';
@@ -1640,6 +1647,7 @@
   function init() {
     try {
       var sp = new URLSearchParams(location.search);
+      if (sp.get('entry')) { sp.delete('entry'); var qs0 = sp.toString(); history.replaceState(null, '', location.pathname + (qs0 ? '?' + qs0 : '') + (location.hash || '')); }
       var g = sp.get('grade');
       if (g && ['8', '9', '10', '11'].indexOf(g) !== -1) {
         state.klass = g;

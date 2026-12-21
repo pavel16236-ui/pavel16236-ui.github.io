@@ -212,6 +212,13 @@ a.gcard:active{transform:scale(.985)}
   .gcard:not(.price-free){background:rgba(255,255,255,.93)!important}
 }
 
+/* стартовые карточки «дорастают» до первого шага кабинета при переходе (широкие экраны) */
+@media (min-width:981px){
+  .entry-11{view-transition-name:pp-entry-11}
+  .entry-9{view-transition-name:pp-entry-9}
+  .tile-parents{view-transition-name:pp-entry-parents}
+}
+
 /* ---------- адаптив ---------- */
 @media (max-width:980px){
   .gcard{grid-column:span 6}

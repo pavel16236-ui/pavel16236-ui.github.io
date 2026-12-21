@@ -880,7 +880,6 @@
     if (isSheet()) PP.spring(panelEl, { y: H, opacity: 1 }, { from: { y: y0 }, velocity: { y: v0 }, response: 0.38, done: hidePanel });
     else PP.spring(panelEl, { x: 8, y: 8, scale: 0.96, opacity: 0 }, { from: { y: y0 }, velocity: { y: v0 }, response: 0.26, done: hidePanel });
     if (backdropEl && !backdropEl.hidden) PP.spring(backdropEl, { opacity: 0 }, { response: 0.22, done: function () { backdropEl.hidden = true; backdropEl.style.opacity = ''; } });
-    try { fabEl.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function hidePanel() {
@@ -889,6 +888,7 @@
     if (backdropEl) { backdropEl.hidden = true; backdropEl.style.opacity = ''; }
     fabEl.hidden = false;
     if (motion()) PP.spring(fabEl, { scale: 1, opacity: 1 }, { from: { scale: 0.8, opacity: 0 }, response: 0.4, damping: 0.8 });
+    try { fabEl.focus({ preventScroll: true }); } catch (e) {} /* фокус возвращается на кнопку после закрытия */
   }
 
   /* Шторка: тянется за пальцем 1:1, вверх — резинка, отпускание — проекция по инерции. */
