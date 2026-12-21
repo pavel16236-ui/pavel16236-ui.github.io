@@ -156,20 +156,19 @@ body.home-glass{
 
 /* ---------- hero ---------- */
 .hero-glass{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 16px 46px}
-.orb-stage{position:relative;width:112px;height:112px;display:grid;place-items:center;margin-bottom:28px;animation:rise .8s var(--ease) both}
-.orb-halo{position:absolute;inset:-44px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(99,102,241,.4) 0%,rgba(129,140,248,.2) 38%,rgba(99,102,241,0) 70%);filter:blur(6px);animation:haloPulse 7s ease-in-out infinite;pointer-events:none}
+.orb-stage{position:relative;width:140px;height:104px;display:grid;place-items:center;margin-bottom:30px;animation:rise .8s var(--ease) both}
+.orb-halo{position:absolute;inset:-40px -56px;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,rgba(99,102,241,.32) 0%,rgba(129,140,248,.15) 42%,rgba(99,102,241,0) 72%);filter:blur(8px);animation:haloPulse 7s ease-in-out infinite;pointer-events:none}
 .hero-orb{
   position:relative;isolation:isolate;overflow:hidden;
-  width:106px;height:106px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 32% 26%,#ffffff 0%,#dbe4ff 12%,#a5b4fc 28%,#6366f1 50%,#8b5cf6 68%,#38bdf8 88%,#7dd3fc 100%);
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -14px 28px rgba(49,46,129,.32) inset,0 30px 60px -24px rgba(79,70,229,.7),0 12px 30px -10px rgba(56,189,248,.4);
+  width:136px;height:96px;border-radius:28px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#26262B 0%,#0E0E10 52%,#000 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 26px 48px -22px rgba(10,10,20,.65),0 12px 26px -14px rgba(79,70,229,.34);
   animation:orbFloat 7s ease-in-out infinite;
 }
-.hero-orb::before{content:"";position:absolute;left:14%;top:8%;width:58%;height:40%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 42%,rgba(255,255,255,0) 72%);filter:blur(2px);transform:rotate(-18deg);pointer-events:none;z-index:2}
-.hero-orb::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:conic-gradient(from 200deg at 50% 50%,rgba(255,255,255,0) 0deg,rgba(255,255,255,.55) 40deg,rgba(125,211,252,.55) 95deg,rgba(167,139,250,.55) 160deg,rgba(244,114,182,.45) 220deg,rgba(255,255,255,0) 300deg);filter:blur(10px);mix-blend-mode:screen;opacity:.75;animation:orbSwirl 16s linear infinite;pointer-events:none;z-index:1}
-.orb-text{position:relative;z-index:3;font:800 30px/1 var(--font-display);letter-spacing:-.045em;color:#fff;text-shadow:0 2px 10px rgba(49,46,129,.45),0 1px 0 rgba(255,255,255,.25)}
-@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes orbSwirl{to{transform:rotate(360deg)}}
+.hero-orb::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 85% at 22% 0%,rgba(255,255,255,.17),rgba(255,255,255,0) 55%);pointer-events:none;z-index:1}
+.orb-text{position:relative;z-index:2;font:800 46px/1 var(--font-display);letter-spacing:-.045em;color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.16)}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes haloPulse{0%,100%{opacity:.8;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -374,10 +373,10 @@ a.gcard:active{transform:scale(.985)}
 }
 @media (max-width:760px){
   .hero-glass{padding:46px 6px 36px}
-  .orb-stage{width:98px;height:98px;margin-bottom:24px}
-  .hero-orb{width:92px;height:92px}
-  .orb-text{font-size:26px}
-  .orb-halo{inset:-30px}
+  .orb-stage{width:118px;height:88px;margin-bottom:24px}
+  .hero-orb{width:116px;height:82px;border-radius:24px}
+  .orb-text{font-size:39px}
+  .orb-halo{inset:-30px -44px}
   .hero-lead{margin-top:16px!important}
   .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;margin-top:32px}
   .fact + .fact::before{display:none}
@@ -395,9 +394,9 @@ a.gcard:active{transform:scale(.985)}
   .top nav{padding-top:7px;gap:0;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
   .top nav a{font-size:12.5px!important;padding:8px 10px!important}
   .hero-glass{padding:36px 2px 30px}
-  .orb-stage{width:88px;height:88px;margin-bottom:20px}
-  .hero-orb{width:84px;height:84px}
-  .orb-text{font-size:24px}
+  .orb-stage{width:110px;height:80px;margin-bottom:20px}
+  .hero-orb{width:108px;height:74px;border-radius:22px}
+  .orb-text{font-size:35px}
   .hero-glass h1{font-size:clamp(31px,9vw,40px);letter-spacing:-.045em}
   .hero-lead{font-size:15px;line-height:1.5;padding:0 6px}
   .hero-actions{flex-direction:column;width:100%;max-width:340px;margin-left:auto;margin-right:auto;margin-top:24px;gap:10px}
