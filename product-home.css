@@ -1,3 +1,7 @@
+/* Manrope (OFL) — кириллический аналог Figtree из референса: заголовок hero, орб и логотип */
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ===== Главная · Apple glass / light (2026–2027) ===== */
 :root{
   --bg:#F5F5F7;
@@ -18,6 +22,7 @@
   --radius:28px;
   --wrap:1240px;
   --font:"Inter","Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Manrope","Inter","Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 html{background:var(--bg)!important}
@@ -76,14 +81,13 @@ body.home-glass{
   font-family:var(--font)!important;font-size:14px!important;font-weight:650!important;letter-spacing:-.01em!important;
   line-height:1!important;text-transform:none!important;white-space:nowrap;flex-shrink:0;
 }
-.logo-orb{
-  position:relative;overflow:hidden;flex:0 0 auto;
-  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-  font:800 10.5px/1 var(--font);letter-spacing:-.04em;color:#fff;
-  background:radial-gradient(circle at 32% 28%,#ffffff 0%,#c7d2fe 16%,#818cf8 38%,#6366f1 58%,#8b5cf6 78%,#38bdf8 100%);
-  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 18px -8px rgba(79,70,229,.6);
+.logo-mark{
+  flex:0 0 auto;display:grid;place-items:center;
+  width:42px;height:30px;border-radius:9px;
+  font:800 11.5px/1 var(--font-display);letter-spacing:-.02em;color:#fff;
+  background:#0B0B0D;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 16px -8px rgba(0,0,0,.45);
 }
-.logo-orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 45% at 32% 24%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);pointer-events:none}
 .top .logo .pp-logo-ext{display:inline!important;font:650 14px/1 var(--font)!important;color:var(--ink)!important;letter-spacing:-.01em!important;background:transparent!important;padding:0!important;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top .logo .pp-logo-mob{display:none!important}
 .top nav{
@@ -163,23 +167,22 @@ body.home-glass{
 }
 .hero-orb::before{content:"";position:absolute;left:14%;top:8%;width:58%;height:40%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 42%,rgba(255,255,255,0) 72%);filter:blur(2px);transform:rotate(-18deg);pointer-events:none;z-index:2}
 .hero-orb::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:conic-gradient(from 200deg at 50% 50%,rgba(255,255,255,0) 0deg,rgba(255,255,255,.55) 40deg,rgba(125,211,252,.55) 95deg,rgba(167,139,250,.55) 160deg,rgba(244,114,182,.45) 220deg,rgba(255,255,255,0) 300deg);filter:blur(10px);mix-blend-mode:screen;opacity:.75;animation:orbSwirl 16s linear infinite;pointer-events:none;z-index:1}
-.orb-text{position:relative;z-index:3;font:800 30px/1 var(--font);letter-spacing:-.05em;color:#fff;text-shadow:0 2px 10px rgba(49,46,129,.45),0 1px 0 rgba(255,255,255,.25)}
+.orb-text{position:relative;z-index:3;font:800 30px/1 var(--font-display);letter-spacing:-.045em;color:#fff;text-shadow:0 2px 10px rgba(49,46,129,.45),0 1px 0 rgba(255,255,255,.25)}
 @keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes orbSwirl{to{transform:rotate(360deg)}}
 @keyframes haloPulse{0%,100%{opacity:.8;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 .hero-glass h1{
-  max-width:1140px;font-weight:700!important;font-size:clamp(34px,4.8vw,68px);line-height:1.04;letter-spacing:-.048em;
+  max-width:1140px;font-family:var(--font-display)!important;font-weight:700!important;font-size:clamp(34px,4.8vw,68px);line-height:1.06;letter-spacing:-.04em;
   color:var(--ink);text-wrap:balance;animation:rise .7s .05s var(--ease) both;
 }
-.hero-glass h1 .h1-in{color:var(--ink);font-weight:600}
+.hero-glass h1 .h1-in{color:var(--ink)}
 .hero-glass h1 .h1-accent{
-  background:linear-gradient(95deg,#4338CA 0%,#4F46E5 42%,#7C3AED 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-}
-@supports not ((background-clip:text) or (-webkit-background-clip:text)){
-  .hero-glass h1 .h1-accent{color:var(--indigo);-webkit-text-fill-color:var(--indigo)}
+  display:inline-block;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#0B0B0D;padding:.02em .17em .09em;margin:0 .02em;
+  border-radius:.24em;line-height:.98;letter-spacing:-.03em;vertical-align:-.03em;
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 18px 34px -16px rgba(0,0,0,.5);
 }
 .hero-lead{max-width:700px;margin:20px auto 0!important;font-size:clamp(15.5px,1.35vw,19px);line-height:1.55;letter-spacing:-.01em;color:var(--muted);font-weight:450;animation:rise .7s .1s var(--ease) both}
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;animation:rise .7s .16s var(--ease) both}
@@ -388,7 +391,7 @@ a.gcard:active{transform:scale(.985)}
   .wrap{padding:0 14px!important}
   .top{top:8px;margin-top:8px!important;padding:8px 12px!important;gap:8px 10px}
   .top .logo .pp-logo-ext{font-size:13px!important;max-width:190px}
-  .logo-orb{width:32px;height:32px;font-size:9.5px}
+  .logo-mark{width:38px;height:27px;border-radius:8px;font-size:10.5px}
   .top nav{padding-top:7px;gap:0;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
   .top nav a{font-size:12.5px!important;padding:8px 10px!important}
   .hero-glass{padding:36px 2px 30px}
