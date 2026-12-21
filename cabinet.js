@@ -1143,7 +1143,7 @@
     if (genLoading) {
       if (st) st.textContent = 'ИИ собирает…';
       if (sumEl) sumEl.hidden = true;
-      box.innerHTML = '<div class="cab-gen-loading"><i></i><span>ИИ собирает персональную панель под твой запрос…</span></div>';
+      if (!box.dataset.genSkel) { box.dataset.genSkel = '1'; delete box.dataset.genHtml; box.innerHTML = genSkeletonHtml(); }
       return;
     }
     if (genCards && genCards.length) {
@@ -1152,11 +1152,7 @@
         sumEl.hidden = false;
         sumEl.innerHTML = '<span>' + esc(genSummaryText || 'Персональная панель собрана по твоему запросу.') + '</span><button type="button" class="cab-gen-reset" id="cabGenReset">Авто</button>';
       }
-      box.innerHTML = '<div class="cab-gen-list">' + genCards.map(function (c) {
-        var inner = '<span class="cab-gen-body"><b>' + esc(c.title) + '</b>' + (c.text ? '<small>' + esc(c.text) + '</small>' : '') + (c.meta ? '<em class="cab-gen-meta">' + esc(c.meta) + '</em>' : '') + '</span><span class="cab-gen-go">→</span>';
-        var cls = 'cab-gen-item' + (c.tone === 'accent' ? ' accent' : (c.tone === 'warn' ? ' warn' : ''));
-        return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>';
-      }).join('') + '</div>';
+      genRender(box, genCards);
       return;
     }
     if (genError) {
@@ -1164,31 +1160,64 @@
     } else if (sumEl) sumEl.hidden = true;
     renderAutoGenPanel();
   }
+  /* GenUI · Fluid: четыре типа карточек — ссылка, показатель (stat), действие (action) и чек-лист.
+     Действия выполняются на месте существующими функциями кабинета; числа — только из профиля. */
+  var GEN_ACTIONS = { build_route: 'Собрать маршрут', open_route: 'Открыть маршрут', open_plan: 'Открыть план', parent_mode: 'Я родитель' };
+  function genCardHtml(c) {
+    var kind = c.kind || (c.action ? 'action' : 'link');
+    var cls = 'cab-gen-item' + (c.tone === 'accent' ? ' accent' : (c.tone === 'warn' ? ' warn' : '')) + ' kind-' + kind;
+    var body = '<span class="cab-gen-body"><b>' + esc(c.title) + '</b>';
+    if (kind === 'stat' && c.value) body += '<em class="cab-gen-value">' + esc(String(c.value).slice(0, 40)) + '</em>';
+    if (c.text) body += '<small>' + esc(c.text) + '</small>';
+    if (Array.isArray(c.items) && c.items.length) body += '<span class="cab-gen-checks">' + c.items.slice(0, 4).map(function (it) { return '<span><i aria-hidden="true"></i>' + esc(String(it).slice(0, 90)) + '</span>'; }).join('') + '</span>';
+    if (c.meta) body += '<em class="cab-gen-meta">' + esc(c.meta) + '</em>';
+    body += '</span>';
+    if (kind === 'action' && GEN_ACTIONS[c.action]) return '<div class="' + cls + '" data-gen-action="' + c.action + '">' + body + '<button type="button" class="cab-gen-act">' + esc(GEN_ACTIONS[c.action]) + '</button></div>';
+    return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + body + '<span class="cab-gen-go">→</span></a>' : '<div class="' + cls + '">' + body + '</div>';
+  }
+  function genRender(box, cards) {
+    var html = '<div class="cab-gen-list">' + cards.map(genCardHtml).join('') + '</div>';
+    if (box.dataset.genHtml === html) return; /* состояние не изменилось — не перезапускаем вход */
+    box.dataset.genHtml = html; delete box.dataset.genSkel;
+    box.innerHTML = html;
+    if (window.PP && PP.stagger && !PP.reduced()) PP.stagger(box.querySelectorAll('.cab-gen-item'), { step: 45, y: 8, scale: 0.98 }); /* поочерёдный вход */
+  }
+  function genSkeletonHtml() {
+    return '<div class="cab-gen-list" aria-busy="true">' + [92, 100, 74].map(function (w) {
+      return '<div class="cab-gen-item cab-gen-skel"><span class="cab-gen-skel-line" style="width:' + w + '%"></span><span class="cab-gen-skel-line short" style="width:' + Math.round(w * 0.58) + '%"></span></div>';
+    }).join('') + '</div>';
+  }
+  function runGenAction(name) {
+    if (name === 'build_route') { var b = $('cabBuildBtn'); if (b) b.click(); scrollToStep('route'); }
+    else if (name === 'parent_mode') { var pb = $('cabParentToggle'); if (pb) pb.click(); }
+    else if (name === 'open_route' || name === 'open_plan') {
+      var target = $(name === 'open_route' ? 'cabRouteCard' : 'cabPlanCard');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: (window.PP && !PP.reduced()) ? 'smooth' : 'auto', block: 'start' });
+    }
+  }
   function renderAutoGenPanel() {
     var box = $('cabGenPanel');
     if (!box) return;
     var cards = [];
-    if (!state.klass) cards.push({ t: 'Выбери класс и цель', d: 'Подсказки и сроки зависят от класса и цели поступления.', href: '#cabSectionProfile' });
+    if (!state.klass) cards.push({ title: 'Выбери класс и цель', text: 'Подсказки и сроки зависят от класса и цели поступления.', href: '#cabSectionProfile' });
     if (isAfter9()) {
-      if (!(state.after9 !== '' && Number(state.after9) >= 3) || !state.after9Track) cards.push({ t: 'Укажи средний балл и трек', d: 'После 9 класса: 10–11 класс или колледж (СПО).', href: '#cabSectionExams' });
+      if (!(state.after9 !== '' && Number(state.after9) >= 3) || !state.after9Track) cards.push({ title: 'Укажи средний балл и трек', text: 'После 9 класса: 10–11 класс или колледж (СПО).', href: '#cabSectionExams' });
     } else if (state.klass && (state.subjects.size < 3 || !(Number(state.score) >= 100))) {
-      cards.push({ t: 'Собери ЕГЭ и баллы', d: 'Нужно 3+ предмета и сумма 100+, чтобы считать маршрут.', href: '#cabSectionExams' });
+      cards.push({ title: 'Собери ЕГЭ и баллы', text: 'Нужно 3+ предмета и сумма 100+, чтобы считать маршрут.', href: '#cabSectionExams' });
     }
     var score = Number(state.score) || 0;
     if (!isAfter9() && score >= 100 && state.data && state.data.vuzs) {
       var n = countEligibleAt(score);
-      cards.push({ t: 'Выше минимума: ' + fmt(n) + ' ' + plural(n, ['направление', 'направления', 'направлений']), d: 'Сравнение с баллами зачисленных 2026 по твоим фильтрам.', href: '#cabScoreCard' });
+      cards.push({ kind: 'stat', title: 'Выше минимума зачисленных 2026', value: fmt(n) + ' ' + plural(n, ['направление', 'направления', 'направлений']), text: 'Сравнение с баллами зачисленных 2026 по твоим фильтрам.', href: '#cabScoreCard' });
     }
-    if (state.route && state.route.top5 && state.route.top5.length) cards.push({ t: 'Маршрут собран: ' + state.route.top5.length + ' вузов', d: 'Проверь списки, ОВП/ВВП и срок согласия.', href: '#cabRouteCard' });
-    else if (state.klass && (isAfter9() || score >= 100)) cards.push({ t: 'Собери маршрут 5×5', d: '5 вузов с приоритетами под твой профиль.', href: '#cabBuildBtn' });
+    if (state.route && state.route.top5 && state.route.top5.length) cards.push({ kind: 'action', action: 'open_route', title: 'Маршрут собран: ' + state.route.top5.length + ' вузов', text: 'Проверь списки, ОВП/ВПП и срок согласия.' });
+    else if (state.klass && (isAfter9() || score >= 100)) cards.push({ kind: 'action', action: 'build_route', title: 'Собери маршрут 5×5', text: '5 вузов с приоритетами под твой профиль.' });
     var planCount = readPlanItems().length;
-    if (planCount) cards.push({ t: 'В плане ' + planCount + ' ' + plural(planCount, ['программа', 'программы', 'программ']), d: 'Проверь приоритеты и добавь ещё направления.', href: '#cabPlanCard' });
-    else if (state.klass) cards.push({ t: 'Добавь программы в «Мой выбор»', d: 'Сохрани направления из каталога — они появятся в кабинете.', href: '/catalog.html' });
-    cards.push({ t: 'Дедлайны приёма-2027', d: '25 июля — заявления; 1 и 5 августа — согласие до 12:00 мск.', href: '/rules-2027.html' });
+    if (planCount) cards.push({ title: 'В плане ' + planCount + ' ' + plural(planCount, ['программа', 'программы', 'программ']), text: 'Проверь приоритеты и добавь ещё направления.', href: '#cabPlanCard' });
+    else if (state.klass) cards.push({ title: 'Добавь программы в «Мой выбор»', text: 'Сохрани направления из каталога — они появятся в кабинете.', href: '/catalog.html' });
+    cards.push({ kind: 'checklist', title: 'Дедлайны приёма-2027', items: ['25 июля — заявления', '1 и 5 августа — согласие до 12:00 мск'], href: '/rules-2027.html' });
     var shown = cards.slice(0, 3);
-    box.innerHTML = '<div class="cab-gen-list">' + shown.map(function (c) {
-      return '<a class="cab-gen-item" href="' + esc(c.href) + '"><span class="cab-gen-body"><b>' + esc(c.t) + '</b><small>' + esc(c.d) + '</small></span><span class="cab-gen-go">→</span></a>';
-    }).join('') + '</div>';
+    genRender(box, shown);
     var st = $('cabGenStatus');
     if (st) st.textContent = 'персонально · ' + shown.length;
   }
@@ -1197,6 +1226,7 @@
     var q = input ? input.value.trim() : '';
     if (!q) { genCards = null; genError = ''; genSummaryText = ''; genLoading = false; renderGenPanel(); return; }
     genLoading = true; genError = ''; genCards = null; genSummaryText = '';
+    var gbox = $('cabGenPanel'); if (gbox) delete gbox.dataset.genSkel;
     renderGenPanel();
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
@@ -1478,6 +1508,13 @@
     });
     var genForm = $('cabGenForm');
     if (genForm) genForm.addEventListener('submit', function (e) { e.preventDefault(); runGenUi(); });
+    var genBox = $('cabGenPanel');
+    if (genBox) genBox.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.cab-gen-act') : null;
+      if (!btn) return;
+      var item = btn.closest('[data-gen-action]');
+      if (item) runGenAction(item.getAttribute('data-gen-action'));
+    });
     var genBox = $('cabGenCard');
     if (genBox) genBox.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('#cabGenReset') : null;

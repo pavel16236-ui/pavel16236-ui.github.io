@@ -5,7 +5,7 @@ body.legacy-cabinet *{box-sizing:border-box}
 body.legacy-cabinet [hidden]{display:none!important}
 body.legacy-cabinet button,body.legacy-cabinet input,body.legacy-cabinet select{font:inherit;color:inherit}
 body.legacy-cabinet a{color:inherit}
-body.legacy-cabinet .newtop{position:sticky;top:0;z-index:40;background:rgba(250,250,250,.86);backdrop-filter:blur(14px);border-bottom:1px solid #E4E4E7;box-shadow:none}
+body.legacy-cabinet .newtop{position:sticky;top:0;z-index:40;background:rgba(250,250,250,.82);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid transparent;box-shadow:none}
 body.legacy-cabinet .newtop-in{display:flex;align-items:center;gap:24px;max-width:1360px;margin:0 auto;padding:0 24px;height:60px}
 body.legacy-cabinet .newtop .nlogo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;height:auto!important;box-shadow:none!important;color:#09090B!important}
 body.legacy-cabinet .newtop .nlogo .pp-logo-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:700 11px/1 "JetBrains Mono",monospace!important;letter-spacing:-.02em!important}
@@ -352,12 +352,7 @@ body.legacy-cabinet .cab-gen-go{flex-shrink:0;font:600 13px/1 "Inter",sans-serif
 
 /* ===== 2027 motion: scroll-driven, view transitions, spring ===== */
 :root{--ease-spring:cubic-bezier(.34,1.56,.64,1)}
-/* плавные переходы между страницами (cross-document View Transitions) */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:ppVtOut .16s ease both}
-::view-transition-new(root){animation:ppVtIn .28s cubic-bezier(.16,1,.3,1) both}
-@keyframes ppVtOut{to{opacity:0;transform:translateY(-4px)}}
-@keyframes ppVtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* переходы между страницами (cross-document View Transitions) задаёт product-motion.js — единые для всего сайта */
 
 /* scroll-driven акцент в шапке кабинета */
 @supports (animation-timeline: scroll()){
@@ -372,7 +367,7 @@ body.legacy-cabinet .cab-gen-go{flex-shrink:0;font:600 13px/1 "Inter",sans-serif
   body.legacy-cabinet .cab-btn:hover,body.legacy-cabinet .newtop .ncta:hover{transform:translateY(-1px)}
   body.legacy-cabinet .cab-btn:active,body.legacy-cabinet .newtop .ncta:active{transform:scale(.97);transition-duration:80ms}
 }
-body.legacy-cabinet .nlogo{view-transition-name:site-logo}
+body.legacy-cabinet .nlogo .pp-logo-mark{view-transition-name:pp-logo} /* общий якорь логотипа со всеми страницами */
 body.legacy-cabinet .cab-head h1{view-transition-name:page-title}
 @media(prefers-reduced-motion: reduce){
   body.legacy-cabinet .cab-hero-pixels{animation:none!important}
@@ -392,6 +387,19 @@ body.legacy-cabinet .cab-gen-reset:hover{background:#EEF2FF}
 body.legacy-cabinet .cab-gen-item.accent{background:#EEF2FF;border-color:#C7D2FE}
 body.legacy-cabinet .cab-gen-item.warn{background:#FFFBEB;border-color:#FDE68A}
 body.legacy-cabinet .cab-gen-meta{display:inline-block;margin-top:4px;padding:2px 6px;border-radius:5px;background:#F4F4F5;color:#71717A;font:600 9px/1.2 "Inter",sans-serif;font-style:normal}
+/* GenUI · Fluid: показатель, чек-лист, кнопка-действие, скелетон */
+body.legacy-cabinet .cab-gen-item{align-items:flex-start}
+body.legacy-cabinet .cab-gen-value{display:block;margin-top:3px;font:700 19px/1.05 "Inter",sans-serif;font-style:normal;letter-spacing:-.03em;color:#4F46E5;font-variant-numeric:tabular-nums}
+body.legacy-cabinet .cab-gen-checks{display:grid;gap:4px;margin-top:6px}
+body.legacy-cabinet .cab-gen-checks span{display:flex;align-items:flex-start;gap:6px;font:400 10.5px/1.35 "Inter",sans-serif;color:#3F3F46}
+body.legacy-cabinet .cab-gen-checks i{flex:0 0 auto;width:12px;height:12px;margin-top:1px;border-radius:4px;background:#4F46E5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/8px no-repeat}
+body.legacy-cabinet .cab-gen-act{flex-shrink:0;align-self:center;height:28px;padding:0 10px;border:0;border-radius:8px;background:#4F46E5;color:#fff;font:600 11px/1 "Inter",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .34s cubic-bezier(.34,1.42,.64,1),background .15s}
+body.legacy-cabinet .cab-gen-act:hover{background:#4338CA}
+body.legacy-cabinet .cab-gen-act:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+body.legacy-cabinet .cab-gen-skel{min-height:48px;flex-direction:column;align-items:stretch;justify-content:center;gap:7px}
+body.legacy-cabinet .cab-gen-skel-line{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,#EEF2FF 0%,#F4F4F5 45%,#EEF2FF 100%);background-size:220% 100%;animation:cabShimmer 1.3s ease-in-out infinite}
+body.legacy-cabinet .cab-gen-skel-line.short{height:7px}
+@keyframes cabShimmer{from{background-position:120% 0}to{background-position:-100% 0}}
 body.legacy-cabinet .cab-gen-loading{display:flex;align-items:center;gap:9px;padding:12px 10px;border:1px solid #E4E4E7;border-radius:10px;background:#FAFAFA;font:500 11.5px/1.4 "Inter",sans-serif;color:#71717A}
 body.legacy-cabinet .cab-gen-loading i{width:14px;height:14px;border-radius:50%;border:2px solid #E4E4E7;border-top-color:#4F46E5;animation:cabSpin .7s linear infinite;flex-shrink:0}
 @keyframes cabSpin{to{transform:rotate(360deg)}}

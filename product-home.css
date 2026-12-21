@@ -66,6 +66,7 @@ body.home-glass{
   border:1px solid rgba(255,255,255,.08);
   box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 20px -10px rgba(0,0,0,.5);
   transition:transform .22s var(--spring),box-shadow .22s var(--ease);
+  view-transition-name:pp-logo;
 }
 .corner-brand .logo:hover .logo-mark{transform:translateY(-1px) scale(1.02);box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 14px 24px -10px rgba(0,0,0,.55)}
 
@@ -78,7 +79,8 @@ body.home-glass{
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
   transition:transform .2s var(--spring),box-shadow .22s var(--ease),background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
 }
-.gbtn svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gbtn svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.gbtn:hover svg,.gbtn:focus-visible svg{transform:translateX(2px)}
 .gbtn-primary{
   color:#fff!important;border-color:rgba(67,56,202,.55);
   background:linear-gradient(180deg,#6366F1 0%,#4F46E5 100%);
@@ -162,6 +164,13 @@ a.gcard:active{transform:scale(.985)}
 .pixel-grid i:nth-child(2),.pixel-grid i:nth-child(4),.pixel-grid i:nth-child(7),.pixel-grid i:nth-child(9),.pixel-grid i:nth-child(12),.pixel-grid i:nth-child(14),.pixel-grid i:nth-child(17),.pixel-grid i:nth-child(19),.pixel-grid i:nth-child(22),.pixel-grid i:nth-child(24){background:rgba(99,102,241,.48);box-shadow:0 0 0 1px rgba(255,255,255,.55) inset}
 .entry-9 .pixel-grid i:nth-child(2),.entry-9 .pixel-grid i:nth-child(4),.entry-9 .pixel-grid i:nth-child(7),.entry-9 .pixel-grid i:nth-child(9),.entry-9 .pixel-grid i:nth-child(12),.entry-9 .pixel-grid i:nth-child(14),.entry-9 .pixel-grid i:nth-child(17),.entry-9 .pixel-grid i:nth-child(19),.entry-9 .pixel-grid i:nth-child(22),.entry-9 .pixel-grid i:nth-child(24){background:rgba(20,184,166,.44);box-shadow:0 0 0 1px rgba(255,255,255,.55) inset}
 .entry > *:not(.pixel-grid){position:relative;z-index:1}
+@keyframes ppPixel{0%,100%{opacity:.3}50%{opacity:1}}
+.entry-11 .pixel-grid i:nth-child(8),.entry-9 .pixel-grid i:nth-child(8){animation:ppPixel 5.2s ease-in-out infinite;animation-delay:0s}
+.entry-11 .pixel-grid i:nth-child(13),.entry-9 .pixel-grid i:nth-child(13){animation:ppPixel 5.2s ease-in-out infinite;animation-delay:-.9s}
+.entry-11 .pixel-grid i:nth-child(18),.entry-9 .pixel-grid i:nth-child(18){animation:ppPixel 5.2s ease-in-out infinite;animation-delay:-1.8s}
+.entry-11 .pixel-grid i:nth-child(23),.entry-9 .pixel-grid i:nth-child(23){animation:ppPixel 5.2s ease-in-out infinite;animation-delay:-2.7s}
+.entry-11 .pixel-grid i:nth-child(3),.entry-9 .pixel-grid i:nth-child(3){animation:ppPixel 5.2s ease-in-out infinite;animation-delay:-3.4s}
+.entry-11 .pixel-grid i:nth-child(15),.entry-9 .pixel-grid i:nth-child(15){animation:ppPixel 5.2s ease-in-out infinite;animation-delay:-4.2s}
 .entry .chips{margin:0 0 18px}
 
 /* ---------- остальные карточки: лёгкие оттенки стекла ---------- */

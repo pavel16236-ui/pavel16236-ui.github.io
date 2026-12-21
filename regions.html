@@ -47,7 +47,8 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 .reg-dorm a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:640px){.reg-tools{gap:7px}.reg-count{white-space:normal;flex-basis:100%}.reg-hint{font-size:11px}}
 </style>
-<link rel="stylesheet" href="/product-site.css?v=3">
+<link rel="stylesheet" href="/product-site.css?v=4">
+<script src="/product-motion.js?v=1" defer></script>
 <style id="regions-cards">
 /* ===== Регионы: карточки с переворотом по клику + таблица (Product 2027) ===== */
 .reg-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
@@ -67,6 +68,9 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 .rgface{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
 .rgfront{justify-content:space-between;cursor:pointer}
 .rgback{transform:rotateY(180deg);background:#FAFAFA;cursor:default}
+/* Fluid: нажатие на карточку — подсветка без сжатия; переворот — пружиной (product-motion.js) */
+.rgflip.pp-press{transform:none!important}
+.rgflip.pp-press .rgfront{background:#FCFCFD}
 @media(hover:hover){.rgflip:not(.is-flipped):hover .rgfront{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.06)}}
 .rgflip.is-flipped .rgback{border-color:#C7D2FE;box-shadow:0 8px 22px rgba(9,9,11,.05)}
 .rghead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
@@ -420,12 +424,15 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
       return;
     }
     grid.innerHTML = visible.map(function (r) { return cardHtml(infoByRow.get(r)); }).join('');
+    if (window.PP && PP.reveal) PP.reveal(grid, '.rgflip', { step: 14, cap: 220, y: 10 }); /* поочерёдный вход */
   }
   function toggleRegCard(card, forceClose) {
     if (!card) return;
     var name = card.getAttribute('data-region') || '';
     var flipped = forceClose ? false : !card.classList.contains('is-flipped');
     card.classList.toggle('is-flipped', flipped);
+    var inner = card.querySelector('.rgflip-inner');
+    if (inner && window.PP && PP.flipY && !PP.reduced()) PP.flipY(inner, flipped ? 180 : 0); /* пружина: разворот из текущего угла */
     if (name) {
       if (flipped) flippedRegions.add(name);
       else flippedRegions.delete(name);
@@ -477,6 +484,11 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
   }
   function applyView(view, save) {
     mode = view === 'table' ? 'table' : 'cards';
+    /* смена вида по нажатию — мягкий кросс-фейд (View Transitions), при загрузке — сразу */
+    if (save && window.PP && PP.vt && !PP.reduced()) {
+      try { localStorage.setItem('pp_regions_view_v1', mode); } catch (e) {}
+      PP.vt(function () { applyView(view, false); }); return;
+    }
     if (grid) grid.hidden = mode !== 'cards';
     if (tableWrap) tableWrap.hidden = mode !== 'table';
     viewBtns.forEach(function (b) {
@@ -636,5 +648,5 @@ th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity
 })();
 
 </script>
-<script src="/ai-widget.js?v=20261220prod3" defer></script>
+<script src="/ai-widget.js?v=20261221fluid1" defer></script>
 </body></html>

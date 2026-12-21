@@ -13,10 +13,10 @@ code,kbd,samp,.mono{font-family:"JetBrains Mono",monospace!important}
 .kicker,.label,[class$="-kicker"],.eyebrow{font-family:"JetBrains Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase;color:#71717A!important}
 [class$="-kicker"],[class$="-badge"],.badge,.tag,[class$="-tag"]{background:#EEF2FF!important;border:1px solid #C7D2FE!important;color:#4338CA!important;border-radius:99px!important;font-family:"JetBrains Mono",monospace!important}
 /* навигация со старым newtop */
-body .newtop{position:sticky!important;top:0;z-index:40;background:rgba(250,250,250,.9)!important;backdrop-filter:blur(14px);border-bottom:1px solid #E4E4E7!important;box-shadow:none!important}
+body .newtop{position:sticky!important;top:0;z-index:40;background:rgba(250,250,250,.82)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid transparent!important;box-shadow:none!important}
 body .newtop-in{max-width:1360px!important;margin:0 auto!important;padding:0 24px!important;height:60px!important;display:flex!important;align-items:center!important;gap:24px!important}
 body .newtop .nlogo{display:flex!important;align-items:center!important;gap:9px!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;color:#09090B!important;box-shadow:none!important;font:650 14px/1 "Inter",sans-serif!important;letter-spacing:-.02em!important}
-body .newtop .pp-logo-mark,body [class$="-top"] .pp-logo-mark,body .pill .pp-logo-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:700 11px/1 "JetBrains Mono",monospace!important;flex-shrink:0}
+body .newtop .pp-logo-mark,body [class$="-top"] .pp-logo-mark,body .pill .pp-logo-mark{view-transition-name:pp-logo;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:700 11px/1 "JetBrains Mono",monospace!important;flex-shrink:0}
 body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{display:inline!important;color:#09090B!important;font:650 14px/1 "Inter",sans-serif!important;letter-spacing:-.02em!important;white-space:nowrap}
 body .newtop .pp-logo-mob,body [class$="-top"] .pp-logo-mob{display:none!important}
 body .newtop .nlinks{display:flex!important;align-items:center!important;gap:2px!important;margin-left:auto!important;overflow-x:auto}
@@ -31,7 +31,7 @@ body [class$="-top"] nav a:hover{color:#09090B!important;background:#F4F4F5!impo
 body [class$="-top"] [class$="-logo"]{background:transparent!important;color:#09090B!important;font:650 14px/1 "Inter",sans-serif!important;padding:0!important;border-radius:0!important;text-decoration:none!important;display:flex!important;align-items:center!important;gap:9px!important}
 body [class$="-top"] [class$="-cta"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;padding:0 15px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 12.5px/1 "Inter",sans-serif!important;text-decoration:none!important}
 /* верхняя плашка-пилюля старых страниц */
-body .pillwrap{position:sticky;top:0;z-index:40;background:rgba(250,250,250,.92);backdrop-filter:blur(14px);border-bottom:1px solid #E4E4E7;padding:0!important}
+body .pillwrap{position:sticky;top:0;z-index:40;background:rgba(250,250,250,.82);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid transparent;padding:0!important}
 body .pillwrap .pill,body > .pill{max-width:1360px!important;margin:0 auto!important;padding:0 24px!important;height:60px!important;display:flex!important;align-items:center!important;gap:14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 body .pill .logo{background:transparent!important;color:#09090B!important;border:0!important;border-radius:0!important;padding:0!important;font:650 14px/1 "Inter",sans-serif!important;box-shadow:none!important}
 body .pill nav{display:flex!important;align-items:center!important;gap:2px!important;margin-left:auto!important;flex-wrap:wrap!important}
@@ -42,11 +42,11 @@ body .pill .cta,body .cta{display:inline-flex!important;align-items:center!impor
 .card,[class$="-card"],[class$="-panel"],[class$="-box"],[class$="-tile"],.linkcard,.price-card{background:#fff!important;background-image:none!important;border:1px solid #E4E4E7!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(9,9,11,.04)!important;color:#09090B!important}
 .card h2,[class$="-card"] h2,[class$="-card"] h3,[class$="-panel"] h2,[class$="-panel"] h3{color:#09090B!important;font-family:"Inter",sans-serif!important}
 /* кнопки */
-.btn,.pillcta,.cta,.ncta,.ai-cta,.sp-cta,.d7-cta,.ks-cta,.ovp-cta,.r27-cta,.btn-primary,button.primary{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:10px 16px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 13px/1.2 "Inter",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 1px 2px rgba(9,9,11,.14)!important;text-decoration:none!important;cursor:pointer}
+.btn,.pillcta,.cta,.ncta,.ai-cta,.sp-cta,.d7-cta,.ks-cta,.ovp-cta,.r27-cta,.btn-primary,button.primary{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:10px 16px!important;border:0!important;border-radius:10px!important;background:#09090B!important;color:#fff!important;font:600 13px/1.2 "Inter",sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 1px 2px rgba(9,9,11,.14)!important;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .34s cubic-bezier(.34,1.42,.64,1),background-color .18s ease,color .18s ease,box-shadow .2s ease}
 .btn.light,.btn.ghost,.btn.secondary,.btn.outline,.btn-white,.btn-light,.pillcta.light{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;box-shadow:none!important}
 .btn:hover,.pillcta:hover,.cta:hover,.ai-cta:hover,.sp-cta:hover,.d7-cta:hover,.ks-cta:hover,.ovp-cta:hover,.r27-cta:hover,.btn-primary:hover{background:#27272A!important;color:#fff!important}
 .btn.light:hover,.btn.ghost:hover,.btn.secondary:hover,.btn.outline:hover,.btn-light:hover{background:#F4F4F5!important;color:#09090B!important}
-.btn:active,.pillcta:active,.cta:active,.ai-cta:active,.sp-cta:active,.d7-cta:active,.ks-cta:active,.ovp-cta:active,.r27-cta:active{transform:scale(.97)}
+.btn:active,.pillcta:active,.cta:active,.ai-cta:active,.sp-cta:active,.d7-cta:active,.ks-cta:active,.ovp-cta:active,.r27-cta:active{transform:scale(.97);transition-duration:.07s}
 /* формы */
 input,select,textarea{background:#fff!important;border:1px solid #E4E4E7!important;border-radius:9px!important;color:#09090B!important;font-family:"Inter",sans-serif!important}
 input:focus,select:focus,textarea:focus{outline:none!important;border-color:#4F46E5!important;box-shadow:0 0 0 3px rgba(79,70,229,.14)!important}
@@ -115,4 +115,9 @@ body{margin:0!important}
 }
 @media(max-width:380px){
   body .newtop .pp-logo-ext,body [class$="-top"] .pp-logo-ext{font-size:12px!important;max-width:166px}
+}
+
+/* ===== Fluid: общие материалы; переходы между страницами задаёт product-motion.js ===== */
+@media (prefers-reduced-transparency:reduce){
+  body .newtop,body .pillwrap{background:#FAFAFA!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:#E4E4E7!important}
 }

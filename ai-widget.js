@@ -766,13 +766,43 @@
     row.className = 'pp-aiw-row ' + role + (opts.error ? ' error' : '');
     var bubble = document.createElement('div');
     bubble.className = 'pp-aiw-msg';
-    if (opts.typing) bubble.innerHTML = '<span class="pp-aiw-dots">•••</span> ' + esc(opts.typing || 'думаю…');
-    else if (role === 'assistant') bubble.innerHTML = linkify(text).replace(/\n/g, '<br>');
+    if (opts.typing) bubble.innerHTML = '<span class="pp-aiw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pp-aiw-sr">' + esc(opts.typing || 'думаю…') + '</span>';
+    else if (role === 'assistant') renderRich(bubble, text);
     else bubble.textContent = text;
     row.appendChild(bubble);
     msgsEl.appendChild(row);
     scrollBottom();
+    /* пузырь появляется пружиной из своего угла */
+    if (window.PP && !PP.reduced()) PP.spring(bubble, { y: 0, scale: 1, opacity: 1 }, { from: { y: 6, scale: 0.96, opacity: 0 }, response: 0.36 });
     return row;
+  }
+
+  /* Генеративный рендер ответа: не сплошной текст, а структура — абзацы, списки, акценты, ссылки. */
+  function renderRich(bubble, text) {
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var list = null;
+    function inline(s) {
+      return linkify(s).replace(/\*\*([^*\n]{1,120})\*\*/g, '<b>$1</b>').replace(/`([^`\n]{1,80})`/g, '<code>$1</code>');
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) { list = null; continue; }
+      var m = line.match(/^(?:[-*•—]|\d+[.)])\s+(.*)$/);
+      if (m) {
+        var tag = /^\d/.test(line) ? 'OL' : 'UL';
+        if (!list || list.tagName !== tag) { list = document.createElement(tag); bubble.appendChild(list); }
+        var li = document.createElement('li'); li.innerHTML = inline(m[1]); list.appendChild(li);
+        continue;
+      }
+      list = null;
+      var hm = line.match(/^#{1,4}\s+(.+)$/), bm = line.match(/^\*\*([^*\n]{1,80})\*\*[.!]?$/);
+      if (hm || bm) { var h = document.createElement('h4'); h.textContent = hm ? hm[1] : bm[1]; bubble.appendChild(h); continue; }
+      var p = document.createElement('p');
+      p.className = (line.length <= 90 && /:$/.test(line)) ? 'pp-aiw-lead' : '';
+      p.innerHTML = inline(line);
+      bubble.appendChild(p);
+    }
+    if (!bubble.childNodes.length) bubble.textContent = text;
   }
 
   function currentContextText() {
@@ -822,17 +852,82 @@
     state.open = true;
     updateContextBadge();
     scrollBottom();
+    animatePanelIn();
     try { inputEl.focus(); } catch (e) {}
   }
 
+  var sheetMq = window.matchMedia ? window.matchMedia('(max-width:600px)') : null;
+  function isSheet() { return !!(sheetMq && sheetMq.matches); }
+  var motion = function () { return !!(window.PP && !PP.reduced()); };
+
+  /* Вход: на десктопе панель вырастает из кнопки (правый нижний угол), на телефоне — шторка снизу. */
+  function animatePanelIn() {
+    if (!motion()) return;
+    if (isSheet()) PP.spring(panelEl, { y: 0, opacity: 1 }, { from: { y: panelEl.offsetHeight || 480, opacity: 1 }, response: 0.42, damping: 0.86 });
+    else PP.spring(panelEl, { x: 0, y: 0, scale: 1, opacity: 1 }, { from: { x: 8, y: 8, scale: 0.96, opacity: 0 }, response: 0.38 });
+    if (backdropEl) PP.spring(backdropEl, { opacity: 1 }, { from: { opacity: 0 }, response: 0.3 });
+  }
+
+  /* Выход — тем же путём, что вход. Если закрыли жестом, продолжаем с текущей позиции и скорости пальца. */
   function closePanel() {
     if (panelEl.hidden) return;
-    panelEl.hidden = true;
-    fabEl.hidden = false;
-    if (backdropEl) backdropEl.hidden = true;
     fabEl.setAttribute('aria-expanded', 'false');
     state.open = false;
-    try { fabEl.focus(); } catch (e) {}
+    var y0 = drag.y, v0 = drag.v;
+    drag.y = 0; drag.v = 0;
+    if (!motion()) { hidePanel(); try { fabEl.focus(); } catch (e) {} return; }
+    var H = panelEl.offsetHeight || 480;
+    if (isSheet()) PP.spring(panelEl, { y: H, opacity: 1 }, { from: { y: y0 }, velocity: { y: v0 }, response: 0.38, done: hidePanel });
+    else PP.spring(panelEl, { x: 8, y: 8, scale: 0.96, opacity: 0 }, { from: { y: y0 }, velocity: { y: v0 }, response: 0.26, done: hidePanel });
+    if (backdropEl && !backdropEl.hidden) PP.spring(backdropEl, { opacity: 0 }, { response: 0.22, done: function () { backdropEl.hidden = true; backdropEl.style.opacity = ''; } });
+    try { fabEl.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function hidePanel() {
+    panelEl.hidden = true;
+    panelEl.style.opacity = ''; panelEl.style.transform = '';
+    if (backdropEl) { backdropEl.hidden = true; backdropEl.style.opacity = ''; }
+    fabEl.hidden = false;
+    if (motion()) PP.spring(fabEl, { scale: 1, opacity: 1 }, { from: { scale: 0.8, opacity: 0 }, response: 0.4, damping: 0.8 });
+  }
+
+  /* Шторка: тянется за пальцем 1:1, вверх — резинка, отпускание — проекция по инерции. */
+  var drag = { id: 0, y: 0, v: 0, x0: 0, y0: 0, hist: [], active: false };
+  function rubber(over, dim) { var c = 0.55; return over * dim * c / (dim + c * Math.abs(over)); }
+  function dragStart(e) {
+    if (!isSheet() || !state.open || (e.button && e.button !== 0)) return;
+    if (!e.target.closest || !e.target.closest('.pp-aiw-head') || e.target.closest('a,button')) return;
+    drag.active = true; drag.id = e.pointerId; drag.x0 = e.clientX; drag.y0 = e.clientY; drag.y = 0; drag.v = 0;
+    drag.hist = [{ y: e.clientY, t: performance.now() }]; /* короткая история жеста — для устойчивой скорости */
+    try { panelEl.setPointerCapture(e.pointerId); } catch (err) {}
+    if (window.PP && PP.stop) PP.stop(panelEl); /* жест забирает шторку у пружины */
+    panelEl.style.transition = 'none';
+    e.preventDefault();
+  }
+  function dragMove(e) {
+    if (!drag.active || e.pointerId !== drag.id) return;
+    var dy = e.clientY - drag.y0, dx = e.clientX - drag.x0;
+    if (Math.abs(dx) > Math.abs(dy) + 24) return;
+    var H = panelEl.offsetHeight || 480;
+    drag.y = dy > 0 ? dy : rubber(dy, H);
+    var t = performance.now(), h = drag.hist;
+    h.push({ y: e.clientY, t: t });
+    while (h.length > 2 && t - h[0].t > 120) h.shift(); /* окно ~120 мс, как у Apple: скорость не дёргается на одном событии */
+    var a = h[0], z = h[h.length - 1];
+    if (z.t - a.t > 4) drag.v = (z.y - a.y) / ((z.t - a.t) / 1000);
+    panelEl.style.transform = 'translate3d(0,' + drag.y.toFixed(1) + 'px,0)';
+    panelEl.style.opacity = (1 - Math.max(0, drag.y) / H * 0.45).toFixed(3);
+  }
+  function dragEnd(e) {
+    if (!drag.active || (e && e.pointerId != null && e.pointerId !== drag.id)) return;
+    drag.active = false;
+    try { panelEl.releasePointerCapture(drag.id); } catch (err) {}
+    var H = panelEl.offsetHeight || 480;
+    var projected = drag.y + drag.v / 1000 * 0.998 / (1 - 0.998);
+    if (drag.y > H * 0.32 || projected > H * 0.55 || drag.v > 520) closePanel();
+    else if (motion()) PP.spring(panelEl, { y: 0, opacity: 1 }, { response: 0.4, damping: 0.8 });
+    else { panelEl.style.transform = ''; panelEl.style.opacity = ''; }
+    drag.y = 0; drag.v = 0;
   }
 
   function togglePanel() {
@@ -1019,8 +1114,8 @@
         '.pp-aiw{right:12px;bottom:12px}' +
         '.pp-aiw-fab{min-height:44px;padding:10px 15px;font-size:13px}' +
         '.pp-aiw-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:0;background:rgba(2,6,23,.55)}' +
-        '.pp-aiw-panel{left:0;right:0;bottom:0;width:auto;max-width:none;height:min(82vh,620px);max-height:82vh;border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);z-index:1;animation:ppAiSheetUp .22s ease-out}' +
-        '.pp-aiw-head{padding:15px 13px 11px;position:relative}' +
+        '.pp-aiw-panel{left:0;right:0;bottom:0;width:auto;max-width:none;height:min(82vh,620px);max-height:82vh;border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);z-index:1;animation:none!important;will-change:transform}' +
+        '.pp-aiw-head{padding:15px 13px 11px;position:relative;touch-action:none}' +
         '.pp-aiw-head::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:999px;background:#475569}' +
         '.pp-aiw-chips{max-height:140px}' +
         '.pp-aiw-msgs{min-height:100px}' +
@@ -1033,32 +1128,44 @@
       + '.pp-aiw .pp-aiw-fab{background:#09090B!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(9,9,11,.18)!important;font:600 13px/1 "Inter",sans-serif!important;min-height:44px!important;padding:11px 16px!important}'
       + '.pp-aiw .pp-aiw-fab:hover{background:#27272A!important;transform:translateY(-1px)!important}'
       + '.pp-aiw .pp-aiw-fab .pp-aiw-spark{color:#C7D2FE!important}'
-      + '.pp-aiw .pp-aiw-panel{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;border-radius:16px!important;box-shadow:0 24px 60px rgba(9,9,11,.18)!important;animation:ppAiPop .22s cubic-bezier(.16,1,.3,1)!important}'
-      + '.pp-aiw .pp-aiw-head{background:#fff!important;border-bottom:1px solid #E4E4E7!important;padding:13px 14px 12px!important}'
+      + '.pp-aiw .pp-aiw-panel{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;border-radius:16px!important;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 60px rgba(9,9,11,.18)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:none!important;transform-origin:100% 100%}'
+      + '.pp-aiw .pp-aiw-head{background:transparent!important;border-bottom:1px solid rgba(9,9,11,.06)!important;padding:13px 14px 12px!important}'
       + '.pp-aiw .pp-aiw-title{color:#09090B!important;font:650 13.5px/1.25 "Inter",sans-serif!important;display:flex;align-items:center;gap:6px}'
       + '.pp-aiw .pp-aiw-title .pp-aiw-spark{color:#4F46E5!important;display:inline-flex}'
       + '.pp-aiw .pp-aiw-badge{color:#71717A!important;font:500 10.5px/1.4 "Inter",sans-serif!important}'
       + '.pp-aiw .pp-aiw-icon{background:#F4F4F5!important;color:#52525B!important;border-radius:8px!important;width:28px!important;height:28px!important}'
       + '.pp-aiw .pp-aiw-icon:hover{background:#E4E4E7!important;color:#09090B!important}'
-      + '.pp-aiw .pp-aiw-ctx{background:#FAFAFA!important;border-bottom:1px solid #E4E4E7!important;color:#52525B!important}'
+      + '.pp-aiw .pp-aiw-ctx{background:rgba(9,9,11,.03)!important;border-bottom:1px solid rgba(9,9,11,.06)!important;color:#52525B!important}'
       + '.pp-aiw .pp-aiw-ctx b{color:#09090B!important}'
       + '.pp-aiw .pp-aiw-ctx-clear{color:#4F46E5!important}'
-      + '.pp-aiw .pp-aiw-chips{background:#fff!important;border-bottom:1px solid #F4F4F5!important}'
+      + '.pp-aiw .pp-aiw-chips{background:transparent!important;border-bottom:1px solid rgba(9,9,11,.06)!important}'
       + '.pp-aiw .pp-aiw-chip{background:#FAFAFA!important;border:1px solid #E4E4E7!important;color:#3F3F46!important;border-radius:9px!important;font:500 11.5px/1.35 "Inter",sans-serif!important}'
       + '.pp-aiw .pp-aiw-chip:hover{border-color:#C7D2FE!important;background:#EEF2FF!important;color:#3730A3!important}'
-      + '.pp-aiw .pp-aiw-msgs{background:#fff!important}'
+      + '.pp-aiw .pp-aiw-msgs{background:transparent!important}'
       + '.pp-aiw .pp-aiw-row.user .pp-aiw-msg{background:#09090B!important;color:#fff!important;border-radius:12px 12px 4px 12px!important}'
       + '.pp-aiw .pp-aiw-row.assistant .pp-aiw-msg{background:#EEF2FF!important;color:#1E1B4B!important;border:1px solid #C7D2FE!important;border-radius:12px 12px 12px 4px!important}'
       + '.pp-aiw .pp-aiw-row.error .pp-aiw-msg{background:#FEF2F2!important;color:#991B1B!important;border:1px solid #FECACA!important}'
       + '.pp-aiw .pp-aiw-msg a{color:#4F46E5!important}'
-      + '.pp-aiw .pp-aiw-dots{color:#4F46E5!important}'
-      + '.pp-aiw .pp-aiw-form{background:#FAFAFA!important;border-top:1px solid #E4E4E7!important}'
+      + '.pp-aiw .pp-aiw-dots{display:inline-flex;align-items:center;gap:3px;height:14px}'
+      + '.pp-aiw .pp-aiw-dots i{width:6px;height:6px;border-radius:50%;background:#4F46E5;animation:ppDot 1.2s ease-in-out infinite}'
+      + '.pp-aiw .pp-aiw-dots i:nth-child(2){animation-delay:.15s}.pp-aiw .pp-aiw-dots i:nth-child(3){animation-delay:.3s}'
+      + '@keyframes ppDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}'
+      + '.pp-aiw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+      + '.pp-aiw .pp-aiw-msg p{margin:0}.pp-aiw .pp-aiw-msg p+p{margin-top:6px}.pp-aiw .pp-aiw-msg p.pp-aiw-lead{font-weight:600;color:#1E1B4B}'
+      + '.pp-aiw .pp-aiw-msg h4{margin:6px 0 2px;font:650 12px/1.3 "Inter",sans-serif;color:#312E81}.pp-aiw .pp-aiw-msg h4:first-child{margin-top:0}'
+      + '.pp-aiw .pp-aiw-msg ul,.pp-aiw .pp-aiw-msg ol{margin:4px 0 0;padding-left:16px;display:grid;gap:3px}.pp-aiw .pp-aiw-msg li{font-size:12px;line-height:1.45}'
+      + '.pp-aiw .pp-aiw-msg b{color:#312E81;font-weight:650}.pp-aiw .pp-aiw-msg code{font:600 11px/1.3 "JetBrains Mono",ui-monospace,monospace;background:rgba(79,70,229,.08);padding:1px 4px;border-radius:4px}'
+      + '.pp-aiw .pp-aiw-row.user .pp-aiw-msg{transform-origin:100% 100%}.pp-aiw .pp-aiw-row.assistant .pp-aiw-msg{transform-origin:0 100%}'
+      + '.pp-aiw .pp-aiw-backdrop{will-change:opacity}'
+      + '@media (prefers-reduced-motion:reduce){.pp-aiw .pp-aiw-dots i{animation:none!important}.pp-aiw .pp-aiw-dots i:nth-child(2){opacity:.2}.pp-aiw .pp-aiw-dots i:nth-child(3){opacity:.1}}'
+      + '@media (prefers-reduced-transparency:reduce){.pp-aiw .pp-aiw-panel{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:#E4E4E7!important}}'
+      + '.pp-aiw .pp-aiw-form{background:rgba(9,9,11,.03)!important;border-top:1px solid rgba(9,9,11,.06)!important}'
       + '.pp-aiw .pp-aiw-input{background:#fff!important;color:#09090B!important;border:1px solid #E4E4E7!important;border-radius:9px!important;font:500 12.5px/1.35 "Inter",sans-serif!important}'
       + '.pp-aiw .pp-aiw-input:focus{border-color:#4F46E5!important;box-shadow:0 0 0 3px rgba(79,70,229,.14)!important}'
       + '.pp-aiw .pp-aiw-input::placeholder{color:#A1A1AA!important}'
       + '.pp-aiw .pp-aiw-send{background:#4F46E5!important;border-radius:9px!important}'
       + '.pp-aiw .pp-aiw-send:hover{background:#4338CA!important}'
-      + '.pp-aiw .pp-aiw-foot{background:#FAFAFA!important;color:#A1A1AA!important;padding:0 12px 11px!important}'
+      + '.pp-aiw .pp-aiw-foot{background:rgba(9,9,11,.03)!important;color:#71717A!important;padding:0 12px 11px!important}'
       + '.pp-aiw .pp-aiw-foot a{color:#4F46E5!important}'
       + '@media(max-width:600px){.pp-aiw .pp-aiw-panel{border-radius:18px 18px 0 0!important;left:0;right:0;bottom:0}.pp-aiw .pp-aiw-backdrop:not([hidden]){background:rgba(9,9,11,.35)!important}.pp-aiw .pp-aiw-head::before{background:#D4D4D8!important}}'
       + '.pp-aiw button:focus-visible,.pp-aiw input:focus-visible,.pp-aiw a:focus-visible{outline:none!important;box-shadow:0 0 0 3px rgba(79,70,229,.25)!important}';
@@ -1118,6 +1225,10 @@
       chips.appendChild(b);
     });
 
+    panelEl.addEventListener('pointerdown', dragStart);
+    panelEl.addEventListener('pointermove', dragMove);
+    panelEl.addEventListener('pointerup', dragEnd);
+    panelEl.addEventListener('pointercancel', dragEnd);
     fabEl.addEventListener('click', togglePanel);
     wrap.querySelector('#ppAiClose').addEventListener('click', closePanel);
     if (backdropEl) backdropEl.addEventListener('click', closePanel);

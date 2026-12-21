@@ -239,7 +239,8 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/ui.css">
   <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=3">
+<link rel="stylesheet" href="/product-site.css?v=4">
+<script src="/product-motion.js?v=1" defer></script>
 <style id="catalog-flip">
 /* ===== Каталог: компактные карточки с переворотом по клику (Product 2027) ===== */
 #list.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:40px;align-items:start}
@@ -340,10 +341,15 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 .region-notice button:hover{background:#fff;border-color:#818CF8}
 
 /* --- обратная сторона: 3 мини-вкладки (Баллы и ЕГЭ / Места и квоты / О вузе) --- */
-.fc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;margin-top:6px;border:1px solid #E4E4E7;border-radius:9px;background:#F4F4F5;flex:0 0 auto}
+.fc-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;margin-top:6px;border:1px solid #E4E4E7;border-radius:9px;background:#F4F4F5;flex:0 0 auto}
+/* Fluid: один индикатор скользит между вкладками пружиной (product-motion.js) */
+.fc-tab-ind{position:absolute;left:2px;top:2px;bottom:2px;width:calc((100% - 8px)/3);border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.10);pointer-events:none;transform:translateX(calc(var(--i,0)*(100% + 2px)))}
+.fc-tab{position:relative;z-index:1}
+.flipcard.pp-press{transform:none!important}
+.flipcard.pp-press .fc-front{background:#FCFCFD}
 .fc-tab{height:24px;padding:0 4px;border:0;border-radius:7px;background:transparent;color:#52525B;font:600 10px/1 "Inter",sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s,box-shadow .15s}
 .fc-tab:hover{color:#09090B}
-.fc-tab.is-active{background:#fff;color:#09090B;box-shadow:0 1px 2px rgba(9,9,11,.10)}
+.fc-tab.is-active{background:transparent;color:#09090B}
 .fc-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.22)}
 .fc-pane[hidden]{display:none!important}
 .fc-back .fc-back-scroll{margin:6px 0 5px}
@@ -787,7 +793,7 @@ function render(){
       +'</section>'
       +'<section class="fc-face fc-back" aria-hidden="'+(flipped?'false':'true')+'"'+(flipped?'':' inert')+'>'
         +'<div class="fc-back-head"><div class="fc-back-title"><span class="fc-overline">Полная карточка · 2026</span><b title="'+esc(v[0])+'">'+esc(v[0])+'</b></div><span class="fc-code">'+esc(fcVal(v[3]))+'</span></div>'
-        +'<div class="fc-tabs" role="tablist" aria-label="Разделы карточки">'
+        +'<div class="fc-tabs" role="tablist" aria-label="Разделы карточки"><i class="fc-tab-ind" aria-hidden="true" style="--i:'+(tab==='places'?1:tab==='org'?2:0)+'"></i>'
           +'<button type="button" class="fc-tab'+(tab==='scores'?' is-active':'')+'" role="tab" aria-selected="'+(tab==='scores'?'true':'false')+'" data-fc-tab="scores">Баллы и ЕГЭ</button>'
           +'<button type="button" class="fc-tab'+(tab==='places'?' is-active':'')+'" role="tab" aria-selected="'+(tab==='places'?'true':'false')+'" data-fc-tab="places">Места и квоты</button>'
           +'<button type="button" class="fc-tab'+(tab==='org'?' is-active':'')+'" role="tab" aria-selected="'+(tab==='org'?'true':'false')+'" data-fc-tab="org">О вузе</button>'
@@ -840,9 +846,16 @@ function render(){
   if(more){
     if(rows.length>SHOWN){
       more.innerHTML='<button type="button" id="listMoreBtn">Показать ещё '+Math.min(60, rows.length-SHOWN)+' из '+(rows.length-SHOWN)+'</button>';
-      const mb=document.getElementById('listMoreBtn'); if(mb) mb.onclick=function(){ SHOWN+=60; render(); };
+      const mb=document.getElementById('listMoreBtn'); if(mb) mb.onclick=function(){ SHOWN+=60; skipReveal=true; render(); };
     } else more.innerHTML='';
   }
+  afterRender();
+}
+/* Fluid: карточки входят поочерёдно после отрисовки по фильтрам; точечные перерисовки — без анимации */
+let skipReveal=false;
+function afterRender(){
+  if(skipReveal){skipReveal=false;return;}
+  if(window.PP&&PP.reveal)PP.reveal(document.getElementById('list'),'.flipcard',{step:14,cap:240,y:10});
 }
 function toggleFlipCard(card,forceClose){
   if(!card) return;
@@ -850,6 +863,8 @@ function toggleFlipCard(card,forceClose){
   const flipped=forceClose?false:!card.classList.contains('is-flipped');
   card.classList.toggle('is-flipped',flipped);
   if(fid){ if(flipped) FLIPPED.add(fid); else FLIPPED.delete(fid); }
+  const inner=card.querySelector('.flipcard-inner');
+  if(inner&&window.PP&&PP.flipY&&!PP.reduced())PP.flipY(inner,flipped?180:0); /* пружина: клик на лету разворачивает из текущего угла */
   const front=card.querySelector('.fc-front'), back=card.querySelector('.fc-back'), btn=card.querySelector('.fc-flip');
   if(front){front.setAttribute('aria-hidden',flipped?'true':'false');if(flipped)front.setAttribute('inert','');else front.removeAttribute('inert');}
   if(back){back.setAttribute('aria-hidden',flipped?'false':'true');if(flipped)back.removeAttribute('inert');else back.setAttribute('inert','');}
@@ -860,7 +875,7 @@ function toggleTop(vuz,btn){
   if(i>=0){TOP.splice(i,1);btn.classList.remove('on');btn.setAttribute('aria-pressed','false');}
   else { if(TOP.length>=5){alert('Можно выбрать не больше 5 вузов');return;} TOP.push(vuz);btn.classList.add('on');btn.setAttribute('aria-pressed','true'); }
   localStorage.setItem('pp_top',JSON.stringify(TOP));
-  render();
+  skipReveal=true; render();
 }
 function togglePlan(key,btn){
   const i=saved.indexOf(key);
@@ -898,6 +913,10 @@ function togglePlan(key,btn){
         if(pane.getAttribute('data-pane')===target) pane.removeAttribute('hidden');
         else pane.setAttribute('hidden','');
       });
+      const ind=card.querySelector('.fc-tab-ind'),idx=['scores','places','org'].indexOf(target);
+      if(ind){ ind.style.setProperty('--i',idx); if(window.PP&&PP.spring&&!PP.reduced())PP.spring(ind,{x:idx*(ind.getBoundingClientRect().width+2)},{response:.32}); else ind.style.transform=''; }
+      const pane=card.querySelector('.fc-pane[data-pane="'+target+'"]');
+      if(pane&&window.PP&&PP.spring&&!PP.reduced())PP.spring(pane,{opacity:1},{from:{opacity:0},response:.26});
       const sc=card.querySelector('.fc-back-scroll'); if(sc) sc.scrollTop=0;
       return;
     }
@@ -916,7 +935,8 @@ function togglePlan(key,btn){
     if(t.closest('a,button,input,select,textarea,label')) return;
     const card=t.closest('.flipcard');
     if(!card) return;
-    if(t.closest('.fc-front')){
+    const inner=card.querySelector('.flipcard-inner');
+    if(t.closest('.fc-front')||(inner&&window.PP&&PP.isMoving&&PP.isMoving(inner))){ /* клик по летящей карточке — разворот из текущего угла */
       if(window.getSelection && String(window.getSelection()).trim()) return;
       toggleFlipCard(card);
     }
@@ -1609,6 +1629,6 @@ Promise.all([fetch('/catalog_ege.json?v=2026-12-19').then(r=>{if(!r.ok)throw new
 <script src="/internal.js?v=20261220slogan1"></script>
 <script src="/ui.js?v=20261220cab7"></script>
   <script src="/mvp-limits.js"></script>
-<script src="/ai-widget.js?v=20261220prod3" defer></script>
+<script src="/ai-widget.js?v=20261221fluid1" defer></script>
 </body>
 </html>
