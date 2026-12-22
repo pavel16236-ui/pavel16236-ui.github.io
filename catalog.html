@@ -240,12 +240,12 @@ h3{font-family:"Unbounded",sans-serif!important;letter-spacing:-.01em}
 <link rel="stylesheet" href="/ui.css">
   <link rel="stylesheet" href="/mvp-limits.css">
 <link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=3" defer></script>
+<script src="/product-motion.js?v=4" defer></script>
 <style id="catalog-flip">
 /* ===== Каталог: компактные карточки с переворотом по клику (Product 2027) ===== */
 #list.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:40px;align-items:start}
 .flipcard{position:relative;height:286px;min-width:0;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.flipcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.flipcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform var(--duration-very-slow,.5s) var(--ease-smooth-out,cubic-bezier(.22,1,.36,1))}
 .flipcard.is-flipped .flipcard-inner{transform:rotateY(180deg)}
 .fc-face{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;padding:14px;border:1px solid #E4E4E7;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.04);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;transition:border-color .16s ease,box-shadow .16s ease;cursor:default}
 .fc-front{cursor:pointer}

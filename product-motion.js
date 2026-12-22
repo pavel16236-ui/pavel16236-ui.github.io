@@ -862,9 +862,9 @@
     if (pLvl) PP.pillGroup(pLvl, '.puls-tab', function (b) { return b.classList.contains('active'); });
     var pRank = doc.getElementById('pulsRankTabs');
     if (pRank) PP.pillGroup(pRank, '.puls-tab', function (b) { return b.classList.contains('active'); });
-    var rView = doc.querySelector('.reg-view');
+    var rView = doc.querySelector('.reg-viewswitch');
     if (rView) PP.pillGroup(rView, '.reg-vbtn', function (b) { return b.classList.contains('is-active'); });
-    var rChips = doc.querySelector('.reg-qchips');
+    var rChips = doc.querySelector('.reg-quick');
     if (rChips) PP.pillGroup(rChips, '.reg-qchip', function (b) { return b.classList.contains('is-active'); });
 
     /* Однократный React Bits Count-Up для KPI пульса и фактов кабинета при появлении цифр */
