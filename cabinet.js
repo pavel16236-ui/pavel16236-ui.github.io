@@ -778,13 +778,42 @@
     renderRoute(); renderStatuses();
     showToast('Добавлено в план 5×5');
   }
+  function movePlanItem(key, dir) {
+    var plans = load('pp_plan', []);
+    if (!Array.isArray(plans)) return;
+    var idx = plans.indexOf(key);
+    var nextIdx = idx + dir;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= plans.length) return;
+    var tmp = plans[idx];
+    plans[idx] = plans[nextIdx];
+    plans[nextIdx] = tmp;
+    /* Обновляем приоритеты внутри вуза в pp_prio */
+    var prio = load('pp_prio', {}) || {};
+    if (!prio.order || typeof prio.order !== 'object') prio.order = {};
+    var byVuz = {};
+    plans.forEach(function (k) {
+      var v = parsePlanKey(k).vuz;
+      if (!byVuz[v]) byVuz[v] = [];
+      byVuz[v].push(k);
+    });
+    prio.order = byVuz;
+    save('pp_prio', prio);
+    save('pp_plan', plans);
+    var updateDom = function () {
+      renderPlanCard();
+      renderPlanInsights();
+      renderQuickNav();
+    };
+    if (window.PP && PP.vt && !PP.reduced()) PP.vt(updateDom); else updateDom();
+  }
+
   function renderPlanCard() {
     var box = $('cabPlanContent'), st = $('cabPlanStatus');
     if (!box) return;
     var items = readPlanItems();
     if (!items.length) {
       if (st) { st.textContent = 'пусто'; st.className = 'cab-status muted'; }
-      box.innerHTML = '<div class="cab-route-empty">Пока в кабинете нет сохранённых программ. Добавь их в <a href="/catalog.html">каталоге</a> или собери маршрут — они появятся здесь.</div>';
+      box.innerHTML = '<div class="cab-route-empty">Пока в кабинете нет сохранённых программ. Добавь их в <a href="/catalog.html">каталоге</a>, из карточек GenUI выше или собери маршрут — они появятся здесь.</div>';
       return;
     }
     if (st) {
@@ -794,14 +823,26 @@
       st.textContent = vc + '/5 вузов · ' + items.length + ' ' + plural(items.length, ['программа', 'программы', 'программ']);
       st.className = 'cab-status good';
     }
+    var planArr = load('pp_plan', []);
+    if (!Array.isArray(planArr)) planArr = [];
     var shown = items.slice(0, 12);
     var html = '<div class="cab-plan-list">' + shown.map(function (it) {
       var p = parsePlanKey(it.key);
+      var pIdx = planArr.indexOf(it.key);
+      var canUp = pIdx > 0;
+      var canDown = pIdx >= 0 && pIdx < planArr.length - 1;
       var tags = '';
       if (it.prio) tags += '<span class="cab-plan-tag prio">приоритет ' + it.prio + '</span>';
+      else if (pIdx >= 0) tags += '<span class="cab-plan-tag prio">#' + (pIdx + 1) + '</span>';
       if (it.fav) tags += '<span class="cab-plan-tag fav">избранное</span>';
       if (p.city) tags += '<span class="cab-plan-tag">' + esc(p.city) + '</span>';
-      return '<div class="cab-plan-item"><button type="button" class="cab-plan-remove" data-remove-key="' + esc(it.key) + '" aria-label="Убрать программу">×</button><b>' + esc(p.program || p.vuz || 'Программа') + '</b><small>' + esc(p.vuz || '—') + '</small>' +
+      var moveBtns = pIdx >= 0
+        ? '<button type="button" class="cab-plan-move" data-move-key="' + esc(it.key) + '" data-move-dir="-1"' + (canUp ? '' : ' disabled') + ' title="Выше по приоритету" aria-label="Поднять выше">↑</button>' +
+          '<button type="button" class="cab-plan-move" data-move-key="' + esc(it.key) + '" data-move-dir="1"' + (canDown ? '' : ' disabled') + ' title="Ниже по приоритету" aria-label="Опустить ниже">↓</button>'
+        : '';
+      return '<div class="cab-plan-item">' +
+        '<div class="cab-plan-ctrls">' + moveBtns + '<button type="button" class="cab-plan-remove" data-remove-key="' + esc(it.key) + '" aria-label="Убрать программу">×</button></div>' +
+        '<b>' + esc(p.program || p.vuz || 'Программа') + '</b><small>' + esc(p.vuz || '—') + '</small>' +
         (tags ? '<div class="cab-plan-tags">' + tags + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     if (items.length > shown.length) html += '<p class="cab-hint" style="margin:7px 0 0">Ещё ' + (items.length - shown.length) + ' ' + plural(items.length - shown.length, ['программа', 'программы', 'программ']) + ' — в «Моём плане 5×5».</p>';
@@ -916,6 +957,7 @@
     linkEl.href = info.href;
   }
 
+  var prevReadyPct = 0;
   function renderReadiness() {
     var pctEl = $('cabReadyPct'), ring = $('cabReadyRing'), list = $('cabReadyList');
     if (!pctEl || !ring || !list) return;
@@ -927,8 +969,16 @@
       [items.length > 0 || !!(state.route && state.route.top5 && state.route.top5.length), 'Добавлены программы в план 5×5']
     ];
     var pct = checks.filter(function (x) { return x[0]; }).length * 25;
-    pctEl.textContent = pct + '%';
-    ring.style.setProperty('--p', pct + '%');
+    if (window.PP && PP.springValue && !PP.reduced() && prevReadyPct !== pct) {
+      PP.springValue('cab_ready_ring', prevReadyPct, pct, { response: 0.45, damping: 0.86 }, function (v) {
+        ring.style.setProperty('--p', Math.max(0, Math.min(100, v)).toFixed(1) + '%');
+        pctEl.textContent = Math.round(v) + '%';
+      });
+    } else {
+      pctEl.textContent = pct + '%';
+      ring.style.setProperty('--p', pct + '%');
+    }
+    prevReadyPct = pct;
     list.innerHTML = checks.map(function (x) {
       return '<li class="' + (x[0] ? 'ok' : '') + '"><span class="cab-ready-mark">' + (x[0] ? '✓' : '') + '</span><span>' + esc(x[1]) + '</span></li>';
     }).join('');
@@ -1111,7 +1161,13 @@
   var genCards = null;
   var genSummaryText = '';
   var genError = '';
-  var GENUI_API = 'https://pp-ai-api.pavel16236.workers.dev/api/genui';
+  var genPendingPatch = null;
+  var GEN_CHECK_KEY = 'pp_genui_checks_v1';
+  var genCheckState = load(GEN_CHECK_KEY, {}) || {};
+  var GENUI_API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+    ? '/api/genui'
+    : 'https://pp-ai-api.pavel16236.workers.dev/api/genui';
+
   function buildGenUiProfile() {
     var top = [];
     if (state.route && state.route.top5) {
@@ -1135,19 +1191,270 @@
       planCount: readPlanItems().length
     };
   }
+
+  /* Извлечение параметров из живого запроса пользователя для локальных интерактивных виджетов GenUI 2.0 */
+  function parseQueryIntent(q) {
+    var low = String(q || '').toLowerCase().replace(/ё/g, 'е');
+    var out = { score: null, cities: [], interests: [], dorm: false, topic: 'general' };
+    var sm = low.match(/\b(1\d\d|2\d\d|30\d|310)\b/);
+    if (sm) out.score = Number(sm[1]);
+    if (/москв/.test(low)) out.cities.push('Москва');
+    if (/петербург|спб|питер/.test(low)) out.cities.push('Санкт-Петербург');
+    if (/казан/.test(low)) out.cities.push('Казань');
+    if (/екатеринбург/.test(low)) out.cities.push('Екатеринбург');
+    if (/новосибирск/.test(low)) out.cities.push('Новосибирск');
+    if (/томск/.test(low)) out.cities.push('Томск');
+    if (/\bit\b|айти|информат|программ|ии|компьют/.test(low)) out.interests.push('it');
+    if (/инженер|техн|физик|машин|энерг/.test(low)) out.interests.push('engineering');
+    if (/медиц|врач|лечеб|био/.test(low)) out.interests.push('medicine');
+    if (/эконом|менедж|финанс|бизнес|юрис|прав/.test(low)) out.interests.push('economics');
+    if (/дизайн|медиа|журнал|архитек/.test(low)) out.interests.push('creative');
+    if (/общежит/.test(low)) out.dorm = true;
+    if (/волн|соглас|пик|28\s*июл|4\s*авг|дедлайн/.test(low)) out.topic = 'wave';
+    else if (/целев|платн|развилк|сравн/.test(low)) out.topic = 'compare_paths';
+    else if (/родител/.test(low)) out.topic = 'parent';
+    else if (/баланс|риск|5×5|5x5|запас/.test(low)) out.topic = 'balance';
+    else if (out.score || out.cities.length || out.interests.length || out.dorm) out.topic = 'match';
+    return out;
+  }
+
+  /* Строгий подбор реальных программ из официального среза 2026 (route_data.json) без единой выдуманной цифры */
+  function sampleRealPrograms(intent, limit) {
+    if (!state.data || !Array.isArray(state.data.vuzs)) return [];
+    var score = intent.score || Number(state.score) || 240;
+    var cities = intent.cities.length ? intent.cities : Array.from(state.cities);
+    var ints = intent.interests.length ? intent.interests : Array.from(state.interests);
+    var needDorm = intent.dorm || state.onlyDorm;
+    var matches = [];
+    state.data.vuzs.forEach(function (v) {
+      if (!v || !Array.isArray(v.programs)) return;
+      if (cities.length && cities.indexOf(v.city) === -1) return;
+      if (needDorm && state.featureMap) {
+        var f = state.featureMap[normVuz(v.vuz)];
+        if (!f || !f.hostel) return;
+      }
+      v.programs.forEach(function (p) {
+        if (!p || !isFinite(p.mn) || !isFinite(p.md)) return;
+        if (ints.length) {
+          var pLow = String(p.n || '').toLowerCase().replace(/ё/g, 'е');
+          var hit = false;
+          for (var i = 0; i < ints.length; i++) {
+            var meta = INTERESTS[ints[i]];
+            if (meta && Array.isArray(meta.kw)) {
+              for (var j = 0; j < meta.kw.length; j++) {
+                if (pLow.indexOf(meta.kw[j]) !== -1) { hit = true; break; }
+              }
+            }
+            if (hit) break;
+          }
+          if (!hit) return;
+        }
+        var diff = score - p.mn;
+        if (diff >= -25 && diff <= 55) {
+          matches.push({ vuz: v.vuz, city: v.city || '', p: p, diff: diff, medDiff: score - p.md });
+        }
+      });
+    });
+    matches.sort(function (a, b) {
+      return Math.abs(a.medDiff - 4) - Math.abs(b.medDiff - 4);
+    });
+    var picked = [], seenVuz = {};
+    for (var k = 0; k < matches.length && picked.length < (limit || 3); k++) {
+      var m = matches[k];
+      if (seenVuz[m.vuz]) continue;
+      seenVuz[m.vuz] = true;
+      picked.push(m);
+    }
+    return picked;
+  }
+
+  /* Вычисление реального баланса 5×5 по ориентирам 2026 */
+  function computeBalanceStats(refScore) {
+    var score = refScore || Number(state.score) || 0;
+    var ok = 0, mid = 0, risk = 0, total = 0;
+    var vuzMap = {};
+    if (state.data && state.data.vuzs) state.data.vuzs.forEach(function (v) { vuzMap[normVuz(v.vuz)] = v; });
+    var items = readPlanItems();
+    if (items.length && score >= 100) {
+      items.forEach(function (it) {
+        var pk = parsePlanKey(it.key);
+        var v = vuzMap[normVuz(pk.vuz)];
+        if (!v || !v.programs) return;
+        for (var i = 0; i < v.programs.length; i++) {
+          if (v.programs[i].n === pk.program) {
+            total++;
+            if (score >= v.programs[i].md) ok++;
+            else if (score >= v.programs[i].mn) mid++;
+            else risk++;
+            break;
+          }
+        }
+      });
+    } else if (state.route && state.route.top5 && score >= 100) {
+      state.route.top5.forEach(function (g) {
+        (g.programs || []).slice(0, 2).forEach(function (p) {
+          total++;
+          if (score >= p.md) ok++;
+          else if (score >= p.mn) mid++;
+          else risk++;
+        });
+      });
+    }
+    return { ok: ok, mid: mid, risk: risk, total: total, score: score };
+  }
+
+  /* Генератор живых интерактивных GenUI-виджетов на реальных данных 2026 */
+  function composeRichGenUi(query, aiCards, aiSummary) {
+    var intent = parseQueryIntent(query);
+    var cards = [];
+    var effScore = intent.score || Number(state.score) || 0;
+    var summary = aiSummary || '';
+
+    /* Если запрос задаёт новые фильтры — создаём живую кнопку применения прямо в кабинет */
+    if (intent.score || intent.cities.length || intent.interests.length || intent.dorm) {
+      genPendingPatch = intent;
+      var parts = [];
+      if (intent.score) parts.push(intent.score + ' б.');
+      if (intent.cities.length) parts.push(intent.cities.join(', '));
+      if (intent.interests.length) parts.push(intent.interests.map(function (k) { return INTERESTS[k] ? INTERESTS[k].label : k; }).join(', '));
+      if (intent.dorm) parts.push('с общежитием');
+      cards.push({
+        kind: 'action',
+        tone: 'accent',
+        action: 'apply_query',
+        title: 'Применить к маршруту: ' + parts.join(' · '),
+        text: 'Заполню параметры кабинета одним нажатием и сразу пересоберу маршрут 5×5.'
+      });
+    }
+
+    if (intent.topic === 'wave') {
+      if (!summary) summary = 'По полному срезу Госуслуг 2026 (547 956 уникальных бюджетных согласий) основное движение списков происходит за 24–48 часов до дедлайна.';
+      cards.push({
+        kind: 'timeline_wave',
+        title: 'Волна бюджетных согласий 2026 (18 июл – 6 авг)',
+        text: 'Два фактических пика: 28 июля — 21 818 (приоритетный этап) и 4 августа — 28 409 согласий за сутки.',
+        href: '/puls.html'
+      });
+      cards.push({
+        kind: 'checklist',
+        title: 'Чек-лист контроля дедлайнов приёма-2027',
+        items: [
+          'До 25 июля — подать заявления (макс. 5 вузов × 5 направлений)',
+          'До 1 августа 12:00 мск — согласие по БВИ и особой/отдельной квотам',
+          'До 5 августа 12:00 мск — согласие на общий бюджет и целевую квоту',
+          'За 24 часа до дедлайна — проверить отметки ОВП/ВПП в списке'
+        ]
+      });
+    } else if (intent.topic === 'compare_paths') {
+      if (!summary) summary = 'В приёме-2027 целевая квота зачисляется на основном этапе вместе с общим бюджетом (согласие до 5 августа 12:00 мск).';
+      cards.push({
+        kind: 'table',
+        tone: 'accent',
+        title: 'Траектории приёма-2027: правила и сроки',
+        columns: ['Трек', 'Этап 2027', 'Согласие / договор'],
+        rows: [
+          ['Общий бюджет', 'Основной (5–7 авг)', 'до 5 авг 12:00 мск'],
+          ['Целевая квота', 'Основной (5–7 авг)', 'до 5 авг 12:00 + заказчик'],
+          ['БВИ / Особ. кв.', 'Приоритет. (1–3 авг)', 'до 1 авг 12:00 мск'],
+          ['Платное', 'По правилам вуза', 'договор, страховка']
+        ]
+      });
+      cards.push({
+        kind: 'link',
+        title: 'Калькулятор развилки и 8 639 целевых конкурсов',
+        text: 'Сравни конкретную программу по баллам 2026 или найди заказчика целевого по вузу.',
+        meta: 'инструмент',
+        href: '/tselevoe.html'
+      });
+    } else if (intent.topic === 'balance') {
+      var bs = computeBalanceStats(effScore);
+      if (!summary) summary = bs.total
+        ? ('Проверил баланс по ориентирам приказов 2026 для балла ' + bs.score + ': распределение программ по зонам риска.')
+        : 'Укажи баллы (от 100) и собери маршрут — покажу точное соотношение запасных, реальных и амбициозных программ.';
+      cards.push({
+        kind: 'risk_matrix',
+        title: 'Матрица баланса 5×5' + (bs.score >= 100 ? (' · ориентир ' + bs.score + ' б.') : ''),
+        text: bs.total
+          ? ('Проверено программ: ' + bs.total + '. Нажми на зону, чтобы переключить стратегию отбора кабинета.')
+          : 'Переключи стратегию ниже или нажми «Собрать маршрут» в центральной колонке.',
+        balance: bs
+      });
+    } else if (intent.topic === 'parent') {
+      if (!summary) summary = 'Сводка для родителя: без процентов и ложных обещаний — только статус маршрута, общежитие и критические даты.';
+      cards.push({
+        kind: 'action',
+        tone: 'accent',
+        action: 'parent_mode',
+        title: state.parentMode ? 'Вернуться в режим редактирования ученика' : 'Включить компактный вид «Я родитель»',
+        text: 'Скрывает черновые поля ввода, оставляя прогресс, выбранные вузы, общежитие и дедлайны.'
+      });
+      cards.push({
+        kind: 'checklist',
+        title: '4 вопроса родителя перед подачей документов',
+        items: [
+          'Есть ли в плане 1–2 вуза, где балл выше медианы 2026 (запас)',
+          'Проверено ли наличие мест в общежитии на сайте вуза',
+          'Согласован ли запасной вариант (целевое или платное)',
+          'Сохранена ли ссылка на кабинет (#state) на телефоне родителя'
+        ]
+      });
+    }
+
+    /* Добавляем интерактивное сравнение с реальными баллами 2026, если есть ориентир балла */
+    var realProgs = sampleRealPrograms(intent, 3);
+    if (realProgs.length && (intent.topic === 'match' || intent.topic === 'general' || intent.topic === 'balance')) {
+      var refS = effScore || 240;
+      if (!summary) summary = 'Подобрал реальные программы из приказов 2026 под запрос (ориентир ' + refS + ' баллов). Можно сразу добавить в план 5×5.';
+      cards.push({
+        kind: 'compare_bars',
+        title: 'Ориентиры зачисленных 2026 (сравнение с ' + refS + ' б.)',
+        text: 'Чёрная риска — медиана 2026, полоса — твой балл относительно диапазона зачисленных.',
+        refScore: refS,
+        programs: realProgs
+      });
+    }
+
+    /* Дополняем карточками от облачного воркера ИИ (без дублей по заголовку) */
+    if (Array.isArray(aiCards)) {
+      var usedTitles = {};
+      cards.forEach(function (c) { usedTitles[c.title] = true; });
+      aiCards.forEach(function (c) {
+        if (cards.length < 4 && c && c.title && !usedTitles[c.title]) {
+          usedTitles[c.title] = true;
+          cards.push(c);
+        }
+      });
+    }
+
+    if (!cards.length) {
+      cards.push({
+        kind: 'action',
+        action: (state.klass && effScore >= 100) ? 'build_route' : 'open_plan',
+        title: 'Собрать маршрут 5×5 по профилю',
+        text: 'Подберём до 5 вузов по официальным приказам 2026 года.'
+      });
+    }
+    return { summary: summary || 'Собрал интерактивную панель по твоему запросу и данным 2026 года.', cards: cards.slice(0, 4) };
+  }
+
   function renderGenPanel() {
     var box = $('cabGenPanel');
     if (!box) return;
     var st = $('cabGenStatus');
     var sumEl = $('cabGenSummary');
+    var subBtn = $('cabGenBtn');
     if (genLoading) {
-      if (st) st.textContent = 'ИИ собирает…';
+      if (st) st.textContent = 'ИИ собирает UI…';
+      if (subBtn && window.PP && PP.morphText) PP.morphText(subBtn, 'Собираю…', { keepWidth: true });
       if (sumEl) sumEl.hidden = true;
       if (!box.dataset.genSkel) { box.dataset.genSkel = '1'; delete box.dataset.genHtml; box.innerHTML = genSkeletonHtml(); }
       return;
     }
+    if (subBtn && subBtn.textContent !== 'Собрать UI') {
+      if (window.PP && PP.morphText) PP.morphText(subBtn, 'Собрать UI'); else subBtn.textContent = 'Собрать UI';
+    }
     if (genCards && genCards.length) {
-      if (st) st.textContent = 'ИИ · персонально';
+      if (st) st.textContent = 'GenUI · ' + genCards.length;
       if (sumEl) {
         sumEl.hidden = false;
         sumEl.innerHTML = '<span>' + esc(genSummaryText || 'Персональная панель собрана по твоему запросу.') + '</span><button type="button" class="cab-gen-reset" id="cabGenReset">Авто</button>';
@@ -1160,15 +1467,70 @@
     } else if (sumEl) sumEl.hidden = true;
     renderAutoGenPanel();
   }
-  /* GenUI · Fluid: четыре типа карточек — ссылка, показатель (stat), действие (action) и чек-лист.
-     Действия выполняются на месте существующими функциями кабинета; числа — только из профиля. */
-  var GEN_ACTIONS = { build_route: 'Собрать маршрут', open_route: 'Открыть маршрут', open_plan: 'Открыть план', parent_mode: 'Я родитель' };
+
+  var GEN_ACTIONS = {
+    build_route: 'Собрать 5×5',
+    open_route: 'К маршруту ↓',
+    open_plan: 'Открыть план',
+    parent_mode: 'Переключить',
+    apply_query: 'Применить →'
+  };
+
   function genCardHtml(c) {
     var kind = c.kind || (c.action ? 'action' : 'link');
     var cls = 'cab-gen-item' + (c.tone === 'accent' ? ' accent' : (c.tone === 'warn' ? ' warn' : '')) + ' kind-' + kind;
     var body = '<span class="cab-gen-body"><b>' + esc(c.title) + '</b>';
-    if (kind === 'stat' && c.value) body += '<em class="cab-gen-value">' + esc(String(c.value).slice(0, 40)) + '</em>';
+    if (kind === 'stat' && c.value) {
+      var rawDigits = String(c.value).match(/^([\d\s]+)(.*)$/);
+      var numAttr = rawDigits ? ' data-gen-count="' + esc(rawDigits[1].replace(/\s+/g, '')) + '" data-gen-suffix="' + esc(rawDigits[2] || '') + '"' : '';
+      body += '<em class="cab-gen-value"' + numAttr + '>' + esc(String(c.value).slice(0, 40)) + '</em>';
+    }
     if (c.text) body += '<small>' + esc(c.text) + '</small>';
+
+    if (kind === 'compare_bars' && Array.isArray(c.programs) && c.programs.length) {
+      var planList = load('pp_plan', []);
+      if (!Array.isArray(planList)) planList = [];
+      var ref = c.refScore || 240;
+      body += '<div class="cab-gen-bars">' + c.programs.map(function (m) {
+        var pKey = m.vuz + '|' + m.p.n + '|' + (m.city || '');
+        var inPlan = planList.indexOf(pKey) >= 0;
+        var zoneCls = ref >= m.p.md ? 'ok' : (ref >= m.p.mn ? 'mid' : 'risk');
+        var zoneTxt = ref >= m.p.md ? ('выше мед. +' + (ref - m.p.md)) : (ref >= m.p.mn ? ('выше мин. +' + (ref - m.p.mn)) : ('до мин. ' + (ref - m.p.mn)));
+        var pctFill = Math.max(18, Math.min(100, Math.round((ref - 140) / 170 * 100)));
+        var pctMed = Math.max(12, Math.min(96, Math.round((m.p.md - 140) / 170 * 100)));
+        return '<div class="cab-gen-barrow">' +
+          '<div class="cab-gen-barhead"><div class="cab-gen-barname"><b>' + esc(m.vuz) + '</b><small>' + esc(m.p.n) + (m.city ? ' · ' + esc(m.city) : '') + '</small></div>' +
+          '<span class="cab-gen-zone ' + zoneCls + '">' + esc(zoneTxt) + '</span></div>' +
+          '<div class="cab-gen-track"><i class="cab-gen-fill ' + zoneCls + '" style="width:' + pctFill + '%"></i><span class="cab-gen-mark" style="left:' + pctMed + '%" title="Медиана 2026: ' + m.p.md + '"></span></div>' +
+          '<div class="cab-gen-barfoot"><span class="cab-gen-nums">2026 мин ' + m.p.mn + ' · мед ' + m.p.md + (m.p.k ? ' · мест ' + m.p.k : '') + '</span>' +
+          '<button type="button" class="cab-gen-miniadd' + (inPlan ? ' in' : '') + '" data-gen-plan="' + esc(pKey) + '">' + (inPlan ? 'В плане ✓' : '+ В план') + '</button></div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+    if (kind === 'risk_matrix') {
+      var b = c.balance || { ok: 0, mid: 0, risk: 0, total: 0 };
+      var tot = Math.max(1, b.total);
+      var wOk = b.total ? Math.max(8, Math.round(b.ok / tot * 100)) : 33;
+      var wMid = b.total ? Math.max(8, Math.round(b.mid / tot * 100)) : 34;
+      var wRisk = b.total ? Math.max(8, Math.round(b.risk / tot * 100)) : 33;
+      body += '<div class="cab-gen-matrix">' +
+        '<div class="cab-gen-meter"><i class="m-ok" style="flex:' + wOk + '"></i><i class="m-mid" style="flex:' + wMid + '"></i><i class="m-risk" style="flex:' + wRisk + '"></i></div>' +
+        '<div class="cab-gen-buckets">' +
+          '<button type="button" class="cab-gen-bucket' + (state.strategy === 'надежно' ? ' on' : '') + '" data-gen-strat="надежно"><b>' + b.ok + '</b><span>Надёжно ≥ мед.</span></button>' +
+          '<button type="button" class="cab-gen-bucket' + (state.strategy === 'баланс' ? ' on' : '') + '" data-gen-strat="баланс"><b>' + b.mid + '</b><span>Баланс ≥ мин.</span></button>' +
+          '<button type="button" class="cab-gen-bucket' + (state.strategy === 'амбициозно' ? ' on' : '') + '" data-gen-strat="амбициозно"><b>' + b.risk + '</b><span>Амбиция −15</span></button>' +
+        '</div></div>';
+    }
+
+    if (kind === 'timeline_wave') {
+      body += '<div class="cab-gen-wave" aria-hidden="true">' + LIVE_CONSENTS.map(function (d) {
+        var h = Math.max(10, Math.round(d[1] / 28409 * 100));
+        var cl = (d[0] === '28' || d[0] === '04') ? 'peak' : (d[1] >= 15000 ? 'hi' : '');
+        return '<i class="' + cl + '" style="height:' + h + '%" title="' + d[0] + ': ' + fmt(d[1]) + '"></i>';
+      }).join('') + '</div><div class="cab-gen-wavelbl"><span>18 июл</span><span>28 июл · 21 818</span><span>4 авг · 28 409</span><span>6 авг</span></div>';
+    }
+
     if (kind === 'table' && Array.isArray(c.columns) && c.columns.length && Array.isArray(c.rows)) {
       var cols = c.columns.slice(0, 3).map(function (x) { return esc(String(x).slice(0, 24)); });
       var rows = c.rows.slice(0, 4).filter(function (r) { return Array.isArray(r) && r.length; }).map(function (r) {
@@ -1176,25 +1538,68 @@
       });
       body += '<span class="cab-gen-tablewrap"><table class="cab-gen-table"><thead><tr>' + cols.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></span>';
     }
-    if (Array.isArray(c.items) && c.items.length) body += '<span class="cab-gen-checks">' + c.items.slice(0, 4).map(function (it) { return '<span><i aria-hidden="true"></i>' + esc(String(it).slice(0, 90)) + '</span>'; }).join('') + '</span>';
+
+    if (Array.isArray(c.items) && c.items.length) {
+      body += '<span class="cab-gen-checks">' + c.items.slice(0, 4).map(function (it) {
+        var txt = String(it).slice(0, 96);
+        var ck = 'gc_' + txt.slice(0, 36);
+        var done = !!genCheckState[ck];
+        return '<button type="button" class="cab-gen-checkbtn' + (done ? ' done' : '') + '" data-gen-check="' + esc(ck) + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+          '<span class="cab-gen-checksvg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span>' +
+          '<span class="cab-gen-checktxt">' + esc(txt) + '</span></button>';
+      }).join('') + '</span>';
+    }
     if (c.meta) body += '<em class="cab-gen-meta">' + esc(c.meta) + '</em>';
     body += '</span>';
     if (kind === 'action' && GEN_ACTIONS[c.action]) return '<div class="' + cls + '" data-gen-action="' + c.action + '">' + body + '<button type="button" class="cab-gen-act">' + esc(GEN_ACTIONS[c.action]) + '</button></div>';
     return c.href ? '<a class="' + cls + '" href="' + esc(c.href) + '">' + body + '<span class="cab-gen-go">→</span></a>' : '<div class="' + cls + '">' + body + '</div>';
   }
+
   function genRender(box, cards) {
     var html = '<div class="cab-gen-list">' + cards.map(genCardHtml).join('') + '</div>';
-    if (box.dataset.genHtml === html) return; /* состояние не изменилось — не перезапускаем вход */
+    if (box.dataset.genHtml === html) return;
     box.dataset.genHtml = html; delete box.dataset.genSkel;
     box.innerHTML = html;
-    if (window.PP && PP.stagger && !PP.reduced()) PP.stagger(box.querySelectorAll('.cab-gen-item'), { step: 45, y: 8, scale: 0.98 }); /* поочерёдный вход */
+    if (window.PP && !PP.reduced()) {
+      if (PP.stagger) PP.stagger(box.querySelectorAll('.cab-gen-item'), { step: 45, y: 8, scale: 0.98 });
+      if (PP.countUp) {
+        box.querySelectorAll('[data-gen-count]').forEach(function (el) {
+          var n = Number(el.getAttribute('data-gen-count'));
+          var suf = el.getAttribute('data-gen-suffix') || '';
+          if (isFinite(n) && n > 0) PP.countUp(el, n, { suffix: suf, from: Math.round(n * 0.45) });
+        });
+      }
+    }
   }
+
   function genSkeletonHtml() {
-    return '<div class="cab-gen-list" aria-busy="true">' + [92, 100, 74].map(function (w) {
+    return '<div class="cab-gen-list" aria-busy="true">' + [94, 100, 78].map(function (w) {
       return '<div class="cab-gen-item cab-gen-skel"><span class="cab-gen-skel-line" style="width:' + w + '%"></span><span class="cab-gen-skel-line short" style="width:' + Math.round(w * 0.58) + '%"></span></div>';
     }).join('') + '</div>';
   }
-  function runGenAction(name) {
+
+  function runGenAction(name, btnEl) {
+    if (name === 'apply_query' && genPendingPatch) {
+      var p = genPendingPatch;
+      if (!state.klass) { state.klass = '11'; var cs = $('cabClass'); if (cs) cs.value = '11'; }
+      if (p.score) {
+        state.score = p.score;
+        var se = $('cabScore'); if (se) se.value = String(p.score);
+        if (state.subjects.size < 3) { state.subjects.add('russian'); state.subjects.add('math'); state.subjects.add('informatics'); }
+      }
+      if (p.cities.length) { state.cities = new Set(p.cities); }
+      if (p.interests.length) { p.interests.forEach(function (k) { state.interests.add(k); }); }
+      if (p.dorm) { state.onlyDorm = true; var dc = $('cabOnlyDorm'); if (dc) dc.checked = true; }
+      if (state.data && Number(state.score) >= 100) {
+        state.route = buildRouteData();
+        save('pp_route_v1', state.route);
+      }
+      saveDraft();
+      renderAll();
+      if (btnEl && window.PP && PP.morphText) PP.morphText(btnEl, 'Готово ✓');
+      showToast('Параметры применены и маршрут 5×5 обновлён');
+      return;
+    }
     if (name === 'build_route') { var b = $('cabBuildBtn'); if (b) b.click(); scrollToStep('route'); }
     else if (name === 'parent_mode') { var pb = $('cabParentToggle'); if (pb) pb.click(); }
     else if (name === 'open_route' || name === 'open_plan') {
@@ -1202,41 +1607,51 @@
       if (target && target.scrollIntoView) target.scrollIntoView({ behavior: (window.PP && !PP.reduced()) ? 'smooth' : 'auto', block: 'start' });
     }
   }
+
   function renderAutoGenPanel() {
     var box = $('cabGenPanel');
     if (!box) return;
     var cards = [];
-    if (!state.klass) cards.push({ title: 'Выбери класс и цель', text: 'Подсказки и сроки зависят от класса и цели поступления.', href: '#cabSectionProfile' });
+    var score = Number(state.score) || 0;
+    if (!state.klass) cards.push({ title: 'Выбери класс и цель', text: 'Подсказки, дедлайны и траектория зависят от класса (8–9 или 10–11).', href: '#cabSectionProfile' });
     if (isAfter9()) {
       if (!(state.after9 !== '' && Number(state.after9) >= 3) || !state.after9Track) cards.push({ title: 'Укажи средний балл и трек', text: 'После 9 класса: 10–11 класс или колледж (СПО).', href: '#cabSectionExams' });
-    } else if (state.klass && (state.subjects.size < 3 || !(Number(state.score) >= 100))) {
-      cards.push({ title: 'Собери ЕГЭ и баллы', text: 'Нужно 3+ предмета и сумма 100+, чтобы считать маршрут.', href: '#cabSectionExams' });
+    } else if (state.klass && (state.subjects.size < 3 || !(score >= 100))) {
+      cards.push({ title: 'Собери ЕГЭ и баллы', text: 'Отметь 3+ предмета и сумму 100+ — или нажми быстрый сценарий выше.', href: '#cabSectionExams' });
     }
-    var score = Number(state.score) || 0;
     if (!isAfter9() && score >= 100 && state.data && state.data.vuzs) {
       var n = countEligibleAt(score);
       cards.push({ kind: 'stat', title: 'Выше минимума зачисленных 2026', value: fmt(n) + ' ' + plural(n, ['направление', 'направления', 'направлений']), text: 'Сравнение с баллами зачисленных 2026 по твоим фильтрам.', href: '#cabScoreCard' });
+      var sample = sampleRealPrograms({ score: score, cities: [], interests: [], dorm: false }, 2);
+      if (sample.length) {
+        cards.push({ kind: 'compare_bars', title: 'Ближайшие ориентиры 2026 под ' + score + ' б.', refScore: score, programs: sample });
+      }
     }
-    if (state.route && state.route.top5 && state.route.top5.length) cards.push({ kind: 'action', action: 'open_route', title: 'Маршрут собран: ' + state.route.top5.length + ' вузов', text: 'Проверь списки, ОВП/ВПП и срок согласия.' });
-    else if (state.klass && (isAfter9() || score >= 100)) cards.push({ kind: 'action', action: 'build_route', title: 'Собери маршрут 5×5', text: '5 вузов с приоритетами под твой профиль.' });
-    var planCount = readPlanItems().length;
-    if (planCount) cards.push({ title: 'В плане ' + planCount + ' ' + plural(planCount, ['программа', 'программы', 'программ']), text: 'Проверь приоритеты и добавь ещё направления.', href: '#cabPlanCard' });
-    else if (state.klass) cards.push({ title: 'Добавь программы в «Мой выбор»', text: 'Сохрани направления из каталога — они появятся в кабинете.', href: '/catalog.html' });
-    cards.push({ kind: 'checklist', title: 'Дедлайны приёма-2027', items: ['25 июля — заявления', '1 и 5 августа — согласие до 12:00 мск'], href: '/rules-2027.html' });
+    if (state.route && state.route.top5 && state.route.top5.length) {
+      cards.push({ kind: 'risk_matrix', title: 'Баланс твоего маршрута 5×5', text: 'Переключай стратегию одним нажатием.', balance: computeBalanceStats(score) });
+    } else if (state.klass && (isAfter9() || score >= 100)) {
+      cards.push({ kind: 'action', action: 'build_route', title: 'Собери маршрут 5×5', text: '5 вузов с приоритетами под твой профиль.' });
+    }
+    cards.push({ kind: 'checklist', title: 'Ключевые шаги приёма-2027', items: ['До 25 июля — подать заявления в ≤ 5 вузов', 'До 1 и 5 августа 12:00 мск — подать согласие'] });
     var shown = cards.slice(0, 3);
     genRender(box, shown);
     var st = $('cabGenStatus');
-    if (st) st.textContent = 'персонально · ' + shown.length;
+    if (st) st.textContent = 'авто · ' + shown.length;
   }
-  function runGenUi() {
+
+  function runGenUi(presetQuery) {
     var input = $('cabGenQuery');
+    if (typeof presetQuery === 'string' && input) input.value = presetQuery;
     var q = input ? input.value.trim() : '';
+    Array.prototype.forEach.call(document.querySelectorAll('.cab-gen-chip[data-gen-q]'), function (ch) {
+      ch.classList.toggle('is-active', ch.getAttribute('data-gen-q') === q);
+    });
     if (!q) { genCards = null; genError = ''; genSummaryText = ''; genLoading = false; renderGenPanel(); return; }
     genLoading = true; genError = ''; genCards = null; genSummaryText = '';
     var gbox = $('cabGenPanel'); if (gbox) delete gbox.dataset.genSkel;
     renderGenPanel();
     var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 14000) : null;
     fetch(GENUI_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1245,18 +1660,26 @@
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (timer) clearTimeout(timer);
-        if (res.ok && res.d && res.d.ok && Array.isArray(res.d.cards) && res.d.cards.length) {
-          genCards = res.d.cards; genSummaryText = res.d.summary || ''; genError = '';
-        } else {
-          genError = 'ИИ-панель сейчас недоступна — показываю авто-подбор.';
-        }
-        genLoading = false; renderGenPanel();
+        var aiCards = (res.ok && res.d && res.d.ok && Array.isArray(res.d.cards)) ? res.d.cards : null;
+        var aiSum = (res.ok && res.d && res.d.ok && res.d.summary) ? res.d.summary : '';
+        var composed = composeRichGenUi(q, aiCards, aiSum);
+        genCards = composed.cards;
+        genSummaryText = composed.summary;
+        genError = '';
+        genLoading = false;
+        renderGenPanel();
       })
       .catch(function () {
         if (timer) clearTimeout(timer);
-        genLoading = false; genError = 'ИИ-панель не ответила — показываю авто-подбор.'; renderGenPanel();
+        var composed = composeRichGenUi(q, null, '');
+        genCards = composed.cards;
+        genSummaryText = composed.summary;
+        genError = '';
+        genLoading = false;
+        renderGenPanel();
       });
   }
+
   function renderAiTip() {
     var el = $('cabAiTipText');
     if (!el) return;
@@ -1269,16 +1692,54 @@
     else text = 'Маршрут собран. Следи за конкурсными списками и не пропусти согласие до 12:00 мск.';
     el.textContent = text;
   }
+
   var LIVE_CONSENTS = [['18',8264],['19',5394],['20',15136],['21',13744],['22',14745],['23',14985],['24',17191],['25',13274],['26',6883],['27',20467],['28',21818],['29',16088],['30',14402],['31',14391],['01',9432],['02',7322],['03',11037],['04',28409],['05',15851],['06',2175]];
   function renderLiveChart() {
     var box = $('cabLiveChart');
     if (!box) return;
     var max = 28409;
-    box.innerHTML = '<div class="cab-live-bars">' + LIVE_CONSENTS.map(function (d) {
-      var h = Math.max(4, Math.round(d[1] / max * 100));
-      var cls = d[1] >= 10000 ? ' peak' : (d[0] === '5' ? ' deadline' : '');
-      return '<i class="' + cls.trim() + '" style="height:' + h + '%" title="' + d[0] + ' августа 2026: ' + d[1] + ' согласий"></i>';
-    }).join('') + '</div>';
+    var defaultReadout = '<span>Наведи или проведи по дням:</span><b>4 авг · 28 409 согласий (пик)</b>';
+    box.innerHTML =
+      '<div class="cab-live-readout" id="cabLiveReadout">' + defaultReadout + '</div>' +
+      '<div class="cab-live-bars" id="cabLiveBars">' + LIVE_CONSENTS.map(function (d, idx) {
+        var h = Math.max(6, Math.round(d[1] / max * 100));
+        var cls = d[1] >= 10000 ? 'peak' : (d[0] === '05' ? 'deadline' : '');
+        var mon = Number(d[0]) >= 18 ? 'июля' : 'августа';
+        return '<i class="' + cls + '" data-bar-idx="' + idx + '" style="height:' + h + '%" title="' + Number(d[0]) + ' ' + mon + ' 2026: ' + fmt(d[1]) + ' согласий"></i>';
+      }).join('') + '</div>';
+
+    var barsWrap = $('cabLiveBars'), readout = $('cabLiveReadout');
+    if (!barsWrap || !readout) return;
+    var bars = Array.prototype.slice.call(barsWrap.querySelectorAll('i'));
+
+    function highlightAt(clientX) {
+      var rect = barsWrap.getBoundingClientRect();
+      if (!rect.width) return;
+      var ratio = Math.max(0, Math.min(0.999, (clientX - rect.left) / rect.width));
+      var idx = Math.floor(ratio * bars.length);
+      var item = LIVE_CONSENTS[idx];
+      if (!item) return;
+      var dayNum = Number(item[0]);
+      var mon = dayNum >= 18 ? 'июля' : 'августа';
+      var tag = item[0] === '28' ? ' · пик приоритета' : (item[0] === '04' ? ' · главный пик' : (item[0] === '05' ? ' · дедлайн этапа' : ''));
+      readout.innerHTML = '<span>' + dayNum + ' ' + mon + ' 2026' + tag + '</span><b>' + fmt(item[1]) + ' согласий</b>';
+      bars.forEach(function (b, i) {
+        var dist = Math.abs(i - idx);
+        b.classList.toggle('is-hot', i === idx);
+        var sc = dist === 0 ? 1.12 : (dist === 1 ? 1.05 : 1);
+        if (window.PP && PP.spring && !PP.reduced()) PP.spring(b, { scale: sc }, { response: 0.24, damping: 0.78, keep: sc > 1 });
+      });
+    }
+    function clearHighlight() {
+      readout.innerHTML = defaultReadout;
+      bars.forEach(function (b) {
+        b.classList.remove('is-hot');
+        if (window.PP && PP.spring && !PP.reduced()) PP.spring(b, { scale: 1 }, { response: 0.28, damping: 1 });
+      });
+    }
+    barsWrap.addEventListener('pointermove', function (e) { highlightAt(e.clientX); }, { passive: true });
+    barsWrap.addEventListener('pointerdown', function (e) { highlightAt(e.clientX); }, { passive: true });
+    barsWrap.addEventListener('pointerleave', clearHighlight, { passive: true });
   }
   function renderStatuses() {
     syncGradeMode();
@@ -1515,19 +1976,69 @@
     });
     var genForm = $('cabGenForm');
     if (genForm) genForm.addEventListener('submit', function (e) { e.preventDefault(); runGenUi(); });
-    var genBox = $('cabGenPanel');
-    if (genBox) genBox.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('.cab-gen-act') : null;
-      if (!btn) return;
-      var item = btn.closest('[data-gen-action]');
-      if (item) runGenAction(item.getAttribute('data-gen-action'));
+    var genPresets = $('cabGenPresets');
+    if (genPresets) genPresets.addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('[data-gen-q]') : null;
+      if (!chip) return;
+      if (window.PP && PP.spring && !PP.reduced()) PP.spring(chip, { scale: 1 }, { from: { scale: 0.92 }, response: 0.32, damping: 0.72 });
+      runGenUi(chip.getAttribute('data-gen-q'));
     });
-    var genBox = $('cabGenCard');
-    if (genBox) genBox.addEventListener('click', function (e) {
+    var genPanelEl = $('cabGenPanel');
+    if (genPanelEl) genPanelEl.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.cab-gen-act') : null;
+      if (btn) {
+        var item = btn.closest('[data-gen-action]');
+        if (item) runGenAction(item.getAttribute('data-gen-action'), btn);
+        return;
+      }
+      var pBtn = e.target && e.target.closest ? e.target.closest('[data-gen-plan]') : null;
+      if (pBtn) {
+        var pk = pBtn.getAttribute('data-gen-plan');
+        togglePlanKey(pk);
+        var nowIn = (load('pp_plan', []) || []).indexOf(pk) >= 0;
+        pBtn.classList.toggle('in', nowIn);
+        if (window.PP && PP.morphText) PP.morphText(pBtn, nowIn ? 'В плане ✓' : '+ В план');
+        else pBtn.textContent = nowIn ? 'В плане ✓' : '+ В план';
+        return;
+      }
+      var sBtn = e.target && e.target.closest ? e.target.closest('[data-gen-strat]') : null;
+      if (sBtn) {
+        var sv = sBtn.getAttribute('data-gen-strat');
+        if (STRAT_LABEL[sv]) {
+          state.strategy = sv;
+          if (state.data && Number(state.score) >= 100) {
+            state.route = buildRouteData();
+            save('pp_route_v1', state.route);
+          }
+          saveDraft();
+          renderStrategy();
+          renderRoute();
+          Array.prototype.forEach.call(genPanelEl.querySelectorAll('[data-gen-strat]'), function (x) {
+            x.classList.toggle('on', x.getAttribute('data-gen-strat') === sv);
+          });
+          if (window.PP && PP.spring && !PP.reduced()) PP.spring(sBtn, { scale: 1 }, { from: { scale: 0.94 }, response: 0.3, damping: 0.72 });
+          showToast('Стратегия: «' + STRAT_LABEL[sv] + '»');
+        }
+        return;
+      }
+      var chk = e.target && e.target.closest ? e.target.closest('[data-gen-check]') : null;
+      if (chk) {
+        var ck = chk.getAttribute('data-gen-check');
+        var next = !genCheckState[ck];
+        genCheckState[ck] = next;
+        save(GEN_CHECK_KEY, genCheckState);
+        chk.classList.toggle('done', next);
+        chk.setAttribute('aria-pressed', next ? 'true' : 'false');
+        if (window.PP && PP.spring && !PP.reduced()) PP.spring(chk, { scale: 1 }, { from: { scale: 0.975 }, response: 0.28, damping: 0.74 });
+      }
+    });
+    var genCardEl = $('cabGenCard');
+    if (genCardEl) genCardEl.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('#cabGenReset') : null;
       if (!b) return;
       genCards = null; genError = ''; genSummaryText = ''; genLoading = false;
       var qi = $('cabGenQuery'); if (qi) qi.value = '';
+      Array.prototype.forEach.call(document.querySelectorAll('.cab-gen-chip[data-gen-q]'), function (ch) { ch.classList.remove('is-active'); });
       renderGenPanel();
     });
     var parentBtn = $('cabParentToggle');
@@ -1608,6 +2119,11 @@
     });
     var planBox = $('cabPlanContent');
     if (planBox) planBox.addEventListener('click', function (e) {
+      var mv = e.target.closest ? e.target.closest('[data-move-key]') : null;
+      if (mv) {
+        movePlanItem(mv.getAttribute('data-move-key'), Number(mv.getAttribute('data-move-dir')) || 0);
+        return;
+      }
       var b = e.target.closest ? e.target.closest('[data-remove-key]') : null;
       if (!b) return;
       removePlanItem(b.getAttribute('data-remove-key'));
@@ -1647,7 +2163,12 @@
   function init() {
     try {
       var sp = new URLSearchParams(location.search);
-      if (sp.get('entry')) { sp.delete('entry'); var qs0 = sp.toString(); history.replaceState(null, '', location.pathname + (qs0 ? '?' + qs0 : '') + (location.hash || '')); }
+      var entryVal = sp.get('entry');
+      if (entryVal === 'parents' && !state.parentMode) {
+        state.parentMode = true;
+        save('pp_cab_parent_v1', '1');
+      }
+      if (entryVal) { sp.delete('entry'); var qs0 = sp.toString(); history.replaceState(null, '', location.pathname + (qs0 ? '?' + qs0 : '') + (location.hash || '')); }
       var g = sp.get('grade');
       if (g && ['8', '9', '10', '11'].indexOf(g) !== -1) {
         state.klass = g;
