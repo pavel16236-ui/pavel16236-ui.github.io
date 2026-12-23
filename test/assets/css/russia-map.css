@@ -277,3 +277,18 @@
 @media (prefers-reduced-motion: reduce){
   .ppmap__findme:active,.ppmap__zoom button:active{ transform: none; }
 }
+
+/* Шапка /test/: убираем синие акценты — фокус-обводку логотипа и синее подчёркивание активного пункта */
+header.glue-header a:focus,
+header.glue-header a:focus-visible,
+header.glue-header .glue-header__link:focus,
+header.glue-header .glue-header__logo-link:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+header.glue-header .glue-header__item--active .glue-header__link:after,
+header.glue-header .glue-header__item--active .glue-header__logo-link:after {
+  background-color: #202124 !important;
+  border-bottom-color: #202124 !important;
+}
