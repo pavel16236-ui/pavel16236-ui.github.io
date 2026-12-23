@@ -1,0 +1,74 @@
+/* ==========================================================================
+   5×5 · три карточки выбора: «Я в 11 классе», «Я в 8–9 классе», «Родителям»
+   Переносимый блок: все классы с префиксом pp55-, на странице ничего не ломает.
+   Шрифты: Google Sans / Google Sans Display / Google Sans Text (about.google).
+   Файлы шрифтов лежат в /fonts/ сайта (копии — в папке fonts/ рядом).
+   ========================================================================== */
+
+/* ---------- Шрифты ---------- */
+@font-face{font-family:'Google Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url('/fonts/google-sans-cyrillic-wght.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Google Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url('/fonts/google-sans-latin-wght.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Google Sans Display';font-style:normal;font-display:swap;font-weight:700;src:url('/fonts/google-sans-display-700-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Google Sans Display';font-style:normal;font-display:swap;font-weight:700;src:url('/fonts/google-sans-display-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Google Sans Text';font-style:normal;font-display:swap;font-weight:400;src:url('/fonts/google-sans-text-400-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Google Sans Text';font-style:normal;font-display:swap;font-weight:400;src:url('/fonts/google-sans-text-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Контейнер и сетка (как на about.google) ---------- */
+/* .pp55-wrap опционален: если на странице уже есть контейнер 1296px — не нужен */
+.pp55-wrap{margin:0 28px}
+.pp55-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none;font-family:"Google Sans Text",Arial,Helvetica,sans-serif}
+.pp55-cards,.pp55-cards *{box-sizing:border-box}
+
+/* ---------- Карточка ---------- */
+.pp55-card{display:flex;flex-direction:column;position:relative;min-width:0;background:#fff;color:#202124;text-decoration:none;border-radius:8px;isolation:isolate;cursor:pointer;transition:box-shadow .2s ease;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.pp55-card::before{content:"";position:absolute;inset:0;border:1px solid #dadce0;border-radius:8px;pointer-events:none;transition:border-color .25s;z-index:2}
+.pp55-card:hover{box-shadow:0 1px 2px 0 rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+.pp55-card:hover::before{border-color:rgba(218,220,224,0)}
+.pp55-card:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+
+/* ---------- Чёрный блок: типографская раскладка ---------- */
+.pp55-card__media{display:flex;align-items:stretch;justify-content:flex-start;width:100%;aspect-ratio:390/219;background:#000;overflow:hidden;border-radius:8px 8px 0 0;container-type:inline-size}
+.pp55-card__label{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:100%;padding:22px 24px;padding:5.6cqw 6.2cqw;font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:24px;font-size:6.2cqw;line-height:1.1;letter-spacing:.005em;color:rgba(255,255,255,.72);text-align:left;white-space:nowrap;transition:transform .3s ease;will-change:transform}
+.pp55-card:hover .pp55-card__label{transform:scale(1.06)}
+
+/* «Я в … классе»: слова тихие по углам, цифры — герой */
+.pp55-card__top,.pp55-card__tail{color:rgba(255,255,255,.72)}
+.pp55-card__bottom{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
+.pp55-card__tail{font-size:25px;font-size:6.4cqw;line-height:1}
+.pp55-card__num{display:inline-block;font-family:"Google Sans Display","Google Sans",Arial,Helvetica,sans-serif;font-weight:700;font-size:182px;font-size:46.8cqw;line-height:.74;letter-spacing:-.045em;color:#fff;font-variant-numeric:lining-nums;margin-left:-.025em}
+.pp55-card__num--range{font-size:158px;font-size:40.5cqw}
+.pp55-card__dash{display:inline-block;transform:scaleX(.8);margin:0 -.04em}
+
+/* «Родителям»: большая Р, «одителям» вплотную под ней — читается одним словом */
+.pp55-card__label--word{justify-content:center}
+.pp55-card__initial{display:block;font-family:"Google Sans Display","Google Sans",Arial,Helvetica,sans-serif;font-weight:700;font-size:170px;font-size:43.7cqw;line-height:.74;letter-spacing:-.045em;color:#fff;margin-left:-.025em}
+.pp55-card__rest{display:block;font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:46px;font-size:11.8cqw;line-height:1;letter-spacing:-.005em;color:#fff;margin:-.385em 0 0 -.03em}
+
+/* ---------- Белый блок: как у карточки about.google ---------- */
+.pp55-card__body{display:flex;flex-direction:column;flex:1 1 auto;padding:24px 24px 32px}
+.pp55-card__title{margin:0;font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:400;font-size:20px;line-height:28px;letter-spacing:normal;color:#202124}
+.pp55-card__desc{margin:8px 0 0;font-family:"Google Sans Text",Arial,Helvetica,sans-serif;font-weight:400;font-size:16px;line-height:24px;letter-spacing:.1px;color:#5f6368}
+.pp55-card__cta{display:block;margin-top:auto;padding-top:15px;align-self:flex-end;color:#1a73e8;line-height:0}
+.pp55-card__cta svg{display:block;width:24px;height:24px}
+
+/* ---------- Адаптив (брейкпоинты about.google) ---------- */
+@media(max-width:1023px){
+  .pp55-wrap{margin:0 40px}
+  .pp55-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+}
+@media(max-width:599px){
+  .pp55-wrap{margin:0 28px}
+  .pp55-cards{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media(min-width:1024px){
+  .pp55-wrap{margin:0 72px}
+  .pp55-cards{gap:48px}
+}
+@media(min-width:1440px){
+  .pp55-wrap{margin:0 auto;max-width:1296px}
+  .pp55-cards{gap:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pp55-card,.pp55-card::before,.pp55-card__label{transition:none!important}
+  .pp55-card:hover .pp55-card__label{transform:none!important}
+}
