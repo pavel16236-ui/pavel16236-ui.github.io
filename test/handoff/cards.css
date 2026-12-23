@@ -42,7 +42,7 @@
 /* «Родителям»: большая Р, «одителям» вплотную под ней — читается одним словом */
 .pp55-card__label--word{justify-content:center}
 .pp55-card__initial{display:block;font-family:"Google Sans Display","Google Sans",Arial,Helvetica,sans-serif;font-weight:700;font-size:170px;font-size:43.7cqw;line-height:.74;letter-spacing:-.045em;color:#fff;margin-left:-.025em}
-.pp55-card__rest{display:block;font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:46px;font-size:11.8cqw;line-height:1;letter-spacing:-.005em;color:#fff;margin:-.385em 0 0 -.03em}
+.pp55-card__rest{display:block;font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:46px;font-size:11.8cqw;line-height:1;letter-spacing:-.005em;color:#fff;margin:-1em 0 0 .75em}
 
 /* ---------- Белый блок: как у карточки about.google ---------- */
 .pp55-card__body{display:flex;flex-direction:column;flex:1 1 auto;padding:24px 24px 32px}
