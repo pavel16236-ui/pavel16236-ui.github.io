@@ -179,3 +179,6 @@
 /* Нижняя карусель: чёрные карточки */
 .ppcar__stage--small .ppcar-card__link{background:#08080a!important;border:1px solid #1e1f23;box-shadow:0 16px 30px -22px rgba(0,0,0,.6)}
 .ppcar__stage--small .ppcar-card__link::before{background:radial-gradient(120% 100% at 85% 0%,rgba(255,255,255,.1),transparent 55%),radial-gradient(100% 100% at 0% 100%,rgba(0,0,0,.35),transparent 60%)}
+
+/* У карточек каруселей острые углы */
+.ppcar__stage .ppcar-card__link{border-radius:0}
