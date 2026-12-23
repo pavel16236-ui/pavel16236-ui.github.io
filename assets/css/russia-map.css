@@ -309,4 +309,6 @@
 .pp-logo-pill{display:inline-flex;align-items:center;justify-content:center;width:48px;height:34px;border-radius:10px;font:800 13px/1 "Manrope","Inter",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;color:#fff;background:linear-gradient(180deg,#26262B 0%,#0E0E10 52%,#000 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 20px -10px rgba(0,0,0,.5);box-sizing:border-box;-webkit-font-smoothing:antialiased;white-space:nowrap;line-height:1;padding-bottom:1px}
 
 /* Логотип 5×5 в заголовке чёрного блока */
-.ppdb__title .ppdb__logo{display:inline-block;height:.78em;width:auto;margin-left:.06em;vertical-align:baseline;transform:translateY(.035em);border-radius:2px}
+.ppdb__title .ppdb__logo{display:inline-block;height:1.36em;width:auto;margin-left:.06em;vertical-align:baseline;transform:translateY(.30em);border-radius:2px}
+
+@media(max-width:599px){.ppdb__title .ppdb__logo{height:1.22em;transform:translateY(.27em)}}
