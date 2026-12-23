@@ -316,7 +316,8 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.lineJoin = 'round';
-    ctx.font = '500 11.5px "Google Sans Text", Arial, sans-serif';
+    ctx.font = '500 11.5px "Google Sans Text", Arial, Helvetica, sans-serif';
+    var placed = [];
     for (var i = 0; i < cityLabels.length; i++) {
       var c = cityLabels[i];
       if (c.p > 1 && zoomF < 1.22) continue;
@@ -324,12 +325,20 @@
       if (c.p > 3 && zoomF < 2.1) continue;
       var sx = c.x * k + tx, sy = c.y * k + ty;
       var tw = ctx.measureText(c.n).width;
-      if (sx - tw / 2 < 4 || sy < 12 || sx + tw / 2 > W - 4 || sy > H - 14) continue;
+      var bx = sx - tw / 2 - 3, by = sy + 5, bw = tw + 6, bh = 15;
+      if (bx < 3 || by + bh > H - 10 || bx + bw > W - 3 || by < 3) continue;
+      var hit = false;
+      for (var j = 0; j < placed.length; j++) {
+        var q = placed[j];
+        if (bx < q[0] + q[2] + 3 && bx + bw + 3 > q[0] && by < q[1] + q[3] + 2 && by + bh + 2 > q[1]) { hit = true; break; }
+      }
+      if (hit) continue;
+      placed.push([bx, by, bw, bh]);
       ctx.strokeStyle = 'rgba(255,255,255,0.94)';
       ctx.lineWidth = 3.2;
-      ctx.strokeText(c.n, sx, sy + 7);
+      ctx.strokeText(c.n, sx, by + 1);
       ctx.fillStyle = '#3c4043';
-      ctx.fillText(c.n, sx, sy + 7);
+      ctx.fillText(c.n, sx, by + 1);
     }
   }
   function drawUserLocation(W, H) {
