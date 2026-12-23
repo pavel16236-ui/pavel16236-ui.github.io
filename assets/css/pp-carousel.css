@@ -1,0 +1,93 @@
+/* 5×5 · две карусели в духе apple.com: большая и малая, с автопрокруткой, точками и паузой */
+.ppcar{position:relative;background:#fff;color:#111;overflow:hidden;padding:53px 0 22px;font-family:"Manrope","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  --lw:943px;--lh:523px;--sw:430px;--sh:234px}
+.ppcar *,.ppcar *::before,.ppcar *::after{box-sizing:border-box}
+.ppcar__headline{margin:0;padding:0 20px;text-align:center;font:700 clamp(34px,4vw,56px)/1.07 "Manrope","Inter",-apple-system,Arial,sans-serif;letter-spacing:-.03em;color:#111;text-wrap:balance}
+.ppcar__stage{position:relative;width:100%;height:var(--lh)}
+.ppcar__stage--large{height:var(--lh)}
+.ppcar__stage--small{height:var(--sh);margin-top:13px}
+.ppcar__stage--row1{margin-top:26px}
+.ppcar__track{position:relative;width:100%;height:100%;margin:0;padding:0;list-style:none}
+.ppcar-card{position:absolute;top:0;left:50%;padding:0 6.5px;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .6s ease;will-change:transform}
+.ppcar-card--large{width:var(--lw);height:var(--lh);transform:translateX(calc(-50% + var(--offset) * var(--lw)))}
+.ppcar-card--small{width:var(--sw);height:var(--sh);transform:translateX(calc(-50% + var(--offset) * var(--sw)))}
+.ppcar-card__link{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:18px;text-decoration:none;color:#fff;background:#111;isolation:isolate;outline:none;cursor:pointer}
+.ppcar-card--small .ppcar-card__link{border-radius:14px}
+.ppcar-card__link::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(120% 100% at 85% 0%,rgba(255,255,255,.22),transparent 55%),radial-gradient(100% 100% at 0% 100%,rgba(0,0,0,.28),transparent 60%);pointer-events:none}
+.ppcar-card__link:focus-visible{outline:2px solid #1a73e8;outline-offset:3px}
+.ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__link-bg{transform:scale(1.02)}
+.ppcar-card__link-bg{position:absolute;inset:0;z-index:-1;transition:transform .5s ease}
+/* цветовые темы */
+.ppcar-card--t1 .ppcar-card__link{background:linear-gradient(135deg,#1b1b1f 0%,#3a3a42 45%,#111 100%)}
+.ppcar-card--t2 .ppcar-card__link{background:linear-gradient(135deg,#4f46e5 0%,#3730a3 55%,#1e1b4b 100%)}
+.ppcar-card--t3 .ppcar-card__link{background:linear-gradient(135deg,#0f766e 0%,#115e59 55%,#042f2e 100%)}
+.ppcar-card--t4 .ppcar-card__link{background:linear-gradient(135deg,#1d4ed8 0%,#1e40af 55%,#172554 100%)}
+.ppcar-card--t5 .ppcar-card__link{background:linear-gradient(135deg,#0b0b0d 0%,#24242a 55%,#000 100%)}
+.ppcar-card--t6 .ppcar-card__link{background:linear-gradient(135deg,#be123c 0%,#9f1239 55%,#4c0519 100%)}
+.ppcar-card--t7 .ppcar-card__link{background:linear-gradient(135deg,#6d28d9 0%,#5b21b6 55%,#2e1065 100%)}
+.ppcar-card--s1 .ppcar-card__link{background:linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 60%,#172554 100%)}
+.ppcar-card--s2 .ppcar-card__link{background:linear-gradient(135deg,#9f1239 0%,#881337 60%,#4c0519 100%)}
+.ppcar-card--s3 .ppcar-card__link{background:linear-gradient(135deg,#0f766e 0%,#115e59 60%,#042f2e 100%)}
+.ppcar-card--s4 .ppcar-card__link{background:linear-gradient(135deg,#4338ca 0%,#3730a3 60%,#1e1b4b 100%)}
+.ppcar-card--s5 .ppcar-card__link{background:linear-gradient(135deg,#0369a1 0%,#075985 60%,#082f49 100%)}
+.ppcar-card--s6 .ppcar-card__link{background:linear-gradient(135deg,#374151 0%,#1f2937 60%,#111827 100%)}
+.ppcar-card--s7 .ppcar-card__link{background:linear-gradient(135deg,#7c3aed 0%,#6d28d9 60%,#3b0764 100%)}
+
+.ppcar-card__badge{position:absolute;top:30px;right:36px;z-index:2;display:block;width:58px;height:25px;opacity:.92;pointer-events:none}
+.ppcar-card__badge img{display:block;width:100%;height:100%}
+.ppcar-card__art{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:48px 40px 110px;text-align:center;pointer-events:none}
+.ppcar-card__art-kicker{font:600 15px/1.2 "Manrope",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.ppcar-card__art-title{font:800 clamp(38px,4.8vw,72px)/.98 "Manrope",Arial,sans-serif;letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.ppcar-card__bottom{position:absolute;left:44px;right:44px;bottom:32px;z-index:2;display:flex;align-items:center;gap:16px;text-align:left}
+.ppcar-card__cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 21px;border-radius:980px;background:#fff;color:#000;font:600 16px/20px "Manrope",Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;flex:none}
+.ppcar-card__caption{font:500 16px/21px "Manrope",Arial,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ppcar-card__caption strong{font-weight:700}
+.ppcar-card__sep{opacity:.75}
+
+/* малые карточки */
+.ppcar-card__service{position:absolute;top:14px;right:16px;z-index:2;display:block;width:36px;height:15px;opacity:.9;pointer-events:none}
+.ppcar-card__service img{display:block;width:100%;height:100%}
+.ppcar-card__art-num{position:absolute;left:16px;top:10px;z-index:1;font:800 68px/1 "Manrope",Arial,sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.18);pointer-events:none}
+.ppcar-card__bottom--small{left:18px;right:16px;bottom:14px;align-items:center;justify-content:space-between;gap:10px}
+.ppcar-card__title{font:700 16px/1.2 "Manrope",Arial,sans-serif;letter-spacing:-.015em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:62%}
+.ppcar-card__cta--small{padding:7px 14px;font:600 13px/16px "Manrope",Arial,sans-serif;letter-spacing:-.01em}
+
+.ppcar__nav{position:relative;height:24px;margin-top:12px;display:flex;align-items:center;justify-content:center}
+.ppcar__dots{display:flex;align-items:center;justify-content:center;margin:0;padding:0;list-style:none}
+.ppcar__dot-item{width:24px;height:24px;display:flex;align-items:center;justify-content:center;transition:width .25s ease}
+.ppcar__dot-item.is-active{width:48px}
+.ppcar__dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.42);cursor:pointer;transition:width .25s ease,border-radius .25s ease,background-color .2s ease}
+.ppcar__dot:hover{background:rgba(0,0,0,.72)}
+.ppcar__dot-item.is-active .ppcar__dot{width:32px;border-radius:4px;background:#1d1d1f}
+.ppcar__dot:focus-visible,.ppcar__toggle:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+.ppcar__toggle{position:absolute;right:12px;top:0;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(210,210,215,.64);color:rgba(0,0,0,.56);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.ppcar__toggle:hover{background:rgba(223,223,227,.9);color:rgba(0,0,0,.8)}
+.ppcar__toggle svg{width:9px;height:11px;display:block;fill:currentColor}
+.ppcar__toggle .ppcar__ic-play{display:none}
+.ppcar__toggle.is-paused .ppcar__ic-pause{display:none}
+.ppcar__toggle.is-paused .ppcar__ic-play{display:block}
+
+@media(max-width:1199px){
+  .ppcar{--lw:min(86vw,943px);--lh:calc(var(--lw) * 523 / 943);--sw:min(48vw,430px);--sh:calc(var(--sw) * 234 / 430)}
+  .ppcar__headline{margin-bottom:20px}
+}
+@media(max-width:734px){
+  .ppcar{padding:38px 0 18px;--lw:288px;--lh:498px;--sw:201px;--sh:254px;--lstep:288px}
+  .ppcar__headline{font-size:32px;line-height:1.08;margin-bottom:18px}
+  .ppcar-card__badge{top:20px;right:20px;width:48px;height:21px}
+  .ppcar-card__art{padding:60px 22px 190px;gap:8px}
+  .ppcar-card__art-kicker{font-size:11px;letter-spacing:.1em}
+  .ppcar-card__art-title{font-size:34px;line-height:1.02}
+  .ppcar-card__bottom{left:20px;right:20px;bottom:22px;flex-direction:column-reverse;align-items:center;gap:14px;text-align:center}
+  .ppcar-card__cta{padding:8px 16px;font-size:13px;line-height:16px}
+  .ppcar-card__caption{font-size:13px;line-height:17px;-webkit-line-clamp:3}
+  .ppcar-card__sep{display:none}
+  .ppcar-card__service{width:30px;height:13px;top:11px;right:12px}
+  .ppcar-card__art-num{font-size:50px;left:12px;top:8px}
+  .ppcar-card__bottom--small{left:12px;right:10px;bottom:11px;flex-direction:row;align-items:flex-end;text-align:left;gap:6px}
+  .ppcar-card__title{font-size:12px;line-height:1.2;max-width:66%;-webkit-line-clamp:3}
+  .ppcar-card__cta--small{padding:5px 10px;font-size:10.5px;line-height:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ppcar-card,.ppcar-card__link-bg,.ppcar__dot-item,.ppcar__dot{transition:none!important}
+}
