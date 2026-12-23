@@ -336,7 +336,7 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.lineJoin = 'round';
-    ctx.font = '500 11.5px "Google Sans Text", Arial, Helvetica, sans-serif';
+    ctx.font = '500 11.5px "Google Sans", Arial, Helvetica, sans-serif';
     var placed = [];
     for (var i = 0; i < cityLabels.length; i++) {
       var c = cityLabels[i];

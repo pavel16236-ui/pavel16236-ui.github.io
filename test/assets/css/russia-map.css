@@ -9,7 +9,7 @@
   min-height: 580px;
   background: #fff;
   color: #202124;
-  font-family: "Google Sans Text", Arial, Helvetica, sans-serif;
+  font-family: "Google Sans", Arial, Helvetica, sans-serif;
 }
 .ppmap__left{
   display: flex;
@@ -23,7 +23,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 14px;
-  font: 500 11.5px/1.2 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 500 11.5px/1.2 "Google Sans", Arial, Helvetica, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: #5f6368;
@@ -42,7 +42,7 @@
 .ppmap__lead{
   margin: 0 0 26px;
   max-width: 420px;
-  font: 400 16px/1.55 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 400 16px/1.55 "Google Sans", Arial, Helvetica, sans-serif;
   color: #5f6368;
 }
 .ppmap__stats{
@@ -72,19 +72,19 @@
   display: block;
   margin-top: 4px;
   padding-left: 21px;
-  font: 400 13.5px/1.35 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 400 13.5px/1.35 "Google Sans", Arial, Helvetica, sans-serif;
   color: #5f6368;
 }
 .ppmap__note{
   margin: 0 0 14px;
   max-width: 420px;
-  font: 400 12px/1.45 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 400 12px/1.45 "Google Sans", Arial, Helvetica, sans-serif;
   color: #80868b;
 }
 .ppmap__hint{
   margin: 0;
   max-width: 420px;
-  font: 400 12.5px/1.45 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 400 12.5px/1.45 "Google Sans", Arial, Helvetica, sans-serif;
   color: #5f6368;
 }
 .ppmap__selected{
@@ -102,7 +102,7 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 5px;
-  font: 500 10.5px/1 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 500 10.5px/1 "Google Sans", Arial, Helvetica, sans-serif;
   letter-spacing: .07em;
   text-transform: uppercase;
   color: #5f6368;
@@ -116,7 +116,7 @@
 }
 .ppmap__sel-city{
   margin: 0;
-  font: 400 12.5px/1.35 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 400 12.5px/1.35 "Google Sans", Arial, Helvetica, sans-serif;
   color: #5f6368;
 }
 .ppmap__sel-close{
@@ -126,7 +126,7 @@
   border: 0; border-radius: 50%;
   background: transparent;
   color: #5f6368;
-  font: 400 22px/1 Arial, sans-serif;
+  font: 400 22px/1 "Google Sans", Arial, Helvetica, sans-serif;
   cursor: pointer;
 }
 .ppmap__sel-close:hover{ background: #eceff1; color: #202124; }
@@ -163,7 +163,7 @@
   background: rgba(255,255,255,.92);
   box-shadow: 0 1px 4px rgba(60,64,67,.18);
   color: #5f6368;
-  font: 500 12.5px/1.2 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 500 12.5px/1.2 "Google Sans", Arial, Helvetica, sans-serif;
   pointer-events: none;
 }
 .ppmap__loader[hidden]{ display: none; }
@@ -180,7 +180,7 @@
   border-radius: 8px;
   background: #fff;
   color: #3c4043;
-  font: 600 13px/1 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 600 13px/1 "Google Sans", Arial, Helvetica, sans-serif;
   box-shadow: 0 1px 4px rgba(0,0,0,.22);
   cursor: pointer;
   white-space: nowrap;
@@ -226,7 +226,7 @@
   background: #fff;
   color: #202124;
   box-shadow: 0 2px 12px rgba(60,64,67,.28);
-  font: 400 11.5px/1.35 "Google Sans Text", Arial, Helvetica, sans-serif;
+  font: 400 11.5px/1.35 "Google Sans", Arial, Helvetica, sans-serif;
   pointer-events: none;
   white-space: normal;
 }
