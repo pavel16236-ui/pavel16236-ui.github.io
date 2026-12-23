@@ -75,7 +75,7 @@
 .ppcar__stage--upper .ppcar-card__title{margin-top:18px}
 .ppcar__stage--upper .ppcar-card__desc{margin-top:10px}
 .ppcar__stage--upper .ppcar-card__cta{margin-top:auto;padding-top:16px}
-.ppcar__stage--upper .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#0b57d0}
+.ppcar__stage--upper .ppcar-card .ppcar-card__link:hover .ppcar-card__cta{color:#0b57d0}
 
 /* ---------- нижняя карусель: компактные тёмные карточки-ссылки ---------- */
 .ppcar__stage--small .ppcar-card__link{
@@ -101,20 +101,21 @@
 .ppcar__stage--small .ppcar-card__cta{
   margin-top:auto;padding-top:12px;font-size:15px;color:#a8c7fa;
 }
-.ppcar__stage--small .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#fff}
+.ppcar__stage--small .ppcar-card .ppcar-card__link:hover .ppcar-card__cta{color:#fff}
 
 /* ---------- hover / press ---------- */
 @media(hover:hover) and (pointer:fine){
-  .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta svg{transform:translate(2px,-2px)}
-  .ppcar__stage--upper .ppcar-card.is-current .ppcar-card__link:hover{
-    transform:translateY(-5px);
-    box-shadow:0 2px 4px rgba(15,23,42,.05),0 24px 40px -26px rgba(15,23,42,.34);
+  .ppcar-card:hover{z-index:6}
+  .ppcar-card .ppcar-card__link:hover .ppcar-card__cta svg{transform:translate(2px,-2px)}
+  .ppcar__stage--upper .ppcar-card .ppcar-card__link:hover{
+    transform:translateY(-5px) scale(1.012);
+    box-shadow:0 2px 4px rgba(15,23,42,.06),0 24px 40px -24px rgba(15,23,42,.38);
   }
-  .ppcar__stage--small .ppcar-card.is-current .ppcar-card__link:hover{
-    transform:translateY(-3px);
-    box-shadow:0 2px 4px rgba(0,0,0,.2),0 20px 32px -22px rgba(0,0,0,.7);
+  .ppcar__stage--small .ppcar-card .ppcar-card__link:hover{
+    transform:translateY(-3px) scale(1.012);
+    box-shadow:0 2px 4px rgba(0,0,0,.22),0 20px 32px -20px rgba(0,0,0,.75);
   }
-  .ppcar-card.is-current .ppcar-card__link:active{
+  .ppcar-card .ppcar-card__link:active{
     transform:translateY(-1px) scale(.992);transition-duration:.12s;
   }
 }
