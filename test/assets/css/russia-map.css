@@ -277,3 +277,28 @@
 @media (prefers-reduced-motion: reduce){
   .ppmap__findme:active,.ppmap__zoom button:active{ transform: none; }
 }
+
+/* 5×5 · чёрный блок «Что лежит в базе» после карты */
+.ppdb{background:#000;color:#fff;font-family:"Google Sans","Google Sans Text",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.ppdb__inner{max-width:1296px;margin:0 auto;padding:92px 24px 96px}
+.ppdb__kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:18px;font:500 11.5px/1.2 "Google Sans Text",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.ppdb__kicker i{width:8px;height:8px;border-radius:50%;background:#ea4335;flex:0 0 auto}
+.ppdb__title{margin:0 0 20px;max-width:920px;font:500 clamp(34px,4.3vw,58px)/1.06 "Google Sans",Arial,sans-serif;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.ppdb__lead{margin:0 0 48px;max-width:780px;font:400 17px/1.5 "Google Sans Text",Arial,sans-serif;color:rgba(255,255,255,.7)}
+.ppdb__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 32px;margin:0}
+.ppdb__item{border-top:1px solid rgba(255,255,255,.2);padding-top:18px;min-width:0}
+.ppdb__num{display:block;margin-bottom:9px;font:500 clamp(28px,2.6vw,38px)/1 "Google Sans",Arial,sans-serif;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ppdb__label{display:block;font:400 14.5px/1.42 "Google Sans Text",Arial,sans-serif;color:rgba(255,255,255,.68)}
+.ppdb__note{margin:48px 0 0;max-width:920px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font:400 12.5px/1.5 "Google Sans Text",Arial,sans-serif;color:rgba(255,255,255,.45)}
+@media(max-width:1023px){
+  .ppdb__inner{padding:72px 24px 76px}
+  .ppdb__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+}
+@media(max-width:599px){
+  .ppdb__inner{padding:56px 20px 60px}
+  .ppdb__title{font-size:31px}
+  .ppdb__lead{font-size:15px;margin-bottom:34px}
+  .ppdb__grid{grid-template-columns:1fr;gap:24px}
+  .ppdb__num{font-size:30px}
+  .ppdb__note{margin-top:34px}
+}
