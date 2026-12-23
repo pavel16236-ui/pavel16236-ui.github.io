@@ -69,6 +69,8 @@ body.home-glass{
   view-transition-name:pp-logo;
 }
 .corner-brand .logo:hover .logo-mark{transform:translateY(-1px) scale(1.02);box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 14px 24px -10px rgba(0,0,0,.55)}
+.corner-brand .logo-img{display:block;width:auto;height:32px;border-radius:2px;view-transition-name:pp-logo;transition:transform .22s var(--spring);box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+.corner-brand .logo:hover .logo-img{transform:translateY(-1px) scale(1.02)}
 
 /* ---------- кнопки ---------- */
 .gbtn{
@@ -237,6 +239,9 @@ a.gcard:active,.gcard.pp-press{transform:scale(.984)!important}
   .entry-11{view-transition-name:pp-entry-11}
   .entry-9{view-transition-name:pp-entry-9}
   .tile-parents{view-transition-name:pp-entry-parents}
+  .pp55-card[href*="grade=11"]{view-transition-name:pp-entry-11}
+  .pp55-card[href*="grade=9"]{view-transition-name:pp-entry-9}
+  .pp55-card[href*="entry=parents"]{view-transition-name:pp-entry-parents}
 }
 
 /* ---------- адаптив ---------- */
@@ -275,7 +280,7 @@ a.gcard:active,.gcard.pp-press{transform:scale(.984)!important}
 }
 @media (prefers-reduced-motion:reduce){
   .home-glass *{animation:none!important;transition-duration:.01ms!important}
-  .home-glass .gcard:hover,.home-glass a.gcard:hover,.home-glass .gbtn:hover,.home-glass .logo:hover .logo-mark{transform:none!important}
+  .home-glass .gcard:hover,.home-glass a.gcard:hover,.home-glass .gbtn:hover,.home-glass .logo:hover .logo-mark,.home-glass .logo:hover .logo-img{transform:none!important}
   .home-glass .gcard::before{display:none!important}
   .home-glass{scroll-behavior:auto!important}
 }
