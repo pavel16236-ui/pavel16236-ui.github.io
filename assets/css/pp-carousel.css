@@ -11,8 +11,8 @@
 .ppcar *,.ppcar *::before,.ppcar *::after{box-sizing:border-box}
 
 .ppcar__headline{
-  margin:0 auto;max-width:1100px;padding:0 20px;text-align:center;
-  font:700 clamp(32px,4vw,56px)/1.07 "Google Sans",Arial,Helvetica,sans-serif;
+  margin:0 auto;max-width:1296px;padding:0 24px;text-align:center;
+  font:700 clamp(32px,4.4vw,60px)/1.05 "Google Sans",Arial,Helvetica,sans-serif;
   letter-spacing:-.03em;color:#1d1d1f;text-wrap:balance;
 }
 .ppcar__row{margin-top:26px}
