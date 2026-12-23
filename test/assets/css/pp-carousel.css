@@ -1,191 +1,175 @@
-/* 5×5 · две независимые карусели как на apple.com */
-@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url('/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url('/fonts/inter-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* 5×5 · две карусели: верхняя — светлые карточки-шаги с полным текстом,
+   нижняя — компактные тёмные карточки-ссылки. Шрифт один: Google Sans.
+   Разметка: .ppcar__row > .ppcar__stage > .ppcar__track > .ppcar-card > .ppcar-card__link */
 
-.ppcar{position:relative;background:#fff;color:#111;overflow:hidden;padding:53px 0 22px;font-family:"Manrope","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;
-  --uw:430px;--uh:286px;--sw:430px;--sh:234px;
-  --ink:#1D1D1F;--muted:#6E6E73;--indigo:#4F46E5;
-  --glass-brd:rgba(255,255,255,.86);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(15,23,42,.04),0 20px 44px -24px rgba(15,23,42,.22);
-  --glass-shadow-hover:0 1px 0 rgba(255,255,255,.92) inset,0 2px 4px rgba(15,23,42,.04),0 28px 56px -24px rgba(30,41,99,.3);
-  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,.8,.24,1);
-  --font:"Inter","Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-display:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ppcar{
+  position:relative;background:#fff;color:#1d1d1f;overflow:hidden;padding:56px 0 26px;
+  font-family:"Google Sans",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;
+  --uw:430px;--uh:286px;--sw:430px;--sh:146px;--gutter:6.5px;
+  --ease:cubic-bezier(.22,.8,.24,1);--spring:cubic-bezier(.34,1.4,.64,1);
+}
 .ppcar *,.ppcar *::before,.ppcar *::after{box-sizing:border-box}
-.ppcar__headline{margin:0;padding:0 20px;text-align:center;font:700 clamp(34px,4vw,56px)/1.07 "Manrope","Inter",-apple-system,Arial,sans-serif;letter-spacing:-.03em;color:#111;text-wrap:balance}
+
+.ppcar__headline{
+  margin:0 auto;max-width:1100px;padding:0 20px;text-align:center;
+  font:700 clamp(32px,4vw,56px)/1.07 "Google Sans",Arial,Helvetica,sans-serif;
+  letter-spacing:-.03em;color:#1d1d1f;text-wrap:balance;
+}
 .ppcar__row{margin-top:26px}
-.ppcar__row + .ppcar__row{margin-top:13px}
+.ppcar__row + .ppcar__row{margin-top:8px}
 .ppcar__stage{position:relative;width:100%;overflow:visible}
 .ppcar__stage--upper{height:var(--uh)}
 .ppcar__stage--small{height:var(--sh)}
 .ppcar__track{position:relative;width:100%;height:100%;margin:0;padding:0;list-style:none}
-.ppcar-card{position:absolute;top:0;left:50%;padding:0 6.5px;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .6s ease;will-change:transform}
+.ppcar-card{
+  position:absolute;top:0;left:50%;padding:0 var(--gutter);
+  transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .6s ease;will-change:transform;
+}
 .ppcar-card--upper{width:var(--uw);height:var(--uh);transform:translateX(calc(-50% + var(--offset) * var(--uw)))}
 .ppcar-card--small{width:var(--sw);height:var(--sh);transform:translateX(calc(-50% + var(--offset) * var(--sw)))}
 
-/* ===== верхняя карусель: стеклянные карточки 5×5 ===== */
-.ppcar-card--upper .gcard{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;
-  width:100%;height:100%;min-width:0;padding:26px;border-radius:28px;overflow:hidden;
-  border:1px solid var(--glass-brd);color:var(--ink);text-decoration:none;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.62) 100%);
-  box-shadow:var(--glass-shadow);
-  transition:transform .34s var(--spring),box-shadow .3s var(--ease),border-color .25s var(--ease);
-  -webkit-font-smoothing:antialiased;
+/* ---------- общее для карточек ---------- */
+.ppcar-card__link{
+  position:relative;display:flex;flex-direction:column;width:100%;height:100%;
+  overflow:hidden;text-decoration:none;isolation:isolate;outline:none;cursor:pointer;
+  transition:transform .42s var(--spring),box-shadow .3s var(--ease),border-color .25s var(--ease);
 }
+.ppcar-card__link:focus-visible{outline:2px solid #1a73e8;outline-offset:3px}
+.ppcar-card__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.ppcar-card__service{display:block;flex:0 0 auto;line-height:0}
+.ppcar-card__service img{display:block;width:auto;height:16px;border-radius:3px}
+.ppcar-card__title{
+  display:block;font:700 24px/1.14 "Google Sans",Arial,Helvetica,sans-serif;
+  letter-spacing:-.022em;color:#1d1d1f;text-wrap:balance;
+}
+.ppcar-card__desc{
+  display:block;font:400 14px/1.5 "Google Sans",Arial,Helvetica,sans-serif;
+  letter-spacing:.002em;color:#5f6368;
+}
+.ppcar-card__cta{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font:600 15px/1.2 "Google Sans",Arial,Helvetica,sans-serif;letter-spacing:-.005em;
+  color:#1a73e8;white-space:nowrap;transition:color .2s ease;
+}
+.ppcar-card__cta svg{
+  width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .22s var(--ease);
+}
+
+/* ---------- верхняя карусель: светлые карточки-шаги ---------- */
+.ppcar__stage--upper .ppcar-card__link{
+  padding:24px 26px 22px;border-radius:20px;border:1px solid #e6e8ec;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 32px -24px rgba(15,23,42,.22);
+}
+.ppcar-card--upper.ppcar-card--s1 .ppcar-card__link{background:linear-gradient(180deg,rgba(29,78,216,.09) 0%,#fff 62%);border-color:rgba(29,78,216,.18)}
+.ppcar-card--upper.ppcar-card--s2 .ppcar-card__link{background:linear-gradient(180deg,rgba(159,18,57,.08) 0%,#fff 62%);border-color:rgba(159,18,57,.17)}
+.ppcar-card--upper.ppcar-card--s3 .ppcar-card__link{background:linear-gradient(180deg,rgba(15,118,110,.09) 0%,#fff 62%);border-color:rgba(15,118,110,.18)}
+.ppcar-card--upper.ppcar-card--s4 .ppcar-card__link{background:linear-gradient(180deg,rgba(67,56,202,.09) 0%,#fff 62%);border-color:rgba(67,56,202,.18)}
+.ppcar-card--upper.ppcar-card--s5 .ppcar-card__link{background:linear-gradient(180deg,rgba(3,105,161,.09) 0%,#fff 62%);border-color:rgba(3,105,161,.18)}
+.ppcar-card--upper.ppcar-card--s6 .ppcar-card__link{background:linear-gradient(180deg,rgba(55,65,81,.08) 0%,#fff 62%);border-color:rgba(55,65,81,.17)}
+.ppcar__stage--upper .ppcar-card__eyebrow{
+  display:block;min-width:0;font:600 11px/1.2 "Google Sans",Arial,Helvetica,sans-serif;
+  letter-spacing:.075em;text-transform:uppercase;color:#6e6e73;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ppcar__stage--upper .ppcar-card__title{margin-top:18px}
+.ppcar__stage--upper .ppcar-card__desc{margin-top:10px}
+.ppcar__stage--upper .ppcar-card__cta{margin-top:auto;padding-top:16px}
+.ppcar__stage--upper .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#0b57d0}
+
+/* ---------- нижняя карусель: компактные тёмные карточки-ссылки ---------- */
+.ppcar__stage--small .ppcar-card__link{
+  padding:19px 22px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.09);
+  color:#fff;background:#0b0c10;
+  box-shadow:0 12px 26px -20px rgba(0,0,0,.55);
+}
+.ppcar__stage--small .ppcar-card--s1 .ppcar-card__link{background:radial-gradient(120% 150% at 100% 0%,rgba(59,130,246,.34),transparent 56%),linear-gradient(135deg,#0c1b3a 0%,#0a0a0e 72%)}
+.ppcar__stage--small .ppcar-card--s2 .ppcar-card__link{background:radial-gradient(120% 150% at 100% 0%,rgba(244,63,94,.30),transparent 56%),linear-gradient(135deg,#2b0e18 0%,#0a0a0e 72%)}
+.ppcar__stage--small .ppcar-card--s3 .ppcar-card__link{background:radial-gradient(120% 150% at 100% 0%,rgba(45,212,191,.28),transparent 56%),linear-gradient(135deg,#0b2523 0%,#0a0a0e 72%)}
+.ppcar__stage--small .ppcar-card--s4 .ppcar-card__link{background:radial-gradient(120% 150% at 100% 0%,rgba(129,140,248,.32),transparent 56%),linear-gradient(135deg,#16163a 0%,#0a0a0e 72%)}
+.ppcar__stage--small .ppcar-card--s5 .ppcar-card__link{background:radial-gradient(120% 150% at 100% 0%,rgba(56,189,248,.30),transparent 56%),linear-gradient(135deg,#0a1f31 0%,#0a0a0e 72%)}
+.ppcar__stage--small .ppcar-card--s6 .ppcar-card__link{background:radial-gradient(120% 150% at 100% 0%,rgba(148,163,184,.26),transparent 56%),linear-gradient(135deg,#1b2029 0%,#0a0a0e 72%)}
+.ppcar__stage--small .ppcar-card__head{align-items:flex-start}
+.ppcar__stage--small .ppcar-card__title{
+  flex:1 1 auto;min-width:0;font-size:20px;line-height:1.18;letter-spacing:-.015em;color:#fff;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ppcar__stage--small .ppcar-card__service{margin-top:2px}
+.ppcar__stage--small .ppcar-card__service img{
+  height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.18);
+}
+.ppcar__stage--small .ppcar-card__cta{
+  margin-top:auto;padding-top:12px;font-size:15px;color:#a8c7fa;
+}
+.ppcar__stage--small .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#fff}
+
+/* ---------- hover / press ---------- */
 @media(hover:hover) and (pointer:fine){
-  .ppcar-card--upper .gcard:hover{transform:translateY(-3px);box-shadow:var(--glass-shadow-hover);border-color:rgba(255,255,255,.96)}
+  .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta svg{transform:translate(2px,-2px)}
+  .ppcar__stage--upper .ppcar-card.is-current .ppcar-card__link:hover{
+    transform:translateY(-5px);
+    box-shadow:0 2px 4px rgba(15,23,42,.05),0 24px 40px -26px rgba(15,23,42,.34);
+  }
+  .ppcar__stage--small .ppcar-card.is-current .ppcar-card__link:hover{
+    transform:translateY(-3px);
+    box-shadow:0 2px 4px rgba(0,0,0,.2),0 20px 32px -22px rgba(0,0,0,.7);
+  }
+  .ppcar-card.is-current .ppcar-card__link:active{
+    transform:translateY(-1px) scale(.992);transition-duration:.12s;
+  }
 }
-.ppcar-card--upper .gcard:active{transform:scale(.984)}
-.ppcar-card--upper .gcard:focus-visible{outline:3px solid rgba(79,70,229,.55);outline-offset:3px}
-.ppcar-card--upper .tile-rules{background:radial-gradient(70% 70% at 92% 4%,rgba(129,140,248,.32),transparent 70%),linear-gradient(155deg,#fff 0%,#eef1ff 100%);border-color:rgba(199,210,254,.8)}
-.ppcar-card--upper .tile-ovp{background:radial-gradient(80% 80% at 0% 0%,rgba(199,210,254,.5),transparent 60%),linear-gradient(150deg,#fff 0%,#e8edff 100%);border-color:rgba(199,210,254,.85)}
-.ppcar-card--upper .tile-read{background:radial-gradient(70% 60% at 92% 0%,rgba(196,181,253,.32),transparent 70%),linear-gradient(155deg,#fff 0%,#f3f0ff 100%);border-color:rgba(221,214,254,.85)}
-.ppcar-card--upper .tile-dorm{background:radial-gradient(70% 60% at 0% 0%,rgba(125,211,252,.28),transparent 70%),linear-gradient(135deg,#fff 0%,#e6f4ff 100%);border-color:rgba(186,230,253,.85)}
-.ppcar-card--upper .tile-fork{background:radial-gradient(70% 60% at 0% 0%,rgba(221,214,254,.36),transparent 70%),linear-gradient(155deg,#fff 0%,#f0eeff 100%);border-color:rgba(221,214,254,.85)}
-.ppcar-card--upper .tile-consent{background:radial-gradient(70% 100% at 100% 0%,rgba(251,207,232,.42),transparent 62%),linear-gradient(120deg,#fff 0%,#fbefff 55%,#fff1f2 100%);border-color:rgba(251,207,232,.85)}
 
-.ppcar-card--upper .tag{display:inline-flex;align-items:center;align-self:flex-start;font:600 10.5px/1.2 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-radius:999px;white-space:normal;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.86);box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
-.ppcar-card--upper .card-title,.ppcar-card--upper h3{display:block;margin:16px 0 0;font-family:var(--font)!important;font-weight:700;font-size:clamp(21px,1.75vw,26px);line-height:1.1;letter-spacing:-.032em;color:var(--ink);text-wrap:balance}
-.ppcar-card--upper .card-text,.ppcar-card--upper p{display:block;margin:9px 0 16px;font-size:14px;line-height:1.55;font-weight:450;color:var(--muted);max-width:none;letter-spacing:normal}
-.ppcar-card--upper .ovp-mark{display:block;margin-top:14px;font:800 clamp(34px,3.1vw,44px)/.9 var(--font-display);letter-spacing:-.05em;color:var(--ink)}
-.ppcar-card--upper .tile-ovp .card-title{margin-top:12px}
-.ppcar-card--upper .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
-.ppcar-card--upper .chips span{font:600 10.5px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.82)}
-.ppcar-card--upper .chips-line span{border-radius:999px;padding:6px 11px;color:#424245;background:rgba(255,255,255,.68);border:1px solid rgba(15,23,42,.06);font-weight:600;letter-spacing:.01em;text-transform:none;font-size:12px}
-.ppcar-card--upper .card-btn{margin-top:auto}
-.ppcar-card--upper .card-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;width:100%;margin-top:auto}
-.ppcar-card--upper .gbtn{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;align-self:flex-end;min-height:0;padding:6px 0;border:0;border-radius:0;background:none!important;box-shadow:none!important;color:#1a73e8!important;font:600 17px/1.25 var(--font);letter-spacing:-.012em;text-align:right;text-decoration:none;cursor:pointer;white-space:normal;transition:color .2s var(--ease),transform .2s var(--ease)}
-.ppcar-card--upper .gbtn svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
-.ppcar-card--upper .gbtn:hover{color:#0b57d0!important;transform:none;text-decoration:underline;text-underline-offset:3px}
-.ppcar-card--upper .gbtn:hover svg{transform:translate(2px,-2px)}
-.ppcar-card--upper .gbtn:focus-visible{outline:2px solid #1a73e8;outline-offset:4px;border-radius:4px}
-.ppcar-card--upper .card-actions .gbtn{width:auto;font-size:15px;padding:4px 0}
-.ppcar-card--upper .gbtn:active{transform:scale(.98)}
-
-/* ===== нижняя карусель: малые карточки как на apple.com ===== */
-.ppcar-card--small .ppcar-card__link{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:14px;text-decoration:none;color:#fff;background:#111;isolation:isolate;outline:none;cursor:pointer}
-.ppcar-card--small .ppcar-card__link::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(120% 100% at 85% 0%,rgba(255,255,255,.22),transparent 55%),radial-gradient(100% 100% at 0% 100%,rgba(0,0,0,.28),transparent 60%);pointer-events:none}
-.ppcar-card--small .ppcar-card__link:focus-visible{outline:2px solid #1a73e8;outline-offset:3px}
-.ppcar-card--s1 .ppcar-card__link{background:linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 60%,#172554 100%)}
-.ppcar-card--s2 .ppcar-card__link{background:linear-gradient(135deg,#9f1239 0%,#881337 60%,#4c0519 100%)}
-.ppcar-card--s3 .ppcar-card__link{background:linear-gradient(135deg,#0f766e 0%,#115e59 60%,#042f2e 100%)}
-.ppcar-card--s4 .ppcar-card__link{background:linear-gradient(135deg,#4338ca 0%,#3730a3 60%,#1e1b4b 100%)}
-.ppcar-card--s5 .ppcar-card__link{background:linear-gradient(135deg,#0369a1 0%,#075985 60%,#082f49 100%)}
-.ppcar-card--s6 .ppcar-card__link{background:linear-gradient(135deg,#374151 0%,#1f2937 60%,#111827 100%)}
-.ppcar-card__service{position:absolute;top:14px;right:16px;z-index:2;display:block;width:36px;height:15px;opacity:.9;pointer-events:none}
-.ppcar-card__service img{display:block;width:100%;height:100%}
-.ppcar-card__art-num{position:absolute;left:16px;top:10px;z-index:1;font:800 68px/1 "Manrope",Arial,sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.18);pointer-events:none}
-.ppcar-card__bottom{position:absolute;left:18px;right:16px;bottom:14px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;text-align:left}
-.ppcar-card__title{font:700 16px/1.2 "Manrope",Arial,sans-serif;letter-spacing:-.015em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:none;min-width:0;flex:0 1 auto}
-.ppcar-card__cta{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:0;margin:0;border:0;border-radius:0;background:none;color:#a8c7fa;font:600 15px/1.2 "Manrope",Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.22);transition:color .2s ease}
-.ppcar-card__cta svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
-.ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#fff}
-.ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta svg{transform:translate(2px,-2px)}
-
-/* ===== навигация у каждой карусели своя ===== */
+/* ---------- навигация ---------- */
 .ppcar__nav{position:relative;height:24px;margin-top:12px;display:flex;align-items:center;justify-content:center}
 .ppcar__dots{display:flex;align-items:center;justify-content:center;margin:0;padding:0;list-style:none}
 .ppcar__dot-item{width:24px;height:24px;display:flex;align-items:center;justify-content:center;transition:width .25s ease}
 .ppcar__dot-item.is-active{width:48px}
-.ppcar__dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.42);cursor:pointer;transition:width .25s ease,border-radius .25s ease,background-color .2s ease}
-.ppcar__dot:hover{background:rgba(0,0,0,.72)}
+.ppcar__dot{
+  width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.22);
+  cursor:pointer;transition:width .25s ease,border-radius .25s ease,background-color .2s ease;
+}
+.ppcar__dot:hover{background:rgba(0,0,0,.5)}
 .ppcar__dot-item.is-active .ppcar__dot{width:32px;border-radius:4px;background:#1d1d1f}
 .ppcar__dot:focus-visible,.ppcar__toggle:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
-.ppcar__toggle{position:absolute;right:12px;top:0;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(210,210,215,.64);color:rgba(0,0,0,.56);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.ppcar__toggle{
+  position:absolute;right:max(16px,calc((100% - 1296px) / 2));top:0;
+  width:24px;height:24px;padding:0;border:0;border-radius:50%;
+  background:rgba(210,210,215,.64);color:rgba(0,0,0,.56);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease;
+}
 .ppcar__toggle:hover{background:rgba(223,223,227,.9);color:rgba(0,0,0,.8)}
 .ppcar__toggle svg{width:9px;height:11px;display:block;fill:currentColor}
 .ppcar__toggle .ppcar__ic-play{display:none}
 .ppcar__toggle.is-paused .ppcar__ic-pause{display:none}
 .ppcar__toggle.is-paused .ppcar__ic-play{display:block}
 
+/* ---------- адаптив ---------- */
 @media(max-width:1199px){
-  .ppcar{--uw:min(52vw,430px);--sw:min(48vw,430px);--sh:calc(var(--sw) * 234 / 430)}
-  .ppcar__headline{margin-bottom:0}
+  .ppcar{--uw:min(56vw,430px);--sw:min(56vw,430px)}
 }
 @media(max-width:734px){
-  .ppcar{padding:38px 0 18px;--uw:288px;--uh:430px;--sw:201px;--sh:254px}
-  .ppcar__headline{font-size:32px;line-height:1.08}
-  .ppcar__row{margin-top:18px}
-  .ppcar__row + .ppcar__row{margin-top:10px}
-  .ppcar-card--upper .gcard{padding:20px;border-radius:24px}
-  .ppcar-card--upper .tag{font-size:9.5px;padding:5px 8px}
-  .ppcar-card--upper .card-title,.ppcar-card--upper h3{font-size:20px;line-height:1.08;margin-top:12px}
-  .ppcar-card--upper .card-text,.ppcar-card--upper p{font-size:12.5px;line-height:1.42;margin:7px 0 12px}
-  .ppcar-card--upper .ovp-mark{font-size:32px;margin-top:10px}
-  .ppcar-card--upper .tile-ovp .card-title{margin-top:9px}
-  .ppcar-card--upper .chips{margin:0 0 12px;gap:5px}
-  .ppcar-card--upper .chips span,.ppcar-card--upper .chips-line span{font-size:9.5px;padding:4px 7px}
-  .ppcar-card--upper .gbtn{font-size:14px;gap:6px;padding:4px 0}
-  .ppcar-card--upper .card-actions{gap:2px}
-  .ppcar-card--upper .card-actions .gbtn{font-size:13px;padding:3px 0}
-  .ppcar-card--upper .gbtn svg{width:15px;height:15px}
-  .ppcar-card--small .ppcar-card__service{width:30px;height:13px;top:11px;right:12px}
-  .ppcar-card__art-num{font-size:50px;left:12px;top:8px}
-  .ppcar-card__bottom{left:12px;right:12px;bottom:12px;gap:7px;flex-direction:column;align-items:flex-start}
-  .ppcar-card__title{font-size:12px;line-height:1.2;max-width:100%;-webkit-line-clamp:2}
-  .ppcar-card__cta{font-size:12px;line-height:1.15;gap:5px;align-self:flex-end}
-  .ppcar-card__cta svg{width:13px;height:13px}
+  .ppcar{padding:40px 0 20px;--uw:min(84vw,320px);--uh:264px;--sw:min(68vw,244px);--sh:136px;--gutter:5px}
+  .ppcar__headline{font-size:31px;line-height:1.08;padding:0 16px}
+  .ppcar__row{margin-top:20px}
+  .ppcar__row + .ppcar__row{margin-top:6px}
+  .ppcar__nav{margin-top:10px}
+  .ppcar__toggle{width:22px;height:22px}
+
+  .ppcar__stage--upper .ppcar-card__link{padding:20px 20px 18px;border-radius:18px}
+  .ppcar__stage--upper .ppcar-card__eyebrow{font-size:10px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
+  .ppcar__stage--upper .ppcar-card__service img{height:14px}
+  .ppcar__stage--upper .ppcar-card__title{margin-top:14px;font-size:clamp(19px,5.5vw,21px);line-height:1.14}
+  .ppcar__stage--upper .ppcar-card__desc{margin-top:8px;font-size:clamp(12.5px,3.4vw,13px);line-height:1.48}
+  .ppcar__stage--upper .ppcar-card__cta{padding-top:14px;font-size:clamp(13px,3.7vw,14px)}
+  .ppcar-card__cta svg{width:15px;height:15px}
+
+  .ppcar__stage--small .ppcar-card__link{padding:16px 18px 15px;border-radius:16px}
+  .ppcar__stage--small .ppcar-card__title{font-size:clamp(16px,4.5vw,17px);line-height:1.2}
+  .ppcar__stage--small .ppcar-card__service img{height:13px}
+  .ppcar__stage--small .ppcar-card__cta{padding-top:10px;font-size:clamp(12.5px,3.6vw,13.5px)}
 }
+
 @media(prefers-reduced-motion:reduce){
-  .ppcar-card,.ppcar__dot-item,.ppcar__dot,.ppcar-card--upper .gcard{transition:none!important}
-}
-
-/* Информация с карточек в верхней карусели */
-.ppcar-card__info{position:absolute;left:18px;right:18px;top:86px;z-index:2;display:flex;flex-direction:column;gap:5px;pointer-events:none}
-.ppcar-card__eyebrow{font:700 9.5px/1.2 "Manrope",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.68)}
-.ppcar-card__desc{font:500 13px/1.38 "Manrope",Arial,sans-serif;letter-spacing:-.005em;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:734px){
-  .ppcar-card__info{left:12px;right:12px;top:64px;gap:4px}
-  .ppcar-card__eyebrow{font-size:8.5px;letter-spacing:.06em}
-  .ppcar-card__desc{font-size:11.5px;line-height:1.34;-webkit-line-clamp:4}
-}
-
-/* Верхние карточки выше нижних: на них перенесён полный текст старых карточек */
-.ppcar__stage--upper .ppcar-card{height:var(--uh)}
-.ppcar__stage--upper .ppcar-card__bottom{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px}
-.ppcar__stage--upper .ppcar-card__title{max-width:100%;-webkit-line-clamp:2}
-.ppcar__stage--upper .ppcar-card__cta{align-self:flex-end}
-.ppcar-card__desc{display:block;overflow:visible;-webkit-line-clamp:unset}
-@media(max-width:734px){
-  .ppcar{--uh:300px}
-  .ppcar__stage--upper .ppcar-card__bottom{gap:4px}
-}
-
-/* Верхняя карусель: белые карточки с лёгким пастельным оттенком */
-.ppcar__stage--upper .ppcar-card__link{border:1px solid #e6e8ec;box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 32px -22px rgba(15,23,42,.22)}
-.ppcar__stage--upper .ppcar-card__link::before{display:none}
-.ppcar__stage--upper .ppcar-card--s1 .ppcar-card__link{background:linear-gradient(180deg,rgba(29,78,216,.08) 0%,#fff 58%);border-color:rgba(29,78,216,.16)}
-.ppcar__stage--upper .ppcar-card--s2 .ppcar-card__link{background:linear-gradient(180deg,rgba(159,18,57,.07) 0%,#fff 58%);border-color:rgba(159,18,57,.16)}
-.ppcar__stage--upper .ppcar-card--s3 .ppcar-card__link{background:linear-gradient(180deg,rgba(15,118,110,.08) 0%,#fff 58%);border-color:rgba(15,118,110,.16)}
-.ppcar__stage--upper .ppcar-card--s4 .ppcar-card__link{background:linear-gradient(180deg,rgba(67,56,202,.08) 0%,#fff 58%);border-color:rgba(67,56,202,.16)}
-.ppcar__stage--upper .ppcar-card--s5 .ppcar-card__link{background:linear-gradient(180deg,rgba(3,105,161,.08) 0%,#fff 58%);border-color:rgba(3,105,161,.16)}
-.ppcar__stage--upper .ppcar-card--s6 .ppcar-card__link{background:linear-gradient(180deg,rgba(55,65,81,.07) 0%,#fff 58%);border-color:rgba(55,65,81,.16)}
-.ppcar__stage--upper .ppcar-card__art-num{color:rgba(17,24,39,.08)}
-.ppcar__stage--upper .ppcar-card--s1 .ppcar-card__art-num{color:rgba(29,78,216,.14)}
-.ppcar__stage--upper .ppcar-card--s2 .ppcar-card__art-num{color:rgba(159,18,57,.12)}
-.ppcar__stage--upper .ppcar-card--s3 .ppcar-card__art-num{color:rgba(15,118,110,.14)}
-.ppcar__stage--upper .ppcar-card--s4 .ppcar-card__art-num{color:rgba(67,56,202,.13)}
-.ppcar__stage--upper .ppcar-card--s5 .ppcar-card__art-num{color:rgba(3,105,161,.13)}
-.ppcar__stage--upper .ppcar-card--s6 .ppcar-card__art-num{color:rgba(55,65,81,.12)}
-.ppcar__stage--upper .ppcar-card__title{color:#1D1D1F;text-shadow:none}
-.ppcar__stage--upper .ppcar-card__eyebrow{color:#6E6E73}
-.ppcar__stage--upper .ppcar-card__desc{color:#5f6368}
-.ppcar__stage--upper .ppcar-card__cta{color:#1a73e8;text-shadow:none}
-.ppcar__stage--upper .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#0b57d0}
-
-/* Нижняя карусель: чёрные карточки */
-.ppcar__stage--small .ppcar-card__link{background:#08080a!important;border:1px solid #1e1f23;box-shadow:0 16px 30px -22px rgba(0,0,0,.6)}
-.ppcar__stage--small .ppcar-card__link::before{background:radial-gradient(120% 100% at 85% 0%,rgba(255,255,255,.1),transparent 55%),radial-gradient(100% 100% at 0% 100%,rgba(0,0,0,.35),transparent 60%)}
-
-/* У карточек каруселей острые углы */
-.ppcar__stage .ppcar-card__link{border-radius:0}
-
-/* Подпружинивающий hover-эффект карточек (как у карточек Google) */
-.ppcar__stage .ppcar-card__link{transition:transform .42s cubic-bezier(.34,1.56,.64,1),box-shadow .3s cubic-bezier(.22,.8,.24,1),background-color .3s ease}
-@media(hover:hover) and (pointer:fine){
-  .ppcar__stage .ppcar-card.is-current .ppcar-card__link:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 2px 4px rgba(60,64,67,.18),0 18px 34px -14px rgba(60,64,67,.3)}
-  .ppcar__stage .ppcar-card.is-current .ppcar-card__link:active{transform:translateY(-2px) scale(.985);transition-duration:.12s,.15s,.15s;box-shadow:0 1px 2px rgba(60,64,67,.2),0 6px 14px -10px rgba(60,64,67,.25)}
+  .ppcar-card,.ppcar__dot-item,.ppcar__dot,.ppcar-card__link,.ppcar-card__cta svg{transition:none!important}
 }
