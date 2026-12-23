@@ -1,0 +1,279 @@
+/* 5×5 — карта России: слева данные, справа интерактивная карта вузов и колледжей */
+.ppmap{
+  --pad: max(24px, calc((100vw - 1296px) / 2));
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--pad) + 460px) minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  min-height: 580px;
+  background: #fff;
+  color: #202124;
+  font-family: "Google Sans Text", Arial, Helvetica, sans-serif;
+}
+.ppmap__left{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px 36px 52px var(--pad);
+  min-width: 0;
+}
+.ppmap__kicker{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font: 500 11.5px/1.2 "Google Sans Text", Arial, Helvetica, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #5f6368;
+}
+.ppmap__kicker i{
+  width: 8px; height: 8px; border-radius: 50%; background: #ea4335; flex: 0 0 auto;
+}
+.ppmap__title{
+  margin: 0 0 16px;
+  max-width: 420px;
+  font: 500 clamp(32px, 3.35vw, 46px)/1.08 "Google Sans", Arial, Helvetica, sans-serif;
+  letter-spacing: -.022em;
+  color: #202124;
+  text-wrap: balance;
+}
+.ppmap__lead{
+  margin: 0 0 26px;
+  max-width: 420px;
+  font: 400 16px/1.55 "Google Sans Text", Arial, Helvetica, sans-serif;
+  color: #5f6368;
+}
+.ppmap__stats{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 34px;
+  margin: 0 0 16px;
+}
+.ppmap__statnum{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ppmap__dot{
+  width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto;
+}
+.ppmap__dot--vuz{ background: #ea4335; }
+.ppmap__dot--col{ background: #5f6368; }
+.ppmap__statnum b{
+  font: 500 clamp(30px, 3vw, 40px)/1 "Google Sans", Arial, Helvetica, sans-serif;
+  letter-spacing: -.025em;
+  color: #202124;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ppmap__statlabel{
+  display: block;
+  margin-top: 4px;
+  padding-left: 21px;
+  font: 400 13.5px/1.35 "Google Sans Text", Arial, Helvetica, sans-serif;
+  color: #5f6368;
+}
+.ppmap__note{
+  margin: 0 0 14px;
+  max-width: 420px;
+  font: 400 12px/1.45 "Google Sans Text", Arial, Helvetica, sans-serif;
+  color: #80868b;
+}
+.ppmap__hint{
+  margin: 0;
+  max-width: 420px;
+  font: 400 12.5px/1.45 "Google Sans Text", Arial, Helvetica, sans-serif;
+  color: #5f6368;
+}
+.ppmap__selected{
+  position: relative;
+  max-width: 420px;
+  margin: 14px 0 0;
+  padding: 13px 40px 13px 15px;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+  background: #f8f9fa;
+}
+.ppmap__selected[hidden]{ display: none; }
+.ppmap__sel-type{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font: 500 10.5px/1 "Google Sans Text", Arial, Helvetica, sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #5f6368;
+}
+.ppmap__sel-type i{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.ppmap__sel-name{
+  margin: 0 0 3px;
+  font: 500 15.5px/1.3 "Google Sans", Arial, Helvetica, sans-serif;
+  color: #202124;
+  overflow-wrap: anywhere;
+}
+.ppmap__sel-city{
+  margin: 0;
+  font: 400 12.5px/1.35 "Google Sans Text", Arial, Helvetica, sans-serif;
+  color: #5f6368;
+}
+.ppmap__sel-close{
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 30px; height: 30px;
+  border: 0; border-radius: 50%;
+  background: transparent;
+  color: #5f6368;
+  font: 400 22px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.ppmap__sel-close:hover{ background: #eceff1; color: #202124; }
+.ppmap__right{
+  position: relative;
+  min-width: 0;
+  min-height: 580px;
+  background: #e8eaed;
+}
+.ppmap__stage{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ppmap__stage.is-dragging{ cursor: grabbing; }
+.ppmap__stage.is-pointing{ cursor: pointer; }
+.ppmap__canvas{
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.ppmap__loader{
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 1px 4px rgba(60,64,67,.18);
+  color: #5f6368;
+  font: 500 12.5px/1.2 "Google Sans Text", Arial, Helvetica, sans-serif;
+  pointer-events: none;
+}
+.ppmap__loader[hidden]{ display: none; }
+.ppmap__findme{
+  position: absolute;
+  left: 14px; bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #3c4043;
+  font: 600 13px/1 "Google Sans Text", Arial, Helvetica, sans-serif;
+  box-shadow: 0 1px 4px rgba(0,0,0,.22);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ppmap__findme:hover{ background: #f8f9fa; }
+.ppmap__findme:active{ transform: scale(.97); }
+.ppmap__findme svg{ width: 22px; height: 22px; flex: 0 0 auto; }
+.ppmap__zoom{
+  position: absolute;
+  right: 14px; bottom: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ppmap__zoom button{
+  width: 40px; height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #3c4043;
+  box-shadow: 0 1px 4px rgba(0,0,0,.22);
+  cursor: pointer;
+}
+.ppmap__zoom button:hover{ background: #f8f9fa; color: #202124; }
+.ppmap__zoom button:active{ transform: scale(.95); }
+.ppmap__zoom svg{ width: 20px; height: 20px; display: block; }
+.ppmap__findme:focus-visible,.ppmap__zoom button:focus-visible,.ppmap__sel-close:focus-visible{
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+.ppmap__tooltip{
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 4;
+  max-width: 290px;
+  padding: 7px 10px 8px;
+  border-radius: 8px;
+  background: #fff;
+  color: #202124;
+  box-shadow: 0 2px 12px rgba(60,64,67,.28);
+  font: 400 11.5px/1.35 "Google Sans Text", Arial, Helvetica, sans-serif;
+  pointer-events: none;
+  white-space: normal;
+}
+.ppmap__tooltip[hidden]{ display: none; }
+.ppmap__tooltip b{
+  display: block;
+  margin-bottom: 2px;
+  font: 500 12.5px/1.3 "Google Sans", Arial, Helvetica, sans-serif;
+  color: #202124;
+}
+.ppmap__tooltip span{ color: #5f6368; }
+
+/* карта во всю правую часть: скругление у левого края оставляем как у карт Google */
+.ppmap__right{ border-top-left-radius: 0; }
+
+@media (max-width: 1080px){
+  .ppmap{
+    --pad: 24px;
+    grid-template-columns: calc(var(--pad) + 410px) minmax(0, 1fr);
+  }
+  .ppmap__left{ padding-right: 24px; }
+}
+@media (max-width: 920px){
+  .ppmap{
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .ppmap__left{
+    padding: 38px 22px 30px;
+  }
+  .ppmap__title{ max-width: 560px; }
+  .ppmap__lead{ max-width: 560px; margin-bottom: 20px; }
+  .ppmap__right{
+    min-height: 480px;
+    height: 480px;
+  }
+}
+@media (max-width: 599px){
+  .ppmap__left{ padding: 28px 16px 24px; }
+  .ppmap__lead{ font-size: 14.5px; }
+  .ppmap__stats{ gap: 14px 22px; }
+  .ppmap__statlabel{ font-size: 12.5px; }
+  .ppmap__right{ min-height: 390px; height: 390px; }
+  .ppmap__findme{ left: 10px; bottom: 10px; height: 38px; font-size: 12px; }
+  .ppmap__zoom{ right: 10px; bottom: 10px; gap: 6px; }
+  .ppmap__zoom button{ width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .ppmap__findme:active,.ppmap__zoom button:active{ transform: none; }
+}
