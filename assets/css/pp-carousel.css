@@ -153,3 +153,25 @@
   .ppcar{--uh:300px}
   .ppcar__stage--upper .ppcar-card__bottom{gap:4px}
 }
+
+/* Верхняя карусель: белые карточки с лёгким пастельным оттенком */
+.ppcar__stage--upper .ppcar-card__link{border:1px solid #e6e8ec;box-shadow:0 1px 2px rgba(15,23,42,.04),0 16px 32px -22px rgba(15,23,42,.22)}
+.ppcar__stage--upper .ppcar-card__link::before{display:none}
+.ppcar__stage--upper .ppcar-card--s1 .ppcar-card__link{background:linear-gradient(180deg,rgba(29,78,216,.08) 0%,#fff 58%);border-color:rgba(29,78,216,.16)}
+.ppcar__stage--upper .ppcar-card--s2 .ppcar-card__link{background:linear-gradient(180deg,rgba(159,18,57,.07) 0%,#fff 58%);border-color:rgba(159,18,57,.16)}
+.ppcar__stage--upper .ppcar-card--s3 .ppcar-card__link{background:linear-gradient(180deg,rgba(15,118,110,.08) 0%,#fff 58%);border-color:rgba(15,118,110,.16)}
+.ppcar__stage--upper .ppcar-card--s4 .ppcar-card__link{background:linear-gradient(180deg,rgba(67,56,202,.08) 0%,#fff 58%);border-color:rgba(67,56,202,.16)}
+.ppcar__stage--upper .ppcar-card--s5 .ppcar-card__link{background:linear-gradient(180deg,rgba(3,105,161,.08) 0%,#fff 58%);border-color:rgba(3,105,161,.16)}
+.ppcar__stage--upper .ppcar-card--s6 .ppcar-card__link{background:linear-gradient(180deg,rgba(55,65,81,.07) 0%,#fff 58%);border-color:rgba(55,65,81,.16)}
+.ppcar__stage--upper .ppcar-card__art-num{color:rgba(17,24,39,.08)}
+.ppcar__stage--upper .ppcar-card--s1 .ppcar-card__art-num{color:rgba(29,78,216,.14)}
+.ppcar__stage--upper .ppcar-card--s2 .ppcar-card__art-num{color:rgba(159,18,57,.12)}
+.ppcar__stage--upper .ppcar-card--s3 .ppcar-card__art-num{color:rgba(15,118,110,.14)}
+.ppcar__stage--upper .ppcar-card--s4 .ppcar-card__art-num{color:rgba(67,56,202,.13)}
+.ppcar__stage--upper .ppcar-card--s5 .ppcar-card__art-num{color:rgba(3,105,161,.13)}
+.ppcar__stage--upper .ppcar-card--s6 .ppcar-card__art-num{color:rgba(55,65,81,.12)}
+.ppcar__stage--upper .ppcar-card__title{color:#1D1D1F;text-shadow:none}
+.ppcar__stage--upper .ppcar-card__eyebrow{color:#6E6E73}
+.ppcar__stage--upper .ppcar-card__desc{color:#5f6368}
+.ppcar__stage--upper .ppcar-card__cta{color:#1a73e8;text-shadow:none}
+.ppcar__stage--upper .ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#0b57d0}
