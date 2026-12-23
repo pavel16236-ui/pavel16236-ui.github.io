@@ -62,14 +62,10 @@
 .card-grade11-content{display:flex!important;flex-direction:column;flex:1;min-height:0;padding:15px 24px 20px!important}
 .card-grade11-title{font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:20px;line-height:1.25;color:#202124;margin:0 0 6px}
 .card-grade11-desc{font-family:"Google Sans Text",Arial,Helvetica,sans-serif;font-weight:400;font-size:13.5px;line-height:1.42;color:#5f6368;margin:0}
-.card-grade11-cta{margin-top:auto;padding:10px 0 0!important;display:flex}
-.card-grade11-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#1a73e8;color:#fff!important;font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:14px;line-height:1;white-space:nowrap;transition:background-color .2s,box-shadow .2s,transform .12s}
-.card-grade11-btn-icon{width:18px;height:18px;fill:currentColor;flex:0 0 auto}
-.glue-card:hover .card-grade11-btn{background:#185abc;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
-.glue-card:active .card-grade11-btn{background:#174ea6;box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);transform:scale(.97)}
 @media(max-width:1023px){.card-grade11-title{font-size:18px}}
-@media(max-width:599px){.card-grade11-content{padding:18px 24px 20px!important}.card-grade11-title{font-size:19px}.card-grade11-desc{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.card-grade11-btn{transition:none!important}.glue-card:active .card-grade11-btn{transform:none!important}}
+@media(max-width:699px) and (min-width:600px){.card-grade11-content{padding:18px 24px 35px!important}}
+@media(max-width:599px){.card-grade11-content{padding:18px 24px 31px!important}.card-grade11-title{font-size:19px}.card-grade11-desc{font-size:13px}}
+
 </style>
 </head>
   <body class="glue-body">
@@ -438,8 +434,12 @@
                           <div class="glue-card__content glue-spacer-3-top card-grade11-content">
                             <p class="card-grade11-title" data-cy="card-title">Баллы есть — куда подавать?</p>
                             <p class="card-grade11-desc">Покажем, где проходишь, где рискуешь, и сколько не хватает.</p>
-                            <div class="glue-card__cta glue-card__cta--arrow card-grade11-cta">
-                              <span class="card-grade11-btn" data-cy="card-button">Начать маршрут <svg role="presentation" aria-hidden="true" class="card-grade11-btn-icon"><use xlink:href="#arrow-forward"></use></svg></span>
+                            <div class="glue-card__cta glue-card__cta--arrow glue-card__cta-right">
+                              <span class="bsp-button glue-button glue-button--low-emphasis" tabindex="-1" data-cy="card-button">
+                              <svg role="presentation" aria-hidden="true" class="glue-icon glue-icon--arrow-outward glue-icon--24px">
+                              <use xlink:href="#arrow-outward"></use>
+                              </svg> 
+                              </span>
                             </div>
                           </div>
                         </div> 
