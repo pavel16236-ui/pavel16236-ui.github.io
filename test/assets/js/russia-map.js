@@ -87,7 +87,7 @@
     return Math.log(Math.tan(Math.PI / 4 + la / 2));
   }
   function projectLonLat(lon, lat) {
-    return [lon * Math.PI / 180, mercY(lat)];
+    return [lon * Math.PI / 180, -mercY(lat)];
   }
 
   /* ---------- загрузка данных ---------- */
@@ -158,11 +158,20 @@
       if (m.x < minx) minx = m.x; if (m.x > maxx) maxx = m.x;
       if (m.y < miny) miny = m.y; if (m.y > maxy) maxy = m.y;
     });
-    bounds = { minx: minx, miny: miny, maxx: maxx, maxy: maxy };
+    var fullBounds = { minx: minx, miny: miny, maxx: maxx, maxy: maxy };
+    // стартовый вид — по обжитой части России (без высокоширотных арктических островов),
+    // чтобы в кадре не было пустого океана; зумом можно отдалиться до полной границы.
+    var cutY = -mercY(72.5);
+    bounds = {
+      minx: fullBounds.minx, maxx: fullBounds.maxx,
+      miny: Math.max(fullBounds.miny, cutY), maxy: fullBounds.maxy
+    };
+    root._fullBounds = fullBounds;
     cityLabels.forEach(function (c) {
       var pr = projectLonLat(c.lon, c.lat);
       c.x = pr[0]; c.y = pr[1];
     });
+
   }
 
   /* ---------- размеры и масштаб ---------- */
@@ -171,25 +180,36 @@
     return { w: Math.max(1, Math.round(r.width)), h: Math.max(1, Math.round(r.height)) };
   }
   function computeFit(w, h) {
-    var padX = Math.min(54, Math.max(18, w * 0.045));
-    var padY = Math.min(46, Math.max(16, h * 0.055));
+    var padX = Math.min(34, Math.max(12, w * 0.028));
+    var padY = Math.min(26, Math.max(10, h * 0.03));
     var bw = bounds.maxx - bounds.minx, bh = bounds.maxy - bounds.miny;
     var k = Math.min((w - padX * 2) / bw, (h - padY * 2) / bh);
     var tx = (w - (bounds.minx + bounds.maxx) * k) / 2;
     var ty = (h - (bounds.miny + bounds.maxy) * k) / 2;
     view.fitK = k; view.fitTx = tx; view.fitTy = ty;
   }
+  function fullFitK(w, h) {
+    var fb = root._fullBounds;
+    if (!fb) return view.fitK;
+    var padX = Math.min(34, Math.max(12, w * 0.028));
+    var padY = Math.min(26, Math.max(10, h * 0.03));
+    var bw = fb.maxx - fb.minx, bh = fb.maxy - fb.miny;
+    return Math.min((w - padX * 2) / bw, (h - padY * 2) / bh);
+  }
   function clampK(k) {
-    return Math.max(view.fitK, Math.min(view.fitK * 9, k));
+    var s = stageSize();
+    var minK = Math.min(fullFitK(s.w, s.h), view.fitK);
+    return Math.max(minK, Math.min(view.fitK * 11, k));
   }
   function clampPan() {
-    if (!bounds) return;
+    var fb = root._fullBounds;
+    if (!fb) return;
     var s = stageSize(), W = s.w, H = s.h;
     var minVis = Math.min(110, Math.max(60, W * 0.16));
-    var left = bounds.minx * view.k + view.tx;
-    var right = bounds.maxx * view.k + view.tx;
-    var top = bounds.miny * view.k + view.ty;
-    var bottom = bounds.maxy * view.k + view.ty;
+    var left = fb.minx * view.k + view.tx;
+    var right = fb.maxx * view.k + view.tx;
+    var top = fb.miny * view.k + view.ty;
+    var bottom = fb.maxy * view.k + view.ty;
     if (right < minVis) view.tx += minVis - right;
     if (left > W - minVis) view.tx -= left - (W - minVis);
     if (bottom < minVis) view.ty += minVis - bottom;
@@ -245,8 +265,8 @@
     ctx.setTransform(DPR * view.k, 0, 0, DPR * view.k, DPR * view.tx, DPR * view.ty);
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    ctx.fillStyle = '#f7f8f9';
-    ctx.strokeStyle = '#dcdfe3';
+    ctx.fillStyle = '#f5f6f7';
+    ctx.strokeStyle = '#d4d8dc';
     ctx.lineWidth = 0.75 / view.k;
     ctx.beginPath();
     for (var i = 0; i < projNeighbors.length; i++) {
@@ -258,7 +278,7 @@
 
     // Россия: регионы
     ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#c7cbd1';
+    ctx.strokeStyle = '#c5c9ce';
     ctx.lineWidth = 0.9 / view.k;
     ctx.beginPath();
     for (var r = 0; r < projRegions.length; r++) {
