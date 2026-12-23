@@ -18,7 +18,7 @@
 .ppcar__row{margin-top:26px}
 .ppcar__row + .ppcar__row{margin-top:13px}
 .ppcar__stage{position:relative;width:100%;overflow:visible}
-.ppcar__stage--upper{height:var(--uh)}
+.ppcar__stage--upper{height:var(--sh)}
 .ppcar__stage--small{height:var(--sh)}
 .ppcar__track{position:relative;width:100%;height:100%;margin:0;padding:0;list-style:none}
 .ppcar-card{position:absolute;top:0;left:50%;padding:0 6.5px;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .6s ease;will-change:transform}
