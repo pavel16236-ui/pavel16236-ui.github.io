@@ -54,10 +54,17 @@
     <link rel="stylesheet" href="assets/css/fonts.css">
     <link href="assets/css/cookie.min.css" rel="stylesheet">
   <style>
-.card-grade11-media{display:flex!important;align-items:center;justify-content:center;width:100%;aspect-ratio:390/219;background:#000!important;line-height:normal;overflow:hidden}
-.card-grade11-label{font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.12;letter-spacing:0;color:#fff;text-align:center;padding:0 16px;transition:transform .3s ease;will-change:transform}
-.glue-card:hover .card-grade11-label{transform:scale(1.1)}
-@media(max-width:599px){.card-grade11-label{font-size:30px}}
+.card-grade11-media{display:flex!important;align-items:stretch!important;justify-content:flex-start!important;width:100%;aspect-ratio:390/219;background:#000!important;line-height:normal;overflow:hidden;container-type:inline-size}
+.card-grade11-label{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;width:100%;box-sizing:border-box;padding:22px 24px;padding:5.6cqw 6.2cqw;font-family:"Google Sans","Google Sans Text",Arial,Helvetica,sans-serif;font-weight:500;font-size:24px;font-size:6.2cqw;line-height:1.1;letter-spacing:.005em;color:rgba(255,255,255,.72);text-align:left;white-space:nowrap;transition:transform .3s ease;will-change:transform}
+.card-grade11-label--word{justify-content:center}
+.card-grade11-num{display:inline-block;font-family:"Google Sans Display","Google Sans",Arial,Helvetica,sans-serif;font-weight:700;font-size:182px;font-size:46.8cqw;line-height:.74;letter-spacing:-.045em;color:#fff;font-variant-numeric:lining-nums;margin-left:-.025em}
+.card-grade11-num--range{font-size:158px;font-size:40.5cqw}
+.card-grade11-dash{display:inline-block;transform:scaleX(.8);margin:0 -.04em}
+.card-grade11-bottom{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
+.card-grade11-top,.card-grade11-tail{color:rgba(255,255,255,.72)}
+.card-grade11-tail{font-size:25px;font-size:6.4cqw;line-height:1}
+.card-grade11-word{display:block;font-family:"Google Sans Display","Google Sans",Arial,Helvetica,sans-serif;font-weight:700;font-size:64px;font-size:16.5cqw;line-height:1;letter-spacing:-.03em;color:#fff;margin-left:-.02em}
+.glue-card:hover .card-grade11-label{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){.card-grade11-label{transition:none!important}.glue-card:hover .card-grade11-label{transform:none!important}}
 .card-grade11-content{display:flex!important;flex-direction:column;flex:1;min-height:0;padding:14px 24px 19px!important}
 .card-grade11-title{font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:20px;line-height:1.25;color:#202124;margin:0 0 4px}
@@ -431,7 +438,7 @@
                   <ul class="glue-grid glue-cards">
                     <li class="glue-grid__col glue-grid__col--span-4 glue-grid__col--span-6-md" value="6" data-cy="card-list" data-bsp-animate-fade-order="2"><a href="/cabinet.html?grade=11" target="_self" data-cy="card" class="glue-card" data-tracking="{&quot;event&quot;:&quot;card_select&quot;,&quot;eventParams&quot;:{&quot;cardIndex&quot;:1,&quot;cardName&quot;:&quot;Explore our products and features across Search, Google Workspace, and more&quot;,&quot;linkText&quot;:&quot;Explore our products and features across Search, Google Workspace, and more&quot;,&quot;linkUrl&quot;:&quot;https://about.google/products/?utm_source=about.google&amp;utm_medium=referral&amp;utm_campaign=homepage&quot;,&quot;linkType&quot;:&quot;internal&quot;}}" data-card-fill="white-50" data-border-weight="1" data-border-color="grey-300" data-bsp-image-hover-effect="zoom-in" id="explore-our-products-and-features-across-search-google-workspace-and-more"> 
                         <div class="glue-card__inner">
-                          <div class="glue-card__asset card-grade11-media" aria-hidden="true"><span class="card-grade11-label">Я в 11 классе</span></div>
+                          <div class="glue-card__asset card-grade11-media" aria-hidden="true"><span class="card-grade11-label"><span class="card-grade11-top">Я в</span><span class="card-grade11-bottom"><span class="card-grade11-num">11</span><span class="card-grade11-tail">классе</span></span></span></div>
                           <div class="glue-card__content glue-spacer-3-top card-grade11-content">
                             <p class="card-grade11-title" data-cy="card-title">Баллы есть — куда подавать?</p>
                             <p class="card-grade11-desc">Покажем, где проходишь, где рискуешь, и сколько не хватает.</p>
@@ -447,7 +454,7 @@
                       </a></li>
                     <li class="glue-grid__col glue-grid__col--span-4 glue-grid__col--span-6-md" value="6" data-cy="card-list" data-bsp-animate-fade-order="3"><a href="/cabinet.html?grade=9" target="_blank" rel="noopener noreferrer" data-cy="card" class="glue-card" data-tracking="{&quot;event&quot;:&quot;card_select&quot;,&quot;eventParams&quot;:{&quot;cardIndex&quot;:2,&quot;cardName&quot;:&quot;Learn all about our leading AI models — and discover their capabilities&quot;,&quot;linkText&quot;:&quot;Learn all about our leading AI models — and discover their capabilities&quot;,&quot;linkUrl&quot;:&quot;https://deepmind.google/models/?utm_source=about.google&amp;utm_medium=referral&amp;utm_campaign=about&amp;utm_content&quot;,&quot;linkType&quot;:&quot;external&quot;}}" data-card-fill="white-50" data-border-weight="1" data-border-color="grey-300" data-bsp-image-hover-effect="zoom-in" id="see-how-were-tackling-some-of-the-most-challenging-problems-in-computer-science"> 
                         <div class="glue-card__inner">
-                          <div class="glue-card__asset card-grade11-media" aria-hidden="true"><span class="card-grade11-label">Я в 8–9 классе</span></div>
+                          <div class="glue-card__asset card-grade11-media" aria-hidden="true"><span class="card-grade11-label"><span class="card-grade11-top">Я в</span><span class="card-grade11-bottom"><span class="card-grade11-num card-grade11-num--range">8<span class="card-grade11-dash">–</span>9</span><span class="card-grade11-tail">классе</span></span></span></div>
                           <div class="glue-card__content glue-spacer-3-top card-grade11-content">
                             <p class="card-grade11-title" data-cy="card-title">До ЕГЭ ещё далеко?</p>
                             <p class="card-grade11-desc">Выберем предметы, олимпиады и направление без гонки.</p>
@@ -463,7 +470,7 @@
                       </a></li>
                     <li class="glue-grid__col glue-grid__col--span-4 glue-grid__col--span-6-md" value="6" data-cy="card-list" data-bsp-animate-fade-order="4"><a href="/cabinet.html?entry=parents" target="_blank" rel="noopener noreferrer" data-cy="card" class="glue-card" data-tracking="{&quot;event&quot;:&quot;card_select&quot;,&quot;eventParams&quot;:{&quot;cardIndex&quot;:3,&quot;cardName&quot;:&quot;See how we’re tackling some of the most challenging problems in computer science&quot;,&quot;linkText&quot;:&quot;See how we’re tackling some of the most challenging problems in computer science&quot;,&quot;linkUrl&quot;:&quot;https://ai.google/research/?utm_source=aboutgoogle&amp;utm_medium=google-oo&amp;utm_campaign=February2025&amp;utm_content=homepage&quot;,&quot;linkType&quot;:&quot;external&quot;}}" data-card-fill="white-50" data-border-weight="1" data-border-color="grey-300" data-bsp-image-hover-effect="zoom-in" id="learn-all-about-our-leading-ai-models-and-discover-their-capabilities"> 
                         <div class="glue-card__inner">
-                          <div class="glue-card__asset card-grade11-media" aria-hidden="true"><span class="card-grade11-label">Родителям</span></div>
+                          <div class="glue-card__asset card-grade11-media" aria-hidden="true"><span class="card-grade11-label card-grade11-label--word"><span class="card-grade11-word">Родителям</span></span></div>
                           <div class="glue-card__content glue-spacer-3-top card-grade11-content">
                             <p class="card-grade11-title" data-cy="card-title">Хватит ли баллов на бюджет?</p>
                             <p class="card-grade11-desc">Покажем реальные шансы ребёнка и запасные варианты — без обещаний «гарантированно поступим».</p>
