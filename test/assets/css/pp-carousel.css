@@ -78,9 +78,12 @@
 .ppcar-card__service{position:absolute;top:14px;right:16px;z-index:2;display:block;width:36px;height:15px;opacity:.9;pointer-events:none}
 .ppcar-card__service img{display:block;width:100%;height:100%}
 .ppcar-card__art-num{position:absolute;left:16px;top:10px;z-index:1;font:800 68px/1 "Manrope",Arial,sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.18);pointer-events:none}
-.ppcar-card__bottom{position:absolute;left:18px;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
-.ppcar-card__title{font:700 16px/1.2 "Manrope",Arial,sans-serif;letter-spacing:-.015em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:62%}
-.ppcar-card__cta{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;border-radius:980px;background:#fff;color:#000;font:600 14px/18px "Manrope",Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;flex:none;padding:7px 14px;font-size:13px;line-height:16px}
+.ppcar-card__bottom{position:absolute;left:18px;right:16px;bottom:14px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;text-align:left}
+.ppcar-card__title{font:700 16px/1.2 "Manrope",Arial,sans-serif;letter-spacing:-.015em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:none;min-width:0;flex:0 1 auto}
+.ppcar-card__cta{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:0;margin:0;border:0;border-radius:0;background:none;color:#a8c7fa;font:600 15px/1.2 "Manrope",Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.22);transition:color .2s ease}
+.ppcar-card__cta svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta{color:#fff}
+.ppcar-card.is-current .ppcar-card__link:hover .ppcar-card__cta svg{transform:translate(2px,-2px)}
 
 /* ===== навигация у каждой карусели своя ===== */
 .ppcar__nav{position:relative;height:24px;margin-top:12px;display:flex;align-items:center;justify-content:center}
@@ -121,9 +124,10 @@
   .ppcar-card--upper .gbtn svg{width:15px;height:15px}
   .ppcar-card--small .ppcar-card__service{width:30px;height:13px;top:11px;right:12px}
   .ppcar-card__art-num{font-size:50px;left:12px;top:8px}
-  .ppcar-card__bottom{left:12px;right:10px;bottom:11px;gap:6px;align-items:flex-end}
-  .ppcar-card__title{font-size:12px;line-height:1.2;max-width:66%;-webkit-line-clamp:3}
-  .ppcar-card__cta{padding:5px 10px;font-size:10.5px;line-height:14px}
+  .ppcar-card__bottom{left:12px;right:12px;bottom:12px;gap:7px;flex-direction:column;align-items:flex-start}
+  .ppcar-card__title{font-size:12px;line-height:1.2;max-width:100%;-webkit-line-clamp:2}
+  .ppcar-card__cta{font-size:12px;line-height:1.15;gap:5px;align-self:flex-end}
+  .ppcar-card__cta svg{width:13px;height:13px}
 }
 @media(prefers-reduced-motion:reduce){
   .ppcar-card,.ppcar__dot-item,.ppcar__dot,.ppcar-card--upper .gcard{transition:none!important}
