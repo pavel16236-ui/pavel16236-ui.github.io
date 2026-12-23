@@ -1,9 +1,0 @@
-:HL["/test/_next/static/chunks/3s94bysl6rmin.css","style"]
-:HL["/test/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/test/_next/static/chunks/0ym4skfylpby5.css","style"]
-:HL["/test/sites/google/images/card-products.webp","image"]
-:HL["/test/sites/google/images/card-models.webp","image"]
-:HL["/test/sites/google/images/card-cs.webp","image"]
-:HL["/test/sites/google/images/g-logo.webp","image"]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"cqsMqEA3rcCPc9ulARFSi","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
