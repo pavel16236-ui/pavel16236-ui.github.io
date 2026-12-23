@@ -174,3 +174,6 @@
 @media(prefers-reduced-motion:reduce){
   .ppcar-card,.ppcar__dot-item,.ppcar__dot,.ppcar-card__link,.ppcar-card__cta svg{transition:none!important}
 }
+
+/* Кнопки паузы — всегда к правому краю страницы */
+.ppcar__toggle{left:auto;right:16px}
