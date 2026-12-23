@@ -54,9 +54,11 @@
     <link rel="stylesheet" href="assets/css/fonts.css">
     <link href="assets/css/cookie.min.css" rel="stylesheet">
   <style>
-.card-grade11-media{display:flex!important;align-items:center;justify-content:center;width:100%;aspect-ratio:390/219;background:#000!important;line-height:normal}
-.card-grade11-label{font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.12;letter-spacing:0;color:#fff;text-align:center;padding:0 16px}
+.card-grade11-media{display:flex!important;align-items:center;justify-content:center;width:100%;aspect-ratio:390/219;background:#000!important;line-height:normal;overflow:hidden}
+.card-grade11-label{font-family:"Google Sans",Arial,Helvetica,sans-serif;font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.12;letter-spacing:0;color:#fff;text-align:center;padding:0 16px;transition:transform .3s ease;will-change:transform}
+.glue-card:hover .card-grade11-label{transform:scale(1.1)}
 @media(max-width:599px){.card-grade11-label{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.card-grade11-label{transition:none!important}.glue-card:hover .card-grade11-label{transform:none!important}}
 </style>
 </head>
   <body class="glue-body">
