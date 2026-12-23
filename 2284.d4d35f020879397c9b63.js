@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkbrightspot_theme_core=self.webpackChunkbrightspot_theme_core||[]).push([[2284],{2284:function(e,t,n){n.r(t),n.d(t,{BannerGlue:function(){return u}});var r=n(9407),c=function(e){return e.BANNER=".bsp-banner",e}(c||{});class u{constructor(){document.querySelectorAll(c.BANNER).forEach(e=>{this.init(e)})}init(e){e&&new r.lZ(e)}}}}]);
