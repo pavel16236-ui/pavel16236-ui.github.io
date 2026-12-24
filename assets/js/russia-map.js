@@ -199,7 +199,7 @@
   function clampK(k) {
     var s = stageSize();
     var minK = Math.min(fullFitK(s.w, s.h), view.fitK);
-    return Math.max(minK, Math.min(view.fitK * 4096, k));
+    return Math.max(minK, Math.min(view.fitK * 50, k));
   }
   function clampPan() {
     var fb = root._fullBounds;
