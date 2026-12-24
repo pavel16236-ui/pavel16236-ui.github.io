@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данные приёма-2026 — карта регионов России · 5×5</title>
+<meta name="description" content="Интерактивная карта регионов России: бюджетные места, заявления, вузы, колледжи, целевые места и общежития по официальным данным Госуслуг, приём-2026.">
+<link rel="icon" type="image/svg+xml" href="assets/images/logo-5x5.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/russia-map.css?v=13">
+<link rel="stylesheet" href="assets/css/pp-data.css?v=1">
+</head>
+<body class="ppd-body">
+<header class="pp-header">
+  <div class="pp-header__inner">
+    <a class="pp-header__logo" href="/" aria-label="5×5 — на главную"><img src="assets/images/logo-5x5.svg" alt="5×5" width="75" height="32"></a>
+    <nav class="pp-header__nav" aria-label="Разделы">
+      <a href="/">Главная</a>
+      <a href="/dashboard.html" aria-current="page">Данные приёма</a>
+      <a href="/rankings.html">Рейтинги</a>
+      <a href="/catalog.html">Каталог</a>
+    </nav>
+  </div>
+</header>
+<main class="ppd">
+  <span class="ppd__kicker"><i aria-hidden="true"></i>Данные приёма · 2026</span>
+  <h1 class="ppd__title">Приём-2026 в официальных цифрах</h1>
+  <p class="ppd__lead">Регионы России на одной карте: сколько бюджетных мест, заявлений, вузов и колледжей, где целевое обучение и общежития. Выбери показатель и регион — покажем его место среди всей страны.</p>
+  <div class="ppd__kpis" id="ppdKpis"></div>
+
+  <div class="ppd__grid">
+    <section class="ppd-panel" aria-labelledby="ppdMapTitle">
+      <div class="ppd-tabs" id="ppdTabs" role="tablist" aria-label="Показатель на карте"></div>
+      <div class="ppd-mapwrap">
+        <svg class="ppd-map" id="ppdMap" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+        <div class="ppd-tip" id="ppdTip" hidden></div>
+      </div>
+      <div class="ppd-legend">
+        <span id="ppdLegendMin"></span>
+        <span class="ppd-legend__bar" id="ppdLegendBar"></span>
+        <span id="ppdLegendMax"></span>
+        <span class="ppd-legend__note" id="ppdLegendNote"></span>
+      </div>
+      <p class="ppd-source">Карта: Natural Earth 50m + данные Госуслуг. 4 новых региона и территория иностранного государства не имеют геометрии на карте; итоги по России — из общих сводок. Наведи на регион, нажми, чтобы выбрать.</p>
+      <p class="ppd-source" id="ppdLoading"></p>
+    </section>
+
+    <aside class="ppd-panel" aria-label="Регион и сравнение с Россией">
+      <div class="ppd-region">
+        <select id="ppdRegionSelect" aria-label="Выберите регион"></select>
+      </div>
+      <h2 class="ppd-region__name" id="ppdRegionName">—</h2>
+      <p class="ppd-region__sub" id="ppdRegionSub"></p>
+      <div class="ppd-statlist" id="ppdStats"></div>
+      <p class="ppd-source">Значения — регион; справа — итог по России. Полоса показывает долю региона в общем итоге. Нули и «—» не смешиваются: «—» значит, что данных в источнике нет.</p>
+    </aside>
+  </div>
+
+  <section class="ppd-panel ppd-chart" aria-labelledby="ppdPulseTitle">
+    <div class="ppd-chart__head">
+      <h2 class="ppd-chart__title" id="ppdPulseTitle">Пульс конкурса 2026: согласия по датам</h2>
+      <div class="ppd-chart__legend"><span><i style="background:#a8c7fa"></i>Офлайн</span><span><i style="background:#1a73e8"></i>Онлайн</span></div>
+    </div>
+    <svg id="ppdPulse" viewBox="0 0 1000 280" role="img" aria-label="График согласий по датам, 20 июня — 31 августа 2026"></svg>
+    <div class="ppd-chart__foot" id="ppdLevels"></div>
+    <p class="ppd-source">Источник: Госуслуги · «Поступление в вуз онлайн», конкурсные списки приёма-2026. Уникальные согласия в бюджетных списках; пики — 28.07 (приоритетный этап) и 04.08 (основной этап). Наведи на точку графика — дата и число согласий.</p>
+  </section>
+</main>
+<footer class="pp-footer">
+  <div class="pp-footer__inner">
+    <span>© 2026 5×5 · От пробников до приказа</span>
+    <span><a href="/dashboard.html">Данные приёма</a> · <a href="/rankings.html">Рейтинги</a> · <a href="/cabinet.html">Кабинет 5×5</a></span>
+  </div>
+</footer>
+<script src="assets/js/pp-dashboard.js?v=1" defer></script>
+</body>
+</html>
