@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5×5 — от пробников до приказа. Честный трекер поступления</title>
+<meta name="description" content="5×5 — честный трекер поступления: 1 104 вуза, реальные баллы зачисленных, конкурсные списки, целевое и квоты в одном месте.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#131313">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="fonts/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body class="page">
+<a class="skip" href="#main">К содержанию</a>
+
+<!-- Fixed chrome -->
+<header class="chrome" id="chrome">
+  <a class="brand" href="./" aria-label="5×5 — на главную">
+    <span class="brand__line"><span class="brand__mark">5×5</span><span class="brand__bar" aria-hidden="true"></span></span>
+    <span class="brand__line"><span>Навигатор</span><span class="brand__bar" aria-hidden="true"></span></span>
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="#about">Что внутри</a>
+    <a href="#cases">Возможности</a>
+    <a href="#steps">Как это работает</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="#about">Что внутри</a>
+    <a href="#cases">Возможности</a>
+    <a href="#steps">Как это работает</a>
+    <a href="#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="top" data-theme="light">
+  <div class="hero__inner" id="heroInner">
+    <div class="hero__left">
+      <p class="hero__soft">Ты уже готовишься к ЕГЭ, но до сих пор не знаешь, куда реально пройдёшь.</p>
+      <p class="hero__strong">5×5 собирает официальные данные приёма и показывает, где бюджет реально твой, где риск, а где запасной путь.</p>
+      <a class="btn btn--solid hero__cta" href="/cabinet.html">Собрать маршрут <span aria-hidden="true">↗</span></a>
+      <div class="hero__stats">
+        <div><strong>1 104</strong><span>вуза и филиала</span></div>
+        <div><strong>3 990</strong><span>колледжей и техникумов</span></div>
+        <div><strong>547 956</strong><span>уникальных согласий 2026</span></div>
+      </div>
+    </div>
+    <div class="hero__right">
+      <h1 class="hero__title"><span class="is-muted">Ты не угадываешь вуз.</span> <span>Ты знаешь свои шансы.</span></h1>
+      <div class="hero-card" role="img" aria-label="5×5 — 25 вариантов поступления: пять вузов и пять направлений">
+        <span class="hero-card__word">5×5</span>
+        <span class="hero-card__tile" aria-hidden="true">
+          <span class="dots25"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i></span>
+          <span class="hero-card__num">25</span>
+          <span class="hero-card__cap">вариантов</span>
+        </span>
+        <span class="hero-card__word">Твой маршрут</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+<!-- Dark story -->
+<section class="story" id="story" data-theme="dark">
+  <div class="story__inner">
+    <div class="story__intro">
+      <p class="label">(01 — Почему 5×5)</p>
+      <div class="manifest" id="manifest">
+        <p>Ты можешь сдать ЕГЭ хорошо — <span class="dim">и всё равно пролететь мимо бюджета.</span></p>
+        <p>Поступление — это не только баллы. <span class="dim">Это направления, приоритеты, согласие, квоты и даты.</span></p>
+        <p>5×5 собирает всё это в один маршрут. <span class="dim">Без паники. Без выдуманных гарантий.</span></p>
+      </div>
+    </div>
+
+    <div class="holo" aria-hidden="true">
+      <div class="holo__dots"></div>
+      <div class="holo__ring holo__ring--l"></div>
+      <div class="holo__ring holo__ring--r"></div>
+      <div class="holo__core">5×5</div>
+    </div>
+
+    <div class="sources reveal">
+      <p class="label">(02 — На чём это работает)</p>
+      <h2 class="story__h2">Только официальные данные.</h2>
+      <div class="source-grid">
+        <div class="source-tile"><span class="source-tile__mark">ГУ</span><span>Госуслуги<br>«Подбор вуза»</span></div>
+        <div class="source-tile"><span class="source-tile__mark">ПО</span><span>Поступление<br>в вуз онлайн</span></div>
+        <div class="source-tile"><span class="source-tile__mark">ПР</span><span>Приказы<br>о зачислении</span></div>
+        <div class="source-tile"><span class="source-tile__mark">ЦО</span><span>Целевое<br>обучение</span></div>
+        <div class="source-tile"><span class="source-tile__mark">ОЛ</span><span>Олимпиады<br>и БВИ</span></div>
+        <div class="source-tile"><span class="source-tile__mark">СП</span><span>СПО<br>и колледжи</span></div>
+      </div>
+    </div>
+
+    <div class="story__statement reveal">
+      <p class="label">(03 — Что мы строим)</p>
+      <h2>Мы строим маршрут на фактах. <span class="dim">А не на обещаниях «гарантированно поступим».</span></h2>
+    </div>
+
+    <div class="cases" id="cases">
+      <!-- Case 1 -->
+      <article class="case">
+        <div class="case__side">
+          <div class="case__pin">
+            <p class="case__num">01 / 03</p>
+            <h3 class="case__title">Пульс конкурса 2026</h3>
+            <p class="case__desc">106 289 конкурсных списков, 314 456 бюджетных мест и 547 956 согласий. Видно, когда подают, когда несут согласия и где пик нагрузки.</p>
+            <ul class="chips">
+              <li>приём-2026</li><li>согласия</li><li>пики 28.07 и 04.08</li>
+            </ul>
+            <div class="case__stats">
+              <div><strong>106 289</strong><span>списков в базе</span></div>
+              <div><strong>28 409</strong><span>согласий в пик 04.08</span></div>
+            </div>
+            <a class="btn btn--white-line" href="/puls.html">Смотреть пульс <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case__media">
+          <div class="viz viz--pulse">
+            <div class="viz__head"><span>Согласия в бюджетных списках</span><span>20.06 — 31.08.2026</span></div>
+            <svg class="pulse-svg" viewBox="0 0 700 260" role="img" aria-label="График согласий: пики 28 июля и 4 августа">
+              <defs>
+                <linearGradient id="pulseGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7cff" stop-opacity=".9"/><stop offset="1" stop-color="#5b7cff" stop-opacity=".08"/></linearGradient>
+              </defs>
+              <g stroke="rgba(255,255,255,.12)" stroke-width="1"><line x1="0" y1="50" x2="700" y2="50"/><line x1="0" y1="115" x2="700" y2="115"/><line x1="0" y1="180" x2="700" y2="180"/><line x1="0" y1="245" x2="700" y2="245"/></g>
+              <path d="M0 230 L22 218 L44 226 L66 210 L88 214 L110 206 L132 198 L154 202 L176 180 L198 170 L220 188 L242 164 L264 178 L286 150 L308 160 L330 140 L352 150 L374 112 L396 160 L418 190 L440 176 L462 90 L484 30 L506 70 L528 190 L550 215 L572 206 L594 200 L616 192 L638 208 L660 204 L682 214 L700 220 L700 260 L0 260 Z" fill="url(#pulseGrad)"/>
+              <path d="M0 230 L22 218 L44 226 L66 210 L88 214 L110 206 L132 198 L154 202 L176 180 L198 170 L220 188 L242 164 L264 178 L286 150 L308 160 L330 140 L352 150 L374 112 L396 160 L418 190 L440 176 L462 90 L484 30 L506 70 L528 190 L550 215 L572 206 L594 200 L616 192 L638 208 L660 204 L682 214 L700 220" fill="none" stroke="#7c95ff" stroke-width="2.5"/>
+              <circle cx="484" cy="30" r="6" fill="#131313" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="462" cy="90" r="5" fill="#131313" stroke="#fff" stroke-width="2"/>
+              <text x="474" y="22" fill="#fff" font-size="13" font-weight="600">04.08 · 28 409</text>
+              <text x="405" y="80" fill="#fff" font-size="13" font-weight="600">28.07 · 21 818</text>
+              <g fill="rgba(255,255,255,.5)" font-size="11"><text x="0" y="258">20.06</text><text x="158" y="258">04.07</text><text x="318" y="258">18.07</text><text x="474" y="258">01.08</text><text x="640" y="258">22.08</text></g>
+            </svg>
+            <div class="viz__legend"><span><i style="background:#5b7cff"></i>согласия по датам</span><span>1 563 399 строк · 547 956 уникальных</span></div>
+          </div>
+          <div class="viz-row">
+            <div class="viz-tile"><strong>106 289</strong><span>конкурсных списков</span></div>
+            <div class="viz-tile"><strong>314 456</strong><span>бюджетных мест</span></div>
+            <div class="viz-tile"><strong>547 956</strong><span>уникальных согласий</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="case">
+        <div class="case__side">
+          <div class="case__pin">
+            <p class="case__num">02 / 03</p>
+            <h3 class="case__title">Каталог вузов и колледжей</h3>
+            <p class="case__desc">1 104 вуза, 3 990 колледжей и 27 465 программ. Баллы зачисленных 2023–2026, бюджетные и платные места, ЕГЭ, общежития и контакты — в одном справочнике.</p>
+            <ul class="chips">
+              <li>1 104 вуза</li><li>27 465 программ</li><li>494 направления</li>
+            </ul>
+            <div class="case__stats">
+              <div><strong>921</strong><span>карточка вуза с Госуслуг</span></div>
+              <div><strong>1 426</strong><span>городов и населённых пунктов</span></div>
+            </div>
+            <a class="btn btn--white-line" href="/catalog.html">Открыть каталог <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case__media">
+          <div class="viz viz--catalog">
+            <div class="cat-search"><span>Москва</span><span>38.03.05</span><span>бюджет</span><span>очная</span></div>
+            <div class="cat-row"><span class="cat-row__name">Финуниверситет <small>Москва · Бизнес-информатика</small></span><span class="cat-row__score">151</span><span class="cat-row__bar"><i style="width:62%"></i></span></div>
+            <div class="cat-row"><span class="cat-row__name">НИ ТГУ <small>Томск · Математика и компьютерные науки</small></span><span class="cat-row__score">209</span><span class="cat-row__bar"><i style="width:80%"></i></span></div>
+            <div class="cat-row"><span class="cat-row__name">КемГУ <small>Кемерово · Связи с общественностью в социальной сфере</small></span><span class="cat-row__score">189</span><span class="cat-row__bar"><i style="width:73%"></i></span></div>
+            <div class="cat-row"><span class="cat-row__name">КФУ <small>Казань · Прикладная информатика</small></span><span class="cat-row__score">233</span><span class="cat-row__bar"><i style="width:89%"></i></span></div>
+            <div class="viz__legend viz__legend--dark"><span>баллы зачисленных 2026 · бюджет</span><span>показатели из справочников</span></div>
+          </div>
+          <div class="viz-row viz-row--light">
+            <div class="viz-tile viz-tile--light"><strong>3 990</strong><span>колледжей и техникумов</span></div>
+            <div class="viz-tile viz-tile--light"><strong>49 915</strong><span>предложений СПО</span></div>
+            <div class="viz-tile viz-tile--light"><strong>494</strong><span>кода направлений</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="case">
+        <div class="case__side">
+          <div class="case__pin">
+            <p class="case__num">03 / 03</p>
+            <h3 class="case__title">Кабинет 5×5</h3>
+            <p class="case__desc">Пять вузов, пять направлений — двадцать пять вариантов. Кабинет сравнивает твои баллы с зачисленными, делит варианты на реальные, рискованные и запасные и ведёт по шагам до приказа.</p>
+            <ul class="chips">
+              <li>25 вариантов</li><li>шансы по баллам</li><li>маршрут до приказа</li>
+            </ul>
+            <div class="case__stats">
+              <div><strong>0 ₽</strong><span>старт — один вуз целиком</span></div>
+              <div><strong>5×5</strong><span>вузов × направлений</span></div>
+            </div>
+            <a class="btn btn--white-line" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case__media">
+          <div class="viz viz--route">
+            <div class="route-head"><span>Мой маршрут · 25 вариантов</span><span class="route-badge">5×5</span></div>
+            <div class="route-row"><span class="route-i">01</span><span class="route-name">Вариант 1 · направление из маршрута<small>баллы выше среднего 2026</small></span><span class="route-tag route-tag--ok">бюджет реален</span></div>
+            <div class="route-row"><span class="route-i">02</span><span class="route-name">Вариант 2 · ещё четыре направления<small>баллы на границе</small></span><span class="route-tag route-tag--mid">риск</span></div>
+            <div class="route-row"><span class="route-i">03</span><span class="route-name">Вариант 3 · запасной путь<small>баллы ниже проходных прошлого года</small></span><span class="route-tag route-tag--low">запасной</span></div>
+            <div class="route-row"><span class="route-i">04</span><span class="route-name">Вариант 4 · колледж или вуз<small>сравнение бюджета и платного</small></span><span class="route-tag">смотреть</span></div>
+            <div class="route-foot"><span>Целевое · квоты · согласие · даты</span><span>до приказа осталось: спокойно</span></div>
+          </div>
+          <div class="viz-row">
+            <div class="viz-tile"><strong>8 639</strong><span>целевых конкурсов</span></div>
+            <div class="viz-tile"><strong>12 818</strong><span>олимпиадных записей</span></div>
+            <div class="viz-tile"><strong>1 843</strong><span>строки БВИ-программ</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- About / light -->
+<section class="about" id="about" data-theme="light">
+  <div class="about__inner">
+    <p class="label label--dark">(04 — Что внутри)</p>
+    <h2 class="display reveal">Ты не угадываешь.<br><span class="dim-dark">Ты проверяешь.</span></h2>
+    <div class="about__lead reveal">
+      <p>«Пять на пять» — честный трекер поступления. Правила приёма-2027 уже вышли, а ориентиры для выбора — по официальным данным кампании 2026.</p>
+    </div>
+    <div class="facts reveal">
+      <div><strong>1 104</strong><span>вуза и филиала</span></div>
+      <div><strong>3 990</strong><span>колледжей и техникумов</span></div>
+      <div><strong>27 465</strong><span>программ приёма</span></div>
+      <div><strong>1 426</strong><span>городов и населённых пунктов</span></div>
+    </div>
+    <div class="marquee marquee--dark" aria-hidden="true">
+      <div class="marquee__track">
+        <span>1 104 вуза</span><span>3 990 колледжей</span><span>27 465 программ</span><span>494 направления</span><span>547 956 согласий</span><span>106 289 списков</span><span>8 639 целевых конкурсов</span><span>12 818 олимпиадных записей</span>
+        <span>1 104 вуза</span><span>3 990 колледжей</span><span>27 465 программ</span><span>494 направления</span><span>547 956 согласий</span><span>106 289 списков</span><span>8 639 целевых конкурсов</span><span>12 818 олимпиадных записей</span>
+      </div>
+    </div>
+    <div class="principles">
+      <article class="principle reveal">
+        <span class="principle__num">01</span>
+        <h3>Только официальные источники</h3>
+        <p>Госуслуги, приказы, конкурсные списки, справочники вузов и СПО. У каждой цифры — источник и год, без выдуманных процентов.</p>
+      </article>
+      <article class="principle reveal">
+        <span class="principle__num">02</span>
+        <h3>Никаких «гарантированно»</h3>
+        <p>Мы не обещаем поступление. Мы показываем, где бюджет реален по баллам зачисленных 2026 года, где риск, а где запасной путь.</p>
+      </article>
+      <article class="principle reveal">
+        <span class="principle__num">03</span>
+        <h3>Пять на пять — это 25 вариантов</h3>
+        <p>Пять вузов и пять направлений в каждом маршруте. Введите баллы ЕГЭ и получите все 25 вариантов — от уверенных до запасных.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="steps" id="steps" data-theme="light">
+  <div class="steps__inner">
+    <p class="label label--dark">(05 — Как это работает)</p>
+    <h2 class="display reveal">Три шага.<br><span class="dim-dark">Первый — бесплатно.</span></h2>
+    <div class="steps__grid">
+      <article class="step reveal">
+        <span class="step__num" aria-hidden="true">01</span>
+        <div class="step__body">
+          <h3>Введи баллы и предметы</h3>
+          <p>ЕГЭ, профильные предметы и класс. Без регистрации, звонков и курсов — только цифры.</p>
+          <div class="step__mock step__mock--one">
+            <div class="mock-line"><span>Русский язык</span><strong>78</strong></div>
+            <div class="mock-line"><span>Математика</span><strong>72</strong></div>
+            <div class="mock-line"><span>Информатика</span><strong>81</strong></div>
+            <div class="mock-total"><span>Сумма</span><strong>231</strong></div>
+          </div>
+          <div class="step__foot"><span>профиль</span><span>предметы</span><span>баллы</span></div>
+        </div>
+      </article>
+      <article class="step reveal">
+        <span class="step__num" aria-hidden="true">02</span>
+        <div class="step__body">
+          <h3>Получи 25 вариантов</h3>
+          <p>Кабинет сравнивает твои баллы с зачисленными 2026 и делит варианты: где бюджет реален, где риск, где запасной.</p>
+          <div class="step__mock step__mock--two">
+            <div class="mock-row"><span>Вуз × направление</span><span class="mock-pill mock-pill--ok">реален</span></div>
+            <div class="mock-row"><span>Вуз × направление</span><span class="mock-pill mock-pill--ok">реален</span></div>
+            <div class="mock-row"><span>Вуз × направление</span><span class="mock-pill mock-pill--mid">риск</span></div>
+            <div class="mock-row"><span>Вуз × направление</span><span class="mock-pill mock-pill--low">запасной</span></div>
+          </div>
+          <div class="step__foot"><span>5 вузов</span><span>× 5 направлений</span><span>25 вариантов</span></div>
+        </div>
+      </article>
+      <article class="step reveal">
+        <span class="step__num" aria-hidden="true">03</span>
+        <div class="step__body">
+          <h3>Иди по маршруту до приказа</h3>
+          <p>Правила 2027, приоритеты, согласие, целевое и даты — в одном кабинете. Не потеряй свой бюджет.</p>
+          <div class="step__mock step__mock--three">
+            <div class="mock-timeline"><span class="done">Баллы</span><span class="done">Варианты</span><span class="active">Согласие</span><span>Приказ</span></div>
+            <div class="mock-note">5 ошибок за 48 часов до дедлайна — проверь чек-лист</div>
+          </div>
+          <div class="step__foot"><span>приоритеты</span><span>согласие</span><span>приказ</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" data-theme="light">
+  <div class="faq__inner">
+    <div class="faq__head">
+      <p class="label label--dark">(06 — Вопросы)</p>
+      <h2 class="display reveal">Коротко о главном.</h2>
+      <p class="faq__lead">Что важно знать до того, как собирать маршрут.</p>
+    </div>
+    <div class="faq__tabs" role="group" aria-label="Категории вопросов">
+      <button type="button" aria-pressed="true" data-filter="all">Все</button>
+      <button type="button" aria-pressed="false" data-filter="data">Данные</button>
+      <button type="button" aria-pressed="false" data-filter="how">Как работает</button>
+      <button type="button" aria-pressed="false" data-filter="money">Стоимость</button>
+    </div>
+    <p class="sr-only" id="faqStatus" role="status" aria-live="polite"></p>
+    <div class="faq__layout">
+      <div class="faq__list" id="faqList">
+        <details class="faq-item" data-cat="how" open>
+          <summary>Что такое 5×5?</summary>
+          <div class="faq-item__body">Честный трекер поступления: справочник 1 104 вузов и 3 990 колледжей, реальные баллы зачисленных, конкурсные списки, целевое и квоты в одном месте. Пять вузов × пять направлений = 25 вариантов твоего маршрута.</div>
+        </details>
+        <details class="faq-item" data-cat="data">
+          <summary>Откуда данные?</summary>
+          <div class="faq-item__body">Из публичных API Госуслуг «Подбор вуза» и «Поступление в вуз онлайн», приказов о зачислении, справочников вузов и СПО. Приём-2026; правила приёма-2027 уже опубликованы. Для каждого показателя указан источник и год.</div>
+        </details>
+        <details class="faq-item" data-cat="how">
+          <summary>Вы гарантируете поступление?</summary>
+          <div class="faq-item__body">Нет. Мы не обещаем «гарантированно поступим» и не рисуем выдуманные проценты. Мы показываем, где бюджет реален по официальным баллам зачисленных 2026 года, где риск, а где запасной путь.</div>
+        </details>
+        <details class="faq-item" data-cat="how">
+          <summary>Что такое 25 вариантов?</summary>
+          <div class="faq-item__body">Маршрут из пяти вузов и пяти направлений. В кабинете видно, где твоих баллов хватает с запасом, где ты на границе, а где нужен запасной путь — и что с приоритетами, согласием и датами.</div>
+        </details>
+        <details class="faq-item" data-cat="data">
+          <summary>Можно ли доверять баллам 2026?</summary>
+          <div class="faq-item__body">Баллы 2026 — это ориентир, а не гарантия 2027: каждый год конкурс меняется. В справочнике есть баллы 2023–2026 и указано, по скольким программам есть данные. Нули и «—» мы не смешиваем.</div>
+        </details>
+        <details class="faq-item" data-cat="money">
+          <summary>Сколько это стоит?</summary>
+          <div class="faq-item__body">Старт бесплатный: узнай шанс за 3 минуты, маршрут из 5 вузов и подбор направлений, один вуз из маршрута — полный разбор бесплатно. Расширенный доступ — 990 ₽: 11 класс — разово до приказа-2027, 9–10 класс — в год до приказа твоего года.</div>
+        </details>
+        <details class="faq-item" data-cat="data">
+          <summary>Как считаются шансы?</summary>
+          <div class="faq-item__body">Мы сравниваем твои баллы с баллами зачисленных в 2026 году по программам из официальных списков. Это ориентир по прошлой кампании, а не предсказание конкурса 2027: решение всегда принимает приёмная комиссия.</div>
+        </details>
+        <details class="faq-item" data-cat="data">
+          <summary>Есть ли целевое обучение и олимпиады?</summary>
+          <div class="faq-item__body">Да: 8 639 целевых конкурсов, 16 099 мест и 2 792 заказчика в срезе 2026; 12 818 олимпиадных записей по 946 вузам. Наличие олимпиады в таблице не гарантирует БВИ — условия устанавливает вуз.</div>
+        </details>
+      </div>
+      <aside class="faq-card reveal">
+        <div class="faq-card__mark" aria-hidden="true">5×5</div>
+        <h3>Не нашли ответ?</h3>
+        <p>Спроси ИИ-помощника или открой кабинет — он подскажет, с чего начать именно тебе.</p>
+        <a class="btn btn--solid" href="/ai.html">Спросить ИИ <span aria-hidden="true">↗</span></a>
+        <a class="link-quiet" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Standout scrollytelling -->
+<section class="standout" id="standout" data-theme="dark" aria-labelledby="standoutTitle">
+  <div class="standout__sticky">
+    <canvas class="standout__canvas" id="asciiField" aria-hidden="true"></canvas>
+    <div class="standout__content">
+      <p class="label label--light">(07 — Пять на пять)</p>
+      <h2 class="standout__title" id="standoutTitle">От пробников <span class="standout__blue">до приказа.</span></h2>
+      <p class="standout__serif"><span>три шага — и всё ясно.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta" data-theme="dark" aria-labelledby="ctaTitle">
+  <div class="cta__glow" aria-hidden="true"></div>
+  <div class="cta__center reveal">
+    <p class="label label--light">(08 — Начать)</p>
+    <h2 id="ctaTitle">Собери свой маршрут<br><span class="dim">на 5×5.</span></h2>
+    <a class="btn btn--white cta__btn" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="cta__bottom">
+    <div class="cta__note">
+      <strong>Бесплатно.</strong>
+      <p>Начни с одного вуза: узнай шанс за 3 минуты — без регистрации, курсов и звонков. Дальше — маршрут из 5 вузов и 25 вариантов.</p>
+    </div>
+    <div class="marquee marquee--dark cta__marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>1 104 вуза</span><span>3 990 колледжей</span><span>106 289 списков</span><span>547 956 согласий</span><span>8 639 целевых конкурсов</span><span>12 818 олимпиадных записей</span><span>1 426 городов</span>
+        <span>1 104 вуза</span><span>3 990 колледжей</span><span>106 289 списков</span><span>547 956 согласий</span><span>8 639 целевых конкурсов</span><span>12 818 олимпиадных записей</span><span>1 426 городов</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#ppmap">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+      <p class="footer__preview-note">Дизайн-концепт по мотивам baseline.agency · основная страница не изменена</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="js/app.js?v=1" defer></script>
+</body>
+</html>
