@@ -178,3 +178,6 @@
 
 /* Кнопки паузы — всегда к правому краю страницы */
 .ppcar__toggle{left:auto;right:16px}
+
+/* Острые углы у карточек (без скругления) */
+.ppcar__stage--upper .ppcar-card__link,.ppcar__stage--small .ppcar-card__link{border-radius:0!important}
