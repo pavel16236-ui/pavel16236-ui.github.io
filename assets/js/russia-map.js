@@ -566,7 +566,7 @@
     if (e.target !== canvas) return;
     e.preventDefault();
     var p = localPos(e);
-    zoomAt(p.x, p.y, 1.85);
+    zoomAt(p.x, p.y, 2);
   });
 
   stage.addEventListener('pointerdown', function (e) {
@@ -671,8 +671,8 @@
     if (e.pointerType === 'mouse' && !drag && !pinch) { setHover(null); hideTip(); }
   });
 
-  if (btnIn) btnIn.addEventListener('click', function () { zoomBy(1.6); });
-  if (btnOut) btnOut.addEventListener('click', function () { zoomBy(1 / 1.6); });
+  if (btnIn) btnIn.addEventListener('click', function () { zoomBy(2); });
+  if (btnOut) btnOut.addEventListener('click', function () { zoomBy(0.5); });
   if (btnReset) btnReset.addEventListener('click', function () { resetView(true); });
   if (selectedClose) selectedClose.addEventListener('click', function () { selectMarker(null); });
   if (btnFind) btnFind.addEventListener('click', function () {
