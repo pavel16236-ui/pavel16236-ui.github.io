@@ -22,6 +22,9 @@
     var dotItems = Array.prototype.slice.call(rowEl.querySelectorAll('.ppcar__dot-item'));
     var toggle = rowEl.querySelector('.ppcar__toggle');
     var stage = rowEl.querySelector('.ppcar__stage');
+    var live = rowEl.querySelector('.ppcar__live');
+    if (!live) { live = document.createElement('div'); live.className = 'ppcar__live sr-only'; live.setAttribute('aria-live', 'polite'); rowEl.appendChild(live); }
+    var lastAnnounced = '';
     var total = cards.length;
     var autoMs = parseInt(rowEl.getAttribute('data-interval'), 10) || 5000;
     var initialDelay = parseInt(rowEl.getAttribute('data-delay'), 10);
@@ -52,6 +55,10 @@
         toggle.classList.toggle('is-paused', !state.playing);
         toggle.setAttribute('aria-label', state.playing ? 'Поставить карусель на паузу' : 'Запустить карусель');
       }
+      var cur = cards[state.active];
+      var ttl = cur ? cur.querySelector('.ppcar-card__title') : null;
+      var label = ((rowEl.getAttribute('data-ppcar-row') === 'upper') ? 'Верхняя карусель' : 'Нижняя карусель') + ': слайд ' + (state.active + 1) + ' из ' + total + (ttl ? ', ' + ttl.textContent.trim() : '');
+      if (label !== lastAnnounced) { lastAnnounced = label; if (live) live.textContent = label; }
     }
 
     function stop() { if (state.timer) { window.clearTimeout(state.timer); state.timer = null; } }

@@ -516,10 +516,31 @@
     if (selectedTypeText) selectedTypeText.textContent = m.type === 0 ? 'Вуз' : 'Колледж';
     if (selectedDot) selectedDot.style.background = m.type === 0 ? '#ea4335' : '#5f6368';
   }
+  function announceMap(text) {
+    var live = document.getElementById('ppmapLive');
+    if (live) live.textContent = text || '';
+  }
   function selectMarker(m) {
     view.selected = m || null;
     updateSelectedUI(m);
     scheduleDraw();
+    if (m) {
+      announceMap((m.type === 0 ? 'Вуз: ' : 'Колледж: ') + (m.name || '') + (m.city && m.city !== '-' ? ', ' + m.city : ''));
+    }
+  }
+  function selectNearestMarker() {
+    if (!loaded) return;
+    var s = stageSize();
+    var cx = s.w / 2, cy = s.h / 2, best = null, bestD = Infinity;
+    for (var i = 0; i < markers.length; i++) {
+      var m = markers[i];
+      var sx = m.x * view.k + view.tx, sy = m.y * view.k + view.ty;
+      if (sx < 0 || sy < 0 || sx > s.w || sy > s.h) continue;
+      var d = (sx - cx) * (sx - cx) + (sy - cy) * (sy - cy);
+      if (d < bestD) { bestD = d; best = m; }
+    }
+    if (best && bestD <= 180 * 180) selectMarker(best);
+    else { setHint('Рядом с центром карты нет точки — двигай карту стрелками или приблизь.'); announceMap('Рядом с центром карты нет точки'); }
   }
 
   /* ---------- масштаб и панорама ---------- */
@@ -693,6 +714,23 @@
   });
   function setHint(t) { if (hint) hint.textContent = t; }
 
+  // клавиатура для карты: стрелки — панорама, +/- — масштаб, Enter — выбрать точку
+  canvas.addEventListener('keydown', function (e) {
+    if (!loaded) return;
+    var s = stageSize();
+    var step = Math.max(50, Math.round(Math.min(s.w, s.h) * 0.12));
+    var handled = true;
+    if (e.key === 'ArrowLeft') { view.tx += step; clampPan(); scheduleDraw(); }
+    else if (e.key === 'ArrowRight') { view.tx -= step; clampPan(); scheduleDraw(); }
+    else if (e.key === 'ArrowUp') { view.ty += step; clampPan(); scheduleDraw(); }
+    else if (e.key === 'ArrowDown') { view.ty -= step; clampPan(); scheduleDraw(); }
+    else if (e.key === '+' || e.key === '=' || e.key === 'Add') { zoomBy(1.4); }
+    else if (e.key === '-' || e.key === '_' || e.key === 'Subtract') { zoomBy(1 / 1.4); }
+    else if (e.key === 'Home' || e.key === '0') { resetView(true); setHint('Показана вся Россия.'); }
+    else if (e.key === 'Enter' || e.key === ' ') { selectNearestMarker(); }
+    else handled = false;
+    if (handled) e.preventDefault();
+  });
   // ресайз
   var rzTimer = 0;
   if ('ResizeObserver' in window) {
