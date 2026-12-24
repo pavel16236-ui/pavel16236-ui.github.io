@@ -199,7 +199,7 @@
   function clampK(k) {
     var s = stageSize();
     var minK = Math.min(fullFitK(s.w, s.h), view.fitK);
-    return Math.max(minK, Math.min(view.fitK * 11, k));
+    return Math.max(minK, Math.min(view.fitK * 36, k));
   }
   function clampPan() {
     var fb = root._fullBounds;
@@ -488,7 +488,7 @@
     if (e.target !== canvas) return;
     e.preventDefault();
     var p = localPos(e);
-    var unit = e.deltaMode === 1 ? 0.045 : (e.deltaMode === 2 ? 0.6 : 0.0016);
+    var unit = e.deltaMode === 1 ? 0.05 : (e.deltaMode === 2 ? 0.7 : 0.0022);
     var f = Math.exp(-e.deltaY * unit);
     zoomAt(p.x, p.y, f);
   }, { passive: false });
@@ -498,7 +498,7 @@
     if (e.target !== canvas) return;
     e.preventDefault();
     var p = localPos(e);
-    zoomAt(p.x, p.y, 1.7);
+    zoomAt(p.x, p.y, 1.85);
   });
 
   stage.addEventListener('pointerdown', function (e) {
@@ -603,8 +603,8 @@
     if (e.pointerType === 'mouse' && !drag && !pinch) { setHover(null); hideTip(); }
   });
 
-  if (btnIn) btnIn.addEventListener('click', function () { zoomBy(1.4); });
-  if (btnOut) btnOut.addEventListener('click', function () { zoomBy(1 / 1.4); });
+  if (btnIn) btnIn.addEventListener('click', function () { zoomBy(1.6); });
+  if (btnOut) btnOut.addEventListener('click', function () { zoomBy(1 / 1.6); });
   if (btnReset) btnReset.addEventListener('click', function () { resetView(true); });
   if (selectedClose) selectedClose.addEventListener('click', function () { selectMarker(null); });
   if (btnFind) btnFind.addEventListener('click', function () {
