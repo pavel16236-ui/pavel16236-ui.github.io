@@ -327,10 +327,10 @@
 /* 5×5 · первый экран на белом фоне */
 .pphero{background:#fff;padding:72px 20px 44px}
 .pphero__inner{max-width:1120px;margin:0 auto;text-align:center}
-.pphero__kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;font:500 11.5px/1.2 "Google Sans Text",Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#5f6368}
+.pphero__kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;font:500 11.5px/1.2 "Google Sans",Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#5f6368}
 .pphero__kicker i{width:8px;height:8px;border-radius:50%;background:#ea4335;flex:0 0 auto}
 .pphero__title{margin:0 auto;max-width:1120px;font:700 clamp(34px,4.4vw,64px)/1.06 "Google Sans",Arial,Helvetica,sans-serif;letter-spacing:-.032em;color:#1d1d1f;text-wrap:balance}
-.pphero__lead{margin:22px auto 0;max-width:820px;font:400 clamp(15.5px,1.35vw,18.5px)/1.55 "Google Sans Text",Arial,Helvetica,sans-serif;color:#5f6368;text-wrap:pretty}
+.pphero__lead{margin:22px auto 0;max-width:820px;font:400 clamp(15.5px,1.35vw,18.5px)/1.55 "Google Sans",Arial,Helvetica,sans-serif;color:#5f6368;text-wrap:pretty}
 @media(max-width:734px){
   .pphero{padding:44px 16px 30px}
   .pphero__kicker{font-size:10px;letter-spacing:.075em;margin-bottom:14px}

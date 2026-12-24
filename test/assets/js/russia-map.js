@@ -334,9 +334,38 @@
     var zoomF = k / view.fitK;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
+    ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.font = '500 11.5px "Google Sans", Arial, Helvetica, sans-serif';
+    var FONT = '500 12.5px "Google Sans", Arial, Helvetica, sans-serif';
+    ctx.font = FONT;
+    var padX = 6, boxH = 19, gap = 7;
+
+    // экранные координаты всех точек — чтобы подпись не ложилась на маркеры
+    var pts = [];
+    var all = [vuzMarkers, colMarkers];
+    for (var a = 0; a < 2; a++) {
+      var list = all[a];
+      for (var m = 0; m < list.length; m++) {
+        var px = list[m].x * k + tx, py = list[m].y * k + ty;
+        if (px < -10 || py < -10 || px > W + 10 || py > H + 10) continue;
+        pts.push([px, py]);
+      }
+    }
+    function hitsMarker(x, y, w, h) {
+      var n = 0;
+      for (var q = 0; q < pts.length; q++) {
+        var mx = pts[q][0], my = pts[q][1];
+        if (mx >= x - 3 && mx <= x + w + 3 && my >= y - 3 && my <= y + h + 3) n++;
+      }
+      return n;
+    }
+    function hitsLabel(x, y, w, h) {
+      for (var q = 0; q < placed.length; q++) {
+        var p = placed[q];
+        if (x < p[0] + p[2] + 5 && x + w + 5 > p[0] && y < p[1] + p[3] + 4 && y + h + 4 > p[1]) return true;
+      }
+      return false;
+    }
     var placed = [];
     for (var i = 0; i < cityLabels.length; i++) {
       var c = cityLabels[i];
@@ -344,23 +373,62 @@
       if (c.p > 2 && zoomF < 1.6) continue;
       if (c.p > 3 && zoomF < 2.1) continue;
       var sx = c.x * k + tx, sy = c.y * k + ty;
+      if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue;
       var tw = ctx.measureText(c.n).width;
-      var bx = sx - tw / 2 - 3, by = sy + 5, bw = tw + 6, bh = 15;
-      if (bx < 3 || by + bh > H - 10 || bx + bw > W - 3 || by < 3) continue;
-      var hit = false;
-      for (var j = 0; j < placed.length; j++) {
-        var q = placed[j];
-        if (bx < q[0] + q[2] + 3 && bx + bw + 3 > q[0] && by < q[1] + q[3] + 2 && by + bh + 2 > q[1]) { hit = true; break; }
+      var bw = Math.ceil(tw) + padX * 2;
+      var bh = boxH;
+      // варианты: под точкой, над точкой, справа, слева
+      var cands = [
+        [sx - bw / 2, sy + gap],
+        [sx - bw / 2, sy - gap - bh],
+        [sx + gap + 1, sy - bh / 2],
+        [sx - gap - 1 - bw, sy - bh / 2]
+      ];
+      var best = null, bestScore = 1e9;
+      for (var ci = 0; ci < cands.length; ci++) {
+        var bx = cands[ci][0], by = cands[ci][1];
+        if (bx < 4 || by < 4 || bx + bw > W - 4 || by + bh > H - 6) continue;
+        if (hitsLabel(bx, by, bw, bh)) continue;
+        var score = hitsMarker(bx, by, bw, bh) * 10 + ci;
+        if (score < bestScore) { bestScore = score; best = [bx, by]; }
       }
-      if (hit) continue;
-      placed.push([bx, by, bw, bh]);
-      ctx.strokeStyle = 'rgba(255,255,255,0.94)';
-      ctx.lineWidth = 3.2;
-      ctx.strokeText(c.n, sx, by + 1);
-      ctx.fillStyle = '#3c4043';
-      ctx.fillText(c.n, sx, by + 1);
+      if (!best) continue;
+      placed.push([best[0], best[1], bw, bh]);
+      var hits = Math.floor(bestScore / 10);
+      var x0 = best[0], y0 = best[1];
+      var cx0 = x0 + bw / 2, cy0 = y0 + bh / 2 + 0.5;
+      ctx.font = FONT;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (hits > 0) {
+        // под подписью есть точки — рисуем белую подложку-«пилюлю», чтобы текст читался
+        var r = 6;
+        ctx.beginPath();
+        ctx.moveTo(x0 + r, y0);
+        ctx.lineTo(x0 + bw - r, y0);
+        ctx.quadraticCurveTo(x0 + bw, y0, x0 + bw, y0 + r);
+        ctx.lineTo(x0 + bw, y0 + bh - r);
+        ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r, y0 + bh);
+        ctx.lineTo(x0 + r, y0 + bh);
+        ctx.quadraticCurveTo(x0, y0 + bh, x0, y0 + bh - r);
+        ctx.lineTo(x0, y0 + r);
+        ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,0.94)';
+        ctx.fill();
+        ctx.fillStyle = '#3c4043';
+        ctx.fillText(c.n, cx0, cy0);
+      } else {
+        // вокруг свободно — хватает белой обводки
+        ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+        ctx.lineWidth = 3.8;
+        ctx.strokeText(c.n, cx0, cy0);
+        ctx.fillStyle = '#3c4043';
+        ctx.fillText(c.n, cx0, cy0);
+      }
     }
   }
+
   function drawUserLocation(W, H) {
     if (!view.userLoc) return;
     var u = view.userLoc;
