@@ -70,18 +70,20 @@
   <div class="pg-head">
     <p class="label label--dark">(03 — Личный кабинет · приём-2027 · без регистрации)</p>
     <h1>Мой маршрут поступления</h1>
-    <p class="lead cab-lead">Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
+    <p class="lead cab-lead">Слева — выбор: профиль, экзамены, баллы, города и форма обучения; справа — уже выбранные институты и колледжи, твой план и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
     <div class="cab-head-actions">
       <a class="btn btn--solid" href="/catalog.html">Подобрать вуз <span aria-hidden="true">→</span></a>
       <a class="btn btn--soft" href="#cabPlanCard">Мой выбор</a>
       <button type="button" class="btn btn--soft" id="cabParentToggle">Я родитель</button>
     </div>
+  </div>
+
+  <div class="cab-app">
     <div class="cab-hero-stats" aria-label="Сводка профиля">
       <div><b id="cabStatScore">—</b><span>баллов</span></div>
       <div><b id="cabStatSubjects">0</b><span>предмета</span></div>
       <div><b id="cabStatClass">—</b><span>класс</span></div>
     </div>
-  </div>
 
   <nav class="cab-path" aria-label="Весь путь поступления">
     <div class="cab-path-inner">
@@ -158,6 +160,7 @@
     </aside>
 
     <section class="cab-mid" aria-label="Настройки маршрута">
+      <div class="cab-col-head"><b>Выбор</b><span>профиль, экзамены, города, интересы</span></div>
       <section class="cab-card cab-panel" id="cabSectionProfile" data-section="profile">
         <div class="cab-card-head">
           <div><span class="cab-kicker">Шаг 1</span><h2>Профиль и цель</h2></div>
@@ -270,6 +273,25 @@
     </section>
 
     <aside class="cab-right" aria-label="Твой выбор и Generative UI">
+      <div class="cab-col-head"><b>Уже выбранные институты или колледжи</b><span>твой план 5×5 и маршрут</span></div>
+      <section class="cab-card cab-plan-card" id="cabPlanCard">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Из плана 5×5</span><h2>Мой выбор и программы</h2></div>
+          <span class="cab-status" id="cabPlanStatus">пусто</span>
+        </div>
+        <div id="cabPlanContent"></div>
+        <div class="cab-plan-insights" id="cabPlanInsights"></div>
+        <div class="cab-route-links"><a href="/catalog.html">Подобрать программы в каталоге →</a><button type="button" class="cab-link-btn" id="cabRebuildPlan">↻ Пересобрать 5×5</button></div>
+      </section>
+
+      <section class="cab-card cab-choice-card">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Твой выбор</span><h2>Что выбрано</h2></div>
+          <span class="cab-status" id="cabChoiceStatus">черновик</span>
+        </div>
+        <div class="cab-choice" id="cabChoiceSummary"></div>
+      </section>
+
       <section class="cab-card cab-gen-studio" id="cabGenCard">
         <div class="cab-card-head">
           <div><span class="cab-kicker">Generative UI · ИИ-навигатор</span><h2>Живая панель действий</h2></div>
@@ -289,24 +311,6 @@
         <div class="cab-gen-summary" id="cabGenSummary" hidden></div>
         <div id="cabGenPanel"></div>
         <p class="cab-gen-note">ИИ собирает интерактивные виджеты строго по твоему профилю и приказам 2026. Данные 2026 — ориентир, не гарантия поступления.</p>
-      </section>
-
-      <section class="cab-card cab-choice-card">
-        <div class="cab-card-head">
-          <div><span class="cab-kicker">Твой выбор</span><h2>Что выбрано</h2></div>
-          <span class="cab-status" id="cabChoiceStatus">черновик</span>
-        </div>
-        <div class="cab-choice" id="cabChoiceSummary"></div>
-      </section>
-
-      <section class="cab-card cab-plan-card" id="cabPlanCard">
-        <div class="cab-card-head">
-          <div><span class="cab-kicker">Из плана 5×5</span><h2>Мой выбор и программы</h2></div>
-          <span class="cab-status" id="cabPlanStatus">пусто</span>
-        </div>
-        <div id="cabPlanContent"></div>
-        <div class="cab-plan-insights" id="cabPlanInsights"></div>
-        <div class="cab-route-links"><a href="/catalog.html">Подобрать программы в каталоге →</a><button type="button" class="cab-link-btn" id="cabRebuildPlan">↻ Пересобрать 5×5</button></div>
       </section>
 
       <section class="cab-card cab-live-card" id="cabLiveCard">
@@ -360,6 +364,8 @@
       </section>
     </aside>
   </div>
+
+  </div><!-- /cab-app -->
 
   <input type="hidden" id="cabAiSelection" value="">
 
