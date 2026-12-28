@@ -1,114 +1,77 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пять на пять — навигатор поступления: план подготовки (9–11 классы)</title>
-<style>
-  :root{
-    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
-    --accent:#4f46e5; --accent2:#f59e0b; --ok:#16a34a; --warn:#dc2626;
-    --border:#e5e7eb; --radius:14px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55;}
-  header{background:#0C1222; color:#fff; padding:16px;} header h1 a{color:inherit;text-decoration:none}
-  header h1{font-size:1.25rem;}
-  header p{font-size:.85rem; opacity:.85; margin-top:4px;}
-  nav{display:flex; gap:6px; overflow-x:auto; padding:10px 12px; background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10;}
-  nav button{flex-shrink:0; border:1px solid var(--border); background:#fff; padding:8px 14px; border-radius:999px; font-size:.85rem; cursor:pointer; color:var(--ink);}
-  nav button.active{background:var(--accent); color:#fff; border-color:var(--accent);}
-  main{max-width:860px; margin:0 auto; padding:16px;}
-  section{display:none;}
-  section.active{display:block;}
-  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px;}
-  .card h2{font-size:1.05rem; margin-bottom:10px;}
-  .card h3{font-size:.95rem; margin:12px 0 6px;}
-  .muted{color:var(--muted); font-size:.85rem;}
-  .pill{display:inline-block; background:#eef2ff; color:var(--accent); border-radius:999px; padding:2px 10px; font-size:.75rem; margin:2px 4px 2px 0;}
-  .pill.w{background:#fffbeb; color:#b45309;}
-  .pill.g{background:#f0fdf4; color:#15803d;}
-  table{width:100%; border-collapse:collapse; font-size:.88rem;}
-  th,td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); vertical-align:top;}
-  th{color:var(--muted); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em;}
-  input[type=number], input[type=text], select{
-    width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:.95rem; background:#fff;
-  }
-  label{font-size:.85rem; color:var(--muted); display:block; margin-bottom:4px;}
-  .row{display:flex; gap:10px; flex-wrap:wrap;}
-  .row > div{flex:1; min-width:150px;}
-  .btn{background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:10px; font-size:.9rem; cursor:pointer; margin-top:10px;}
-  .btn.sec{background:#fff; color:var(--accent); border:1px solid var(--accent);}
-  .result{background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px; margin-top:10px; font-size:.95rem;}
-  .ok{color:var(--ok); font-weight:600;}
-  .mid{color:#b45309; font-weight:600;}
-  .low{color:var(--warn); font-weight:600;}
-  .check{display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px dashed var(--border);}
-  .check:last-child{border-bottom:none;}
-  .check input{margin-top:4px; width:auto;}
-  .diary{font-size:.85rem; min-height:60px; width:100%; border:1px solid var(--border); border-radius:8px; padding:8px;}
-  .disclaimer{background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px 12px; font-size:.8rem; color:#7f1d1d;}
-  footer{max-width:860px; margin:0 auto; padding:10px 16px 30px; font-size:.78rem; color:var(--muted);}
-  a{color:var(--accent);}
-  .hide{display:none;}
-  .big{font-size:1.6rem; font-weight:700;}
-  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
-
-/* этапы */
-.stages{display:flex;gap:6px;overflow-x:auto;padding:10px 24px 0;max-width:1200px;margin:0 auto}
-.stages button{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;white-space:nowrap;color:#475569}
-.stages button.on{background:#0046b8;color:#fff;border-color:#0046b8}
-.stages .hint{font-size:11.5px;color:#94a3b8;align-self:center;margin-left:6px;white-space:nowrap}
-</style>
-<style id="bento-reskin">
-body{background:#f6f4ec!important}
-header{display:none!important}
-.pill{position:sticky;top:12px;z-index:60;margin:14px auto 0;max-width:1040px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid #e6e2d4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:8px 10px;flex-wrap:wrap;font-family:"Onest",system-ui,sans-serif}
-.pill .logo{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;color:#191914;text-decoration:none;display:flex;align-items:center;gap:8px;padding:0 8px}
-.pill nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.pill nav a{padding:8px 12px;border-radius:999px;color:#6f6b5e;font-size:13.5px;font-weight:600;text-decoration:none}
-.pill nav a:hover{color:#191914;background:#f0ecdd}
-.pill .cta{background:#191914;color:#fff;padding:8px 16px;border-radius:999px;font:700 13.5px "Onest",sans-serif;text-decoration:none}
-h1{font-family:"Unbounded","Onest",sans-serif!important;font-weight:900!important;letter-spacing:-.02em!important}
-h2{font-family:"Unbounded","Onest",sans-serif!important;letter-spacing:-.01em!important}
-a{color:inherit}
-</style><style id="bento-tables">
-table{border-collapse:separate!important;border-spacing:0;width:100%;background:#fff;border:1px solid #e6e2d4;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(25,25,20,.05);font-family:"Onest",system-ui,sans-serif}
-th{background:#f0ecdd!important;color:#6f6b5e!important;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px!important}
-td{padding:10px 12px!important;border-top:1px solid #efeadb!important;font-size:13.5px}
-tr:hover td{background:#faf8f0}
-.card,.panel,.box,section>div[style*="background"]{border-radius:16px}
-.btn,button{border-radius:999px}
-h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
-</style><link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/ui.css">
-<link rel="stylesheet" href="/internal.css">
-<link rel="stylesheet" href="/legacy-pages.css">
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta name="description" content="Навигатор поступления «Пять на пять»: профиль ученика, профтест по интересам, направления и вузы, план подготовки 9–11 классов, калькулятор баллов ЕГЭ и индивидуальных достижений. Всё сохраняется только в вашем браузере.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/navigator.html">
+<meta property="og:title" content="Навигатор поступления — Пять на пять">
+<meta property="og:description" content="Профиль ученика, профтест, направления, вузы, план подготовки 9–11 классов, калькулятор баллов и ИД — в одном навигаторе.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/navigator.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/navigator.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body class="legacy-page legacy-navigator">
-<header class="newtop">
-  <div class="newtop-in">
-    <a class="nlogo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav class="nlinks" aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/cabinet.html">Кабинет</a>
-      <a href="/prikazy/dvgups.html">Приказы</a>
-      <a href="/bvi.html">БВИ</a>
-      <a href="/bvi-check.html">Проверка БВИ</a>
-      <a href="/ovp-vpp.html">ОВП/ВВП</a>
-      <a href="/soglasie.html">Согласие</a>
-      <a href="/ai.html">ИИ-помощник</a>
-    </nav>
-    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
   </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
 </header>
 
-<div class="stages" id="stages"></div>
-<nav>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(01 — Навигатор поступления · 9–11 классы)</p>
+    <h1>Навигатор поступления</h1>
+    <p class="lead">Это публичный навигатор поступления: профиль ученика, профтест, направления, вузы, план подготовки, калькулятор баллов и ИД. Всё, что вы вводите, сохраняется только в вашем браузере; на странице показан обезличенный демо-профиль.</p>
+  </div>
+
+  <div class="nv-sticky">
+    <div class="stages" id="stages" aria-label="Этапы навигатора"></div>
+    <nav class="nv-nav" aria-label="Разделы навигатора">
   <button class="active" data-t="profile">Профиль</button>
   <button data-t="now">Сейчас</button>
   <button data-t="demo">Демо-профиль</button>
@@ -125,11 +88,9 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <button data-t="timeline">План 9–11 классов</button>
   <button data-t="log">Дневник наблюдений</button>
   <button data-t="about">О версии</button>
-</nav>
 
-<main>
-
-<!-- ===== ПРОФИЛЬ ===== -->
+    </nav>
+  </div><!-- /.nv-sticky -->
 <section id="profile" class="active">
   <div class="card">
     <h2>Профиль ученика</h2>
@@ -151,8 +112,8 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     <div id="p_scores" class="grid2" style="margin-top:6px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
       <button class="btn" onclick="saveProfile()">Сохранить профиль</button>
-      <button class="btn" style="background:#e5e7eb;color:#111" onclick="fillExample()">Заполнить демо-примером</button>
-      <button class="btn" style="background:#fff;color:#b91c1c;border:1px solid #fecaca" onclick="clearProfile()">Очистить</button>
+      <button class="btn" style="background:#f0f0f0;color:#111" onclick="fillExample()">Заполнить демо-примером</button>
+      <button class="btn" style="background:#fff;color:#b23a3a;border:1px solid rgba(178,58,58,.35)" onclick="clearProfile()">Очистить</button>
     </div>
     <span class="muted" id="p_saved"></span>
   </div>
@@ -492,7 +453,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
     </div>
     <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
       <button class="btn" onclick="calcKP()">Посчитать КП</button>
-      <button class="btn" style="background:#e5e7eb;color:#111" onclick="saveSnapshot()">Сохранить срез на вечер</button>
+      <button class="btn" style="background:#f0f0f0;color:#111" onclick="saveSnapshot()">Сохранить срез на вечер</button>
     </div>
     <div id="j_out"></div>
   </div>
@@ -504,10 +465,10 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
       <div><label>Кого ищем (фамилия или ID из списка)</label><input id="j_key" placeholder="фамилия или ID"></div>
       <div><label>Бюджетных мест (если не заполнено выше)</label><input id="j_k2" type="number" min="1"></div>
     </div>
-    <textarea id="j_paste" rows="6" style="width:100%;margin-top:8px;border:1px solid #d7dbe0;border-radius:10px;padding:10px;font:inherit" placeholder="1  289   Иванов И.И.  согласие&#10;2  287   Петров П.П.&#10;3  285   Сидоров С.С.  нет согласия"></textarea>
+    <textarea id="j_paste" rows="6" placeholder="1  289   Иванов И.И.  согласие&#10;2  287   Петров П.П.&#10;3  285   Сидоров С.С.  нет согласия"></textarea>
     <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
       <button class="btn" onclick="parseList()">Разобрать список</button>
-      <button class="btn" style="background:#e5e7eb;color:#111" onclick="document.getElementById('j_paste').value='';document.getElementById('j_parse').innerHTML=''">Очистить</button>
+      <button class="btn" style="background:#f0f0f0;color:#111" onclick="document.getElementById('j_paste').value='';document.getElementById('j_parse').innerHTML=''">Очистить</button>
     </div>
     <div id="j_parse" style="margin-top:8px"></div>
   </div>
@@ -561,7 +522,7 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
   <div class="card"><h3>Блок 2. С чем тебе хочется иметь дело?</h3><div id="scan_klimov"></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
     <button class="btn" onclick="computeScan()">Показать разбор</button>
-    <button class="btn" style="background:#e5e7eb;color:#111" onclick="resetScan()">Сбросить ответы</button>
+    <button class="btn" style="background:#f0f0f0;color:#111" onclick="resetScan()">Сбросить ответы</button>
   </div>
   <div id="scan_out"></div>
   <div class="card" id="ai_card" style="margin-top:16px;display:none">
@@ -617,38 +578,85 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 </section>
 
 <div id="shturman" style="position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit">
-  <div id="sht_panel" style="display:none;width:340px;max-width:calc(100vw - 36px);background:#fff;border:1px solid #dbe0e6;border-radius:16px;box-shadow:0 18px 50px rgba(15,23,42,.18);padding:14px;margin-bottom:10px">
+  <div id="sht_panel" style="display:none;width:340px;max-width:calc(100vw - 36px);background:#fff;border:1px solid #c9c9c9;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.12);padding:14px;margin-bottom:10px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <b style="font-size:14px">Штурман</b>
       <div style="display:flex;gap:8px;align-items:center">
-        <button onclick="hideSht()" style="border:0;background:none;font-size:11px;color:#64748b;cursor:pointer">скрыть на 7 дней</button>
-        <button onclick="document.getElementById('sht_panel').style.display='none'" style="border:0;background:none;font-size:18px;cursor:pointer;color:#64748b">×</button>
+        <button onclick="hideSht()" style="border:0;background:none;font-size:11px;color:#6d6d6d;cursor:pointer">скрыть на 7 дней</button>
+        <button onclick="document.getElementById('sht_panel').style.display='none'" style="border:0;background:none;font-size:18px;cursor:pointer;color:#6d6d6d">×</button>
       </div>
     </div>
-    <p id="sht_ctx" style="font-size:11.5px;color:#64748b;margin:0 0 8px"></p>
+    <p id="sht_ctx" style="font-size:11.5px;color:#6d6d6d;margin:0 0 8px"></p>
     <div id="sht_tips" style="font-size:12.5px;line-height:1.45;margin-bottom:8px"></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-      <button onclick="askSht('какие у меня шансы и куда смотреть в первую очередь?')" style="font-size:11.5px;border:1px solid #dbe0e6;background:#f8fafc;border-radius:999px;padding:5px 9px;cursor:pointer">Шансы</button>
-      <button onclick="askSht('что добрать до более сильного вуза?')" style="font-size:11.5px;border:1px solid #dbe0e6;background:#f8fafc;border-radius:999px;padding:5px 9px;cursor:pointer">Что добрать</button>
-      <button onclick="askSht('что делать в июле со списками и согласием?')" style="font-size:11.5px;border:1px solid #dbe0e6;background:#f8fafc;border-radius:999px;padding:5px 9px;cursor:pointer">Июль</button>
+      <button onclick="askSht('какие у меня шансы и куда смотреть в первую очередь?')" style="font-size:11.5px;border:1px solid #c9c9c9;background:#f4f4f2;border-radius:999px;padding:5px 9px;cursor:pointer">Шансы</button>
+      <button onclick="askSht('что добрать до более сильного вуза?')" style="font-size:11.5px;border:1px solid #c9c9c9;background:#f4f4f2;border-radius:999px;padding:5px 9px;cursor:pointer">Что добрать</button>
+      <button onclick="askSht('что делать в июле со списками и согласием?')" style="font-size:11.5px;border:1px solid #c9c9c9;background:#f4f4f2;border-radius:999px;padding:5px 9px;cursor:pointer">Июль</button>
     </div>
     <div id="sht_out" style="font-size:13px;line-height:1.5;max-height:220px;overflow:auto"></div>
     <div style="display:flex;gap:6px;margin-top:8px">
-      <input id="sht_q" placeholder="Спросить про план…" onkeydown="if(event.key==='Enter')askSht(this.value)" style="flex:1;border:1px solid #dbe0e6;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px">
-      <button onclick="askSht(document.getElementById('sht_q').value)" style="border:0;background:#0046b8;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px">→</button>
+      <input id="sht_q" placeholder="Спросить про план…" onkeydown="if(event.key==='Enter')askSht(this.value)" style="flex:1;border:1px solid #c9c9c9;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px">
+      <button onclick="askSht(document.getElementById('sht_q').value)" style="border:0;background:#3f5bff;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px">→</button>
     </div>
-    <p style="font-size:10.5px;color:#94a3b8;margin:8px 0 0">Откроет ИИ-помощник сайта и передаст только обезличенные данные из этого браузера. Ответ справочный, не гарантия поступления.</p>
+    <p style="font-size:10.5px;color:#8a8a8a;margin:8px 0 0">Откроет ИИ-помощник сайта и передаст только обезличенные данные из этого браузера. Ответ справочный, не гарантия поступления.</p>
   </div>
-  <button onclick="openSht()" style="border:0;background:#0046b8;color:#fff;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(0,70,184,.35)">Штурман</button>
+  <button onclick="openSht()" style="border:0;background:#3f5bff;color:#fff;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(63,91,255,.35)">Штурман</button>
 </div>
 
+  <p class="note nv-meta">Пять на пять · навигатор поступления · План подготовки (9–11 классы) · v0.8 · 19.12.2026 · данные: открытые источники; расчётные значения помечены</p>
 </main>
 
-<footer>
-  Пять на пять · навигатор поступления · План подготовки (9–11 классы) · v0.8 · 19.12.2026 · данные: открытые источники; расчётные значения помечены
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
 </footer>
 
-<script src="interest-pathways.js"></script>
+<script src="/product-motion.js?v=4" defer></script>
+<script src="/interest-pathways.js"></script>
 <script>
 /* ================= ДАННЫЕ ================= */
 
@@ -1048,7 +1056,7 @@ function renderSummary(st){
     const medal = i===0?'🥇 ':i===1?'🥈 ':i===2?'🥉 ':'';
     return `<div style="margin:8px 0">
       <b>${medal}${d.code} ${d.name}</b> <span class="muted">— ${v} б.</span>
-      <div style="background:#eef2ff;border-radius:6px;height:10px;margin-top:4px"><div style="background:var(--accent);width:${pct}%;height:100%;border-radius:6px"></div></div>
+      <div style="background:rgba(63,91,255,.08);border-radius:6px;height:10px;margin-top:4px"><div style="background:var(--accent);width:${pct}%;height:100%;border-radius:6px"></div></div>
     </div>`;
   }).join('');
   $('#tests_summary').innerHTML = `<h3>Сводный рейтинг направлений</h3>${rows}
@@ -1210,7 +1218,7 @@ function importGosuslugi(file){
       above=clean.filter(x=>x.score>my).length;
       below=clean.filter(x=>x.score<my).length;
       const aboveConsent=clean.filter(x=>x.score>my&&x.hasConsent).length;
-      out.innerHTML=`<div class="card" style="background:#f0fdf4;border-color:#bbf7d0">
+      out.innerHTML=`<div class="card" style="background:rgba(43,132,62,.06);border-color:rgba(43,132,62,.32)">
         <p><b>Всего строк:</b> ${total} · <b>реальных участников</b> (есть согласие и не исключён): <b>${real}</b></p>
         <p><b>Ваша сумма:</b> ${my} · <b>выше вас:</b> ${above} (из них с согласием: ${aboveConsent}) · <b>ниже:</b> ${below}</p>
         <p class="muted">Оценка по загруженному списку. Официальное место — только в Госуслугах/вузе.</p>
@@ -1333,7 +1341,7 @@ function parseList(){
   $('#j_below').value=below;
   if(!$('#j_name').value) $('#j_name').value='Из вставленного списка';
 
-  out.innerHTML=`<div class="card" style="background:#f8f9fb">
+  out.innerHTML=`<div class="card" style="background:#f4f4f2">
     <p class="muted">Распознано строк: <b>${rows.length}</b>, с согласием: <b>${cons.length}</b>.</p>
     <p class="muted">Мест: <b>${k||'—'}</b> · последний с согласием: <b>${last||'—'}</b> · медианный: <b>${med||'—'}</b></p>
     ${mine?`<p class="ok">Ваша строка найдена: позиция <b>${mine.pos}</b>${mine.score?`, балл ${mine.score}`:''} · ниже вас с согласием: <b>${below}</b></p>`:(key?'<p class="low">Строка с указанным ключом не найдена — проверьте фамилию/ID.</p>':'<p class="muted">Укажите фамилию/ID, чтобы найти вашу позицию.</p>')}
@@ -1388,11 +1396,11 @@ function kpChart(arr){
   const X=i=> pad + i*(W-pad*2)/(pts.length-1);
   const Y=v=> H-pad - (v-min)/span*(H-pad*2);
   const path=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.kp).toFixed(1)}`).join(' ');
-  const dots=pts.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.kp).toFixed(1)}" r="3.5" fill="#0046b8"/>`).join('');
-  const labels=pts.map((x,i)=> i%Math.ceil(pts.length/6)===0 ? `<text x="${X(i).toFixed(1)}" y="${H-10}" font-size="10" fill="#8791a1" text-anchor="middle">${x.d.slice(5)}</text>` : '').join('');
-  const ylab=`<text x="4" y="${Y(max)+4}" font-size="10" fill="#8791a1">${max.toFixed(1)}</text><text x="4" y="${Y(min)+4}" font-size="10" fill="#8791a1">${min.toFixed(1)}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8f9fb;border-radius:12px;margin-bottom:8px">
-    ${ylab}<path d="${path}" fill="none" stroke="#0046b8" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}
+  const dots=pts.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.kp).toFixed(1)}" r="3.5" fill="#3f5bff"/>`).join('');
+  const labels=pts.map((x,i)=> i%Math.ceil(pts.length/6)===0 ? `<text x="${X(i).toFixed(1)}" y="${H-10}" font-size="10" fill="#8a8a8a" text-anchor="middle">${x.d.slice(5)}</text>` : '').join('');
+  const ylab=`<text x="4" y="${Y(max)+4}" font-size="10" fill="#8a8a8a">${max.toFixed(1)}</text><text x="4" y="${Y(min)+4}" font-size="10" fill="#8a8a8a">${min.toFixed(1)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f4f4f2;border-radius:12px;margin-bottom:8px">
+    ${ylab}<path d="${path}" fill="none" stroke="#3f5bff" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}
   </svg>`;
 }
 function renderJuly(){
@@ -1404,7 +1412,7 @@ function renderJuly(){
   const summary=`Срез ${last.d} · ${last.name}\\nКП ${last.kp} (${dKp>=0?'+':''}${dKp} к прошлому)\\nМоя позиция: ${last.me||'—'}${dMe?` (${dMe>0?'ухудшилась на '+dMe:'улучшилась на '+(-dMe)})`:''}\\nСогласий ниже меня: ${last.below}\\nМест: ${last.k}, последний с согласием: ${last.p}`;
   const rows=arr.slice(-14).reverse().map(x=>`<div class="check"><span>${x.d} · ${x.name} · КП ${x.kp} · место ${x.me||'—'} · мест ${x.k} · ниже ${x.below}</span></div>`).join('');
   $('#j_hist').innerHTML=kpChart(arr)+`<div class="card" style="margin-bottom:8px"><b>Сводка за вечер</b><pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0">${summary}</pre><button class="btn" style="padding:6px 12px;font-size:12px" onclick="navigator.clipboard.writeText(${JSON.stringify(summary)})">Скопировать сводку</button></div>${rows}
-    <button class="btn" style="background:#e5e7eb;color:#111;margin-top:8px" onclick="if(confirm('Очистить срезы?')){localStorage.removeItem('vuz_july');renderJuly();}">Очистить срезы</button>`;
+    <button class="btn" style="background:#f0f0f0;color:#111;margin-top:8px" onclick="if(confirm('Очистить срезы?')){localStorage.removeItem('vuz_july');renderJuly();}">Очистить срезы</button>`;
 }
 
 /* -- сейчас (дедлайн-коуч) -- */const TASKS = [
@@ -1464,7 +1472,7 @@ function renderNow(){
   const today = new Date();
   $('#now_date').textContent = 'Сегодня: ' + today.toLocaleDateString('ru', {day:'numeric', month:'long', year:'numeric'});
   const ddd = iso => { const d = Math.ceil((new Date(iso) - today) / 86400000); return d > 10000 ? '—' : (d >= 0 ? d : 0); };
-  const antiStress = `<div class="card" style="border-color:#4f46e5;border-width:2px">
+  const antiStress = `<div class="card" style="border-color:#3f5bff;border-width:2px">
     <h2>⏱ Анти-стресс трек (v0.5)</h2>
     <div class="row">
       <div><label>До ОГЭ (ориентир июнь 2027)</label><p class="big" id="cd_oge">${ddd('2027-06-01')} дн.</p></div>
@@ -1478,7 +1486,7 @@ function renderNow(){
   const cur = TASKS.filter(inWin);
   const upcoming = TASKS.filter(t => !inWin(t) && startsIn(t) >= 0 && startsIn(t) <= 90)
     .sort((a,b)=>new Date(a.from) - new Date(b.from));
-  const card = (t, cur)=>`<div class="card" style="${cur?'border-color:#4f46e5;border-width:2px':''}">
+  const card = (t, cur)=>`<div class="card" style="${cur?'border-color:#3f5bff;border-width:2px':''}">
     <h2>${cur?'▶ ':'⏭ '}${t.title}</h2>
     <p class="muted">${new Date(t.from).toLocaleDateString('ru')} — ${new Date(t.to).toLocaleDateString('ru')}</p>
     ${t.items.map(i=>`<label class="check"><span>${i}</span></label>`).join('')}
@@ -1571,7 +1579,7 @@ function renderKarta(){
     return `<div class="card">
       <h2>${subj} — ${pct}% освоено (${done}/${topics.length})</h2>
       <p class="muted" style="font-size:12px">Первоисточник заданий: <a href="https://ege.fipi.ru/bank/" target="_blank" rel="noopener">открытый банк ФИПИ</a> (мы не копируем задания — только ссылаемся)</p>
-      <div style="background:#eef2ff;border-radius:6px;height:10px"><div style="background:var(--accent);width:${pct}%;height:100%;border-radius:6px"></div></div>
+      <div style="background:rgba(63,91,255,.08);border-radius:6px;height:10px"><div style="background:var(--accent);width:${pct}%;height:100%;border-radius:6px"></div></div>
       ${topics.map((t,i)=>{
         const key = `k_${subj}_${i}`;
         const on = st[subj] && st[subj][t]==='1';
@@ -1719,7 +1727,7 @@ function computeScan(){
     ${autoAnalysis(rs,ks,top)}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px">
       <a class="btn" href="combinations.html">Какие предметы выбрать →</a>
-      <a class="btn" href="plan-9.html" style="background:#fff;color:#191914;border:1.5px solid #191914">План 9-классника →</a>
+      <a class="btn" href="plan-9.html" style="background:#fff;color:#111;border:1.5px solid #111">План 9-классника →</a>
     </div>
     <p class="muted" style="margin-top:4px">Дальше: выбери предметы и собери план до 11 класса.</p>
     <p class="muted">Если раньше ты проходил(а) другие тесты, сравни результаты. Несовпадение — повод поговорить о том, какие занятия ты уже пробовал(а) и что тебе интересно сейчас.</p>
@@ -1739,6 +1747,8 @@ renderScan();
 });
 if (new URLSearchParams(location.search).get('tab') === 'scan') { applyStage('who'); const scanTab = document.querySelector('nav button[data-t="scan"]'); if(scanTab) scanTab.click(); }
 try{ const savedLog = localStorage.getItem('vuz_log'); if(savedLog) $('#log_text').value = savedLog; }catch(e){}
+
 </script>
+<script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

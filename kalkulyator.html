@@ -1,124 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Платное, целевое или бюджет? — калькулятор | Пять на пять</title>
-  <meta name="description" content="Калькулятор: выбери программу, введи баллы и сравни три пути — бюджет, целевое обучение и платное. Ориентиры 2026 года, места и квоты без выдуманных гарантий.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/ui.css">
-  <link rel="stylesheet" href="/ai.css">
-  <link rel="stylesheet" href="/kalkulyator.css?v=20261219about">
-  <link rel="stylesheet" href="/hook-poll.css">
-  <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Платное, целевое или бюджет? — калькулятор | Пять на пять</title>
+<meta name="description" content="Калькулятор: выбери программу, введи баллы и сравни три пути — бюджет, целевое обучение и платное. Ориентиры 2026 года, места и квоты без выдуманных гарантий.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/kalkulyator.html">
+<meta property="og:title" content="Платное, целевое или бюджет? — калькулятор — Пять на пять">
+<meta property="og:description" content="Сравни три пути — бюджет, целевое и платное: ориентиры 2026 года, места и квоты. Без выдуманных гарантий.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/kalkulyator.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/kalkulyator.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body>
-  <div class="ai-top">
-    <a class="ai-logo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/spiski.html">Списки</a>
-      <a href="/ovp-vpp.html">ОВП/ВПП</a>
-      <a href="/soglasie.html">Согласие</a>
-      <a href="/rules-2027.html">Правила-2027</a>
-      <a href="/ai.html">ИИ-помощник</a>
-     <a href="/cabinet.html">Кабинет</a></nav>
-    <a class="ai-cta" href="/catalog.html">Подобрать вуз</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(01 — калькулятор · приём-2027)</p>
+    <h1>Платное, целевое или бюджет?</h1>
+    <p class="lead">Выбери программу, введи сумму баллов ЕГЭ + ИД и ответь на два вопроса. Покажем три пути рядом: что говорят ориентиры 2026, где есть места и что проверить дальше — без «шанса 87%» и гарантий.</p>
+    <p class="note">ориентиры 2026 · правила 2027</p>
   </div>
 
-  <main class="kl-wrap">
-    <header class="kl-hero">
-      <span class="kl-kicker">калькулятор · приём-2027</span><span class="kl-actual">ориентиры 2026 · правила 2027</span>
-      <h1>Платное, целевое или бюджет?</h1>
-      <p class="kl-lead">Выбери программу, введи сумму баллов ЕГЭ + ИД и ответь на два вопроса. Покажем три пути рядом: что говорят ориентиры 2026, где есть места и что проверить дальше — без «шанса 87%» и гарантий.</p>
-      <div class="kl-notice" role="note">
-        <b>Это ориентир, а не гарантия поступления.</b> Баллы и места — из каталога и официальных данных приёма-2026; в 2027 году цифры изменятся, а конкурс, согласия и приоритеты решают вуз и приёмная комиссия. Стоимость платного обучения в этих данных не собрана — её уточняй в вузе.
+  <div class="kl-notice" role="note">
+    <b>Это ориентир, а не гарантия поступления.</b> Баллы и места — из каталога и официальных данных приёма-2026; в 2027 году цифры изменятся, а конкурс, согласия и приоритеты решают вуз и приёмная комиссия. Стоимость платного обучения в этих данных не собрана — её уточняй в вузе.
+  </div>
+
+  <section class="hook-poll" data-poll-id="poll-paid-backup" aria-label="Быстрый выбор: как вы используете платное обучение">
+    <div class="hook-header">
+      <span class="hook-badge">Запасной план</span>
+      <h2 class="hook-title">Как вы используете платное обучение в своей стратегии?</h2>
+    </div>
+    <div class="hook-options">
+      <button type="button" class="hook-btn" data-target="one">Держу один запасной договор на случай, если не пройду на бюджет</button>
+      <button type="button" class="hook-btn" data-target="multi">Подал(а) на платное сразу в 2–3 вуза, чтобы выбрать</button>
+      <button type="button" class="hook-btn" data-target="none">Платное не рассматриваю — только бюджет или целевое</button>
+    </div>
+    <div class="hook-response" data-for="one" hidden><p><strong>На что обратить внимание:</strong> заранее уточни в приёмной комиссии крайний срок заключения договора и оплаты, а также порядок возврата средств, если позже пройдёшь на бюджет.</p><a href="/spiski.html" class="hook-link">Сверить свои баллы со списками →</a></div>
+    <div class="hook-response" data-for="multi" hidden><p><strong>На что обратить внимание:</strong> подать заявление на платное можно в несколько вузов, но внимательно следи за датами заключения договоров и дедлайнами скидок по баллам ЕГЭ.</p><a href="/soglasie.html" class="hook-link">Сверить даты в чек-листе согласия →</a></div>
+    <div class="hook-response" data-for="none" hidden><p><strong>На что обратить внимание:</strong> если бюджет — единственный сценарий, держи 2–3 запасных направления с уверенным запасом баллов на нижних приоритетах.</p><a href="/strategiya.html" class="hook-link">Собрать стратегию за 5 вопросов →</a></div>
+  </section>
+
+  <section class="kl-card" aria-labelledby="kl-form-title">
+    <h2 id="kl-form-title">Посчитать три варианта</h2>
+    <p class="kl-hint">Начни с поиска программы. Каталог загрузится при первом вводе — это может занять пару секунд.</p>
+
+    <form id="klForm" class="kl-form" novalidate>
+      <div class="kl-field">
+        <label class="field-label" for="klSearch">1. Вуз или программа</label>
+        <div class="kl-search-wrap">
+          <input id="klSearch" class="field" type="search" placeholder="Например: Финуниверситет или Экономика" autocomplete="off" maxlength="120" aria-autocomplete="list" aria-controls="klSuggest">
+          <div id="klSuggest" class="kl-suggest" role="listbox" hidden></div>
+        </div>
+        <div id="klChosen" class="kl-chosen" hidden></div>
       </div>
-    </header>
 
-    <section class="hook-poll" data-poll-id="poll-paid-backup" aria-label="Быстрый выбор: как вы используете платное обучение">
-  <div class="hook-header">
-    <span class="hook-badge">Запасной план</span>
-    <h2 class="hook-title">Как вы используете платное обучение в своей стратегии?</h2>
-  </div>
-  <div class="hook-options">
-    <button type="button" class="hook-btn" data-target="one">Держу один запасной договор на случай, если не пройду на бюджет</button>
-    <button type="button" class="hook-btn" data-target="multi">Подал(а) на платное сразу в 2–3 вуза, чтобы выбрать</button>
-    <button type="button" class="hook-btn" data-target="none">Платное не рассматриваю — только бюджет или целевое</button>
-  </div>
-  <div class="hook-response" data-for="one" hidden><p><strong>На что обратить внимание:</strong> заранее уточни в приёмной комиссии крайний срок заключения договора и оплаты, а также порядок возврата средств, если позже пройдёшь на бюджет.</p><a href="/spiski.html" class="hook-link">Сверить свои баллы со списками →</a></div>
-  <div class="hook-response" data-for="multi" hidden><p><strong>На что обратить внимание:</strong> подать заявление на платное можно в несколько вузов, но внимательно следи за датами заключения договоров и дедлайнами скидок по баллам ЕГЭ.</p><a href="/soglasie.html" class="hook-link">Сверить даты в чек-листе согласия →</a></div>
-  <div class="hook-response" data-for="none" hidden><p><strong>На что обратить внимание:</strong> если бюджет — единственный сценарий, держи 2–3 запасных направления с уверенным запасом баллов на нижних приоритетах.</p><a href="/strategiya.html" class="hook-link">Собрать стратегию за 5 вопросов →</a></div>
-</section>
-
-    <section class="kl-card" aria-labelledby="kl-form-title">
-      <h2 id="kl-form-title">Посчитать три варианта</h2>
-      <p class="kl-hint">Начни с поиска программы. Каталог загрузится при первом вводе — это может занять пару секунд.</p>
-
-      <form id="klForm" class="kl-form" novalidate>
-        <div class="kl-field">
-          <label for="klSearch">1. Вуз или программа</label>
-          <div class="kl-search-wrap">
-            <input id="klSearch" type="search" placeholder="Например: Финуниверситет или Экономика" autocomplete="off" maxlength="120" aria-autocomplete="list" aria-controls="klSuggest">
-            <div id="klSuggest" class="kl-suggest" role="listbox" hidden></div>
-          </div>
-          <div id="klChosen" class="kl-chosen" hidden></div>
-        </div>
-
-        <div class="kl-field">
-          <label for="klScore">2. Сумма баллов ЕГЭ + ИД</label>
-          <input id="klScore" class="kl-score" type="number" inputmode="decimal" min="0" max="400" step="1" placeholder="Например: 247" aria-describedby="klScoreHint">
-          <span id="klScoreHint" class="kl-note">Можно ввести целое число от 0 до 400. Сумма — как в конкурсном списке: ЕГЭ + индивидуальные достижения.</span>
-        </div>
-
-        <fieldset class="kl-field kl-fieldset">
-          <legend>3. Готов(а) к целевому договору?
-            <small>это договор с заказчиком и отработка после учёбы</small></legend>
-          <div class="kl-opts">
-            <label class="kl-opt"><input type="radio" name="readyTarget" value="yes"><span>Да, готов(а)</span></label>
-            <label class="kl-opt"><input type="radio" name="readyTarget" value="no"><span>Нет, не готов(а)</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="kl-field kl-fieldset">
-          <legend>4. Готов(а) платить за обучение?
-            <small>если бюджет не получится</small></legend>
-          <div class="kl-opts">
-            <label class="kl-opt"><input type="radio" name="readyPay" value="yes"><span>Да, готов(а)</span></label>
-            <label class="kl-opt"><input type="radio" name="readyPay" value="no"><span>Нет, не готов(а)</span></label>
-          </div>
-        </fieldset>
-
-        <div class="kl-submit-row">
-          <button type="submit" class="kl-btn" id="klSubmit">Сравнить три варианта →</button>
-          <button type="button" class="kl-reset" id="klReset">Сбросить</button>
-        </div>
-        <div id="klError" class="kl-error" role="alert" hidden></div>
-      </form>
-    </section>
-
-    <section id="klResult" class="kl-result" aria-live="polite" hidden></section>
-
-    <p class="kl-hint" style="margin-top:14px;font-size:12.5px">Не хочешь считать по программе? Пройди <a href="/strategiya.html" style="color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px">навигатор из 5 вопросов и получи стратегию →</a></p>
-
-    <section class="kl-about" aria-labelledby="kl-about-title">
-      <h2 id="kl-about-title">Что считаем и чего не считаем</h2>
-      <div class="kl-about-grid">
-        <div><b>Бюджет</b><p>Ориентир 2026 по баллам зачисленных/проходному и числу бюджетных мест из каталога. Если твой балл выше ориентира — это повод смотреть список, а не «гарантия».</p></div>
-        <div><b>Целевое</b><p>Отдельный конкурс по целевой квоте: нужен заказчик и договор с отработкой. Число целевых мест берём из строки каталога; проходной балл не выдумываем — он зависит от заказчика и конкурса. В приёме-2027 целевая квота зачисляется на основном этапе 5–7 августа вместе с общим конкурсом, а не на приоритетном — <a href="/rules-2027.html">подробнее в правилах-2027</a>.</p></div>
-        <div><b>Платное</b><p>Ориентир 2026 по платному конкурсу и числу платных мест. Стоимость обучения в наших данных не собрана — её нужно уточнять в вузе. В приёме-2027 точное число платных мест и стоимость первого года вузы обязаны опубликовать до 15 апреля 2027 года.</p></div>
+      <div class="kl-field">
+        <label class="field-label" for="klScore">2. Сумма баллов ЕГЭ + ИД</label>
+        <input id="klScore" class="field kl-score" type="number" inputmode="decimal" min="0" max="400" step="1" placeholder="Например: 247" aria-describedby="klScoreHint">
+        <span id="klScoreHint" class="kl-note">Можно ввести целое число от 0 до 400. Сумма — как в конкурсном списке: ЕГЭ + индивидуальные достижения.</span>
       </div>
-      <p class="kl-about-note">Данные каталога — приём-2026; даты и правила-2027 смотри в <a href="/rules-2027.html">правилах-2027</a> и <a href="/calendar.html">календаре</a>. Если сомневаешься в выборе — начни с <a href="/spiski.html">поиска своего кода в списках</a> и проверь строку в <a href="/ovp-vpp.html#simulator">тренажёре ОВП/ВПП</a>. Если рассматриваешь бюджет в другом городе — заранее проверь <a href="/obshchezhitie.html">10 вопросов про общежитие</a>.</p>
-    </section>
 
-    <footer class="kl-foot">© 2026 «Пять на пять» · Калькулятор · Не гарантия поступления · <a href="/">На главную</a></footer>
-  </main>
+      <fieldset class="kl-field kl-fieldset">
+        <legend>3. Готов(а) к целевому договору?
+          <small>это договор с заказчиком и отработка после учёбы</small></legend>
+        <div class="kl-opts">
+          <label class="kl-opt"><input type="radio" name="readyTarget" value="yes"><span>Да, готов(а)</span></label>
+          <label class="kl-opt"><input type="radio" name="readyTarget" value="no"><span>Нет, не готов(а)</span></label>
+        </div>
+      </fieldset>
 
-  <script>
+      <fieldset class="kl-field kl-fieldset">
+        <legend>4. Готов(а) платить за обучение?
+          <small>если бюджет не получится</small></legend>
+        <div class="kl-opts">
+          <label class="kl-opt"><input type="radio" name="readyPay" value="yes"><span>Да, готов(а)</span></label>
+          <label class="kl-opt"><input type="radio" name="readyPay" value="no"><span>Нет, не готов(а)</span></label>
+        </div>
+      </fieldset>
+
+      <div class="kl-submit-row">
+        <button type="submit" class="kl-btn" id="klSubmit">Сравнить три варианта →</button>
+        <button type="button" class="kl-reset" id="klReset">Сбросить</button>
+      </div>
+      <div id="klError" class="kl-error" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section id="klResult" class="kl-result" aria-live="polite" hidden></section>
+
+  <p class="kl-strategy">Не хочешь считать по программе? Пройди <a href="/strategiya.html">навигатор из 5 вопросов и получи стратегию →</a></p>
+
+  <section class="kl-about" aria-labelledby="kl-about-title">
+    <h2 id="kl-about-title">Что считаем и чего не считаем</h2>
+    <div class="kl-about-grid">
+      <div><b>Бюджет</b><p>Ориентир 2026 по баллам зачисленных/проходному и числу бюджетных мест из каталога. Если твой балл выше ориентира — это повод смотреть список, а не «гарантия».</p></div>
+      <div><b>Целевое</b><p>Отдельный конкурс по целевой квоте: нужен заказчик и договор с отработкой. Число целевых мест берём из строки каталога; проходной балл не выдумываем — он зависит от заказчика и конкурса. В приёме-2027 целевая квота зачисляется на основном этапе 5–7 августа вместе с общим конкурсом, а не на приоритетном — <a href="/rules-2027.html">подробнее в правилах-2027</a>.</p></div>
+      <div><b>Платное</b><p>Ориентир 2026 по платному конкурсу и числу платных мест. Стоимость обучения в наших данных не собрана — её нужно уточнять в вузе. В приёме-2027 точное число платных мест и стоимость первого года вузы обязаны опубликовать до 15 апреля 2027 года.</p></div>
+    </div>
+    <p class="kl-about-note">Данные каталога — приём-2026; даты и правила-2027 смотри в <a href="/rules-2027.html">правилах-2027</a> и <a href="/calendar.html">календаре</a>. Если сомневаешься в выборе — начни с <a href="/spiski.html">поиска своего кода в списках</a> и проверь строку в <a href="/ovp-vpp.html#simulator">тренажёре ОВП/ВПП</a>. Если рассматриваешь бюджет в другом городе — заранее проверь <a href="/obshchezhitie.html">10 вопросов про общежитие</a>.</p>
+  </section>
+</main>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="/product-motion.js?v=4" defer></script>
+<script>
   (function () {
     'use strict';
 
@@ -495,9 +577,10 @@
       });
     }
   })();
-  </script>
-  <script src="/hook-poll.js"></script>
-  <script src="/mvp-limits.js"></script>
+
+</script>
+<script src="/hook-poll.js"></script>
+<script src="/mvp-limits.js"></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

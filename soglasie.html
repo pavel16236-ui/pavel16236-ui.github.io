@@ -1,206 +1,286 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Согласие на зачисление: 5 ошибок за 48 часов до дедлайна — чек-лист | Пять на пять</title>
-  <meta name="description" content="Интерактивный анти-чек-лист согласия на зачисление: 5 ошибок за 48 часов до дедлайна, таймлайн этапов и действия «подать / переложить / не тянуть до 12:00». Приём-2027.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/ui.css">
-  <link rel="stylesheet" href="/ai.css">
-  <link rel="stylesheet" href="/soglasie.css">
-  <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Согласие на зачисление: 5 ошибок за 48 часов до дедлайна — чек-лист | Пять на пять</title>
+<meta name="description" content="Интерактивный анти-чек-лист согласия на зачисление: 5 ошибок за 48 часов до дедлайна, таймлайн этапов и действия «подать / переложить / не тянуть до 12:00». Приём-2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/soglasie.html">
+<meta property="og:title" content="Согласие на зачисление: чек-лист 48 часов — Пять на пять">
+<meta property="og:description" content="5 ошибок за 48 часов до дедлайна, таймлайн этапов и анти-чек-лист. Приём-2027.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/soglasie.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/soglasie-page.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body>
-  <div class="ai-top">
-    <a class="ai-logo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/spiski.html">Списки</a>
-      <a href="/ovp-vpp.html">ОВП/ВПП</a>
-      <a href="/calendar.html">Календарь</a>
-      <a href="/rules-2027.html">Правила-2027</a>
-      <a href="/ai.html">ИИ-помощник</a>
-     <a href="/cabinet.html">Кабинет</a></nav>
-    <a class="ai-cta" href="/calendar.html">Календарь приёма</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(22 — Чек-лист · Согласие на зачисление · приём-2027)</p>
+    <h1>Согласие: 5 ошибок за 48 часов до дедлайна</h1>
+    <p class="lead">Согласие — это то, что превращает место в конкурсном списке в зачисление. Разбираем 5 ошибок, что сделать за 48 часов, за 24 часа и до 12:00 мск в день дедлайна, а внизу — интерактивный анти-чек-лист.</p>
+    <div class="pg-head__meta"><span class="tag tag--blue">актуально с учётом правил приёма-2027</span></div>
   </div>
 
-  <main class="sg-wrap">
-    <header class="sg-hero">
-      <span class="sg-kicker">чек-лист · согласие · приём-2027</span><span class="sg-actual">актуально с учётом правил приёма-2027</span>
-      <h1>Согласие: 5 ошибок за 48 часов до дедлайна</h1>
-      <p class="sg-lead">Согласие — это то, что превращает место в конкурсном списке в зачисление. Разбираем 5 ошибок, что сделать за 48 часов, за 24 часа и до 12:00 мск в день дедлайна, а внизу — интерактивный анти-чек-лист.</p>
-      <div class="sg-notice" role="note">
-        <b>Это чек-лист, а не замена правилам вуза.</b> Даты и порядок подачи согласия смотри в правилах приёма своего вуза и на Госуслугах. Если сомневаешься — звони в приёмную комиссию до дедлайна, а не после.
-      </div>
-    </header>
+  <div class="panel panel--note" role="note">
+    <p><b>Это чек-лист, а не замена правилам вуза.</b> Даты и порядок подачи согласия смотри в правилах приёма своего вуза и на Госуслугах. Если сомневаешься — звони в приёмную комиссию до дедлайна, а не после.</p>
+  </div>
 
-    <section class="sg-section" aria-labelledby="sg-timeline-title">
-      <div class="sg-head">
-        <h2 id="sg-timeline-title">Таймлайн: 48 часов до дедлайна</h2>
-        <span class="sg-meta">4 контрольные точки</span>
-      </div>
-      <div class="sg-timeline">
-        <article class="sg-step">
-          <span class="sg-badge">T−48 часов</span>
-          <h3>Финальная ревизия</h3>
-          <ul>
-            <li>Выбери 1 основной вуз и 1 запасной — где уже есть ОВП или запас по баллам.</li>
-            <li>Проверь, как часто вуз обновляет конкурсные списки: раз в час или несколько раз в день — смотри на сайте вуза.</li>
-            <li>Убедись, что есть доступ к Госуслугам и личному кабинету вуза.</li>
-          </ul>
-        </article>
-        <article class="sg-step">
-          <span class="sg-badge">T−24 часа</span>
-          <h3>Точка принятия решения</h3>
-          <ul>
-            <li>Если ты в зелёной зоне или видишь ОВП в приоритетном вузе — подавай согласие сейчас.</li>
-            <li>Не откладывай на утро последнего дня: возможны очереди и задержки.</li>
-            <li>Если выбрал другой вуз или программу — переложи согласие, а не оставляй старое.</li>
-          </ul>
-        </article>
-        <article class="sg-step">
-          <span class="sg-badge">08:00 мск · T−4 часа</span>
-          <h3>Контрольный замер</h3>
-          <ul>
-            <li>Проверь, не вытеснили ли тебя на 2-й приоритет или за черту списка: ночью могли появиться новые согласия выше.</li>
-            <li>Если согласия ещё нет в базе вуза — звони в приёмную комиссию.</li>
-            <li>Сохрани скриншот строки и статуса согласия.</li>
-          </ul>
-        </article>
-        <article class="sg-step sg-step-deadline">
-          <span class="sg-badge">11:00 мск · T−1 час</span>
-          <h3>Режим «руки прочь»</h3>
-          <ul>
-            <li>Дедлайн подачи согласия — ровно в 12:00 мск.</li>
-            <li>После 11:00 лучше не начинать перекладывание: отзыв старого согласия и подтверждение нового могут занять время.</li>
-            <li>Если всё уже подано и отображается в вузе — не трогай согласие и жди приказов.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+  <section class="pg-section" aria-labelledby="sg-timeline-title">
+    <h2 id="sg-timeline-title">Таймлайн: 48 часов до дедлайна</h2>
+    <p class="note sec-note">4 контрольные точки</p>
+    <div class="grid-cards sg-timeline">
+      <article class="card">
+        <span class="tag">T−48 часов</span>
+        <h3>Финальная ревизия</h3>
+        <ul>
+          <li>Выбери 1 основной вуз и 1 запасной — где уже есть ОВП или запас по баллам.</li>
+          <li>Проверь, как часто вуз обновляет конкурсные списки: раз в час или несколько раз в день — смотри на сайте вуза.</li>
+          <li>Убедись, что есть доступ к Госуслугам и личному кабинету вуза.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag">T−24 часа</span>
+        <h3>Точка принятия решения</h3>
+        <ul>
+          <li>Если ты в зелёной зоне или видишь ОВП в приоритетном вузе — подавай согласие сейчас.</li>
+          <li>Не откладывай на утро последнего дня: возможны очереди и задержки.</li>
+          <li>Если выбрал другой вуз или программу — переложи согласие, а не оставляй старое.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag">08:00 мск · T−4 часа</span>
+        <h3>Контрольный замер</h3>
+        <ul>
+          <li>Проверь, не вытеснили ли тебя на 2-й приоритет или за черту списка: ночью могли появиться новые согласия выше.</li>
+          <li>Если согласия ещё нет в базе вуза — звони в приёмную комиссию.</li>
+          <li>Сохрани скриншот строки и статуса согласия.</li>
+        </ul>
+      </article>
+      <article class="card sg-step-deadline">
+        <span class="tag tag--blue">11:00 мск · T−1 час</span>
+        <h3>Режим «руки прочь»</h3>
+        <ul>
+          <li>Дедлайн подачи согласия — ровно в 12:00 мск.</li>
+          <li>После 11:00 лучше не начинать перекладывание: отзыв старого согласия и подтверждение нового могут занять время.</li>
+          <li>Если всё уже подано и отображается в вузе — не трогай согласие и жди приказов.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-    <section class="sg-actions" aria-label="Три действия с согласием">
-      <article class="sg-action">
-        <span class="sg-action-tag">действие 1</span>
+  <section class="pg-section" aria-label="Три действия с согласием">
+    <p class="label label--dark">Три действия с согласием</p>
+    <div class="grid-cards sg-actions">
+      <article class="card">
+        <span class="tag tag--blue">действие 1</span>
         <h3>Подать</h3>
         <p>Если этот вуз и эта программа тебе подходят, подай согласие заранее — минимум за сутки, а лучше за 48 часов до дедлайна.</p>
       </article>
-      <article class="sg-action">
-        <span class="sg-action-tag">действие 2</span>
+      <article class="card">
+        <span class="tag tag--blue">действие 2</span>
         <h3>Переложить</h3>
         <p>Если выбрал другой вуз или другую программу — переложи согласие до дедлайна. Проверь, что оно ушло именно туда, куда ты решил.</p>
       </article>
-      <article class="sg-action">
-        <span class="sg-action-tag">действие 3</span>
+      <article class="card">
+        <span class="tag tag--blue">действие 3</span>
         <h3>Не тянуть до 12:00</h3>
         <p>Последний час — плохое время для решения. Сделай всё заранее и оставь время на проверку статуса и звонок в приёмную комиссию.</p>
       </article>
-    </section>
+    </div>
+  </section>
 
-    <section class="sg-section" aria-labelledby="sg-checklist-title">
-      <div class="sg-head">
-        <h2 id="sg-checklist-title">Анти-чек-лист: 5 ошибок перед дедлайном</h2>
-        <span class="sg-meta">отмечай то, что уже проверил</span>
+  <section class="pg-section" aria-labelledby="sg-checklist-title">
+    <h2 id="sg-checklist-title">Анти-чек-лист: 5 ошибок перед дедлайном</h2>
+    <p class="note sec-note">отмечай то, что уже проверил</p>
+
+    <div class="sg-check" id="consentChecklist">
+      <div class="sg-check-head">
+        <div>
+          <span class="sg-check-kicker">твой прогресс</span>
+          <p class="sg-check-lead">Отметь пункты, которые ты уже проверил и закрыл, — шкала покажет готовность к дедлайну.</p>
+        </div>
+        <div class="sg-check-side">
+          <span class="sg-count" id="chkCounter" aria-live="polite">Закрыто: 0 из 5</span>
+          <button type="button" class="sg-reset" id="chkReset">Сбросить</button>
+        </div>
       </div>
 
-      <div class="sg-check" id="consentChecklist">
-        <div class="sg-check-head">
-          <div>
-            <span class="sg-check-kicker">твой прогресс</span>
-            <p class="sg-check-lead">Отметь пункты, которые ты уже проверил и закрыл, — шкала покажет готовность к дедлайну.</p>
-          </div>
-          <div class="sg-check-side">
-            <span class="sg-count" id="chkCounter" aria-live="polite">Закрыто: 0 из 5</span>
-            <button type="button" class="sg-reset" id="chkReset">Сбросить</button>
-          </div>
-        </div>
-
-        <div class="sg-progress" id="chkProgress" role="progressbar" aria-label="Закрыто пунктов чек-листа" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-          <div class="sg-bar-fill" id="chkBar"></div>
-        </div>
-
-        <div class="sg-check-list">
-          <label class="sg-check-item">
-            <input type="checkbox" class="sg-chk" data-i="1">
-            <span class="sg-checkbox" aria-hidden="true"></span>
-            <span class="sg-check-text"><b>Ошибка №1. Тянуть с подачей до 11:30 в день дедлайна</b><span>В 12:00 мск приём закрывается. В последний час возможны очереди и задержки — отправляй согласие заранее.</span></span>
-          </label>
-          <label class="sg-check-item">
-            <input type="checkbox" class="sg-chk" data-i="2">
-            <span class="sg-checkbox" aria-hidden="true"></span>
-            <span class="sg-check-text"><b>Ошибка №2. Считать всех выше себя, а не только тех, кто с согласием</b><span>Абитуриенты с высокими баллами без согласия могут уйти в другой вуз. Но помни: новые согласия могут появиться — смотри и на тех, кто выше, и на согласия в списке.</span></span>
-          </label>
-          <label class="sg-check-item">
-            <input type="checkbox" class="sg-chk" data-i="3">
-            <span class="sg-checkbox" aria-hidden="true"></span>
-            <span class="sg-check-text"><b>Ошибка №3. Перекладывать согласие без запасного аэродрома</b><span>Перед отзывом согласия из запасного вуза убедись, что в новом вузе ты проходишь с запасом или у тебя там есть ОВП.</span></span>
-          </label>
-          <label class="sg-check-item">
-            <input type="checkbox" class="sg-chk" data-i="4">
-            <span class="sg-checkbox" aria-hidden="true"></span>
-            <span class="sg-check-text"><b>Ошибка №4. Не проверять 2-й и 3-й приоритеты</b><span>Если на 1-й приоритет баллов не хватило, ты можешь проходить по 2-му или 3-му. Проверь, готов ли реально учиться на запасном направлении.</span></span>
-          </label>
-          <label class="sg-check-item">
-            <input type="checkbox" class="sg-chk" data-i="5">
-            <span class="sg-checkbox" aria-hidden="true"></span>
-            <span class="sg-check-text"><b>Ошибка №5. Не проверить, что согласие появилось в вузе</b><span>Галочка на Госуслугах — ещё не финал. Открой конкурсный список или личный кабинет вуза и убедись, что согласие отображается в твоей строке. Если нет — звони в приёмную комиссию.</span></span>
-          </label>
-        </div>
-
-        <div class="sg-status" id="chkStatus" role="status" aria-live="polite">⚠️ Пока ты в зоне риска. Отмечай пункты, которые уже закрыл, и не тяни до последнего часа.</div>
-        <div class="sg-ai-row"><button type="button" class="sg-ai-btn" id="sgAskAi">Спросить ИИ, что проверить дальше →</button></div>
+      <div class="sg-progress" id="chkProgress" role="progressbar" aria-label="Закрыто пунктов чек-листа" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <div class="sg-bar-fill" id="chkBar"></div>
       </div>
-    </section>
 
-    <section class="sg-section" aria-labelledby="sg-self-title">
-      <div class="sg-head">
-        <h2 id="sg-self-title">Как ты сейчас?</h2>
-        <span class="sg-meta">без голосования и процентов — только твоя ситуация</span>
+      <div class="sg-check-list">
+        <label class="sg-check-item">
+          <input type="checkbox" class="sg-chk" data-i="1">
+          <span class="sg-checkbox" aria-hidden="true"></span>
+          <span class="sg-check-text"><b>Ошибка №1. Тянуть с подачей до 11:30 в день дедлайна</b><span>В 12:00 мск приём закрывается. В последний час возможны очереди и задержки — отправляй согласие заранее.</span></span>
+        </label>
+        <label class="sg-check-item">
+          <input type="checkbox" class="sg-chk" data-i="2">
+          <span class="sg-checkbox" aria-hidden="true"></span>
+          <span class="sg-check-text"><b>Ошибка №2. Считать всех выше себя, а не только тех, кто с согласием</b><span>Абитуриенты с высокими баллами без согласия могут уйти в другой вуз. Но помни: новые согласия могут появиться — смотри и на тех, кто выше, и на согласия в списке.</span></span>
+        </label>
+        <label class="sg-check-item">
+          <input type="checkbox" class="sg-chk" data-i="3">
+          <span class="sg-checkbox" aria-hidden="true"></span>
+          <span class="sg-check-text"><b>Ошибка №3. Перекладывать согласие без запасного аэродрома</b><span>Перед отзывом согласия из запасного вуза убедись, что в новом вузе ты проходишь с запасом или у тебя там есть ОВП.</span></span>
+        </label>
+        <label class="sg-check-item">
+          <input type="checkbox" class="sg-chk" data-i="4">
+          <span class="sg-checkbox" aria-hidden="true"></span>
+          <span class="sg-check-text"><b>Ошибка №4. Не проверять 2-й и 3-й приоритеты</b><span>Если на 1-й приоритет баллов не хватило, ты можешь проходить по 2-му или 3-му. Проверь, готов ли реально учиться на запасном направлении.</span></span>
+        </label>
+        <label class="sg-check-item">
+          <input type="checkbox" class="sg-chk" data-i="5">
+          <span class="sg-checkbox" aria-hidden="true"></span>
+          <span class="sg-check-text"><b>Ошибка №5. Не проверить, что согласие появилось в вузе</b><span>Галочка на Госуслугах — ещё не финал. Открой конкурсный список или личный кабинет вуза и убедись, что согласие отображается в твоей строке. Если нет — звони в приёмную комиссию.</span></span>
+        </label>
       </div>
-      <div class="sg-self" id="consentSelf">
-        <p class="sg-self-lead">Выбери свой статус — покажем, что проверить дальше. Выбор останется в этом браузере.</p>
-        <div class="sg-state-btns" role="group" aria-label="Твой статус">
-          <button type="button" class="sg-state-btn" data-state="submitted">Уже подал(а) согласие</button>
-          <button type="button" class="sg-state-btn" data-state="lastday">Буду подавать в последний день</button>
-          <button type="button" class="sg-state-btn" data-state="move">Думаю переложить согласие</button>
-        </div>
-        <div class="sg-state-hint" id="sgStateHint" aria-live="polite" hidden></div>
-      </div>
-    </section>
 
-    <section class="sg-dates" aria-labelledby="sg-dates-title">
-      <h2 id="sg-dates-title">Ориентир по датам приёма-2027</h2>
+      <div class="sg-status" id="chkStatus" role="status" aria-live="polite">⚠️ Пока ты в зоне риска. Отмечай пункты, которые уже закрыл, и не тяни до последнего часа.</div>
+      <div class="sg-ai-row"><button type="button" class="sg-ai-btn" id="sgAskAi">Спросить ИИ, что проверить дальше →</button></div>
+    </div>
+  </section>
+
+  <section class="pg-section" aria-labelledby="sg-self-title">
+    <h2 id="sg-self-title">Как ты сейчас?</h2>
+    <p class="note sec-note">без голосования и процентов — только твоя ситуация</p>
+    <div class="panel sg-self" id="consentSelf">
+      <p class="sg-self-lead">Выбери свой статус — покажем, что проверить дальше. Выбор останется в этом браузере.</p>
+      <div class="sg-state-btns" role="group" aria-label="Твой статус">
+        <button type="button" class="sg-state-btn" data-state="submitted">Уже подал(а) согласие</button>
+        <button type="button" class="sg-state-btn" data-state="lastday">Буду подавать в последний день</button>
+        <button type="button" class="sg-state-btn" data-state="move">Думаю переложить согласие</button>
+      </div>
+      <div class="sg-state-hint" id="sgStateHint" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <section class="pg-section" aria-labelledby="sg-dates-title">
+    <h2 id="sg-dates-title">Ориентир по датам приёма-2027</h2>
+    <div class="panel panel--dark sg-dates">
       <div class="sg-date-list">
         <div><b>1 августа, 12:00 мск</b><span>согласие и приказы приоритетного этапа — БВИ и квоты, кроме целевой</span></div>
         <div><b>5 августа, 12:00 мск</b><span>согласие и приказы основного этапа — общий конкурс и целевая квота</span></div>
         <div><b>9 августа, 12:00 мск</b><span>дополнительный этап — если остались незанятые бюджетные места</span></div>
       </div>
-      <p class="sg-note">Даты — ориентир по правилам приёма-2027. Вуз может уточнять сроки и порядок подачи согласия: проверь свой вуз в <a href="/calendar.html">календаре</a> и <a href="/rules-2027.html">правилах-2027</a>.</p>
-    </section>
+    </div>
+    <p class="note sg-dates-note">Даты — ориентир по правилам приёма-2027. Вуз может уточнять сроки и порядок подачи согласия: проверь свой вуз в <a href="/calendar.html">календаре</a> и <a href="/rules-2027.html">правилах-2027</a>.</p>
+  </section>
 
-    <section class="sg-help" aria-label="Что ещё проверить">
-      <h2>Что ещё проверить</h2>
-      <div class="sg-link-grid">
-        <a href="/ovp-vpp.html"><b>Проверить свою строку в тренажёре →</b><span>ОВП или ВПП? Собери свою ситуацию из трёх переключателей.</span></a>
-        <a href="/spiski.html"><b>Найти свой код в списках →</b><span>Пилот по 7 вузам: место, баллы, согласие, ОВП и ВПП.</span></a>
-        <a href="/kak-chitat-spiski.html"><b>Как читать конкурсные списки →</b><span>Колонки, статусы, приоритеты и граница мест.</span></a>
-        <a href="/calendar.html"><b>Календарь приёмной кампании →</b><span>Все этапы и дедлайны 2027 года.</span></a>
-        <a href="/ai.html"><b>Спросить ИИ-помощника →</b><span>Объяснит простыми словами и подскажет, что проверить.</span></a>
-      </div>
-    </section>
+  <section class="pg-section" aria-label="Что ещё проверить">
+    <h2>Что ещё проверить</h2>
+    <div class="grid-cards sg-link-grid">
+      <a class="card" href="/ovp-vpp.html"><h3>Проверить свою строку в тренажёре →</h3><p>ОВП или ВПП? Собери свою ситуацию из трёх переключателей.</p></a>
+      <a class="card" href="/spiski.html"><h3>Найти свой код в списках →</h3><p>Пилот по 7 вузам: место, баллы, согласие, ОВП и ВПП.</p></a>
+      <a class="card" href="/kak-chitat-spiski.html"><h3>Как читать конкурсные списки →</h3><p>Колонки, статусы, приоритеты и граница мест.</p></a>
+      <a class="card" href="/calendar.html"><h3>Календарь приёмной кампании →</h3><p>Все этапы и дедлайны 2027 года.</p></a>
+      <a class="card" href="/ai.html"><h3>Спросить ИИ-помощника →</h3><p>Объяснит простыми словами и подскажет, что проверить.</p></a>
+    </div>
+  </section>
+</main>
 
-    <footer class="sg-foot">
-      © 2026 «Пять на пять» · Чек-лист · Не заменяет официальные правила вуза · <a href="/">На главную</a>
-    </footer>
-  </main>
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
 
-  <script>
-  (function () {
+<script src="/product-motion.js?v=4" defer></script>
+<script>
+(function () {
     'use strict';
     var root = document.getElementById('consentChecklist');
     if (!root) return;
@@ -307,7 +387,7 @@
         if (!s || !hint) return;
         hint.hidden = false;
         var links = s.links.map(function (l) {
-          return '<a href="' + l[0] + '">' + l[1] + '</a>';
+          return '<a h' + 'ref="' + l[0] + '">' + l[1] + '</a>';
         }).join('');
         hint.innerHTML = '<h3>' + s.title + '</h3><p>' + s.text + '</p><div class="sg-state-links">' + links + '</div>';
       }
@@ -344,8 +424,8 @@
       });
     }
   })();
-  </script>
-  <script src="/mvp-limits.js"></script>
+</script>
+<script src="/mvp-limits.js"></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

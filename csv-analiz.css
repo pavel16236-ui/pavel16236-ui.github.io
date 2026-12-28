@@ -1,0 +1,107 @@
+/* Анализ CSV с Госуслуг · страница в дизайн-системе baseline
+   Классы .csv-* читает/создаёт csv-analiz.js (#csv-* поля; результат:
+   .csv-file-note .csv-warn .csv-tiles .csv-tile .csv-card .csv-kv .csv-zone.ok/.mid/.low
+   .csv-table-wrap .csv-table .csv-foot .csv-muted). */
+
+/* верхняя честная рамка */
+.csv-topnote{margin:0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+.csv-topnote b{color:#111;font-weight:700}
+.csv-info a,.csv-related a{color:#111;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.csv-info a:hover,.csv-related a:hover{color:var(--blue)}
+
+/* панель формы */
+.csv-panel{margin-top:24px;max-width:860px;border:1px solid var(--line);background:#fff;padding:26px}
+.csv-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;margin-bottom:12px;border-radius:2px;background:rgba(63,91,255,.12);color:#3f5bff;font:600 10.5px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.csv-h2{margin:0 0 8px;font:600 clamp(21px,2.2vw,26px)/1.15 var(--f-tight);letter-spacing:-.025em;color:#111}
+.csv-lead{margin:0 0 18px;font:400 13px/1.5 var(--f-body);color:#6d6d6d}
+
+/* поля */
+.csv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.csv-field{min-width:0;display:flex;flex-direction:column}
+.csv-field.full{grid-column:1/-1}
+.csv-label{display:block;font:600 11px/1.35 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;color:#3d3d3d}
+.csv-input{width:100%}
+.csv-hint{font:400 11.5px/1.45 var(--f-body);color:#8a8a8a;margin-top:6px}
+
+/* файл */
+.csv-file{display:block;width:100%;height:44px;padding:0 12px;border:1px solid #c9c9c9;background:#fff;font:500 13px/44px var(--f-body);color:#3d3d3d;border-radius:2px;cursor:pointer}
+.csv-file:hover{border-color:#111}
+.csv-file:focus{outline:2px solid var(--blue);outline-offset:1px}
+.csv-file::file-selector-button{font:600 12px/1 var(--f-body);color:#fff;background:#111;border:0;border-radius:2px;padding:10px 14px;margin-right:12px;cursor:pointer}
+.csv-file::file-selector-button:hover{background:#2c2c2c}
+
+/* действия и статус */
+.csv-actions-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.csv-reset-btn{border:1px solid #c9c9c9}
+.csv-status{font:400 11.5px/1.45 var(--f-mono);color:#8a8a8a}
+.csv-error{margin-top:14px;padding:12px 14px;border:1px solid rgba(178,58,58,.5);background:rgba(178,58,58,.06);color:#993133;font:400 12.5px/1.5 var(--f-body)}
+.csv-error[hidden]{display:none}
+#csv-result{margin-top:20px}
+#csv-result[hidden]{display:none}
+
+/* ---- результат (генерирует csv-analiz.js) ---- */
+.csv-file-note{margin:0 0 12px;font:400 12px/1.45 var(--f-body);color:#6d6d6d;overflow-wrap:anywhere}
+.csv-file-note b{color:#111}
+.csv-warn{margin:0 0 12px;padding:12px 14px;border:1px dashed #c9c9c9;background:#f4f4f2;font:400 12.5px/1.5 var(--f-body);color:#444}
+.csv-warn b{color:#111}
+.csv-warn ul{margin:6px 0 0;padding-left:18px}
+.csv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.csv-tile{padding:12px 14px;border:1px solid var(--line);background:#fff;min-width:0}
+.csv-tile span{display:block;font:600 10px/1.35 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:#8a8a8a}
+.csv-tile b{display:block;margin-top:4px;font:600 17px/1.2 var(--f-tight);letter-spacing:-.02em;color:#111;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.csv-card{margin-top:12px;padding:16px 18px;border:1px solid var(--line);background:#fff}
+.csv-card h3{margin:0 0 10px;font:600 15px/1.3 var(--f-tight);letter-spacing:-.015em;color:#111}
+.csv-kv{display:grid;gap:7px}
+.csv-kv>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:6px;border-bottom:1px dashed var(--line);font:400 12.5px/1.45 var(--f-body)}
+.csv-kv>div:last-child{border-bottom:0;padding-bottom:0}
+.csv-kv span{color:#6d6d6d}
+.csv-kv b{color:#111;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.csv-foot{margin:10px 0 0;font:400 11px/1.5 var(--f-mono);color:#8a8a8a}
+.csv-muted{margin:0;font:400 12.5px/1.5 var(--f-body);color:#555}
+.csv-zone{margin:0 0 12px;padding:10px 13px;font:400 12.5px/1.5 var(--f-body)}
+.csv-zone b{font-weight:700}
+.csv-zone.ok{background:rgba(43,132,62,.09);color:#1f5c30}
+.csv-zone.mid{background:rgba(191,132,0,.1);color:#7a5200}
+.csv-zone.low{background:rgba(178,58,58,.08);color:#993133}
+.csv-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line)}
+.csv-table{width:100%;border-collapse:collapse;font:400 12.5px/1.45 var(--f-body)}
+.csv-table th,.csv-table td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.csv-table th{font:600 10px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:#6d6d6d;background:#f4f4f2}
+.csv-table td b{color:#111}
+.csv-table tr:last-child td{border-bottom:0}
+
+/* действия под результатом */
+.csv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.csv-actions[hidden]{display:none}
+.csv-ai-btn{background:var(--blue);color:#fff}
+.csv-ai-btn:hover{background:#2e46e0;color:#fff}
+.csv-copy-btn{border:1px solid #c9c9c9}
+.csv-ai-note{flex:1 1 100%;font:400 11.5px/1.45 var(--f-body);color:#8a8a8a}
+
+/* как считается */
+.csv-info{max-width:860px;margin-top:16px;border:1px solid var(--line);background:#fff;padding:22px 24px}
+.csv-info h2{margin:0 0 10px;font:600 17px/1.25 var(--f-tight);letter-spacing:-.02em;color:#111}
+.csv-info h3{margin:16px 0 6px;font:600 12px/1.35 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#6d6d6d}
+.csv-info p,.csv-info li{font:400 13px/1.6 var(--f-body);color:#444}
+.csv-info p{margin:0 0 8px}
+.csv-info ol,.csv-info ul{margin:4px 0 8px;padding-left:20px}
+
+/* связанные */
+.csv-related{max-width:860px;margin:14px 0 0;font:400 12px/1.6 var(--f-body);color:#6d6d6d}
+.csv-meta{margin:40px 0 0;max-width:860px}
+
+@media (max-width:760px){.csv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .csv-panel{padding:16px}
+  .csv-grid{grid-template-columns:1fr}
+  .csv-actions-row{flex-direction:column;align-items:stretch}
+  .csv-reset-btn,.csv-ai-btn,.csv-copy-btn{width:100%}
+  .csv-kv>div{flex-direction:column;gap:2px}
+  .csv-kv b{text-align:left}
+  .csv-info{padding:16px 18px}
+}
+@media print{
+  .chrome,.drawer,.footer,.csv-actions-row,#csv-result .csv-actions,.csv-related,.csv-meta{display:none!important}
+  .pg{padding:0}
+  body{background:#fff!important}
+}

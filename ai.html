@@ -1,113 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ИИ-помощник по поступлению — Пять на пять</title>
-  <meta name="description" content="ИИ-помощник «Пять на пять»: отвечает по правилам-2027 и контексту из инструментов сервиса — калькулятора, навигатора, чек-листа согласия, ОВП/ВВП и общежития. Не заменяет официальные данные вуза.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/ui.css">
-  <link rel="stylesheet" href="/ai.css">
-  <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-помощник по поступлению — Пять на пять</title>
+<meta name="description" content="ИИ-помощник «Пять на пять»: отвечает по правилам-2027 и контексту из инструментов сервиса — калькулятора, навигатора, чек-листа согласия, ОВП/ВВП и общежития. Не заменяет официальные данные вуза.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/ai.html">
+<meta property="og:title" content="ИИ-помощник по поступлению — Пять на пять">
+<meta property="og:description" content="Отвечает по правилам-2027 и контексту из инструментов сервиса. Не заменяет официальные данные вуза.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/ai.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/ai-page.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body>
-  <div class="ai-top">
-    <a class="ai-logo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/cabinet.html">Кабинет</a>
-      <a href="/prikazy/dvgups.html">Приказы</a>
-      <a href="/bvi.html">БВИ</a>
-      <a href="/bvi-check.html">Проверка БВИ</a>
-      <a href="/ovp-vpp.html">ОВП/ВВП</a>
-      <a href="/soglasie.html">Согласие</a>
-      <a href="/ai.html" aria-current="page">ИИ-помощник</a>
-    </nav>
-    <a class="ai-cta" href="/catalog.html">Подобрать вуз</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(32 — ИИ-помощник · бета)</p>
+    <h1>Спроси про поступление</h1>
+    <p class="lead">Поможет разобраться в правилах, конкурсных списках, ОВП и ВВП, ЕГЭ и подскажет, что проверить. Отвечает по общим правилам-2027 и переданному контексту из инструментов сервиса; не заменяет официальные данные вуза.</p>
   </div>
 
-  <main class="ai-wrap">
-    <header class="ai-hero">
-      <span class="ai-kicker">ИИ-помощник · бета</span>
-      <h1>Спроси про поступление</h1>
-      <p class="ai-lead">Поможет разобраться в правилах, конкурсных списках, ОВП и ВВП, ЕГЭ и подскажет, что проверить. Отвечает по общим правилам-2027 и переданному контексту из инструментов сервиса; не заменяет официальные данные вуза.</p>
-      <div class="ai-notice" role="note">
-        <b>Это ИИ, а не официальный источник.</b> Он может ошибаться и не знает твоих личных данных. Не гарантирует поступление и не заменяет правила вуза. <b>Не пиши ФИО, СНИЛС, паспорт, телефон и адрес.</b> Лимит — 60 вопросов за 10 минут; между вопросами подряд — пауза 2 секунды.
+  <div class="ai-notice" role="note">
+    <b>Это ИИ, а не официальный источник.</b> Он может ошибаться и не знает твоих личных данных. Не гарантирует поступление и не заменяет правила вуза. <b>Не пиши ФИО, СНИЛС, паспорт, телефон и адрес.</b> Лимит — 60 вопросов за 10 минут; между вопросами подряд — пауза 2 секунды.
+  </div>
+
+  <div class="ai-layout">
+    <section class="ai-chat" aria-label="Чат с ИИ-помощником">
+      <div id="ai-context" class="ai-context" hidden></div>
+      <div id="ai-messages" class="ai-messages" aria-live="polite">
+        <div class="ai-msg assistant">
+          <div class="ai-msg-role">Помощник</div>
+          <div class="ai-bubble">Привет! Я помощник «Пять на пять». Спроси про конкурсные списки, согласие, приоритеты, ОВП и ВВП, ЕГЭ-2027 или с чего начать. Личные данные не отправляй.</div>
+        </div>
       </div>
-    </header>
 
-    <div class="ai-layout">
-      <section class="ai-chat" aria-label="Чат с ИИ-помощником">
-        <div id="ai-context" class="ai-context" hidden></div>
-        <div id="ai-messages" class="ai-messages" aria-live="polite">
-          <div class="ai-msg assistant">
-            <div class="ai-msg-role">Помощник</div>
-            <div class="ai-bubble">Привет! Я помощник «Пять на пять». Спроси про конкурсные списки, согласие, приоритеты, ОВП и ВВП, ЕГЭ-2027 или с чего начать. Личные данные не отправляй.</div>
+      <div class="ai-chips" id="ai-chips" aria-label="Примеры вопросов">
+        <button type="button" class="ai-chip" data-q="Чем ОВП отличается от ВВП?">Чем ОВП отличается от ВВП?</button>
+        <button type="button" class="ai-chip" data-q="Что значит согласие на зачисление и когда его подавать?">Когда подавать согласие?</button>
+        <button type="button" class="ai-chip" data-q="Какие минимальные баллы ЕГЭ действуют в 2027 году?">Минимальные баллы ЕГЭ-2027</button>
+        <button type="button" class="ai-chip" data-q="С чего начать выбор вуза и направлений в 11 классе?">С чего начать выбор?</button>
+      </div>
+
+      <form id="ai-form" class="ai-form" autocomplete="off">
+        <label class="ai-sr" for="ai-input">Сообщение</label>
+        <textarea id="ai-input" rows="2" maxlength="2000" placeholder="Например: как понять, прохожу ли я по списку?" aria-describedby="ai-hint"></textarea>
+        <div class="ai-form-row">
+          <span id="ai-hint" class="ai-hint">Enter — отправить · Shift+Enter — новая строка · <span id="ai-count">0</span>/2000</span>
+          <div class="ai-form-actions">
+            <button type="button" id="ai-clear" class="ai-btn ai-btn-light">Очистить</button>
+            <button type="submit" id="ai-send" class="ai-btn ai-btn-dark">Спросить</button>
           </div>
         </div>
+      </form>
+    </section>
 
-        <div class="ai-chips" id="ai-chips" aria-label="Примеры вопросов">
-          <button type="button" class="ai-chip" data-q="Чем ОВП отличается от ВВП?">Чем ОВП отличается от ВВП?</button>
-          <button type="button" class="ai-chip" data-q="Что значит согласие на зачисление и когда его подавать?">Когда подавать согласие?</button>
-          <button type="button" class="ai-chip" data-q="Какие минимальные баллы ЕГЭ действуют в 2027 году?">Минимальные баллы ЕГЭ-2027</button>
-          <button type="button" class="ai-chip" data-q="С чего начать выбор вуза и направлений в 11 классе?">С чего начать выбор?</button>
+    <aside class="ai-side">
+      <section class="ai-side-card butter">
+        <span class="ai-side-tag">быстрый переход</span>
+        <h2>Куда дальше</h2>
+        <div class="ai-qnav">
+          <a href="/catalog.html">Подобрать вуз</a>
+          <a href="/cabinet.html">Проверить шанс</a>
+          <a href="/spiski.html">Найти код в списках</a>
+          <a href="/rules-2027.html">Правила-2027</a>
+          <a href="/rules-2027.html#min-bally">Минимальные баллы ЕГЭ</a>
+          <a href="/calendar.html">Календарь приёма</a>
+          <a href="/ovp-vpp.html">ОВП и ВВП</a>
+          <a href="/kak-chitat-spiski.html">Как читать списки</a>
+          <a href="/kalkulyator.html">Калькулятор: платное / целевое / бюджет</a>
+          <a href="/strategiya.html">5 вопросов: стратегия</a>
+          <a href="/soglasie.html">Чек-лист согласия: 48 часов</a>
+          <a href="/cabinet.html">Мой план 5×5</a>
+          <a href="/cabinet.html">Кабинет</a>
+          <a href="/obshchezhitie.html">Общежитие: 10 вопросов</a>
+          <a href="/bvi-check.html">Проверка БВИ и олимпиад</a>
+          <a href="/csv-analiz.html">Анализ CSV с Госуслуг и КП</a>
+          <a href="/preread.html">Взгляд приёмной комиссии</a>
         </div>
-
-        <form id="ai-form" class="ai-form" autocomplete="off">
-          <label class="ai-sr" for="ai-input">Сообщение</label>
-          <textarea id="ai-input" rows="2" maxlength="2000" placeholder="Например: как понять, прохожу ли я по списку?" aria-describedby="ai-hint"></textarea>
-          <div class="ai-form-row">
-            <span id="ai-hint" class="ai-hint">Enter — отправить · Shift+Enter — новая строка · <span id="ai-count">0</span>/2000</span>
-            <div class="ai-form-actions">
-              <button type="button" id="ai-clear" class="ai-btn ai-btn-light">Очистить</button>
-              <button type="submit" id="ai-send" class="ai-btn ai-btn-dark">Спросить</button>
-            </div>
-          </div>
-        </form>
       </section>
+      <section class="ai-side-card sky">
+        <span class="ai-side-tag">как это работает</span>
+        <h2>Без регистрации</h2>
+        <p>Сообщения уходят на защищённый сервер-прокси и не сохраняются в истории сайта. Диалог живёт только в этой вкладке и исчезает при обновлении. Ключ ИИ в браузер не попадает.</p><p class="ai-side-mvp"><b>MVP:</b> ИИ открыт бесплатно. После запуска оплаты: 1 программа в контексте — бесплатно, сравнение ещё до 4 — в платном доступе (990 ₽).</p>
+      </section>
+    </aside>
+  </div>
 
-      <aside class="ai-side">
-        <section class="ai-side-card butter">
-          <span class="ai-side-tag">быстрый переход</span>
-          <h2>Куда дальше</h2>
-          <div class="ai-qnav">
-            <a href="/catalog.html">Подобрать вуз</a>
-            <a href="/cabinet.html">Проверить шанс</a>
-            <a href="/spiski.html">Найти код в списках</a>
-            <a href="/rules-2027.html">Правила-2027</a>
-            <a href="/rules-2027.html#min-bally">Минимальные баллы ЕГЭ</a>
-            <a href="/calendar.html">Календарь приёма</a>
-            <a href="/ovp-vpp.html">ОВП и ВВП</a>
-            <a href="/kak-chitat-spiski.html">Как читать списки</a>
-            <a href="/kalkulyator.html">Калькулятор: платное / целевое / бюджет</a>
-            <a href="/strategiya.html">5 вопросов: стратегия</a>
-            <a href="/soglasie.html">Чек-лист согласия: 48 часов</a>
-            <a href="/cabinet.html">Мой план 5×5</a>
-            <a href="/cabinet.html">Кабинет</a>
-            <a href="/obshchezhitie.html">Общежитие: 10 вопросов</a>
-            <a href="/bvi-check.html">Проверка БВИ и олимпиад</a>
-            <a href="/csv-analiz.html">Анализ CSV с Госуслуг и КП</a>
-            <a href="/preread.html">Взгляд приёмной комиссии</a>
-          </div>
-        </section>
-        <section class="ai-side-card sky">
-          <span class="ai-side-tag">как это работает</span>
-          <h2>Без регистрации</h2>
-          <p>Сообщения уходят на защищённый сервер-прокси и не сохраняются в истории сайта. Диалог живёт только в этой вкладке и исчезает при обновлении. Ключ ИИ в браузер не попадает.</p><p style="margin-top:8px"><b>MVP:</b> ИИ открыт бесплатно. После запуска оплаты: 1 программа в контексте — бесплатно, сравнение ещё до 4 — в платном доступе (990 ₽).</p>
-        </section>
-      </aside>
+  <p class="note ai-meta">© 2026 «Пять на пять» · ИИ-помощник · Не официальный источник · <a href="/">На главную</a></p>
+</main>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
     </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
 
-    <footer class="ai-foot">
-      © 2026 «Пять на пять» · ИИ-помощник · Не официальный источник · <a href="/">На главную</a>
-    </footer>
-  </main>
-
-  <script src="/ai.js?v=20261220cab7"></script>
-  <script src="/mvp-limits.js"></script>
+<script src="/product-motion.js?v=4" defer></script>
+<script src="/ai.js?v=20261220cab7" defer></script>
+<script src="/mvp-limits.js" defer></script>
+<script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

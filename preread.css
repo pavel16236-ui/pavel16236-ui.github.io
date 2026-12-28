@@ -1,0 +1,79 @@
+/* Взгляд приёмной комиссии (pre-read) · страница в дизайн-системе baseline
+   Классы .pr-* читает/создаёт preread.js (#pr-* поля, .pr-check.ok/.mid/.low/.warn/.muted). */
+
+/* честная рамка */
+.pr-topnote{margin:0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+.pr-topnote b{color:#111;font-weight:700}
+.pr-topnote a,.pr-info a,.pr-related a{color:#111;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.pr-topnote a:hover,.pr-info a:hover,.pr-related a:hover{color:var(--blue)}
+
+/* панель формы */
+.pr-panel{margin-top:24px;max-width:860px;border:1px solid var(--line);background:#fff;padding:26px}
+.pr-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;margin-bottom:12px;border-radius:2px;background:rgba(63,91,255,.12);color:#3f5bff;font:600 10.5px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.pr-h2{margin:0 0 8px;font:600 clamp(21px,2.2vw,26px)/1.15 var(--f-tight);letter-spacing:-.025em;color:#111}
+.pr-lead{margin:0 0 18px;font:400 13px/1.5 var(--f-body);color:#6d6d6d}
+
+/* поля */
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pr-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr-field{min-width:0;display:flex;flex-direction:column}
+.pr-label{display:block;font:600 11px/1.35 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;color:#3d3d3d}
+.pr-select,.pr-input{width:100%}
+.pr-hint{font:400 11.5px/1.45 var(--f-body);color:#8a8a8a;margin-top:6px}
+.pr-subhead{margin:20px 0 4px;font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d6d6d}
+
+/* кнопки */
+.pr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pr-primary{min-width:220px}
+.pr-secondary{border:1px solid #c9c9c9}
+
+/* результат */
+.pr-result{margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-left:4px solid var(--blue);background:#fff}
+.pr-result[hidden]{display:none}
+.pr-score-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.pr-score-label{font:600 14px/1.3 var(--f-tight);color:#111}
+.pr-score{font:600 36px/1 var(--f-tight);letter-spacing:-.04em;color:#111;font-variant-numeric:tabular-nums}
+.pr-score-max{font:400 12px/1.4 var(--f-mono);color:#8a8a8a}
+.pr-breakdown{margin:0 0 12px;font:400 12.5px/1.5 var(--f-body);color:#555}
+
+/* чек-лист (генерирует preread.js) */
+.pr-checks{display:grid;gap:6px}
+.pr-check{padding:9px 12px;border:1px solid var(--line);background:#fff;font:400 12.5px/1.5 var(--f-body);color:#444}
+.pr-check.ok{background:rgba(43,132,62,.08);border-color:rgba(43,132,62,.35);color:#1f5c30}
+.pr-check.mid{background:rgba(191,132,0,.09);border-color:rgba(191,132,0,.35);color:#7a5200}
+.pr-check.low{background:rgba(178,58,58,.08);border-color:rgba(178,58,58,.35);color:#993133}
+.pr-check.warn{background:rgba(63,91,255,.07);border-color:rgba(63,91,255,.3);color:#33409e}
+.pr-check.muted{background:#fff;color:#6d6d6d}
+
+/* передача в ИИ */
+.pr-ai-box{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.pr-ai-btn{align-self:flex-start;background:var(--blue);color:#fff}
+.pr-ai-btn:hover{background:#2e46e0;color:#fff}
+.pr-ai-note{font:400 11.5px/1.45 var(--f-body);color:#8a8a8a}
+
+/* как считается */
+.pr-info{max-width:860px;margin-top:16px;border:1px solid var(--line);background:#fff;padding:22px 24px}
+.pr-info h2{margin:0 0 10px;font:600 17px/1.25 var(--f-tight);letter-spacing:-.02em;color:#111}
+.pr-info h3{margin:16px 0 6px;font:600 12px/1.35 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#6d6d6d}
+.pr-info p,.pr-info li{font:400 13px/1.6 var(--f-body);color:#444}
+.pr-info p{margin:0 0 8px}
+.pr-info ul{margin:4px 0 8px;padding-left:20px}
+
+/* связанные */
+.pr-related{max-width:860px;margin:14px 0 0;font:400 12px/1.6 var(--f-body);color:#6d6d6d}
+.pr-meta{margin:40px 0 0;max-width:860px}
+
+@media (max-width:760px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .pr-panel{padding:16px}
+  .pr-grid,.pr-grid.two{grid-template-columns:1fr}
+  .pr-actions{flex-direction:column;align-items:stretch}
+  .pr-primary,.pr-secondary,.pr-ai-btn{width:100%}
+  .pr-score{font-size:32px}
+  .pr-info{padding:16px 18px}
+}
+@media print{
+  .chrome,.drawer,.footer,.pr-actions,.pr-ai-box,.pr-related,.pr-meta{display:none!important}
+  .pg{padding:0}
+  body{background:#fff!important}
+}

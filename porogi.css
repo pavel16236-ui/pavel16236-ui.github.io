@@ -1,0 +1,44 @@
+/* Пороги ЕГЭ · страница в дизайн-системе baseline
+   Данные-таблицы перенесены из оригинала без изменений; оформление — .tbl из baseline.css. */
+
+/* плашки «честно о данных» */
+.porogi-note{margin:0;max-width:920px;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444}
+.porogi-note b{color:#111;font-weight:700}
+.porogi-note a{color:#111;border-bottom:1px solid #bbb;transition:border-color .2s}
+.porogi-note a:hover{border-color:#111}
+.porogi-note--after{margin-top:18px}
+
+/* секции */
+.porogi-sec{max-width:1200px;margin-top:56px}
+.porogi-sec h2{margin:0 0 10px;font:600 clamp(24px,2.4vw,34px)/1.05 var(--f-tight);letter-spacing:-.03em;color:#111}
+.porogi-sub{margin:0 0 18px;max-width:660px;font:400 13.5px/1.55 var(--f-body);color:#6d6d6d}
+
+/* таблица национальных минимумов */
+.porogi-min{max-width:560px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.porogi-min .num{text-align:right}
+.porogi-min .tbl tr:last-child td{border-bottom:0}
+
+/* поиск по порогам вузов */
+.porogi-search{display:flex;max-width:420px;margin:0 0 14px}
+.porogi-search .field{flex:1}
+.porogi-search input[type=search]{-webkit-appearance:none;appearance:none}
+
+/* большая таблица порогов: панель с внутренней прокруткой */
+.porogi-vuz{overflow:auto;max-height:74vh;-webkit-overflow-scrolling:touch}
+.porogi-vuz .tbl{border-collapse:separate;border-spacing:0;min-width:520px}
+.porogi-vuz .tbl th{position:sticky;top:0;background:#fff;z-index:2}
+.porogi-vuz .tbl th:first-child{width:42%}
+.porogi-vuz .tbl tr:last-child td{border-bottom:0}
+/* строка-группа вуза */
+.porogi-vuz .tbl .vuz-head td{font:600 12.5px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:#111;background:rgba(0,0,0,.035);border-bottom:1px solid var(--line)}
+/* программа и её код */
+.porogi-vuz .tbl td:first-child{font-weight:500;color:#111}
+.porogi-vuz .tbl .code{font:500 11px/1 var(--f-mono);color:var(--blue);white-space:nowrap;margin-left:6px}
+/* пороги по предметам */
+.porogi-vuz .tbl .subj{font:400 13px/1.6 var(--f-body);color:#555}
+
+/* адаптив */
+@media (max-width:640px){
+  .porogi-note{padding:14px 16px}
+  .porogi-vuz{max-height:64vh}
+}

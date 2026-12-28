@@ -5,138 +5,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Календарь приёмной кампании 2026–2029 — Пять на пять</title>
 <meta name="description" content="Календарь поступления в вуз и утверждённое расписание ЕГЭ-2027: даты экзаменов, досрочный и основной периоды, резерв, пересдача.">
-<style>
-:root{--bg:#F4F5F8;--ink:#0C1222;--muted:#4A5266;--card:#fff;--line:#DDE1EA;--blue:#2346F5;--lime:#C6F36B;--pastel:#E6EBFF}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{padding:18px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.logo{font-weight:800;letter-spacing:-.4px;text-decoration:none;color:var(--ink)}
-.logo small{display:block;font-weight:400;color:var(--muted);font-size:11px}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:16px}
-nav a:hover{color:var(--ink)}
-h1{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-1.4px;margin:40px 0 10px}
-.sub{color:var(--muted);max-width:700px;margin-bottom:26px}
-.note{background:var(--pastel);border-radius:14px;padding:14px 16px;font-size:13.5px;color:#2f3a55;margin:0 0 28px}
-.tl{position:relative;margin:0 0 40px;padding-left:28px;border-left:2px solid var(--line)}
-.item{position:relative;padding:0 0 22px 0}
-.item:before{content:'';position:absolute;left:-37px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
-.item h3{margin:0 0 4px;font-size:17px}
-.item p{margin:0;color:var(--muted);font-size:14px}
-.tag{display:inline-block;background:var(--lime);color:#1c2a05;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-left:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 40px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.card h3{margin:0 0 8px;font-size:16px}
-.card p,.card li{color:var(--muted);font-size:13.5px}
-.card ul{margin:0;padding-left:18px}
-footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
-</style>
-<link rel="stylesheet" href="/fonts.css"><style id="pp-shell">
-body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-h1{font-family:"Unbounded","Onest",sans-serif;letter-spacing:-.02em;font-weight:800}
-header.pp-head{position:sticky;top:0;z-index:50;margin:0;padding:0;border:0;border-bottom:1px solid #DDE1EA;background:rgba(244,245,248,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#0C1222;font-family:"Onest",system-ui,sans-serif}
-header.pp-head .pp-in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px);min-height:68px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
-header.pp-head a{text-decoration:none}
-header.pp-head .pp-logo{display:inline-flex;align-items:center;gap:10px;color:#0C1222;font:600 17px "Unbounded","Onest",sans-serif;letter-spacing:-.02em;white-space:nowrap;flex:none;min-height:44px}
-header.pp-head .pp-mark{width:30px;height:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px;box-sizing:border-box;background:#0C1222;border-radius:9px}
-header.pp-head .pp-mark i{background:#F4F5F8;border-radius:1px}
-header.pp-head .pp-mark i:nth-child(7),header.pp-head .pp-mark i:nth-child(13),header.pp-head .pp-mark i:nth-child(19){background:#C6F36B}
-header.pp-head .pp-nav{display:flex;gap:6px;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
-header.pp-head .pp-nav::-webkit-scrollbar{display:none}
-header.pp-head .pp-nav a{margin:0;padding:8px 12px;border-radius:999px;color:#4A5266;font-size:15px;font-weight:500;white-space:nowrap}
-header.pp-head .pp-nav a:hover{color:#0C1222;background:#E6EBFF}
-header.pp-head .pp-nav a[aria-current=page]{color:#0C1222;background:#E6EBFF}
-header.pp-head .pp-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#2346F5;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
-header.pp-head .pp-cta:hover{background:#142FC0;color:#fff}
-@media(max-width:1000px){
-header.pp-head .pp-in{flex-wrap:wrap;gap:0 12px;padding-top:8px}
-header.pp-head .pp-cta{margin-left:auto}
-header.pp-head .pp-nav{order:3;flex:1 0 100%;margin:4px -6px 6px}
-}
-</style><style id="bento-reskin">
-body{background:#f6f4ec!important}
-header{display:none!important}
-.pill{position:sticky;top:12px;z-index:60;margin:14px auto 0;max-width:1040px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid #e6e2d4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:8px 10px;flex-wrap:wrap;font-family:"Onest",system-ui,sans-serif}
-.pill .logo{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;color:#191914;text-decoration:none;display:flex;align-items:center;gap:8px;padding:0 8px}
-.pill nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.pill nav a{padding:8px 12px;border-radius:999px;color:#6f6b5e;font-size:13.5px;font-weight:600;text-decoration:none}
-.pill nav a:hover{color:#191914;background:#f0ecdd}
-.pill .cta{background:#191914;color:#fff;padding:8px 16px;border-radius:999px;font:700 13.5px "Onest",sans-serif;text-decoration:none}
-h1{font-family:"Unbounded","Onest",sans-serif!important;font-weight:900!important;letter-spacing:-.02em!important}
-h2{font-family:"Unbounded","Onest",sans-serif!important;letter-spacing:-.01em!important}
-a{color:inherit}
-</style><style id="bento-tables">
-table{border-collapse:separate!important;border-spacing:0;width:100%;background:#fff;border:1px solid #e6e2d4;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(25,25,20,.05);font-family:"Onest",system-ui,sans-serif}
-th{background:#f0ecdd!important;color:#6f6b5e!important;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px!important}
-td{padding:10px 12px!important;border-top:1px solid #efeadb!important;font-size:13.5px}
-tr:hover td{background:#faf8f0}
-.card,.panel,.box,section>div[style*="background"]{border-radius:16px}
-.btn,button{border-radius:999px}
-h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
-</style><link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/calendar.html">
+<meta property="og:title" content="Календарь приёмной кампании — Пять на пять">
+<meta property="og:description" content="От подачи до приказа: даты экзаменов, периоды, резерв и пересдача ЕГЭ-2027.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/calendar.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/calendar.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body>
-<div class="pill"><a class="logo" href="index.html">5×5 · От пробников до приказа</a>
-<nav><a href="catalog.html">Подбор</a><a href="/cabinet.html">Кабинет</a><a href="bvi.html">БВИ</a><a href="calendar.html">Календарь</a></nav>
-<a class="cta" href="catalog.html">Подобрать вуз</a></div>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
 
-<div class="wrap">
-  <h1>Календарь приёмной кампании</h1>
-  <p class="sub">Один и тот же ритм каждый год: от подачи до приказа — 6 недель, в которых решается всё. Даты ниже — по кампании 2026 года; на 2029 год они сдвинутся на день-два, поэтому сверяйте с правилами приёма и Госуслугами.</p>
-  <div class="note"><b>Как пользоваться:</b> для 9-классника это карта «что будет в 2029». Для 11-классника — чек-лист на это лето. Все даты ниже — ориентир, а не обещание: вузы и Рособрнадзор публикуют точные сроки каждый год.</div>
-  <p style="margin:-14px 0 22px;font-size:13px"><b>Поступаешь в 2027?</b> Изменения правил приёма и даты 2027 года — на странице <a href="/rules-2027.html">«Правила приёма-2027 и изменения» →</a></p>
-  <div style="margin:0 0 24px"><a class="cta" href="7-dney.html" style="display:inline-block;text-decoration:none">Чек-лист «7 дней до подачи» →</a></div>
-
-  <h2 style="font-size:clamp(22px,3.4vw,30px);letter-spacing:-.6px;margin:8px 0 6px">ЕГЭ-2027: даты утверждены</h2>
-  <div class="note" style="background:#DCEFE0;color:#22361f"><b>Расписание утверждено приказом Минпросвещения и Рособрнадзора</b> (опубликован 17 декабря 2026 года). Досрочный период — 19 марта–19 апреля, основной — 1 июня–9 июля, дополнительный — 3–24 сентября 2027 года. <a href="http://publication.pravo.gov.ru/document/0001202612170019" target="_blank" rel="noopener" style="color:#22361f">Источник: официальное опубликование приказа</a>.</div>
-  <div class="note" style="background:#F7EDC9;color:#3a2f1a"><b>Минимальные баллы ЕГЭ-2027/28</b> (приказ Минобрнауки России от 12.11.2026 № 1010): русский язык — 40, профильная математика — 40, физика — 41, обществознание — 45, история — 40, информатика — 46, иностранный язык — 40, литература — 40, биология — 40, география — 40, химия — 40. Это порог для участия в конкурсе, а не проходной балл; вузы могут устанавливать более высокие баллы. <a href="/rules-2027.html#min-bally" style="color:#3a2f1a">Подробнее →</a></div>
-  <div class="grid">
-    <div class="card"><h3>Основной период: 1 июня — 9 июля</h3><ul>
-      <li><b>1 июня</b> — история, литература, химия</li>
-      <li><b>4 июня</b> — русский язык</li>
-      <li><b>7 июня</b> — математика (базовая и профильная)</li>
-      <li><b>10 июня</b> — обществознание, физика</li>
-      <li><b>15 июня</b> — биология, география, иностранные языки (письменно)</li>
-      <li><b>18 и 19 июня</b> — информатика, иностранные языки (устная часть)</li>
-      <li><b>21–26 июня</b> — резервные дни</li>
-      <li><b>8 и 9 июля</b> — «президентская» пересдача одного предмета по желанию выпускника; первоначальный результат аннулируется, даже если новый ниже</li>
-    </ul></div>
-    <div class="card"><h3>Досрочный и дополнительный</h3><ul>
-      <li><b>19 марта — 19 апреля</b> — досрочный период ЕГЭ</li>
-      <li><b>3–24 сентября</b> — дополнительный период</li>
-      <li style="list-style:none;margin-top:8px;color:#6b7280">ОГЭ и ГВЭ — в том же приказе; расписание смотри на сайте Рособрнадзора.</li>
-    </ul></div>
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
   </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
 
-  <div class="tl">
-    <div class="item"><h3>20 июня — старт подачи документов</h3><p>Через Госуслуги «Поступление в вуз онлайн» можно подать сразу в 5 вузов × 5 направлений. Копии — бесплатно, оригинал позже.</p></div>
-    <div class="item"><h3>15–25 июля — завершение приёма документов</h3><p>15–20 июля — для поступающих с внутренними испытаниями (ДВИ), 25 июля — для остальных. После — только согласие.</p></div>
-    <div class="item"><h3>27 июля — конкурсные списки <span class="tag">ключевая дата</span></h3><p>Публикуются ранжированные списки. С этого дня считаем КП, смотрим «согласия ниже» и каждый день проверяем движение.</p></div>
-    <div class="item"><h3>1 августа, 12:00 мск — согласие, приоритетный этап</h3><p>Приказы о зачислении приоритетного этапа — 2–3 августа. Здесь выигрывают те, кто заранее расставил приоритеты.</p></div>
-    <div class="item"><h3>5 августа, 12:00 мск — согласие, основной этап</h3><p>Приказы — 6–7 августа. Последний момент, когда можно переложить согласие.</p></div>
-    <div class="item"><h3>до конца августа — дополнительный набор и платное</h3><p>Если не прошли на бюджет — следим за допнабором и платными местами: часто там остаются варианты.</p></div>
-  </div>
-
-  <div class="grid">
-    <div class="card"><h3>Что делать в июне</h3><ul>
-      <li>Проверить перечень предметов и минимальные баллы в правилах приёма.</li>
-      <li>Подать заявления во все 5 вузов через Госуслуги.</li>
-      <li>Записаться на ДВИ, если они есть у направления.</li>
-    </ul></div>
-    <div class="card"><h3>Что делать в июле</h3><ul>
-      <li>27 июля — открыть списки, ввести позицию и число мест в наш КП-калькулятор.</li>
-      <li>Каждый вечер фиксировать срез: позиция, согласия ниже, КП.</li>
-      <li>Держать один вуз «про запас» — где проходите с большим запасом.</li>
-    </ul></div>
-  </div>
-
-  <p><a href="navigator.html">Открыть навигатор</a> · <a href="catalog.html">Каталог вузов</a> · <a href="combinations.html">Комбинации ЕГЭ</a></p>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
 </div>
-<footer><div class="wrap">© 2026 «Пять на пять» · даты — по кампании 2026, сверять ежегодно · не гарантия поступления</div></footer>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(27 — Календарь абитуриента)</p>
+    <h1>Календарь приёмной кампании</h1>
+    <p class="lead">Один и тот же ритм каждый год: от подачи до приказа — 6 недель, в которых решается всё. Даты ниже — по кампании 2026 года; на 2029 год они сдвинутся на день-два, поэтому сверяйте с правилами приёма и Госуслугами.</p>
+  </div>
+
+  <div class="cal-note"><b>Как пользоваться:</b> для 9-классника это карта «что будет в 2029». Для 11-классника — чек-лист на это лето. Все даты ниже — ориентир, а не обещание: вузы и Рособрнадзор публикуют точные сроки каждый год.</div>
+  <p class="cal-after"><b>Поступаешь в 2027?</b> Изменения правил приёма и даты 2027 года — на странице <a href="/rules-2027.html">«Правила приёма-2027 и изменения» →</a></p>
+  <div class="cal-actions">
+    <a class="btn btn--solid" href="/7-dney.html">Чек-лист «7 дней до подачи» →</a>
+  </div>
+
+  <section class="pg-section" aria-labelledby="calEgeTitle">
+    <h2 id="calEgeTitle">ЕГЭ-2027: даты утверждены</h2>
+    <div class="cal-note cal-note--ok"><b>Расписание утверждено приказом Минпросвещения и Рособрнадзора</b> (опубликован 17 декабря 2026 года). Досрочный период — 19 марта–19 апреля, основной — 1 июня–9 июля, дополнительный — 3–24 сентября 2027 года. <a href="http://publication.pravo.gov.ru/document/0001202612170019" target="_blank" rel="noopener">Источник: официальное опубликование приказа</a>.</div>
+    <div class="cal-note cal-note--mid"><b>Минимальные баллы ЕГЭ-2027/28</b> (приказ Минобрнауки России от 12.11.2026 № 1010): русский язык — 40, профильная математика — 40, физика — 41, обществознание — 45, история — 40, информатика — 46, иностранный язык — 40, литература — 40, биология — 40, география — 40, химия — 40. Это порог для участия в конкурсе, а не проходной балл; вузы могут устанавливать более высокие баллы. <a href="/rules-2027.html#min-bally">Подробнее →</a></div>
+    <div class="cal-grid">
+      <div class="card">
+        <h3>Основной период: 1 июня — 9 июля</h3>
+        <ul>
+          <li><b>1 июня</b> — история, литература, химия</li>
+          <li><b>4 июня</b> — русский язык</li>
+          <li><b>7 июня</b> — математика (базовая и профильная)</li>
+          <li><b>10 июня</b> — обществознание, физика</li>
+          <li><b>15 июня</b> — биология, география, иностранные языки (письменно)</li>
+          <li><b>18 и 19 июня</b> — информатика, иностранные языки (устная часть)</li>
+          <li><b>21–26 июня</b> — резервные дни</li>
+          <li><b>8 и 9 июля</b> — «президентская» пересдача одного предмета по желанию выпускника; первоначальный результат аннулируется, даже если новый ниже</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Досрочный и дополнительный</h3>
+        <ul>
+          <li><b>19 марта — 19 апреля</b> — досрочный период ЕГЭ</li>
+          <li><b>3–24 сентября</b> — дополнительный период</li>
+          <li class="cal-list-note">ОГЭ и ГВЭ — в том же приказе; расписание смотри на сайте Рособрнадзора.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cal-tl" aria-label="Таймлайн: от подачи документов до приказа">
+      <div class="cal-item">
+        <h3>20 июня — старт подачи документов</h3>
+        <p>Через Госуслуги «Поступление в вуз онлайн» можно подать сразу в 5 вузов × 5 направлений. Копии — бесплатно, оригинал позже.</p>
+      </div>
+      <div class="cal-item">
+        <h3>15–25 июля — завершение приёма документов</h3>
+        <p>15–20 июля — для поступающих с внутренними испытаниями (ДВИ), 25 июля — для остальных. После — только согласие.</p>
+      </div>
+      <div class="cal-item">
+        <h3>27 июля — конкурсные списки <span class="tag tag--ok">ключевая дата</span></h3>
+        <p>Публикуются ранжированные списки. С этого дня считаем КП, смотрим «согласия ниже» и каждый день проверяем движение.</p>
+      </div>
+      <div class="cal-item">
+        <h3>1 августа, 12:00 мск — согласие, приоритетный этап</h3>
+        <p>Приказы о зачислении приоритетного этапа — 2–3 августа. Здесь выигрывают те, кто заранее расставил приоритеты.</p>
+      </div>
+      <div class="cal-item">
+        <h3>5 августа, 12:00 мск — согласие, основной этап</h3>
+        <p>Приказы — 6–7 августа. Последний момент, когда можно переложить согласие.</p>
+      </div>
+      <div class="cal-item">
+        <h3>до конца августа — дополнительный набор и платное</h3>
+        <p>Если не прошли на бюджет — следим за допнабором и платными местами: часто там остаются варианты.</p>
+      </div>
+  </div>
+
+  <div class="cal-grid cal-grid--summer" aria-label="Что делать в июне и июле">
+      <div class="card">
+        <h3>Что делать в июне</h3>
+        <ul>
+          <li>Проверить перечень предметов и минимальные баллы в правилах приёма.</li>
+          <li>Подать заявления во все 5 вузов через Госуслуги.</li>
+          <li>Записаться на ДВИ, если они есть у направления.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Что делать в июле</h3>
+        <ul>
+          <li>27 июля — открыть списки, ввести позицию и число мест в наш КП-калькулятор.</li>
+          <li>Каждый вечер фиксировать срез: позиция, согласия ниже, КП.</li>
+          <li>Держать один вуз «про запас» — где проходите с большим запасом.</li>
+        </ul>
+      </div>
+  </div>
+
+  <div class="cal-links">
+    <a class="chip" href="/navigator.html">Открыть навигатор</a>
+    <a class="chip" href="/catalog.html">Каталог вузов</a>
+    <a class="chip" href="/combinations.html">Комбинации ЕГЭ</a>
+  </div>
+
+  <p class="cal-meta">© 2026 «Пять на пять» · даты — по кампании 2026, сверять ежегодно · не гарантия поступления</p>
+</main>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="/product-motion.js?v=4" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

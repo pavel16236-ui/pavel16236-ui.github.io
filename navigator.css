@@ -1,0 +1,102 @@
+/* Навигатор поступления · страница в дизайн-системе baseline
+   Классы .stages .card .muted .pill .ok/.mid/.low .check .btn .result
+   .disclaimer .big .hint .scroll .grid2 .row .diary и nav button сохранены
+   от оригинала (их читает/создаёт инлайн-скрипт страницы), стили новые.
+   Палитра baseline: тёмный #111/#131313, белый, синий #3f5bff/#7e95ff,
+   серый на светлом #6d6d6d, линии #d8d8d8/#c9c9c9. */
+
+/* --accent читают инлайн-стили, которые генерит скрипт страницы -- */
+:root{--accent:#3f5bff}
+
+/* ---------- переключение вкладок (скрипт вешает .active на section) ---------- */
+#main>section{display:none}
+#main>section.active{display:block}
+
+/* ---------- липкая панель: этапы + вкладки ---------- */
+.nv-sticky{position:sticky;top:56px;z-index:20;background:rgba(244,244,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 0 22px;border-bottom:1px solid var(--line)}
+@media (min-width:901px){.nv-sticky{top:96px}}
+.stages{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
+.stages button{flex-shrink:0;height:32px;padding:0 13px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:500 12px/1 var(--f-body);color:#3d3d3d;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.stages button:hover{border-color:#111}
+.stages button.on{background:#111;color:#fff;border-color:#111}
+.stages .hint{font:400 11px/1.3 var(--f-mono);color:#8a8a8a;align-self:center;margin-left:8px;white-space:nowrap}
+.nv-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:thin}
+.nv-nav button{flex-shrink:0;height:34px;padding:0 13px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:500 12.5px/1 var(--f-body);color:#3d3d3d;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.nv-nav button:hover{border-color:#111}
+.nv-nav button.active{background:#111;color:#fff;border-color:#111}
+.nv-nav button:focus-visible,.stages button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- карточки и текст (генерируются и скриптом, и в разметке) ---------- */
+#main .card{margin-bottom:14px;border-radius:2px}
+#main .card h2{margin:0 0 10px;font:600 22px/1.15 var(--f-tight);letter-spacing:-.02em}
+#main .card h3{margin:16px 0 8px;font:600 16.5px/1.3 var(--f-tight);letter-spacing:-.015em}
+#main h4{margin:14px 0 6px;font:600 14px/1.3 var(--f-tight);letter-spacing:-.01em}
+#main .muted{color:#6d6d6d;font:400 13px/1.55 var(--f-body)}
+#main .muted b{color:#3d3d3d}
+#main .big{font:600 26px/1.1 var(--f-tight);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#main ul{margin:8px 0 0;padding-left:18px}
+#main li{margin:4px 0}
+#main .card ul.muted li b{color:#3d3d3d}
+
+/* ---------- ссылки ---------- */
+#main a{color:var(--blue);text-decoration:underline;text-decoration-color:rgba(63,91,255,.4);text-underline-offset:2px}
+#main a:hover{color:#2b44e6;text-decoration-color:currentColor}
+
+/* ---------- пилюли-теги (скрипт + разметка) ---------- */
+#main .pill{display:inline-block;background:rgba(63,91,255,.08);color:#3f5bff;border-radius:999px;padding:3px 10px;font:500 12px/1.3 var(--f-body);margin:2px 4px 2px 0}
+#main .pill.w{background:rgba(191,132,0,.14);color:#8a5d00}
+#main .pill.g{background:rgba(43,132,62,.12);color:#1f7a33}
+
+/* ---------- семантические акценты ---------- */
+#main .ok{color:#1f7a33;font-weight:600}
+#main .mid{color:#8a5d00;font-weight:600}
+#main .low{color:#b23a3a;font-weight:600}
+
+/* ---------- таблицы (в .scroll и без) ---------- */
+#main .scroll{overflow-x:auto}
+#main table{width:100%;border-collapse:collapse;font:400 13px/1.5 var(--f-body)}
+#main th{text-align:left;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d6d6d;padding:10px 12px;border-bottom:1px solid #c4c4c4;white-space:nowrap}
+#main td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+#main tr:hover td{background:rgba(0,0,0,.025)}
+
+/* ---------- формы (часть генерирует скрипт — без классов) ---------- */
+#main label:not(.check):not(.kl-opt){display:block;margin:0 0 6px;font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d6d6d}
+#main input[type=text],#main input[type=number],#main input[type=search],#main select{width:100%;height:44px;padding:0 12px;border:1px solid #c9c9c9;background:#fff;font:500 14px/1 var(--f-body);color:var(--ink);border-radius:2px}
+#main input[type=text]:hover,#main input[type=number]:hover,#main input[type=search]:hover,#main select:hover{border-color:#111}
+#main input[type=text]:focus,#main input[type=number]:focus,#main input[type=search]:focus,#main select:focus{outline:2px solid var(--blue);outline-offset:1px}
+#main textarea{width:100%;min-height:96px;border:1px solid #c9c9c9;background:#fff;font:400 14px/1.55 var(--f-body);color:var(--ink);border-radius:2px;padding:10px 12px}
+#main textarea:hover{border-color:#111}
+#main textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+#main .diary{min-height:120px}
+#main .row{display:flex;gap:10px;flex-wrap:wrap}
+#main .row>div{flex:1;min-width:150px}
+#main .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#main .check{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font:400 13.5px/1.5 var(--f-body);color:#444;cursor:pointer}
+#main .check:last-child{border-bottom:none}
+#main .check input{margin-top:3px;width:15px;height:15px;flex-shrink:0;accent-color:var(--blue)}
+#main .check b{color:#111}
+
+/* ---------- кнопки (скрипт тоже генерирует class="btn") ---------- */
+#main .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;margin-top:10px;background:#111;color:#fff;border:1px solid #111;border-radius:2px;font:600 13.5px/1 var(--f-body);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+#main .btn:hover{background:#2c2c2c;border-color:#2c2c2c;color:#fff}
+#main .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- результат и дисклеймеры (генерирует скрипт) ---------- */
+#main .result{background:rgba(43,132,62,.06);border:1px solid rgba(43,132,62,.32);border-radius:2px;padding:14px 16px;margin-top:12px;font:400 13.5px/1.55 var(--f-body);color:#444}
+#main .result b{color:#111}
+#main .disclaimer{background:rgba(178,58,58,.05);border:1px solid rgba(178,58,58,.28);border-radius:2px;padding:12px 14px;font:400 12.5px/1.55 var(--f-body);color:#7a2f2f}
+#main .disclaimer b{color:#111}
+
+/* ---------- график КП (inline SVG из скрипта) ---------- */
+#main .card svg{display:block;max-width:100%}
+
+/* ---------- версия страницы ---------- */
+.nv-meta{margin:40px 0 0}
+
+/* ---------- адаптив ---------- */
+@media (max-width:640px){
+  #main .grid2{grid-template-columns:1fr}
+  #main .row>div{min-width:100%}
+  .nv-sticky{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  #main .card{padding:16px}
+}

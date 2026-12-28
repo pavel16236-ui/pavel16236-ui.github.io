@@ -1,0 +1,42 @@
+/* Календарь 9-классника · страница в дизайн-системе baseline
+   Инлайн-скрипт заполняет #c1 #c2 #c3 (обратный отсчёт). */
+
+/* ориентир по датам */
+.p9-note{margin:0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+.p9-note b{color:#111;font-weight:700}
+
+/* обратный отсчёт */
+.p9-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;max-width:920px;padding:0;border:0;background:transparent}
+.p9-stat{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:#fff;padding:18px 20px}
+.p9-stat span{font:400 12px/1.35 var(--f-body);color:#6d6d6d}
+.p9-stat b{font:600 30px/1 var(--f-tight);letter-spacing:-.04em;color:#111;font-variant-numeric:tabular-nums}
+
+/* годы */
+.p9-year{margin-top:14px;max-width:920px;border:1px solid var(--line);background:#fff;padding:24px 26px}
+.p9-year h2{margin:0;font:600 20px/1.15 var(--f-tight);letter-spacing:-.025em;color:#111}
+.p9-when{margin:4px 0 12px;font:500 11px/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:#3f5bff}
+.p9-year ul{margin:0;padding-left:20px;font:400 13.5px/1.6 var(--f-body);color:#444}
+.p9-year li{margin-bottom:7px}
+.p9-year li:last-child{margin-bottom:0}
+.key{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:6px;border-radius:2px;background:rgba(63,91,255,.12);color:#3f5bff;font:600 10px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+
+/* две карточки рядом */
+.p9-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:920px;margin-top:14px}
+.p9-grid .p9-year{margin-top:0}
+
+/* ссылки */
+.p9-links{margin:16px 0 0;font:400 12.5px/1.6 var(--f-body);color:#6d6d6d;max-width:920px}
+.p9-links a{color:#111;font-weight:600;border-bottom:1px solid #bbb;padding-bottom:1px}
+.p9-links a:hover{color:var(--blue);border-color:var(--blue)}
+.p9-meta{margin:40px 0 0;max-width:920px}
+
+@media (max-width:760px){.p9-stats{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .p9-grid{grid-template-columns:1fr}
+  .p9-year{padding:16px 18px}
+}
+@media print{
+  .chrome,.drawer,.footer,.p9-links,.p9-meta{display:none!important}
+  .pg{padding:0}
+  body{background:#fff!important}
+}

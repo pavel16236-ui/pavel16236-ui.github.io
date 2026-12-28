@@ -7,6 +7,22 @@
   else if (path.indexOf('prikazy') !== -1) page = 'prikazy';
   body.classList.add('legacy-' + page);
 
+  /* Baseline-версия сайта: если на странице есть хром дизайн-системы (#chrome),
+     старую шапку .newtop и обёртку .pagehero не создаём — они дублировали бы
+     хром и выносили h1 из .pg-head. Обёртку приказных таблиц сохраняем. */
+  if (document.getElementById('chrome')) {
+    if (page === 'prikazy') {
+      Array.prototype.forEach.call(document.querySelectorAll('table'), function (table) {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    }
+    return;
+  }
+
   var links = [
     ['/catalog.html', 'Подбор'],
     ['/cabinet.html', 'Кабинет'],

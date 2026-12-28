@@ -1,0 +1,206 @@
+/* Конкурсные списки · страница в дизайн-системе baseline
+   Классы .sp-* / .hook-* сохранены от оригинала (их читает/создаёт spiski.js,
+   hook-poll.js, mvp-limits.js), стили новые. Старый /spiski.css не подключается. */
+
+/* поиск по коду */
+.sp-search{margin:0}
+.sp-label{display:block;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d6d6d;margin-bottom:6px}
+.sp-search-row{display:flex;gap:10px;align-items:stretch}
+.sp-search-row input{flex:1 1 auto;min-width:0;height:48px;padding:0 14px;border:1px solid #c9c9c9;background:#fff;font:500 15px/1 var(--f-body);color:var(--ink);border-radius:2px}
+.sp-search-row input:hover{border-color:#111}
+.sp-search-row input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.sp-search-row input:invalid{box-shadow:none}
+.sp-hint{margin:8px 0 0;max-width:720px;font:400 11.5px/1.6 var(--f-mono);color:#8a8a8a}
+
+/* честная плашка о данных */
+.sp-hero-notice{margin:26px 0 0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+.sp-hero-notice b{color:#111;font-weight:700}
+
+/* статистика пилота (генерирует spiski.js) */
+.sp-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 0}
+.sp-stat{display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:1px solid var(--line);background:#fff;padding:18px 20px}
+.sp-stat .num{font:600 30px/1 var(--f-tight);letter-spacing:-.04em;color:#111;font-variant-numeric:tabular-nums}
+.sp-stat .lbl{font:400 12px/1.35 var(--f-body);color:#6d6d6d}
+
+/* секции */
+.sp-section{margin-top:48px;scroll-margin-top:24px}
+.sp-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sp-section-head h2{margin:0;font:600 clamp(24px,2.4vw,34px)/1.05 var(--f-tight);letter-spacing:-.03em}
+.sp-link-btn{border:0;background:none;padding:6px 2px;font:600 12px/1.2 var(--f-body);color:#6d6d6d;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.sp-link-btn:hover{color:#111}
+.sp-status{margin:0 0 14px;font:400 12.5px/1.5 var(--f-mono);color:#6d6d6d}
+.sp-status b{color:#111}
+
+/* ИИ-блок под выдачей */
+.sp-ai-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 18px;border:1px solid rgba(63,91,255,.35);background:rgba(63,91,255,.06)}
+.sp-ai-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sp-ai-copy b{font:600 14px/1.3 var(--f-tight);letter-spacing:-.02em;color:#111}
+.sp-ai-copy span{font:400 12px/1.5 var(--f-body);color:#555;max-width:640px}
+.sp-ai-btn{border-color:#3f5bff;background:#3f5bff;color:#fff}
+.sp-ai-btn:hover{background:#2e46e0;border-color:#2e46e0}
+
+/* кнопки (общие, в т.ч. генерируемые) */
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:9px 15px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:600 12.5px/1.25 var(--f-body);color:#3d3d3d;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .2s,background-color .2s,color .2s}
+.sp-btn:hover{border-color:#111}
+.sp-btn-dark{background:#111;border-color:#111;color:#fff}
+.sp-btn-dark:hover{background:#2c2c2c;border-color:#2c2c2c}
+.sp-btn-light{background:#fff;color:#3d3d3d}
+.sp-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sp-src-link{color:#3f5bff;font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.sp-src-link:hover{color:#2e46e0}
+
+/* результаты поиска (генерирует spiski.js) */
+.sp-results{display:flex;flex-direction:column;gap:12px}
+.sp-result-card{border:1px solid var(--line);background:#fff;padding:18px 20px}
+.sp-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sp-result-vuz{min-width:0}
+.sp-result-vuz h3{margin:6px 0 4px;font:600 17px/1.25 var(--f-tight);letter-spacing:-.02em;color:#111;overflow-wrap:anywhere}
+.sp-result-vuz .city{font:400 11.5px/1.4 var(--f-mono);color:#8a8a8a}
+.sp-code-pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;font:600 11px/1 var(--f-mono);white-space:nowrap}
+.sp-group-title{margin:12px 0 8px;font:600 15px/1.4 var(--f-tight);letter-spacing:-.015em;color:#111;overflow-wrap:anywhere}
+.sp-badges{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.sp-badges .sp-tag{white-space:normal}
+.sp-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:7px}
+.sp-metric{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid #ececec;background:#fcfcfb;min-width:0}
+.sp-metric .k{font:400 9.5px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:#8a8a8a}
+.sp-metric .v{font:600 15px/1.15 var(--f-tight);letter-spacing:-.02em;color:#111;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sp-metric .v small{font:400 10px var(--f-mono);color:#8a8a8a}
+.sp-metric.main{border-color:rgba(63,91,255,.4);background:rgba(63,91,255,.06)}
+.sp-metric.main .v{color:#3f5bff}
+.sp-metric.flag-yes .v{color:#1f7a33}
+.sp-metric.flag-no .v{color:#b23a3a}
+.sp-metric.flag-muted .v{color:#8a8a8a}
+.sp-result-extra{margin:12px 0 0;padding:10px 12px;border:1px dashed #c9c9c9;background:#fff;font:400 11.5px/1.5 var(--f-body);color:#6d6d6d}
+.sp-cutoff{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);background:#f7f7f5;font:400 12px/1.5 var(--f-body);color:#444}
+.sp-cutoff b{color:#111}
+.sp-cutoff .sub{color:#8a8a8a}
+.sp-result-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sp-dates{font:400 10.5px/1.6 var(--f-mono);color:#8a8a8a}
+.sp-result-foot .sp-actions,.sp-about .sp-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* теги (генерирует spiski.js) */
+.sp-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid #dcdcdc;border-radius:2px;background:#fff;font:600 10px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:#555;white-space:nowrap}
+.sp-tag.vuz{border-color:#111;background:#111;color:#fff}
+.sp-tag.good{border-color:rgba(31,122,51,.4);background:rgba(43,132,62,.1);color:#1f7a33}
+.sp-tag.warn{border-color:rgba(191,132,0,.4);background:rgba(191,132,0,.12);color:#8a5d00}
+.sp-tag.muted{color:#8a8a8a;border-color:#e5e5e5}
+
+/* пустые состояния и ошибки (генерирует spiski.js) */
+.sp-empty{padding:28px 24px;border:1px dashed #c9c9c9;background:#fff}
+.sp-empty h3{margin:0 0 8px;font:600 16px/1.3 var(--f-tight);letter-spacing:-.02em;color:#111}
+.sp-empty p,.sp-empty li{margin:0;font:400 13px/1.55 var(--f-body);color:#555}
+.sp-empty ul{margin:8px 0 0;padding-left:19px}
+.sp-empty li{margin:0 0 6px}
+.sp-error{padding:28px 24px;border:1px solid rgba(178,58,58,.35);background:rgba(178,58,58,.05)}
+.sp-error h3{margin:0 0 8px;font:600 16px/1.3 var(--f-tight);letter-spacing:-.02em;color:#111}
+.sp-error p{margin:0;font:400 13px/1.55 var(--f-body);color:#555}
+.sp-noscript .sp-error{margin:24px auto 0;max-width:920px}
+
+/* карточки вузов (генерирует spiski.js) */
+.sp-vuz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sp-vuz-card{display:flex;flex-direction:column;gap:8px;min-width:0;border:1px solid var(--line);background:#fff;padding:16px 18px;transition:border-color .2s}
+.sp-vuz-card:hover{border-color:#9c9c9c}
+.sp-vuz-card-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.sp-vuz-card h3{margin:0;font:600 16px/1.22 var(--f-tight);letter-spacing:-.02em;color:#111;overflow-wrap:anywhere}
+.sp-vuz-card .sub{margin:0;font:400 12.5px/1.4 var(--f-body);color:#6d6d6d}
+.sp-vuz-mini{display:flex;flex-wrap:wrap;gap:5px}
+.sp-vuz-mini span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #ececec;background:#fcfcfb;font:500 10.5px/1 var(--f-mono);color:#6d6d6d;white-space:nowrap}
+.sp-vuz-note{margin:0;font:400 10.5px/1.5 var(--f-mono);color:#8a8a8a}
+.sp-vuz-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:4px}
+
+/* карточка вуза: шапка и группы (генерирует spiski.js) */
+.sp-vuz-detail-head{border:1px solid var(--line);background:#fff;padding:20px 22px}
+.sp-kicker{display:block;font:600 10px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a}
+.sp-vuz-detail-head h3{margin:8px 0 8px;font:600 clamp(22px,2.2vw,30px)/1.1 var(--f-tight);letter-spacing:-.03em;color:#111}
+.sp-vuz-detail-head p{margin:0 0 10px;font:400 13px/1.6 var(--f-body);color:#555}
+.sp-vuz-detail-head p b{color:#111}
+.sp-vuz-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.sp-vuz-stat{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid #ececec;background:#fcfcfb;min-width:0}
+.sp-vuz-stat b{font:600 18px/1 var(--f-tight);letter-spacing:-.02em;color:#111;font-variant-numeric:tabular-nums}
+.sp-vuz-stat span{font:400 10px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:#8a8a8a}
+.sp-acc-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.sp-group-acc{background:#fff;border:1px solid var(--line);overflow:hidden}
+.sp-group-acc summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sp-group-acc summary::-webkit-details-marker{display:none}
+.sp-group-acc summary::after{content:"+";margin-left:auto;font:400 18px/1 var(--f-mono);color:#8a8a8a}
+.sp-group-acc[open] summary::after{content:"–"}
+.sp-group-acc summary .gtitle{font:600 13.5px/1.35 var(--f-tight);letter-spacing:-.01em;color:#111;flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+.sp-group-acc summary .gmeta{font:400 10px/1.3 var(--f-mono);color:#8a8a8a;white-space:nowrap}
+.sp-group-acc summary .gtags{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%}
+.sp-acc-body{padding:0 16px 16px}
+.sp-table-more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sp-meta{font:400 10.5px/1.4 var(--f-mono);color:#8a8a8a}
+
+/* таблица строк списка (генерирует spiski.js) */
+.sp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:#fff}
+.sp-table{width:100%;border-collapse:collapse;font:400 12.5px/1.5 var(--f-body);color:#111}
+.sp-table th{position:sticky;top:0;background:#f4f4f2;text-align:left;font:600 9.5px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:#6d6d6d;padding:10px 10px;border-bottom:1px solid #c4c4c4;white-space:nowrap;z-index:1}
+.sp-table td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+.sp-table tbody tr:last-child td{border-bottom:0}
+.sp-table tbody tr:hover{background:rgba(0,0,0,.025)}
+.sp-table tr.hit td{background:rgba(63,91,255,.1)}
+.sp-table td.num,.sp-table th.num{font-family:var(--f-mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+.sp-table td.code{font-family:var(--f-mono);font-weight:600}
+.sp-table td.yes{color:#1f7a33;font-weight:600}
+.sp-table td.no{color:#b23a3a}
+.sp-table td.muted{color:#8a8a8a}
+
+/* CSV-заметка и заметки-карточки */
+.sp-note--csv{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px solid #111}
+.sp-note-copy{flex:1 1 320px;min-width:0}
+.sp-notes-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px}
+.sp-note{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:#fff;padding:16px 18px}
+.sp-note-tag{align-self:flex-start;display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid #dcdcdc;border-radius:2px;background:#fff;font:600 9.5px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:#6d6d6d}
+.sp-note h3{margin:0;font:600 15px/1.3 var(--f-tight);letter-spacing:-.015em;color:#111}
+.sp-note p{margin:0;font:400 12.5px/1.55 var(--f-body);color:#555}
+.sp-note a{color:#3f5bff;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.sp-note a:hover{color:#2e46e0}
+
+/* «как устроен пилот» */
+.sp-about{margin-top:64px}
+.sp-about h2{margin:0 0 14px;font:600 clamp(24px,2.4vw,34px)/1.05 var(--f-tight);letter-spacing:-.03em}
+.sp-about p{margin:0 0 12px;max-width:920px;font:400 13px/1.6 var(--f-body);color:#555}
+.sp-about p b{color:#111}
+.sp-about .sp-actions{margin:14px 0 16px}
+.sp-foot-note{font:400 10.5px/1.65 var(--f-mono);color:#8a8a8a}
+
+/* быстрый выбор (hook-poll.js) */
+.hook-poll{margin-top:48px;border:1px solid var(--line);background:#fff;padding:22px 24px}
+.hook-header{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.hook-badge{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid rgba(63,91,255,.45);border-radius:999px;background:rgba(63,91,255,.08);font:600 10px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:#3f5bff}
+.hook-title{margin:0;font:600 clamp(22px,2.2vw,30px)/1.1 var(--f-tight);letter-spacing:-.03em;color:#111}
+.hook-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hook-btn{display:flex;align-items:flex-start;text-align:left;width:100%;min-height:64px;padding:12px 14px;border:1px solid #c9c9c9;background:#fff;font:500 13px/1.4 var(--f-body);color:#3d3d3d;cursor:pointer;transition:border-color .2s,background-color .2s}
+.hook-btn:hover{border-color:#111}
+.hook-btn.is-selected{border-color:#111;background:#111;color:#fff}
+.hook-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hook-response{margin-top:12px;padding:14px 16px;border:1px dashed #c9c9c9;background:#f7f7f5;font:400 13px/1.6 var(--f-body);color:#444}
+.hook-response[hidden]{display:none}
+.hook-response strong{color:#111}
+.hook-link{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:7px 13px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;font:600 11.5px/1.25 var(--f-body);text-decoration:none}
+.hook-link:hover{background:#2c2c2c}
+
+/* пометка MVP (mvp-limits.js) */
+.mvp-note{margin-top:32px;padding:12px 16px;border:1px dashed #c9c9c9;background:#fff;font:400 12px/1.5 var(--f-body);color:#6d6d6d;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mvp-note b{color:#111}
+.mvp-note span{font:400 10.5px/1.3 var(--f-mono);color:#8a8a8a}
+
+/* адаптив */
+@media (max-width:1020px){
+  .sp-notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-vuz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .sp-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-vuz-grid{grid-template-columns:1fr}
+  .sp-vuz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hook-options{grid-template-columns:1fr}
+  .sp-search-row{flex-direction:column}
+  .sp-search-row .sp-btn{width:100%}
+  .sp-ai-btn{width:100%;white-space:normal}
+}
+@media (max-width:640px){
+  .sp-notes-grid{grid-template-columns:1fr}
+  .sp-result-foot .sp-actions{flex-basis:100%}
+  .sp-result-foot .sp-btn{flex:1 1 auto}
+}

@@ -1,0 +1,60 @@
+/* Как читать конкурсные списки · страница в дизайн-системе baseline.
+   Разметка на компонентах baseline.css (.pg .panel .card .chip .tag .btn);
+   здесь только специфика страницы. */
+
+/* оглавление-чипы */
+.ks-toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.ks-toc .chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* cta-полоса */
+.ks-cta-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:36px 0 0;padding:22px 24px;border:1px solid var(--line);background:#fff}
+.ks-cta-row b{display:block;font:600 15.5px/1.3 var(--f-tight);letter-spacing:-.015em;color:#111}
+.ks-cta-row span{display:block;margin-top:5px;max-width:640px;font:400 13px/1.5 var(--f-body);color:#555}
+.ks-cta-row .btn{flex:0 0 auto}
+
+/* сетка карточек */
+.ks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ks-grid .card{align-self:start}
+.ks-grid .card h3{margin:12px 0 8px}
+
+/* списки и абзацы в панелях */
+.ks-list{margin:0;padding-left:19px;font:400 13.5px/1.65 var(--f-body);color:#444}
+.ks-list li{margin:6px 0}
+.ks-list li b{color:#111}
+.ks-list--ol li::marker{font-family:var(--f-mono);color:#8a8a8a}
+.ks-after{margin:16px 0 0;font:400 13.5px/1.65 var(--f-body);color:#555}
+.ks-after b{color:#111}
+.panel > .ks-list + .ks-after,.panel > .ks-after + .ks-list{margin-top:14px}
+.panel > :first-child{margin-top:0}
+.panel > :last-child{margin-bottom:0}
+
+/* оговорка после карточек ОВП/ВПП */
+.ks-note{margin-top:16px;padding:16px 18px;border:1px dashed #c9c9c9;background:#f7f7f5;font:400 13px/1.6 var(--f-body);color:#444}
+.ks-note b{color:#111}
+
+/* ссылки «подробнее» */
+.ks-more{margin:16px 0 0}
+.ks-more a,.ks-link{font:500 13.5px/1.4 var(--f-body);color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.ks-more a:hover,.ks-link:hover{border-bottom-color:#3f5bff}
+
+/* ряд кнопок в чек-листе */
+.ks-btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+/* сноски */
+.ks-foot{margin:18px 0 0;font:400 11px/1.65 var(--f-mono);color:#8a8a8a}
+.ks-foot a{color:#3f5bff}
+.ks-meta{margin:44px 0 0;font:400 10.5px/1.7 var(--f-mono);color:#8a8a8a}
+
+/* адаптив */
+@media (max-width: 800px){
+  .ks-grid{grid-template-columns:1fr}
+  .ks-cta-row .btn{width:100%;justify-content:center}
+  .ks-btn-row .btn{flex:1 1 auto}
+}
+
+/* печать */
+@media print{
+  .chrome,.drawer,.footer,.ks-toc{display:none!important}
+  .pg{padding:24px}
+  .card,.panel,.ks-cta-row{break-inside:avoid}
+}

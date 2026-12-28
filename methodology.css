@@ -1,0 +1,49 @@
+/* Методология и источники · страница в дизайн-системе baseline.
+   Разметка на компонентах baseline.css (.pg .panel .tbl .chip);
+   здесь только специфика страницы. */
+
+/* главное правило */
+.m-note{margin:0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+.m-note b{color:#111;font-weight:700}
+.m-note--warn{background:rgba(191,132,0,.09)}
+.m-note + .pg-section{margin-top:0}
+
+/* панели: абзацы и списки */
+.panel p{margin:0 0 10px}
+.panel p:last-child{margin-bottom:0}
+.m-list{margin:0;padding-left:19px;font:400 13.5px/1.65 var(--f-body);color:#444}
+.m-list li{margin:6px 0}
+.m-list li b{color:#111}
+.m-list + p{margin-top:14px}
+.panel .m-list + .m-list{margin-top:14px}
+
+/* ссылки внутри текста */
+.m-link{font:500 13.5px/1.4 var(--f-body);color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.m-link:hover{border-bottom-color:#3f5bff}
+
+/* таблица источников */
+.m-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.m-tbl th:nth-child(1){width:24%}
+.m-tbl th:nth-child(2){width:36%}
+.m-tbl td{overflow-wrap:anywhere}
+.m-tbl td a{color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.m-tbl td a:hover{border-bottom-color:#3f5bff}
+.m-tbl td:first-child{color:#111;font-weight:500}
+
+/* ссылки внизу */
+.m-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+.m-links .chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.m-meta{margin:36px 0 0;font:400 10.5px/1.7 var(--f-mono);color:#8a8a8a}
+
+/* адаптив */
+@media (max-width: 640px){
+  .m-tbl{font-size:12px}
+  .m-tbl td{padding:8px 10px}
+}
+
+/* печать */
+@media print{
+  .chrome,.drawer,.footer{display:none!important}
+  .pg{padding:24px}
+  .panel{break-inside:avoid}
+}

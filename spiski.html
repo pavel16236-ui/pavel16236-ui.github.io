@@ -1,173 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Конкурсные списки: поиск по уникальному коду — пилот | Пять на пять</title>
-  <meta name="description" content="Пилот поиска по коду заявления в конкурсных списках 7 вузов (данные Госуслуг): место, баллы, согласие, приоритет, ОВП и ВПП. С источником и датой обновления.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/ui.css">
-  <link rel="stylesheet" href="/spiski.css?v=20261219ai">
-  <link rel="stylesheet" href="/hook-poll.css">
-  <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конкурсные списки: поиск по уникальному коду — пилот | Пять на пять</title>
+<meta name="description" content="Пилот поиска по коду заявления в конкурсных списках 7 вузов (данные Госуслуг): место, баллы, согласие, приоритет, ОВП и ВПП. С источником и датой обновления.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/spiski.html">
+<meta property="og:title" content="Конкурсные списки: поиск по уникальному коду — Пять на пять">
+<meta property="og:description" content="Введи код заявления из конкурсного списка — покажем, в каких группах он есть, сколько баллов, есть ли согласие, приоритет и пометки ОВП/ВПП.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/spiski.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/spiski-page.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body>
-  <div class="sp-top">
-    <a class="sp-logo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/calendar.html">Календарь</a>
-      <a href="/rules-2027.html">Правила-2027</a>
-     <a href="/cabinet.html">Кабинет</a></nav>
-    <a class="sp-cta" href="/cabinet.html">Собрать маршрут</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(15 — Конкурсные списки · пилот)</p>
+    <h1>Найди свой код в списке</h1>
+    <p class="lead">Введи код заявления из конкурсного списка — покажем, в каких группах он есть, сколько баллов, есть ли согласие, приоритет и пометки ОВП/ВПП. Сейчас в пилоте <b id="sp-uni-count">…</b>.</p>
   </div>
 
-  <main class="sp-wrap">
-    <header class="sp-hero">
-      <span class="sp-kicker">Пилот · конкурсные списки</span>
-      <h1>Найди свой код в списке</h1>
-      <p class="sp-lead">Введи код заявления из конкурсного списка — покажем, в каких группах он есть, сколько баллов, есть ли согласие, приоритет и пометки ОВП/ВПП. Сейчас в пилоте <b id="sp-uni-count">…</b>.</p>
-
-      <form id="sp-search-form" class="sp-search" autocomplete="off" role="search" novalidate>
-        <label class="sp-label" for="sp-code">Уникальный код из списка вуза</label>
-        <div class="sp-search-row">
-          <input id="sp-code" name="code" type="text" inputmode="numeric" placeholder="Введи код из списка" maxlength="32" autocapitalize="off" spellcheck="false" aria-describedby="sp-code-hint" required>
-          <button type="submit" id="sp-submit" class="sp-btn sp-btn-dark">Найти</button>
-        </div>
-        <p id="sp-code-hint" class="sp-hint">Код — из колонки «Уникальный код» (в части вузов — «ID поступающего»). Это код заявления Госуслуг: он может встречаться в нескольких вузах и группах, если ты подавал заявления туда.</p>
-      </form>
-
-      <div class="sp-hero-notice" role="note">
-        <b>Это пилот, а не официальный сервис.</b> Данные — обезличенные конкурсные списки приёма-2026 из публичного API Госуслуг «Подбор вуза» по <span id="sp-uni-count-2">…</span> вузам, а не по всем вузам России. Списки обновляются вузами, поэтому срез мог устареть — сверяйся с официальным списком. Никаких ФИО, СНИЛС и паспортов мы не собираем и не показываем.
-      </div>
-
-      <div id="sp-stats" class="sp-stat-row" aria-label="Статистика пилота">
-        <div class="sp-stat"><span class="num">…</span><span class="lbl">вузов в пилоте</span></div>
-        <div class="sp-stat"><span class="num">…</span><span class="lbl">конкурсных групп</span></div>
-        <div class="sp-stat"><span class="num">…</span><span class="lbl">строк в списках</span></div>
-        <div class="sp-stat"><span class="num">…</span><span class="lbl">групп с местами</span></div>
-      </div>
-    </header>
-
-    <section class="hook-poll" data-poll-id="poll-ege-status" aria-label="Быстрый выбор: как обстоят дела с баллами и выбором вуза">
-  <div class="hook-header">
-    <span class="hook-badge">Быстрый выбор</span>
-    <h2 class="hook-title">Как сейчас обстоят дела с баллами и выбором вуза?</h2>
-  </div>
-  <div class="hook-options">
-    <button type="button" class="hook-btn" data-target="high">Баллы выше ориентиров — смотрю топовые программы</button>
-    <button type="button" class="hook-btn" data-target="border">Стою на грани проходного — нужны запасные варианты</button>
-    <button type="button" class="hook-btn" data-target="low">На бюджет не хватает — оцениваю целевое или платное</button>
-  </div>
-  <div class="hook-response" data-for="high" hidden><p><strong>Что делать дальше:</strong> даже с высокими баллами важно следить за ОВП/ВПП и согласием: списки меняются до дедлайна. Проверь свою строку и не откладывай согласие.</p><a href="/ovp-vpp.html" class="hook-link">Проверить строку ОВП/ВПП →</a></div>
-  <div class="hook-response" data-for="border" hidden><p><strong>Что делать дальше:</strong> распредели приоритеты так, чтобы 1-й был программой мечты, а 2-й и 3-й — надёжным запасом. Проверь, как работает вытеснение по приоритетам, и посчитай ориентиры.</p><a href="/kalkulyator.html" class="hook-link">Сравнить шансы в калькуляторе →</a></div>
-  <div class="hook-response" data-for="low" hidden><p><strong>Что делать дальше:</strong> если до бюджета не хватает, проверь целевую квоту и платное: там свой конкурс, сроки и условия. Сравни ориентиры и посчитай варианты.</p><a href="/kalkulyator.html" class="hook-link">Посмотреть целевое и платное в калькуляторе →</a></div>
-</section>
-
-    <section id="sp-result-section" class="sp-section" hidden aria-labelledby="sp-result-title">
-      <div class="sp-section-head">
-        <h2 id="sp-result-title">Результат поиска</h2>
-        <button type="button" id="sp-clear" class="sp-link-btn">Сбросить поиск</button>
-      </div>
-      <div id="sp-result-status" class="sp-status" role="status" aria-live="polite"></div>
-      <div id="sp-ai-box" class="sp-ai-box" hidden>
-        <div class="sp-ai-copy">
-          <b>Разобрать найденные строки</b>
-          <span>ИИ получит только строки из выдачи: вуз, группу, место, баллы, согласие, приоритет, ОВП и ВПП — без твоего кода и персональных данных.</span>
-        </div>
-        <button type="button" class="sp-btn sp-ai-btn" id="sp-ask-ai">Разобрать найденные строки с ИИ →</button>
-      </div>
-      <div id="sp-results" class="sp-results"></div>
-    </section>
-
-    <section class="sp-section" aria-label="Анализ своего CSV с Госуслуг">
-      <div class="sp-note" style="border:1.5px solid #120d0c;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
-        <div style="flex:1 1 320px;min-width:0">
-          <span class="sp-note-tag">CSV с Госуслуг · КП</span>
-          <h3 style="margin:6px 0 4px">Есть своя выгрузка списка? Посчитайте согласия, место и КП</h3>
-          <p style="margin:0">Загрузите CSV из личного кабинета: файл обрабатывается локально в браузере, без загрузки на сервер. Покажем реальных участников, вашу позицию и коэффициент прокрутки списка.</p>
-        </div>
-        <a class="sp-btn sp-btn-dark" href="/csv-analiz.html">Открыть анализ CSV и КП →</a>
-      </div>
-    </section>
-
-    <section class="sp-notes-grid" aria-label="Что важно знать о списках">
-      <article class="sp-note">
-        <span class="sp-note-tag">01 · без ПДн</span>
-        <h3>Только уникальные коды</h3>
-        <p>Мы берём обезличенные строки официальных списков: код, баллы, согласие, приоритет и пометки. ФИО, СНИЛС и паспортов здесь нет.</p>
-      </article>
-      <article class="sp-note">
-        <span class="sp-note-tag">02 · пометки вуза</span>
-        <h3>ОВП и ВПП — не одно и то же</h3>
-        <p>ОВП — «основной высший приоритет», ВПП — «высший проходной приоритет». Если вуз не публикует эти колонки, мы ставим «—». <a href="/ovp-vpp.html">Тренажёр →</a></p>
-      </article>
-      <article class="sp-note">
-        <span class="sp-note-tag">03 · честный ориентир</span>
-        <h3>Граница мест — не проходной балл</h3>
-        <p>Если вуз указал число мест, показываем балл строки на границе этих мест. Это ориентир по списку: вуз может учитывать согласия, приоритеты и право на зачисление.</p>
-      </article>
-      <article class="sp-note">
-        <span class="sp-note-tag">04 · как читать</span>
-        <h3>Сначала разберись в колонках</h3>
-        <p>Что значит «Рекомендован к зачислению», почему важны согласие и приоритет — в коротком уроке. <a href="/kak-chitat-spiski.html">Как читать списки →</a></p>
-      </article>
-    </section>
-
-    <section id="sp-universities" class="sp-section" aria-labelledby="sp-vuz-list-title">
-      <div class="sp-section-head">
-        <h2 id="sp-vuz-list-title">Вузы в пилоте</h2>
-        <span id="sp-universities-meta" class="sp-meta">загрузка…</span>
-      </div>
-      <div id="sp-vuz-list" class="sp-vuz-grid" aria-live="polite"></div>
-    </section>
-
-    <section id="sp-vuz-detail" class="sp-section" hidden aria-labelledby="sp-vuz-title">
-      <div class="sp-section-head">
-        <h2 id="sp-vuz-title">Вуз</h2>
-        <button type="button" id="sp-vuz-close" class="sp-link-btn">Закрыть группы</button>
-      </div>
-      <div id="sp-vuz-body"></div>
-    </section>
-
-    <section class="sp-about" aria-labelledby="sp-about-title">
-      <h2 id="sp-about-title">Как устроен пилот</h2>
-      <p>Цифры берём из публичного API Госуслуг «Подбор вуза»: это обезличенные строки конкурсных списков приёма-2026, которые вузы публикуют через Госуслуги. В карточке каждой группы есть ссылка на источник и дата обновления среза, а у вуза — ссылка на официальный список. Пилот показывает <b>не все вузы России</b> и не заменяет официальный список или приёмную комиссию.</p>
-      <p>Код ищем точно по тексту. Один код заявления может встречаться в нескольких вузах и группах. Если код не нашёлся — возможно, вуз ещё не в пилоте или список обновился после сбора. Позиция в рейтинге — из API Госуслуг; в официальном списке вуза нумерация может отличаться.</p>
-      <div class="sp-actions">
-        <a class="sp-btn sp-btn-light" href="/spiski/index.json" download>Скачать index.json</a>
-        <a class="sp-btn sp-btn-light" href="/spiski/search-index.json" download>Поисковый индекс</a>
-        <a class="sp-btn sp-btn-light" href="/kak-chitat-spiski.html">Как читать списки →</a>
-        <a class="sp-btn sp-btn-light" href="/ai.html">ИИ-помощник →</a>
-        <a class="sp-btn sp-btn-light" href="/csv-analiz.html">Анализ CSV и КП →</a>
-        <a class="sp-btn sp-btn-light" href="/puls.html">Пульс конкурса 2026 →</a>
-        <a class="sp-btn sp-btn-light" href="/preread.html">Взгляд приёмной комиссии →</a>
-        <a class="sp-btn sp-btn-light" href="/rules-2027.html">Правила-2027 →</a>
-      </div>
-      <p class="sp-foot-note">Статус «пилот»: список вузов и набор колонок будут расширяться. Если вуз сменил формат страницы и данные не собрались — он не попал в выдачу, а не показывает пустую таблицу.</p>
-    </section>
-
-    <footer class="sp-foot">
-      © 2026 «Пять на пять» · Пилот · Источник данных — публичный API Госуслуг «Подбор вуза», приём-2026 · Без регистрации · <a class="sp-src-link" href="/">На главную</a>
-    </footer>
-  </main>
-
-  <noscript>
-    <div class="sp-wrap">
-      <div class="sp-error" style="margin-top:18px">
-        <h3>Для поиска нужен JavaScript</h3>
-        <p>Данные пилота лежат в <a href="/spiski/index.json">/spiski/index.json</a> и файлах <code>/spiski/vuz/*.json</code>; поиск по коду работает в браузере. Включи JavaScript и обнови страницу.</p>
-      </div>
+  <form id="sp-search-form" class="sp-search" autocomplete="off" role="search" novalidate>
+    <label class="sp-label" for="sp-code">Уникальный код из списка вуза</label>
+    <div class="sp-search-row">
+      <input id="sp-code" name="code" type="text" inputmode="numeric" placeholder="Введи код из списка" maxlength="32" autocapitalize="off" spellcheck="false" aria-describedby="sp-code-hint" required>
+      <button type="submit" id="sp-submit" class="sp-btn sp-btn-dark">Найти</button>
     </div>
-  </noscript>
+    <p id="sp-code-hint" class="sp-hint">Код — из колонки «Уникальный код» (в части вузов — «ID поступающего»). Это код заявления Госуслуг: он может встречаться в нескольких вузах и группах, если ты подавал заявления туда.</p>
+  </form>
 
-  <script src="/spiski.js?v=20261219ai"></script>
-  <script src="/hook-poll.js"></script>
-  <script src="/mvp-limits.js"></script>
+  <div class="sp-hero-notice" role="note">
+    <b>Это пилот, а не официальный сервис.</b> Данные — обезличенные конкурсные списки приёма-2026 из публичного API Госуслуг «Подбор вуза» по <span id="sp-uni-count-2">…</span> вузам, а не по всем вузам России. Списки обновляются вузами, поэтому срез мог устареть — сверяйся с официальным списком. Никаких ФИО, СНИЛС и паспортов мы не собираем и не показываем.
+  </div>
+
+  <div id="sp-stats" class="sp-stat-row" aria-label="Статистика пилота">
+    <div class="sp-stat"><span class="num">…</span><span class="lbl">вузов в пилоте</span></div>
+    <div class="sp-stat"><span class="num">…</span><span class="lbl">конкурсных групп</span></div>
+    <div class="sp-stat"><span class="num">…</span><span class="lbl">строк в списках</span></div>
+    <div class="sp-stat"><span class="num">…</span><span class="lbl">групп с местами</span></div>
+  </div>
+
+  <section class="hook-poll" data-poll-id="poll-ege-status" aria-label="Быстрый выбор: как обстоят дела с баллами и выбором вуза">
+    <div class="hook-header">
+      <span class="hook-badge">Быстрый выбор</span>
+      <h2 class="hook-title">Как сейчас обстоят дела с баллами и выбором вуза?</h2>
+    </div>
+    <div class="hook-options">
+      <button type="button" class="hook-btn" data-target="high">Баллы выше ориентиров — смотрю топовые программы</button>
+      <button type="button" class="hook-btn" data-target="border">Стою на грани проходного — нужны запасные варианты</button>
+      <button type="button" class="hook-btn" data-target="low">На бюджет не хватает — оцениваю целевое или платное</button>
+    </div>
+    <div class="hook-response" data-for="high" hidden><p><strong>Что делать дальше:</strong> даже с высокими баллами важно следить за ОВП/ВПП и согласием: списки меняются до дедлайна. Проверь свою строку и не откладывай согласие.</p><a href="/ovp-vpp.html" class="hook-link">Проверить строку ОВП/ВПП →</a></div>
+    <div class="hook-response" data-for="border" hidden><p><strong>Что делать дальше:</strong> распредели приоритеты так, чтобы 1-й был программой мечты, а 2-й и 3-й — надёжным запасом. Проверь, как работает вытеснение по приоритетам, и посчитай ориентиры.</p><a href="/kalkulyator.html" class="hook-link">Сравнить шансы в калькуляторе →</a></div>
+    <div class="hook-response" data-for="low" hidden><p><strong>Что делать дальше:</strong> если до бюджета не хватает, проверь целевую квоту и платное: там свой конкурс, сроки и условия. Сравни ориентиры и посчитай варианты.</p><a href="/kalkulyator.html" class="hook-link">Посмотреть целевое и платное в калькуляторе →</a></div>
+  </section>
+
+  <section id="sp-result-section" class="sp-section" hidden aria-labelledby="sp-result-title">
+    <div class="sp-section-head">
+      <h2 id="sp-result-title">Результат поиска</h2>
+      <button type="button" id="sp-clear" class="sp-link-btn">Сбросить поиск</button>
+    </div>
+    <div id="sp-result-status" class="sp-status" role="status" aria-live="polite"></div>
+    <div id="sp-ai-box" class="sp-ai-box" hidden>
+      <div class="sp-ai-copy">
+        <b>Разобрать найденные строки</b>
+        <span>ИИ получит только строки из выдачи: вуз, группу, место, баллы, согласие, приоритет, ОВП и ВПП — без твоего кода и персональных данных.</span>
+      </div>
+      <button type="button" class="sp-btn sp-ai-btn" id="sp-ask-ai">Разобрать найденные строки с ИИ →</button>
+    </div>
+    <div id="sp-results" class="sp-results"></div>
+  </section>
+
+  <section class="sp-section" aria-label="Анализ своего CSV с Госуслуг">
+    <div class="sp-note sp-note--csv">
+      <div class="sp-note-copy">
+        <span class="sp-note-tag">CSV с Госуслуг · КП</span>
+        <h3>Есть своя выгрузка списка? Посчитайте согласия, место и КП</h3>
+        <p>Загрузите CSV из личного кабинета: файл обрабатывается локально в браузере, без загрузки на сервер. Покажем реальных участников, вашу позицию и коэффициент прокрутки списка.</p>
+      </div>
+      <a class="sp-btn sp-btn-dark" href="/csv-analiz.html">Открыть анализ CSV и КП →</a>
+    </div>
+  </section>
+
+  <section class="sp-notes-grid" aria-label="Что важно знать о списках">
+    <article class="sp-note">
+      <span class="sp-note-tag">01 · без ПДн</span>
+      <h3>Только уникальные коды</h3>
+      <p>Мы берём обезличенные строки официальных списков: код, баллы, согласие, приоритет и пометки. ФИО, СНИЛС и паспортов здесь нет.</p>
+    </article>
+    <article class="sp-note">
+      <span class="sp-note-tag">02 · пометки вуза</span>
+      <h3>ОВП и ВПП — не одно и то же</h3>
+      <p>ОВП — «основной высший приоритет», ВПП — «высший проходной приоритет». Если вуз не публикует эти колонки, мы ставим «—». <a href="/ovp-vpp.html">Тренажёр →</a></p>
+    </article>
+    <article class="sp-note">
+      <span class="sp-note-tag">03 · честный ориентир</span>
+      <h3>Граница мест — не проходной балл</h3>
+      <p>Если вуз указал число мест, показываем балл строки на границе этих мест. Это ориентир по списку: вуз может учитывать согласия, приоритеты и право на зачисление.</p>
+    </article>
+    <article class="sp-note">
+      <span class="sp-note-tag">04 · как читать</span>
+      <h3>Сначала разберись в колонках</h3>
+      <p>Что значит «Рекомендован к зачислению», почему важны согласие и приоритет — в коротком уроке. <a href="/kak-chitat-spiski.html">Как читать списки →</a></p>
+    </article>
+  </section>
+
+  <section id="sp-universities" class="sp-section" aria-labelledby="sp-vuz-list-title">
+    <div class="sp-section-head">
+      <h2 id="sp-vuz-list-title">Вузы в пилоте</h2>
+      <span id="sp-universities-meta" class="sp-meta">загрузка…</span>
+    </div>
+    <div id="sp-vuz-list" class="sp-vuz-grid" aria-live="polite"></div>
+  </section>
+
+  <section id="sp-vuz-detail" class="sp-section" hidden aria-labelledby="sp-vuz-title">
+    <div class="sp-section-head">
+      <h2 id="sp-vuz-title">Вуз</h2>
+      <button type="button" id="sp-vuz-close" class="sp-link-btn">Закрыть группы</button>
+    </div>
+    <div id="sp-vuz-body"></div>
+  </section>
+
+  <section class="sp-about" aria-labelledby="sp-about-title">
+    <h2 id="sp-about-title">Как устроен пилот</h2>
+    <p>Цифры берём из публичного API Госуслуг «Подбор вуза»: это обезличенные строки конкурсных списков приёма-2026, которые вузы публикуют через Госуслуги. В карточке каждой группы есть ссылка на источник и дата обновления среза, а у вуза — ссылка на официальный список. Пилот показывает <b>не все вузы России</b> и не заменяет официальный список или приёмную комиссию.</p>
+    <p>Код ищем точно по тексту. Один код заявления может встречаться в нескольких вузах и группах. Если код не нашёлся — возможно, вуз ещё не в пилоте или список обновился после сбора. Позиция в рейтинге — из API Госуслуг; в официальном списке вуза нумерация может отличаться.</p>
+    <div class="sp-actions">
+      <a class="sp-btn sp-btn-light" href="/spiski/index.json" download>Скачать index.json</a>
+      <a class="sp-btn sp-btn-light" href="/spiski/search-index.json" download>Поисковый индекс</a>
+      <a class="sp-btn sp-btn-light" href="/kak-chitat-spiski.html">Как читать списки →</a>
+      <a class="sp-btn sp-btn-light" href="/ai.html">ИИ-помощник →</a>
+      <a class="sp-btn sp-btn-light" href="/csv-analiz.html">Анализ CSV и КП →</a>
+      <a class="sp-btn sp-btn-light" href="/puls.html">Пульс конкурса 2026 →</a>
+      <a class="sp-btn sp-btn-light" href="/preread.html">Взгляд приёмной комиссии →</a>
+      <a class="sp-btn sp-btn-light" href="/rules-2027.html">Правила-2027 →</a>
+    </div>
+    <p class="sp-foot-note">Статус «пилот»: список вузов и набор колонок будут расширяться. Если вуз сменил формат страницы и данные не собрались — он не попал в выдачу, а не показывает пустую таблицу.</p>
+  </section>
+</main>
+
+<noscript>
+  <div class="sp-noscript">
+    <div class="sp-error">
+      <h3>Для поиска нужен JavaScript</h3>
+      <p>Данные пилота лежат в <a href="/spiski/index.json">/spiski/index.json</a> и файлах <code>/spiski/vuz/*.json</code>; поиск по коду работает в браузере. Включи JavaScript и обнови страницу.</p>
+    </div>
+  </div>
+</noscript>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="/product-motion.js?v=4" defer></script>
+<script src="/spiski.js?v=20261219ai" defer></script>
+<script src="/hook-poll.js" defer></script>
+<script src="/mvp-limits.js" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

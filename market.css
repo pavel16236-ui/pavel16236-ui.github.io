@@ -1,0 +1,38 @@
+/* Маркет: сколько стоит помощь поступить · контентная страница в дизайн-системе baseline.
+   Подключается только вместе с /baseline.css. */
+
+/* заметка под шапкой */
+.panel--note{max-width:920px}
+.panel--note p b{color:var(--ink)}
+
+/* --- таблица цен --- */
+.mk-scroll{max-width:920px;overflow-x:auto}
+.mk-scroll .tbl{min-width:640px}
+.mk-scroll .tbl td small{font:400 10.5px/1.4 var(--f-mono);color:#8a8a8a}
+.mk-scroll .tbl td b{color:#111}
+.mk-row-us td{background:rgba(63,91,255,.06)}
+.mk-row-us td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+
+/* --- «три вещи» --- */
+.mk-things .card h3{font-size:15.5px}
+
+/* --- «почему у нас 990 ₽» (тёмная панель) --- */
+.mk-why{max-width:920px}
+.mk-why h2{margin:0 0 16px;font:600 clamp(24px,2.4vw,34px)/1.05 var(--f-tight);letter-spacing:-.03em;color:#fff}
+.mk-big{margin:0;font:600 clamp(24px,3vw,38px)/1.12 var(--f-tight);letter-spacing:-.035em;color:#fff;max-width:640px;text-wrap:balance}
+.mk-why-text{margin:14px 0 0;font:400 14px/1.6 var(--f-body);color:rgba(255,255,255,.62);max-width:640px}
+.mk-why-list{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:640px}
+.mk-why-list li{position:relative;padding-left:16px;font:400 13.5px/1.55 var(--f-body);color:rgba(255,255,255,.62)}
+.mk-why-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--blue-soft)}
+.mk-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.mk-btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mk-btn-blue:hover{background:#2e46e0;border-color:#2e46e0}
+
+/* ссылка на главную */
+.mk-home{margin:32px 0 0}
+
+/* --- адаптив --- */
+@media (max-width:640px){
+  .mk-ctas .btn{flex:1 1 100%}
+  .mk-why{padding:16px}
+}

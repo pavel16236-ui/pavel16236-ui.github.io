@@ -1,133 +1,96 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Направления по комбинациям ЕГЭ — Пять на пять</title>
-<style>
-body{font-family:'Google Sans Text',-apple-system,'Segoe UI',Arial,sans-serif;margin:0;color:#1f2836;background:#fff}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid #edf0f5;padding:16px 0}
-a{color:#0046b8;text-decoration:none}
-h1{font-size:34px;letter-spacing:-1px;margin:28px 0 8px}
-.sub{color:#6c7686;max-width:700px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px 0 50px}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{border:1px solid #edf0f5;border-radius:16px;padding:18px}
-.card h3{font-size:15px;margin:0 0 6px}
-.muted{color:#6c7686;font-size:12.5px;margin:0 0 8px}
-ul{margin:0;padding-left:16px;font-size:13px;line-height:1.6}
-.note{background:#e8f0fe;border-radius:12px;padding:12px 16px;font-size:13px;color:#3d4655;margin:10px 0 0}
-</style><style id="pp-shell">
-body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-h1{font-family:"Unbounded","Onest",sans-serif;letter-spacing:-.02em;font-weight:800}
-header.pp-head{position:sticky;top:0;z-index:50;margin:0;padding:0;border:0;border-bottom:1px solid #DDE1EA;background:rgba(244,245,248,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#0C1222;font-family:"Onest",system-ui,sans-serif}
-header.pp-head .pp-in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px);min-height:68px;display:flex;align-items:center;gap:20px;box-sizing:border-box}
-header.pp-head a{text-decoration:none}
-header.pp-head .pp-logo{display:inline-flex;align-items:center;gap:10px;color:#0C1222;font:600 17px "Unbounded","Onest",sans-serif;letter-spacing:-.02em;white-space:nowrap;flex:none;min-height:44px}
-header.pp-head .pp-mark{width:30px;height:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px;box-sizing:border-box;background:#0C1222;border-radius:9px}
-header.pp-head .pp-mark i{background:#F4F5F8;border-radius:1px}
-header.pp-head .pp-mark i:nth-child(7),header.pp-head .pp-mark i:nth-child(13),header.pp-head .pp-mark i:nth-child(19){background:#C6F36B}
-header.pp-head .pp-nav{display:flex;gap:6px;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
-header.pp-head .pp-nav::-webkit-scrollbar{display:none}
-header.pp-head .pp-nav a{margin:0;padding:8px 12px;border-radius:999px;color:#4A5266;font-size:15px;font-weight:500;white-space:nowrap}
-header.pp-head .pp-nav a:hover{color:#0C1222;background:#E6EBFF}
-header.pp-head .pp-nav a[aria-current=page]{color:#0C1222;background:#E6EBFF}
-header.pp-head .pp-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#2346F5;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
-header.pp-head .pp-cta:hover{background:#142FC0;color:#fff}
-@media(max-width:1000px){
-header.pp-head .pp-in{flex-wrap:wrap;gap:0 12px;padding-top:8px}
-header.pp-head .pp-cta{margin-left:auto}
-header.pp-head .pp-nav{order:3;flex:1 0 100%;margin:4px -6px 6px}
-}
-</style><style id="bento-reskin">
-body{background:#f6f4ec!important}
-header{display:none!important}
-.pill{position:sticky;top:12px;z-index:60;margin:14px auto 0;max-width:1040px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid #e6e2d4;border-radius:999px;display:flex;align-items:center;gap:4px;padding:8px 10px;flex-wrap:wrap;font-family:"Onest",system-ui,sans-serif}
-.pill .logo{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14px;color:#191914;text-decoration:none;display:flex;align-items:center;gap:8px;padding:0 8px}
-.pill nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.pill nav a{padding:8px 12px;border-radius:999px;color:#6f6b5e;font-size:13.5px;font-weight:600;text-decoration:none}
-.pill nav a:hover{color:#191914;background:#f0ecdd}
-.pill .cta{background:#191914;color:#fff;padding:8px 16px;border-radius:999px;font:700 13.5px "Onest",sans-serif;text-decoration:none}
-h1{font-family:"Unbounded","Onest",sans-serif!important;font-weight:900!important;letter-spacing:-.02em!important}
-h2{font-family:"Unbounded","Onest",sans-serif!important;letter-spacing:-.01em!important}
-a{color:inherit}
-</style><style id="bento-tables">
-table{border-collapse:separate!important;border-spacing:0;width:100%;background:#fff;border:1px solid #e6e2d4;border-radius:16px;overflow:hidden;box-shadow:0 8px 26px rgba(25,25,20,.05);font-family:"Onest",system-ui,sans-serif}
-th{background:#f0ecdd!important;color:#6f6b5e!important;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:10px 12px!important}
-td{padding:10px 12px!important;border-top:1px solid #efeadb!important;font-size:13.5px}
-tr:hover td{background:#faf8f0}
-.card,.panel,.box,section>div[style*="background"]{border-radius:16px}
-.btn,button{border-radius:999px}
-h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
-</style><link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/ui.css">
-<link rel="stylesheet" href="/internal.css">
-<link rel="stylesheet" href="/legacy-pages.css">
-<style>
-  .subj-filter { margin: 20px 0 24px; padding: 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; }
-  .subj-filter-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .subj-filter-label { font-size: 13px; font-weight: 600; color: #334155; }
-  .subj-filter-count { font-size: 12px; color: #64748b; }
-  .subj-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .subj-chip { padding: 7px 13px; font-size: 13px; line-height: 1.3; color: #1e293b; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 99px; cursor: pointer; transition: all 0.15s ease; }
-  .subj-chip:hover { border-color: #2563eb; background: #eff6ff; }
-  .subj-chip.is-active { background: #2563eb; border-color: #2563eb; color: #ffffff; font-weight: 600; }
-  .subj-chip:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-  .combo-empty { grid-column: 1 / -1; padding: 18px; border: 1px dashed #cbd5e1; border-radius: 14px; color: #64748b; font-size: 14px; text-align: center; }
-  .combo-cta { margin: 22px 0 38px; padding: 16px 18px; border: 1px solid #dbe4ff; border-radius: 16px; background: #f4f7ff; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  .combo-cta p { margin: 0; font-size: 14px; color: #334155; max-width: 620px; }
-  .combo-cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .combo-cta a { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; text-align: center; }
-  .combo-cta-main { background: #2346F5; color: #fff; }
-  .combo-cta-light { background: #fff; color: #0C1222; border: 1px solid #cbd5e1; }
-  @media (max-width: 600px) {
-    .combo-cta { align-items: stretch; }
-    .combo-cta-actions { flex-direction: column; }
-    .combo-cta a { width: 100%; }
-  }
-</style>
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta name="description" content="Открытая таблица: какие программы каталога принимают те или иные наборы предметов ЕГЭ. Комбинации нормализованы, дубликаты убраны. Удобно для 9-классника, который выбирает профиль и будущие ЕГЭ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/combinations.html">
+<meta property="og:title" content="Направления по комбинациям ЕГЭ — Пять на пять">
+<meta property="og:description" content="Какие программы каталога принимают те или иные наборы предметов ЕГЭ: открытая таблица комбинаций с числом программ и вузами.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/combinations.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/combinations.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
-</head><body class="legacy-page legacy-combinations">
-<header class="newtop">
-  <div class="newtop-in">
-    <a class="nlogo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav class="nlinks" aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/cabinet.html">Кабинет</a>
-      <a href="/prikazy/dvgups.html">Приказы</a>
-      <a href="/bvi.html">БВИ</a>
-      <a href="/ovp-vpp.html">ОВП/ВПП</a>
-      <a href="/soglasie.html">Согласие</a>
-      <a href="/ai.html">ИИ-помощник</a>
-    </nav>
-    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+</head>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
   </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
 </header>
 
-<div class="wrap">
-<h1>Направления по комбинациям ЕГЭ</h1>
-<p class="sub">Открытая таблица: какие программы каталога принимают те или иные наборы предметов. Удобно для 9-классника, который выбирает профиль и будущие ЕГЭ.</p>
-<div class="note">Данные — из каталога (свод открытых конкурсных списков, 2025–2026). Комбинации нормализованы: «Информатика и ИКТ» объединена с «Информатикой», варианты иностранного языка — в «Иностранный язык», дубликаты убраны, технические строки без набора предметов скрыты. Перед подачей сверяйте перечень вступительных испытаний в правилах приёма вуза.</div>
-<div id="subject-filter-bar" class="subj-filter">
-  <div class="subj-filter-top">
-    <span class="subj-filter-label">Фильтр по предмету ЕГЭ:</span>
-    <span id="subj-filter-count" class="subj-filter-count">Показаны все комбинации</span>
-  </div>
-  <div class="subj-filter-chips" role="group" aria-label="Выбор предмета ЕГЭ">
-    <button type="button" class="subj-chip is-active" data-subj="all" aria-pressed="true">Все комбинации</button>
-    <button type="button" class="subj-chip" data-subj="Математика" aria-pressed="false">Математика</button>
-    <button type="button" class="subj-chip" data-subj="Информатика" aria-pressed="false">Информатика</button>
-    <button type="button" class="subj-chip" data-subj="Обществознание" aria-pressed="false">Обществознание</button>
-    <button type="button" class="subj-chip" data-subj="История" aria-pressed="false">История</button>
-    <button type="button" class="subj-chip" data-subj="Иностранный язык" aria-pressed="false">Иностранный язык</button>
-    <button type="button" class="subj-chip" data-subj="Физика" aria-pressed="false">Физика</button>
-    <button type="button" class="subj-chip" data-subj="Биология" aria-pressed="false">Биология</button>
-    <button type="button" class="subj-chip" data-subj="Химия" aria-pressed="false">Химия</button>
-    <button type="button" class="subj-chip" data-subj="География" aria-pressed="false">География</button>
-    <button type="button" class="subj-chip" data-subj="Литература" aria-pressed="false">Литература</button>
-  </div>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
 </div>
-<div class="grid" id="combosGrid">
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(17 — Комбинации ЕГЭ · каталог 2025–2026)</p>
+    <h1>Направления по комбинациям ЕГЭ</h1>
+    <p class="lead">Открытая таблица: какие программы каталога принимают те или иные наборы предметов. Удобно для 9-классника, который выбирает профиль и будущие ЕГЭ.</p>
+  </div>
+
+  <div class="combo-note">Данные — из каталога (свод открытых конкурсных списков, 2025–2026). Комбинации нормализованы: «Информатика и ИКТ» объединена с «Информатикой», варианты иностранного языка — в «Иностранный язык», дубликаты убраны, технические строки без набора предметов скрыты. Перед подачей сверяйте перечень вступительных испытаний в правилах приёма вуза.</div>
+
+  <div id="subject-filter-bar" class="subj-filter">
+    <div class="subj-filter-top">
+      <span class="subj-filter-label">Фильтр по предмету ЕГЭ:</span>
+      <span id="subj-filter-count" class="subj-filter-count">Показаны все комбинации</span>
+    </div>
+    <div class="subj-filter-chips" role="group" aria-label="Выбор предмета ЕГЭ">
+      <button type="button" class="subj-chip is-active" data-subj="all" aria-pressed="true">Все комбинации</button>
+      <button type="button" class="subj-chip" data-subj="Математика" aria-pressed="false">Математика</button>
+      <button type="button" class="subj-chip" data-subj="Информатика" aria-pressed="false">Информатика</button>
+      <button type="button" class="subj-chip" data-subj="Обществознание" aria-pressed="false">Обществознание</button>
+      <button type="button" class="subj-chip" data-subj="История" aria-pressed="false">История</button>
+      <button type="button" class="subj-chip" data-subj="Иностранный язык" aria-pressed="false">Иностранный язык</button>
+      <button type="button" class="subj-chip" data-subj="Физика" aria-pressed="false">Физика</button>
+      <button type="button" class="subj-chip" data-subj="Биология" aria-pressed="false">Биология</button>
+      <button type="button" class="subj-chip" data-subj="Химия" aria-pressed="false">Химия</button>
+      <button type="button" class="subj-chip" data-subj="География" aria-pressed="false">География</button>
+      <button type="button" class="subj-chip" data-subj="Литература" aria-pressed="false">Литература</button>
+    </div>
+  </div>
+  <div class="grid" id="combosGrid">
 <!-- COMBOS:START -->
 <article class="card combo-card" data-subjects="География|Иностранный язык|Русский язык" data-count="17"><h3>География + Иностранный язык + Русский язык</h3><p class="muted" data-count="17">17 программ в каталоге</p><ul><li>РУДН — Экономика <span style='color:#6b7280'>(300)</span></li><li>РАНХиГС — Таможенное дело <span style='color:#6b7280'>(278)</span></li><li>РУДН — Гостиничное дело <span style='color:#6b7280'>(276)</span></li><li>РЭУ им. Г.В. Плеханова — Гостиничное дело <span style='color:#6b7280'>(276)</span></li><li>УрФУ — Экономика <span style='color:#6b7280'>(276)</span></li><li>РЭУ им. Г.В. Плеханова — Экономика <span style='color:#6b7280'>(275)</span></li><li>РУДН — Туризм <span style='color:#6b7280'>(263)</span></li><li>СПбГУ — Туризм <span style='color:#6b7280'>(261)</span></li></ul></article>
 <article class="card combo-card" data-subjects="Информатика|Математика|Русский язык" data-count="15"><h3>Информатика + Математика + Русский язык</h3><p class="muted" data-count="15">15 программ в каталоге</p><ul><li>ИТМО — Инноватика <span style='color:#6b7280'>(271)</span></li><li>ИТМО — Управление в технических системах <span style='color:#6b7280'>(264)</span></li><li>РУДН — Инноватика <span style='color:#6b7280'>(262)</span></li><li>СПбГУ — Системный анализ и управление <span style='color:#6b7280'>(258)</span></li><li>РУДН — Управление в технических системах <span style='color:#6b7280'>(257)</span></li><li>ИТМО — Системы управления движением и навигация <span style='color:#6b7280'>(248)</span></li><li>КФУ — Инноватика <span style='color:#6b7280'>(230)</span></li><li>УрФУ — Управление в технических системах <span style='color:#6b7280'>(217)</span></li></ul></article>
@@ -148,64 +111,69 @@ h1,h2,h3{font-family:"Unbounded","Onest",sans-serif!important}
 <article class="card combo-card" data-subjects="Биология|Иностранный язык|История" data-count="1"><h3>Биология + Иностранный язык + История</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>КФУ — Туризм <span style='color:#6b7280'>(228)</span></li></ul></article>
 <article class="card combo-card" data-subjects="История|Математика|Обществознание" data-count="1"><h3>История + Математика + Обществознание</h3><p class="muted" data-count="1">1 программа в каталоге</p><ul><li>ВШЭ — Государственное и муниципальное управление <span style='color:#6b7280'>(281)</span></li></ul></article>
 <!-- COMBOS:END -->
-<div class="combo-empty" id="combo-empty" hidden>С выбранным предметом комбинаций пока нет. Попробуй другой предмет или нажми «Все комбинации».</div>
-</div>
-<div class="combo-cta">
-  <p><b>Хочешь собрать свой план?</b> Выбери направления и проверь их в личной матрице 5×5 или обсуди набор предметов с ИИ-помощником.</p>
-  <div class="combo-cta-actions">
-    <a class="combo-cta-main" href="/cabinet.html">Проверить эти программы в матрице 5×5 →</a>
-    <a class="combo-cta-light" href="/ai.html">Спросить ИИ-помощника →</a>
+    <div class="combo-empty" id="combo-empty" hidden>С выбранным предметом комбинаций пока нет. Попробуй другой предмет или нажми «Все комбинации».</div>
   </div>
-</div>
-</div>
-<script src="/exam-combos.js"></script>
-<script>
-  (function () {
-    if (window.PPExamCombos) {
-      document.querySelectorAll('.combo-card .muted[data-count]').forEach(function (el) {
-        el.textContent = window.PPExamCombos.formatProgramsCount(Number(el.getAttribute('data-count')));
-      });
-    }
-    const filterBar = document.getElementById('subject-filter-bar');
-    if (!filterBar) return;
-    const chips = filterBar.querySelectorAll('.subj-chip');
-    const countEl = document.getElementById('subj-filter-count');
-    const emptyEl = document.getElementById('combo-empty');
-    const cards = Array.from(document.querySelectorAll('.combo-card'));
+  <div class="combo-cta">
+    <p><b>Хочешь собрать свой план?</b> Выбери направления и проверь их в личной матрице 5×5 или обсуди набор предметов с ИИ-помощником.</p>
+    <div class="combo-cta-actions">
+      <a class="combo-cta-main" href="/cabinet.html">Проверить эти программы в матрице 5×5 →</a>
+      <a class="combo-cta-light" href="/ai.html">Спросить ИИ-помощника →</a>
+    </div>
+  </div>
+</main>
 
-    function applyFilter(selectedSubject) {
-      let visibleCount = 0;
-      cards.forEach(function (card) {
-        const titleEl = card.querySelector('h3');
-        const titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
-        const isMatch = selectedSubject === 'all' || titleText.includes(selectedSubject.toLowerCase());
-        card.style.display = isMatch ? '' : 'none';
-        if (isMatch) visibleCount++;
-      });
-      if (emptyEl) emptyEl.hidden = visibleCount !== 0;
-      if (countEl) {
-        countEl.textContent = selectedSubject === 'all'
-          ? 'Показаны все комбинации (' + visibleCount + ')'
-          : 'Предмет «' + selectedSubject + '»: найдено комбинаций — ' + visibleCount;
-      }
-    }
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
 
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        const subj = chip.getAttribute('data-subj');
-        const isAlreadyActive = chip.classList.contains('is-active');
-        const nextSubject = isAlreadyActive && subj !== 'all' ? 'all' : subj;
-        chips.forEach(function (c) {
-          const on = c.getAttribute('data-subj') === nextSubject;
-          c.classList.toggle('is-active', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        applyFilter(nextSubject);
-      });
-    });
-
-    applyFilter('all');
-  })();
-</script>
+<script src="/product-motion.js?v=4" defer></script>
+<script src="/exam-combos.js?v=1" defer></script>
+<script src="/combinations.js?v=20261224" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
-</body></html>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Рейтинги вузов · страница в дизайн-системе baseline
+   Таблица рейтинга перенесена из оригинала без изменений; оформление — .tbl/.tag из baseline.css. */
+
+/* плашка «важно» */
+.rating-note{margin:0;max-width:920px;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444}
+.rating-note b{color:#111;font-weight:700}
+
+/* секция */
+.rating-sec{max-width:1200px;margin-top:48px}
+
+/* контролы: поиск, регион, счётчик (DOM-ID читает инлайн-скрипт) */
+.rating-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.rating-controls #q{flex:1 1 240px}
+.rating-controls #reg{flex:0 1 300px}
+.rating-controls #cnt{font:400 11.5px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap}
+.rating-controls input[type=search]{-webkit-appearance:none;appearance:none}
+.rating-controls input.field,.rating-controls select.field{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+
+/* панель рейтинга с внутренней прокруткой */
+.rating-scroll{overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch}
+.rating-tbl{border-collapse:separate;border-spacing:0;min-width:560px}
+.rating-tbl th{position:sticky;top:0;background:#fff;z-index:2}
+.rating-tbl tr:last-child td{border-bottom:0}
+/* место в рейтинге */
+.rating-tbl td:first-child{font:500 12.5px/1.5 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+/* название вуза */
+.rating-tbl td:nth-child(2){font-weight:500;color:#111}
+/* тег региона */
+.rating-tbl .tag{height:20px;font-size:9.5px}
+/* баллы по годам */
+.rating-tbl th:nth-child(n+4),.rating-tbl td:nth-child(n+4){text-align:right}
+.rating-tbl td:nth-child(n+4){font-family:var(--f-mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#555}
+.rating-tbl td.ok{color:var(--blue);font-weight:600}
+
+/* подпись под таблицей */
+.rating-after{margin:18px 0 0;font:400 13px/1.6 var(--f-body);color:#555}
+.rating-after a{color:#111;border-bottom:1px solid #bbb;transition:border-color .2s}
+.rating-after a:hover{border-color:#111}
+
+/* адаптив */
+@media (max-width:640px){
+  .rating-note{padding:14px 16px}
+  .rating-scroll{max-height:60vh}
+  .rating-controls{display:grid;grid-template-columns:1fr}
+  .rating-controls #cnt{justify-self:start}
+}

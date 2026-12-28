@@ -1,125 +1,208 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Платное, целевое или бюджет: 5 вопросов до подачи — навигатор | Пять на пять</title>
-  <meta name="description" content="Интерактивный навигатор из 5 вопросов: какая стратегия подходит тебе — держать курс на бюджет, готовить договор на платное, ставка на целевое или пересобрать список вузов. Без выдуманных цифр.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="/ui.css">
-  <link rel="stylesheet" href="/ai.css">
-  <link rel="stylesheet" href="/strategiya.css?v=20261219dorm">
-  <link rel="stylesheet" href="/mvp-limits.css">
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Платное, целевое или бюджет: 5 вопросов до подачи — навигатор | Пять на пять</title>
+<meta name="description" content="Интерактивный навигатор из 5 вопросов: какая стратегия подходит тебе — держать курс на бюджет, готовить договор на платное, ставка на целевое или пересобрать список вузов. Без выдуманных цифр.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/strategiya.html">
+<meta property="og:title" content="Платное, целевое или бюджет: 5 вопросов — Пять на пять">
+<meta property="og:description" content="Навигатор из 5 вопросов: какая стратегия подходит тебе. Без выдуманных цифр.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/strategiya.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/strategiya-page.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body>
-  <div class="ai-top">
-    <a class="ai-logo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/kalkulyator.html">Калькулятор</a>
-      <a href="/spiski.html">Списки</a>
-      <a href="/soglasie.html">Согласие</a>
-      <a href="/rules-2027.html">Правила-2027</a>
-      <a href="/ai.html">ИИ-помощник</a>
-     <a href="/cabinet.html">Кабинет</a></nav>
-    <a class="ai-cta" href="/kalkulyator.html">Сравнить баллы</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(24 — Стратегия поступления · приём-2027)</p>
+    <h1>Платное, целевое или бюджет: 5 вопросов до подачи</h1>
+    <p class="lead">Ответь на пять вопросов о баллах, целевом, готовности платить и приоритетах — покажем персональную стратегию и что проверить до подачи. Без выдуманных процентов и обещаний зачисления.</p>
+    <div class="pg-head__meta"><span class="tag tag--blue">актуально с учётом правил приёма-2027</span></div>
   </div>
 
-  <main class="st-wrap">
-    <header class="st-hero">
-      <span class="st-kicker">навигатор · 5 вопросов · приём-2027</span><span class="st-actual">актуально с учётом правил приёма-2027</span>
-      <h1>Платное, целевое или бюджет: 5 вопросов до подачи</h1>
-      <p class="st-lead">Ответь на пять вопросов о баллах, целевом, готовности платить и приоритетах — покажем персональную стратегию и что проверить до подачи. Без выдуманных процентов и обещаний зачисления.</p>
-      <div class="st-notice" role="note">
-        <b>Это навигатор по стратегии, а не юридическая консультация и не гарантия поступления.</b> Сроки договоров, скидок, возвратов и целевых мест зависят от вуза и года. Проверяй правила приёма, договор и уточняй в приёмной комиссии до подписания.
-      </div>
-    </header>
+  <div class="panel panel--note" role="note">
+    <p><b>Это навигатор по стратегии, а не юридическая консультация и не гарантия поступления.</b> Сроки договоров, скидок, возвратов и целевых мест зависят от вуза и года. Проверяй правила приёма, договор и уточняй в приёмной комиссии до подписания.</p>
+  </div>
 
-    <section class="st-card" aria-labelledby="stFormTitle">
-      <h2 id="stFormTitle">5 вопросов</h2>
-      <p class="st-hint">Отвечай честно — ответы сохраняются только в этом браузере.</p>
+  <section class="pg-section st-card" aria-labelledby="stFormTitle">
+    <h2 id="stFormTitle">5 вопросов</h2>
+    <p class="st-hint">Отвечай честно — ответы сохраняются только в этом браузере.</p>
 
-      <form id="stForm" class="st-form" novalidate>
-        <fieldset class="st-q">
-          <legend><span class="st-num">01</span> <span>Какой у тебя сейчас расклад по бюджету?
-            <small>в приоритетном для тебя вузе/направлении</small></span></legend>
-          <div class="st-opts">
-            <label class="st-opt"><input type="radio" name="budget" value="confident"><span>Стоит ОВП или ВПП на 1-м приоритете</span></label>
-            <label class="st-opt"><input type="radio" name="budget" value="borderline"><span>Стою на грани проходного балла</span></label>
-            <label class="st-opt"><input type="radio" name="budget" value="low"><span>До проходного явно не хватает 15+ баллов</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="st-q">
-          <legend><span class="st-num">02</span> <span>Есть ли предложение по целевому обучению?</span></legend>
-          <div class="st-opts">
-            <label class="st-opt"><input type="radio" name="target" value="yes"><span>Да, есть конкретный заказчик и квота</span></label>
-            <label class="st-opt"><input type="radio" name="target" value="no"><span>Нет, целевое не рассматриваю</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="st-q">
-          <legend><span class="st-num">03</span> <span>Готова ли семья оплачивать обучение, если не пройдёшь на бюджет?</span></legend>
-          <div class="st-opts">
-            <label class="st-opt"><input type="radio" name="pay" value="yes"><span>Да, бюджет на платное заложен</span></label>
-            <label class="st-opt"><input type="radio" name="pay" value="discount"><span>Только если дадут скидку по баллам ЕГЭ</span></label>
-            <label class="st-opt"><input type="radio" name="pay" value="no"><span>Нет, только бюджет / целевое</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="st-q">
-          <legend><span class="st-num">04</span> <span>Насколько востребовано направление?</span></legend>
-          <div class="st-opts">
-            <label class="st-opt"><input type="radio" name="demand" value="hot"><span>Топовый вуз / ИТ / медицина — мест может не хватить</span></label>
-            <label class="st-opt"><input type="radio" name="demand" value="normal"><span>Обычный набор, мест хватает</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="st-q">
-          <legend><span class="st-num">05</span> <span>Что важнее, если на бюджет не пройдёшь?</span></legend>
-          <div class="st-opts">
-            <label class="st-opt"><input type="radio" name="priority" value="this_vuz"><span>Попасть именно в этот вуз любой ценой</span></label>
-            <label class="st-opt"><input type="radio" name="priority" value="free"><span>Учиться строго бесплатно, даже в вузе попроще</span></label>
-          </div>
-        </fieldset>
-
-        <div class="st-submit-row">
-          <button type="submit" class="st-btn" id="stSubmit">Показать стратегию →</button>
-          <button type="button" class="st-reset" id="stReset">Сбросить</button>
+    <form id="stForm" class="st-form" novalidate>
+      <fieldset class="st-q">
+        <legend><span class="st-num">01</span> <span>Какой у тебя сейчас расклад по бюджету?
+          <small>в приоритетном для тебя вузе/направлении</small></span></legend>
+        <div class="st-opts">
+          <label class="st-opt"><input type="radio" name="budget" value="confident"><span>Стоит ОВП или ВПП на 1-м приоритете</span></label>
+          <label class="st-opt"><input type="radio" name="budget" value="borderline"><span>Стою на грани проходного балла</span></label>
+          <label class="st-opt"><input type="radio" name="budget" value="low"><span>До проходного явно не хватает 15+ баллов</span></label>
         </div>
-        <div id="stError" class="st-error" role="alert" hidden></div>
-      </form>
-    </section>
+      </fieldset>
 
-    <section id="stResult" class="st-result" aria-live="polite" hidden></section>
+      <fieldset class="st-q">
+        <legend><span class="st-num">02</span> <span>Есть ли предложение по целевому обучению?</span></legend>
+        <div class="st-opts">
+          <label class="st-opt"><input type="radio" name="target" value="yes"><span>Да, есть конкретный заказчик и квота</span></label>
+          <label class="st-opt"><input type="radio" name="target" value="no"><span>Нет, целевое не рассматриваю</span></label>
+        </div>
+      </fieldset>
 
-    <section class="st-traps" aria-labelledby="stTrapsTitle">
-      <span class="st-kicker" style="background:#f3e3a4">частые ловушки</span>
-      <h2 id="stTrapsTitle">Что проверить в договоре на платное</h2>
-      <p class="st-traps-lead">Это не юридическая консультация. До подписания попроси у приёмной комиссии письменные условия и читай сам договор.</p>
-      <div class="st-traps-grid">
-        <article class="st-trap"><span class="st-trap-num">01</span><b>Возврат денег при поступлении на бюджет</b><p>Возврат не всегда автоматический. Уточни в договоре и у вуза, что написано про расторжение и возврат, если ты пройдёшь на бюджет, и какие сроки подачи заявления.</p></article>
-        <article class="st-trap"><span class="st-trap-num">02</span><b>Скидка по баллам может сгореть</b><p>Уточни, до какой даты действует скидка, за что её дают и сохранится ли она после оплаты или изменения условий. Не рассчитывай на скидку, пока не увидел её в условиях вуза.</p></article>
-        <article class="st-trap"><span class="st-trap-num">03</span><b>Сроки договора и оплаты</b><p>Даже если ждёшь приказы на бюджет, узнай, до какого числа нужно заключить договор на платное и внести оплату: платные места могут закрыться раньше.</p></article>
-        <article class="st-trap"><span class="st-trap-num">04</span><b>Оплата не заменяет конкурс</b><p>Проверь, какие заявления и согласия нужны для платного конкурса. Договор сам по себе не гарантирует зачисление, если не выполнены условия приёма.</p></article>
-        <article class="st-trap"><span class="st-trap-num">05</span><b>Целевое — не просто «бесплатное место»</b><p>Это договор с заказчиком и отработкой. Изучи обязанности, срок отработки, штрафы и условия расторжения до подачи согласия на целевую квоту.</p></article>
+      <fieldset class="st-q">
+        <legend><span class="st-num">03</span> <span>Готова ли семья оплачивать обучение, если не пройдёшь на бюджет?</span></legend>
+        <div class="st-opts">
+          <label class="st-opt"><input type="radio" name="pay" value="yes"><span>Да, бюджет на платное заложен</span></label>
+          <label class="st-opt"><input type="radio" name="pay" value="discount"><span>Только если дадут скидку по баллам ЕГЭ</span></label>
+          <label class="st-opt"><input type="radio" name="pay" value="no"><span>Нет, только бюджет / целевое</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="st-q">
+        <legend><span class="st-num">04</span> <span>Насколько востребовано направление?</span></legend>
+        <div class="st-opts">
+          <label class="st-opt"><input type="radio" name="demand" value="hot"><span>Топовый вуз / ИТ / медицина — мест может не хватить</span></label>
+          <label class="st-opt"><input type="radio" name="demand" value="normal"><span>Обычный набор, мест хватает</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="st-q">
+        <legend><span class="st-num">05</span> <span>Что важнее, если на бюджет не пройдёшь?</span></legend>
+        <div class="st-opts">
+          <label class="st-opt"><input type="radio" name="priority" value="this_vuz"><span>Попасть именно в этот вуз любой ценой</span></label>
+          <label class="st-opt"><input type="radio" name="priority" value="free"><span>Учиться строго бесплатно, даже в вузе попроще</span></label>
+        </div>
+      </fieldset>
+
+      <div class="st-submit-row">
+        <button type="submit" class="st-btn" id="stSubmit">Показать стратегию →</button>
+        <button type="button" class="st-reset" id="stReset">Сбросить</button>
       </div>
-      <div class="st-traps-links">
-        <a href="/soglasie.html">Чек-лист согласия за 48 часов →</a>
-        <a href="/kalkulyator.html">Калькулятор: платное vs целевое vs бюджет →</a>
-        <a href="/ovp-vpp.html#simulator">Проверить свою строку ОВП/ВПП →</a>
-        <a href="/rules-2027.html">Правила приёма-2027 →</a>
-      </div>
-    </section>
+      <div id="stError" class="st-error" role="alert" hidden></div>
+    </form>
+  </section>
 
-    <footer class="st-foot">© 2026 «Пять на пять» · Навигатор · Не заменяет правила вуза и договор · <a href="/">На главную</a></footer>
-  </main>
+  <section id="stResult" class="st-result" aria-live="polite" hidden></section>
 
-  <script>
+  <section class="pg-section st-traps" aria-labelledby="stTrapsTitle">
+    <p class="label label--dark">частые ловушки</p>
+    <h2 id="stTrapsTitle">Что проверить в договоре на платное</h2>
+    <p class="st-traps-lead">Это не юридическая консультация. До подписания попроси у приёмной комиссии письменные условия и читай сам договор.</p>
+    <div class="grid-cards st-traps-grid">
+      <article class="card--dark st-trap"><span class="st-trap-num">01</span><h3>Возврат денег при поступлении на бюджет</h3><p>Возврат не всегда автоматический. Уточни в договоре и у вуза, что написано про расторжение и возврат, если ты пройдёшь на бюджет, и какие сроки подачи заявления.</p></article>
+      <article class="card--dark st-trap"><span class="st-trap-num">02</span><h3>Скидка по баллам может сгореть</h3><p>Уточни, до какой даты действует скидка, за что её дают и сохранится ли она после оплаты или изменения условий. Не рассчитывай на скидку, пока не увидел её в условиях вуза.</p></article>
+      <article class="card--dark st-trap"><span class="st-trap-num">03</span><h3>Сроки договора и оплаты</h3><p>Даже если ждёшь приказы на бюджет, узнай, до какого числа нужно заключить договор на платное и внести оплату: платные места могут закрыться раньше.</p></article>
+      <article class="card--dark st-trap"><span class="st-trap-num">04</span><h3>Оплата не заменяет конкурс</h3><p>Проверь, какие заявления и согласия нужны для платного конкурса. Договор сам по себе не гарантирует зачисление, если не выполнены условия приёма.</p></article>
+      <article class="card--dark st-trap"><span class="st-trap-num">05</span><h3>Целевое — не просто «бесплатное место»</h3><p>Это договор с заказчиком и отработкой. Изучи обязанности, срок отработки, штрафы и условия расторжения до подачи согласия на целевую квоту.</p></article>
+    </div>
+    <div class="st-traps-links">
+      <a href="/soglasie.html">Чек-лист согласия за 48 часов →</a>
+      <a href="/kalkulyator.html">Калькулятор: платное vs целевое vs бюджет →</a>
+      <a href="/ovp-vpp.html#simulator">Проверить свою строку ОВП/ВПП →</a>
+      <a href="/rules-2027.html">Правила приёма-2027 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="/product-motion.js?v=4" defer></script>
+<script>
   (function () {
     'use strict';
 
@@ -377,8 +460,8 @@
       if (restored) render(restored);
     }
   })();
-  </script>
-  <script src="/mvp-limits.js"></script>
+</script>
+<script src="/mvp-limits.js"></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

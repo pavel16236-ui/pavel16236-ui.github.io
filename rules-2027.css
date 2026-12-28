@@ -1,0 +1,61 @@
+/* Правила приёма-2027 · страница в дизайн-системе baseline
+   Разметка на компонентах baseline.css (.pg .card .panel .tbl .btn .label);
+   здесь только специфика страницы. */
+
+/* честная оговорка */
+.r27-note{margin:0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+.r27-note b{color:#111;font-weight:700}
+.r27-note a{color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.r27-note a:hover{border-bottom-color:#3f5bff}
+
+/* сетка карточек изменений */
+.r27-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:40px 0 0}
+.r27-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-bottom:10px;border:1px solid #111;background:#fff;font:600 12px/1 var(--f-mono);color:#111}
+.r27-card{align-self:start}
+.r27-card h3{margin:0 0 8px}
+.r27-card p{margin:0 0 8px}
+.r27-card p:last-child{margin-bottom:0}
+.r27-card ul{margin:8px 0 0;padding-left:18px;font:400 12.5px/1.5 var(--f-body);color:#555}
+.r27-card li{margin:3px 0}
+.r27-card details{margin-top:10px}
+.r27-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font:600 13px/1.35 var(--f-tight);letter-spacing:-.01em;color:#111;padding:10px 12px;border:1px solid var(--line);background:#f7f7f5}
+.r27-card summary::-webkit-details-marker{display:none}
+.r27-card summary::after{content:"+";font:400 16px/1 var(--f-mono);color:#8a8a8a}
+.r27-card details[open] summary::after{content:"–"}
+.r27-card details{font:400 12.5px/1.55 var(--f-body);color:#555}
+.r27-card details[open] summary{border-bottom-color:transparent}
+
+/* карточки: ссылки «подробнее» */
+.r27-more{margin:10px 0 0}
+.r27-more a{font:500 13px/1.4 var(--f-body);color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.r27-more a:hover{border-bottom-color:#3f5bff}
+
+/* таблицы в панелях */
+.r27-twrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.r27-min{max-width:520px}
+.r27-min td:first-child{width:60%}
+.r27-dates td{vertical-align:top}
+.r27-dates td:first-child{white-space:nowrap}
+
+/* сноски и действия */
+.r27-foot{margin:16px 0 0;font:400 11px/1.65 var(--f-mono);color:#8a8a8a}
+.r27-foot b{color:#555;font-weight:600}
+.r27-foot a{color:#3f5bff}
+.r27-list{margin:0;padding-left:18px;font:400 14px/1.7 var(--f-body);color:#444}
+.r27-list li{margin:4px 0}
+.r27-ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.r27-ai-note{font:400 11.5px/1.5 var(--f-mono);color:#8a8a8a}
+.r27-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.r27-meta{margin:44px 0 0;font:400 10.5px/1.7 var(--f-mono);color:#8a8a8a}
+
+/* адаптив */
+@media (max-width: 900px){
+  .r27-grid{grid-template-columns:1fr}
+}
+
+/* печать */
+@media print{
+  .chrome,.drawer,.footer,.r27-actions{display:none!important}
+  .pg{padding:24px}
+  .r27-card,.panel{break-inside:avoid}
+}

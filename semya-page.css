@@ -1,0 +1,105 @@
+/* Семья 5×5 · семейный тест «Родитель и ребёнок» в дизайн-системе baseline.
+   Классы .sem-* сохранены от оригинала: их читает semya.js (включая сгенерированные
+   .sem-q/.sem-opt/.sem-row/.sem-badge). Подключается только вместе с /baseline.css. */
+
+/* заметка под шапкой */
+.panel--note{max-width:920px}
+.panel--note p b{color:var(--ink)}
+
+/* --- приглашение по ссылке (заполняет semya.js) --- */
+.sem-invite{max-width:920px;margin:24px 0 0;padding:16px 18px;border-left:2px solid var(--blue);background:rgba(63,91,255,.05);font:400 13.5px/1.6 var(--f-body);color:#555}
+.sem-invite b{color:#111}
+
+/* --- карточка-форма --- */
+.sem-card{max-width:920px;margin-top:24px;background:#fff;border:1px solid var(--line);padding:24px}
+.sem-card[hidden]{display:none}
+
+.sem-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sem-tab{height:40px;padding:0 16px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:500 13px/1 var(--f-body);color:#3d3d3d;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.sem-tab:hover{border-color:#111}
+.sem-tab.active{background:#111;color:#fff;border-color:#111}
+.sem-tab-count{margin-left:6px;font:400 11px var(--f-mono);opacity:.75}
+
+.sem-form-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sem-form-head h2{margin:0;font:600 clamp(22px,2.2vw,30px)/1.1 var(--f-tight);letter-spacing:-.03em}
+.sem-hint{margin:8px 0 0;font:400 13px/1.5 var(--f-body);color:#6d6d6d}
+.sem-progress-wrap{display:flex;flex-direction:column;gap:6px;min-width:200px}
+.sem-progress-wrap > span{font:400 11.5px/1.3 var(--f-mono);color:#8a8a8a;text-align:right}
+.sem-progress{height:6px;background:#ececea;overflow:hidden}
+.sem-progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s ease}
+
+/* вопросы (генерирует semya.js) */
+.sem-questions{display:flex;flex-direction:column}
+.sem-q{padding:16px 0;border-bottom:1px solid var(--line)}
+.sem-q:last-child{border-bottom:0;padding-bottom:8px}
+.sem-q-title{margin:0 0 10px;font:600 14.5px/1.4 var(--f-tight);letter-spacing:-.01em;color:#111}
+.sem-opts{display:flex;gap:8px;flex-wrap:wrap}
+.sem-opt{cursor:pointer}
+.sem-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.sem-opt span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:500 12.5px/1 var(--f-body);color:#3d3d3d;transition:border-color .2s,background-color .2s,color .2s}
+.sem-opt:hover span{border-color:#111}
+.sem-opt input:checked + span{background:#111;color:#fff;border-color:#111}
+.sem-opt input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+
+/* кнопки */
+.sem-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sem-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;background:transparent;border-radius:2px;font:600 13px/1 var(--f-body);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,opacity .2s}
+.sem-btn:disabled{opacity:.45;cursor:default}
+.sem-btn-dark{background:#111;color:#fff;border-color:#111}
+.sem-btn-dark:not(:disabled):hover{background:#2c2c2c}
+.sem-btn-light{background:#fff;color:#111;border-color:#c9c9c9}
+.sem-btn-light:hover{border-color:#111}
+.sem-btn-ghost{color:#555;border-color:transparent}
+.sem-btn-ghost:hover{color:#111}
+.sem-btn-ai{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sem-btn-ai:hover{background:#2e46e0;border-color:#2e46e0}
+
+/* --- карточка «передайте второму» --- */
+.sem-link-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sem-link-input{flex:1 1 320px;min-width:0;height:44px;padding:0 12px;border:1px solid #c9c9c9;background:#fff;font:400 12px var(--f-mono);color:#111;border-radius:2px}
+.sem-link-input:hover{border-color:#111}
+.sem-link-input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.sem-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sem-copy-status{margin:10px 0 0;font:400 11.5px/1.5 var(--f-mono);color:#1f7a33}
+.sem-copy-status:empty{display:none}
+
+/* --- карточка результата --- */
+.sem-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.sem-result-head h2{margin:8px 0 0;font:600 clamp(22px,2.2vw,30px)/1.1 var(--f-tight);letter-spacing:-.03em}
+.sem-score-box{display:flex;flex-direction:column;gap:5px;padding:16px 20px;border:1px solid var(--line);background:#fff;min-width:170px}
+.sem-score-box b{font:600 38px/1 var(--f-tight);letter-spacing:-.04em;color:var(--blue);font-variant-numeric:tabular-nums}
+.sem-score-box span{font:400 11.5px/1.35 var(--f-body);color:#6d6d6d}
+.sem-score-hint{margin:14px 0 0;font:500 15px/1.45 var(--f-tight);letter-spacing:-.015em;color:#111}
+
+.sem-summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sem-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid #c9c9c9;border-radius:999px;background:#fff;font:400 12px/1 var(--f-body);color:#3d3d3d}
+.sem-chip b{font:600 12px var(--f-mono);color:#111}
+
+.sem-rows{display:flex;flex-direction:column;margin-top:18px}
+.sem-row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.sem-row:last-child{border-bottom:0}
+.sem-badge{flex:0 0 auto;display:inline-flex;align-items:center;height:24px;padding:0 9px;margin-top:2px;border-radius:2px;font:600 10px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.sem-badge-strong{background:rgba(178,58,58,.12);color:#b23a3a}
+.sem-badge-mid{background:rgba(191,132,0,.16);color:#8a5d00}
+.sem-badge-ok{background:rgba(43,132,62,.13);color:#1f7a33}
+.sem-row-body{min-width:0}
+.sem-row-q{margin:0;font:600 14px/1.4 var(--f-tight);letter-spacing:-.01em;color:#111}
+.sem-row-ans{margin:4px 0 0;font:400 12.5px/1.5 var(--f-body);color:#6d6d6d}
+.sem-row-ans b{color:#111}
+
+.sem-result-actions{margin-top:20px}
+.sem-disclaimer{margin:16px 0 0;font:400 11px/1.65 var(--f-mono);color:#8a8a8a}
+
+/* --- «как это работает» --- */
+.sem-info-grid .card p a{color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.sem-info-grid .card p a:hover{color:#2e46e0;border-color:#2e46e0}
+
+/* --- адаптив --- */
+@media (max-width:640px){
+  .sem-card{padding:16px}
+  .sem-form-head{align-items:flex-start;flex-direction:column;gap:12px}
+  .sem-progress-wrap{width:100%}
+  .sem-progress-wrap > span{text-align:left}
+  .sem-actions .sem-btn{flex:1 1 100%}
+  .sem-score-box{width:100%}
+}

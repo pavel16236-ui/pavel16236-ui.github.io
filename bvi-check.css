@@ -1,0 +1,77 @@
+/* Проверка права БВИ · страница в дизайн-системе baseline
+   Классы .bvi-* сохранены от оригинала (их читает bvi-check.js), стили новые. */
+
+.bvi-head-link{margin:14px 0 0}
+.bvi-head-link a{font:600 13.5px/1.3 var(--f-tight);color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.bvi-head-link a:hover{border-color:#3f5bff}
+
+/* верхняя оговорка */
+.bvi-topnote{margin:0 0 20px;padding:18px 22px;border:1px dashed #c9c9c9;background:#fff;font:400 13px/1.6 var(--f-body);color:#444;max-width:920px}
+.bvi-topnote b{color:#111}
+.bvi-topnote a{color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+
+/* панель проверки */
+.bvi-wrap{max-width:880px;border:1px solid var(--line);background:#fff;padding:28px 30px}
+.bvi-head{margin-bottom:20px}
+.bvi-badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;margin-bottom:12px;border:1px solid rgba(63,91,255,.4);border-radius:999px;background:rgba(63,91,255,.08);font:600 10.5px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:#3f5bff}
+.bvi-h2{margin:0 0 8px;font:600 clamp(22px,2.4vw,30px)/1.1 var(--f-tight);letter-spacing:-.03em;color:#111}
+.bvi-lead{margin:0;font:400 14px/1.55 var(--f-body);color:#5c5c5c}
+
+/* поля формы */
+.bvi-field{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #ececec}
+.bvi-field:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.bvi-label{font:600 15px/1.35 var(--f-tight);letter-spacing:-.015em;margin-bottom:3px;color:#111}
+.bvi-sub{font:400 12px/1.45 var(--f-body);color:#8a8a8a;margin-bottom:10px}
+.bvi-group{display:flex;flex-direction:column;gap:7px}
+.bvi-btn{display:block;width:100%;text-align:left;min-height:44px;padding:11px 14px;font:500 13.5px/1.4 var(--f-body);color:#3d3d3d;background:#fff;border:1px solid #c9c9c9;border-radius:2px;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.bvi-btn:hover{border-color:#111}
+.bvi-btn.active{background:#111;border-color:#111;color:#fff;font-weight:600}
+.bvi-btn:focus-visible,.bvi-primary:focus-visible,.bvi-secondary:focus-visible,.bvi-ai-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* действия */
+.bvi-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.bvi-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;font:600 13px/1.3 var(--f-body);cursor:pointer;text-align:center}
+.bvi-primary:hover{background:#2c2c2c}
+.bvi-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #c9c9c9;border-radius:999px;background:#fff;color:#3d3d3d;font:500 12.5px/1.3 var(--f-body);cursor:pointer}
+.bvi-secondary:hover{border-color:#111}
+
+/* результат (цвет левой полосы ставит bvi-check.js из палитры baseline) */
+.bvi-result{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #3f5bff;background:#fff}
+.bvi-result[hidden]{display:none}
+.bvi-res-status{font:600 15px/1.3 var(--f-tight);letter-spacing:-.015em;margin-bottom:8px;color:#111}
+.bvi-res-text{font:400 13.5px/1.55 var(--f-body);color:#444;margin:0 0 10px}
+.bvi-res-checks{font:400 12.5px/1.55 var(--f-body);color:#555;margin-bottom:14px}
+.bvi-res-checks div{margin:4px 0}
+.bvi-ai-box{padding-top:14px;border-top:1px dashed #d8d8d8}
+.bvi-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid #111;border-radius:999px;background:#fff;color:#111;font:600 12.5px/1.3 var(--f-body);cursor:pointer;text-align:center;transition:background-color .15s}
+.bvi-ai-btn:hover{background:#f0f0f0}
+.bvi-ai-note{display:block;margin-top:6px;font:400 11.5px/1.45 var(--f-body);color:#8a8a8a}
+
+/* типовые ошибки */
+.bvi-errors{margin-top:24px;padding-top:20px;border-top:1px solid #ececec}
+.bvi-h3{margin:0 0 12px;font:600 16px/1.25 var(--f-tight);letter-spacing:-.02em;color:#111}
+.bvi-list{margin:0;padding-left:20px;font:400 13px/1.6 var(--f-body);color:#555}
+.bvi-list li{margin-bottom:9px}
+.bvi-list strong{color:#111}
+
+/* связанные разделы */
+.bvi-related{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.bvi-related b{font:600 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d6d6d}
+.bvi-related a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #c9c9c9;background:#fff;font:500 13px/1 var(--f-body);color:#111;transition:border-color .2s}
+.bvi-related a:hover{border-color:#111}
+
+/* адаптив */
+@media (max-width:600px){
+  .bvi-wrap{padding:18px 16px}
+  .bvi-actions{flex-direction:column;align-items:stretch}
+  .bvi-primary,.bvi-secondary{width:100%}
+  .bvi-ai-btn{width:100%}
+}
+
+/* печать */
+@media print{
+  .chrome,.drawer,.bvi-actions,.bvi-ai-box,.bvi-related,.footer{display:none!important}
+  .pg{padding:0}
+  body.is-inner{background:#fff}
+  .bvi-wrap,.bvi-result,.bvi-topnote{border-color:#999}
+}

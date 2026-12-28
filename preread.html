@@ -5,105 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Взгляд приёмной комиссии: pre-read профиля — приём-2027 | Пять на пять</title>
 <meta name="description" content="Прозрачная оценка профиля абитуриента глазами приёмной комиссии: пробные баллы, предметные минимумы, ИД, профиль школы и олимпиады. Не официальная оценка, с передачей контекста в ИИ-помощник.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/ui.css">
-<link rel="stylesheet" href="/internal.css">
-<link rel="stylesheet" href="/legacy-pages.css">
-<style>
-body{background:#f6f4ec}
-.wrap{display:block;max-width:980px;margin:0 auto;padding:24px 20px 46px}
-.pr-hero{padding:14px 0 6px;border:0}
-.pr-hero h1{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(28px,4.6vw,44px);line-height:1.07;letter-spacing:-.025em;margin:0 0 10px;color:#120d0c}
-.pr-hero .sub{color:#3a332d;font-size:15px;line-height:1.55;max-width:780px;margin:0 0 14px}
-.pr-topnote{margin:0 0 20px;padding:12px 14px;border:1px dashed rgba(18,13,12,.35);border-radius:16px;background:#fffaf0;font-size:12.5px;line-height:1.5;color:#3a332d}
-.pr-wrap{max-width:860px;margin:0 auto;padding:20px;background:#fffdf6;border:1.5px solid #120d0c;border-radius:22px;box-shadow:0 8px 24px rgba(58,32,22,.06);color:#120d0c}
-.pr-badge{display:inline-block;margin-bottom:10px;padding:4px 10px;border:1.5px solid #120d0c;border-radius:999px;background:#f3e3a4;font-family:"PT Mono",ui-monospace,monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#120d0c}
-.pr-h2{font-family:"Unbounded","Onest",sans-serif;font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;color:#120d0c}
-.pr-lead{margin:0 0 18px;font-size:14px;line-height:1.5;color:#3a332d}
-.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.pr-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pr-field{min-width:0}
-.pr-label{display:block;font-size:12.5px;font-weight:700;line-height:1.35;margin-bottom:4px;color:#120d0c}
-.pr-input,.pr-select{display:block;width:100%;min-height:44px;padding:9px 11px;border:1.5px solid rgba(18,13,12,.28);border-radius:12px;background:#fffdf6;color:#120d0c;font:500 13.5px/1.4 "Onest",system-ui,sans-serif}
-.pr-input:focus,.pr-select:focus{outline:none;border-color:#120d0c;box-shadow:0 0 0 3px rgba(205,184,245,.7)}
-.pr-hint{font-size:11.5px;line-height:1.45;color:#6f6259;margin-top:4px}
-.pr-subhead{font-family:"Unbounded","Onest",sans-serif;font-size:13px;line-height:1.3;margin:18px 0 8px;color:#120d0c}
-.pr-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.pr-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1.5px solid #120d0c;border-radius:999px;background:#120d0c;color:#fffdf6;font:700 13px/1.3 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center}
-.pr-primary:hover{opacity:.86}
-.pr-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid #120d0c;border-radius:999px;background:#fffdf6;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center}
-.pr-secondary:hover{background:#f7edc9}
-.pr-result{margin-top:20px;padding:16px;border:1.5px solid #120d0c;border-left:6px solid #2563eb;border-radius:16px;background:#fffaf0}
-.pr-score-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:5px}
-.pr-score-label{font-family:"Unbounded","Onest",sans-serif;font-size:14px;line-height:1.3;font-weight:800;color:#120d0c}
-.pr-score{font-family:"Unbounded","Onest",sans-serif;font-size:36px;line-height:1;color:#120d0c}
-.pr-score-max{font-size:13px;color:#6f6259}
-.pr-breakdown{margin:0 0 11px;font-size:12.5px;line-height:1.5;color:#3a332d}
-.pr-checks{display:grid;gap:6px;font-size:12.5px;line-height:1.5;color:#2e2822}
-.pr-check{padding:7px 10px;border-radius:10px;background:#fffdf6;border:1px solid rgba(18,13,12,.14)}
-.pr-check.ok{background:#eef8ea}
-.pr-check.mid{background:#fdf4d6}
-.pr-check.low{background:#ffecec}
-.pr-check.warn{background:#fff4dc}
-.pr-check.muted{background:#fffdf6}
-.pr-ai-box{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(18,13,12,.25)}
-.pr-ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid #120d0c;border-radius:999px;background:#e4d7ff;color:#120d0c;font:700 12.5px/1.3 "Onest",system-ui,sans-serif;cursor:pointer;text-align:center}
-.pr-ai-btn:hover{background:#d8c6fb}
-.pr-ai-note{display:block;margin-top:6px;font-size:11.5px;line-height:1.45;color:#6f6259}
-.pr-info{max-width:860px;margin:16px auto 0;padding:16px;border:1.5px solid rgba(18,13,12,.2);border-radius:18px;background:#fffdf6;color:#120d0c}
-.pr-info h2{font-family:"Unbounded","Onest",sans-serif;font-size:16px;line-height:1.3;margin:0 0 8px}
-.pr-info h3{font-family:"Unbounded","Onest",sans-serif;font-size:13px;line-height:1.35;margin:14px 0 5px}
-.pr-info p,.pr-info li{font-size:12.5px;line-height:1.55;color:#3a332d}
-.pr-info p{margin:0 0 7px}
-.pr-info ol,.pr-info ul{margin:4px 0 8px;padding-left:19px}
-.pr-info a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.pr-related{max-width:860px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#6f6259}
-.pr-related a{color:#120d0c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.site-foot{border-top:1px solid rgba(18,13,12,.12);margin-top:22px;padding:16px 0 30px;font-size:11.5px;line-height:1.45;color:#6f6259}
-.site-foot .wrap{padding-top:0;padding-bottom:0}
-@media(max-width:760px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){
-  .wrap{padding:16px 14px 34px}
-  .pr-wrap,.pr-info{padding:16px;border-radius:18px}
-  .pr-grid,.pr-grid.two{grid-template-columns:1fr}
-  .pr-actions{flex-direction:column;align-items:stretch}
-  .pr-primary,.pr-secondary,.pr-ai-btn{width:100%}
-  .pr-score{font-size:32px}
-}
-@media print{.newtop,.pr-actions,.pr-ai-box,.pr-related,.site-foot{display:none!important}.wrap{max-width:none;padding:0}body{background:#fff!important}}
-</style>
-<link rel="stylesheet" href="/product-site.css?v=5">
-<script src="/product-motion.js?v=4" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/preread.html">
+<meta property="og:title" content="Взгляд приёмной комиссии: pre-read профиля — Пять на пять">
+<meta property="og:description" content="Прозрачная оценка профиля абитуриента глазами приёмной комиссии: пробные баллы, предметные минимумы, ИД, профиль школы и олимпиады. Не официальная оценка.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/preread.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/preread.css">
+<script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
-<body class="legacy-page legacy-preread">
-<header class="newtop">
-  <div class="newtop-in">
-    <a class="nlogo" href="/"><span class="pp-logo-mark">5×5</span><span class="pp-logo-ext">От пробников до приказа</span><span class="pp-logo-mob">5×5 · От пробников до приказа</span></a>
-    <nav class="nlinks" aria-label="Разделы сайта">
-      <a href="/catalog.html">Подбор</a>
-      <a href="/cabinet.html">Кабинет</a>
-      <a href="/prikazy/dvgups.html">Приказы</a>
-      <a href="/bvi.html">БВИ</a>
-      <a href="/bvi-check.html">Проверка БВИ</a>
-      <a href="/ovp-vpp.html">ОВП/ВВП</a>
-      <a href="/soglasie.html">Согласие</a>
-      <a href="/ai.html">ИИ-помощник</a>
-    </nav>
-    <a class="ncta" href="/catalog.html">Подобрать вуз</a>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/cabinet.html">Открыть кабинет <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Смотреть каталог <span aria-hidden="true">↗</span></a>
   </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
 </header>
 
-<main class="wrap">
-  <header class="pr-hero">
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/#faq">Вопросы</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+    <a href="/catalog.html">Каталог вузов ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(31 — Взгляд приёмной комиссии · pre-read)</p>
     <h1>Взгляд приёмной комиссии: pre-read профиля</h1>
-    <p class="sub">Оцените профиль глазами члена приёмной комиссии: пробные баллы, предметные минимумы, индивидуальные достижения, профиль школы и олимпиады. Формула открыта — это ориентир, а не официальная оценка вуза.</p>
-  </header>
+    <p class="lead">Оцените профиль глазами члена приёмной комиссии: пробные баллы, предметные минимумы, индивидуальные достижения, профиль школы и олимпиады. Формула открыта — это ориентир, а не официальная оценка вуза.</p>
+  </div>
 
   <div class="pr-topnote"><b>Честная рамка.</b> Инструмент не знает правил конкретной конкурсной группы и не гарантирует зачисление. Он показывает, где профиль выглядит уязвимо по открытым ориентирам, и помогает составить план. Баллы пробные; итоговые условия сверяйте в <a href="/rules-2027.html">правилах приёма-2027</a> и на сайте вуза.</div>
 
-  <section class="pr-wrap" aria-labelledby="pr-form-title">
+  <section class="pr-panel" aria-labelledby="pr-form-title">
     <span class="pr-badge">Прозрачный расчёт · без регистрации</span>
     <h2 class="pr-h2" id="pr-form-title">Заполните профиль ученика</h2>
     <p class="pr-lead">Данные сохраняются только в вашем браузере. Имя, контакты и школа не запрашиваются.</p>
@@ -111,7 +79,7 @@ body{background:#f6f4ec}
     <div class="pr-grid two">
       <div class="pr-field">
         <label class="pr-label" for="pr-dir">Направление</label>
-        <select class="pr-select" id="pr-dir">
+        <select class="pr-select field" id="pr-dir">
           <option value="38">38 — Экономика, финансы, менеджмент</option>
           <option value="01 / 09">01 / 09 — Математика и IT</option>
           <option value="13">13 — Инженерия</option>
@@ -125,7 +93,7 @@ body{background:#f6f4ec}
       </div>
       <div class="pr-field">
         <label class="pr-label" for="pr-prof">Профиль школы (10–11 класс или планируемый)</label>
-        <select class="pr-select" id="pr-prof">
+        <select class="pr-select field" id="pr-prof">
           <option value="no">обычный / ещё не выбран</option>
           <option value="se">социально-экономический</option>
           <option value="tech">физмат / ИТ</option>
@@ -137,7 +105,7 @@ body{background:#f6f4ec}
     <div class="pr-grid two">
       <div class="pr-field">
         <label class="pr-label" for="pr-olimp">Есть победа или призёрство в олимпиаде?</label>
-        <select class="pr-select" id="pr-olimp">
+        <select class="pr-select field" id="pr-olimp">
           <option value="0">нет</option>
           <option value="1">да (школьная, вузовская или перечневая)</option>
         </select>
@@ -145,7 +113,7 @@ body{background:#f6f4ec}
       </div>
       <div class="pr-field">
         <label class="pr-label" for="pr-id">Подтверждённые баллы ИД (0–10)</label>
-        <input class="pr-input" type="number" id="pr-id" min="0" max="10" inputmode="numeric" value="0">
+        <input class="pr-input field" type="number" id="pr-id" min="0" max="10" inputmode="numeric" value="0">
         <p class="pr-hint">Медаль, ГТО, волонтёрство, олимпиады — вуз учитывает суммарно не более 10. См. <a href="/id.html">калькулятор ИД</a>.</p>
       </div>
     </div>
@@ -154,21 +122,21 @@ body{background:#f6f4ec}
     <div class="pr-grid">
       <div class="pr-field">
         <label class="pr-label" for="pr-r">Русский язык</label>
-        <input class="pr-input" type="number" id="pr-r" min="0" max="100" inputmode="numeric" value="0">
+        <input class="pr-input field" type="number" id="pr-r" min="0" max="100" inputmode="numeric" value="0">
       </div>
       <div class="pr-field">
         <label class="pr-label" for="pr-m">Математика (профиль)</label>
-        <input class="pr-input" type="number" id="pr-m" min="0" max="100" inputmode="numeric" value="0">
+        <input class="pr-input field" type="number" id="pr-m" min="0" max="100" inputmode="numeric" value="0">
       </div>
       <div class="pr-field">
         <label class="pr-label" for="pr-s">Третий предмет (общество / информатика / физика…)</label>
-        <input class="pr-input" type="number" id="pr-s" min="0" max="100" inputmode="numeric" value="0">
+        <input class="pr-input field" type="number" id="pr-s" min="0" max="100" inputmode="numeric" value="0">
       </div>
     </div>
 
     <div class="pr-actions">
-      <button type="button" class="pr-primary" id="pr-run">Оценить глазами комиссии →</button>
-      <button type="button" class="pr-secondary" id="pr-reset">Сбросить</button>
+      <button type="button" class="btn btn--solid pr-primary" id="pr-run">Оценить глазами комиссии →</button>
+      <button type="button" class="btn btn--soft pr-secondary" id="pr-reset">Сбросить</button>
     </div>
 
     <div id="pr-result" class="pr-result" aria-live="polite" hidden>
@@ -180,7 +148,7 @@ body{background:#f6f4ec}
       <p class="pr-breakdown" id="pr-breakdown"></p>
       <div class="pr-checks" id="pr-checks"></div>
       <div class="pr-ai-box">
-        <button type="button" class="pr-ai-btn" id="pr-ask-ai">✦ Спросить ИИ, что подтянуть первым →</button>
+        <button type="button" class="btn pr-ai-btn" id="pr-ask-ai">✦ Спросить ИИ, что подтянуть первым →</button>
         <span class="pr-ai-note">Передаст в ИИ-помощник только обезличенные баллы, направление, профиль и итог проверки — без имени и контактов. Ответ носит справочный характер.</span>
       </div>
     </div>
@@ -200,10 +168,61 @@ body{background:#f6f4ec}
   </section>
 
   <p class="pr-related">Связанные страницы: <a href="/ai.html">ИИ-помощник</a> · <a href="/bvi-check.html">Проверка права БВИ</a> · <a href="/kalkulyator.html">Калькулятор бюджет / целевое / платное</a> · <a href="/id.html">Калькулятор ИД</a> · <a href="/rules-2027.html">Правила приёма-2027</a></p>
+
+  <p class="note pr-meta">© 2026 «Пять на пять» · взгляд приёмной комиссии (pre-read) · учебный ориентир, не официальная оценка вуза</p>
 </main>
 
-<footer class="site-foot"><div class="wrap">© 2026 «Пять на пять» · взгляд приёмной комиссии (pre-read) · учебный ориентир, не официальная оценка вуза</div></footer>
-<script src="/preread.js?v=20261219"></script>
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/#map-sec">Карта России</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="/product-motion.js?v=4" defer></script>
+<script src="/preread.js?v=20261219" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>

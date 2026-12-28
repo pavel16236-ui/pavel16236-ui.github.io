@@ -1,0 +1,95 @@
+/* Стратегия поступления «Платное, целевое или бюджет» в дизайн-системе baseline.
+   Классы .st-* сохранены от оригинала: их читает и генерирует инлайн-скрипт страницы
+   (st-verdict, st-two, st-cta-* и т.д.). Подключается только вместе с /baseline.css. */
+
+/* --- шапка страницы --- */
+.pg-head__meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+
+/* заметка под шапкой */
+.panel--note{max-width:920px}
+.panel--note p b{color:var(--ink)}
+
+/* --- форма «5 вопросов» --- */
+.st-card{max-width:920px}
+.st-hint{margin:-12px 0 22px;font:400 13px/1.5 var(--f-body);color:#6d6d6d}
+.st-form{background:#fff;border:1px solid var(--line);padding:8px 24px 24px}
+.st-q{border:0;margin:0;padding:18px 0 16px;border-bottom:1px solid var(--line)}
+.st-q:last-of-type{border-bottom:0}
+.st-q legend{display:flex;gap:12px;align-items:baseline;padding:0;font:600 15.5px/1.35 var(--f-tight);letter-spacing:-.015em;color:#111}
+.st-num{font:600 12px var(--f-mono);color:var(--blue)}
+.st-q legend small{display:block;margin-top:4px;font:400 11.5px/1.4 var(--f-mono);color:#8a8a8a;letter-spacing:.02em}
+.st-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.st-opt{cursor:pointer}
+.st-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.st-opt span{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:500 12.5px/1.3 var(--f-body);color:#3d3d3d;transition:border-color .2s,background-color .2s,color .2s}
+.st-opt:hover span{border-color:#111}
+.st-opt input:checked + span{background:#111;color:#fff;border-color:#111}
+.st-opt input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+
+.st-submit-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.st-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:1px solid #111;background:#111;color:#fff;font:600 13px/1 var(--f-body);cursor:pointer;border-radius:2px}
+.st-btn:hover{background:#2c2c2c}
+.st-reset{height:44px;padding:0 16px;border:1px solid #c9c9c9;background:#fff;border-radius:999px;font:500 12.5px/1 var(--f-body);color:#3d3d3d;cursor:pointer}
+.st-reset:hover{border-color:#111}
+.st-error{margin-top:12px;font:500 13px/1.4 var(--f-body);color:#b23a3a}
+.st-error[hidden]{display:none}
+
+/* --- результат (генерирует скрипт) --- */
+.st-result{max-width:920px;margin-top:24px}
+.st-result[hidden]{display:none}
+.st-verdict{background:#fff;border:1px solid var(--line);border-left-width:3px;padding:22px 24px}
+.st-verdict.good{border-left-color:#1f7a33}
+.st-verdict.warn{border-left-color:#8a5d00}
+.st-verdict.blue{border-left-color:var(--blue)}
+.st-verdict.grey{border-left-color:#6d6d6d}
+.st-verdict-tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:2px;font:600 10px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+.st-verdict.good .st-verdict-tag{background:rgba(43,132,62,.13);color:#1f7a33}
+.st-verdict.warn .st-verdict-tag{background:rgba(191,132,0,.16);color:#8a5d00}
+.st-verdict.blue .st-verdict-tag{background:rgba(63,91,255,.12);color:#3f5bff}
+.st-verdict.grey .st-verdict-tag{background:rgba(0,0,0,.07);color:#555}
+.st-verdict h2{margin:0 0 10px;font:600 clamp(22px,2.2vw,30px)/1.1 var(--f-tight);letter-spacing:-.03em;color:#111}
+.st-verdict-text{margin:0;font:400 14px/1.6 var(--f-body);color:#555}
+
+.st-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.st-block{background:#fff;border:1px solid var(--line);padding:20px}
+.st-block h3{margin:0 0 10px;font:600 16px/1.3 var(--f-tight);letter-spacing:-.02em;color:#111}
+.st-block ul,.st-block ol{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px}
+.st-block li{font:400 13px/1.55 var(--f-body);color:#555}
+.st-dorm-note{margin:14px 0 0;font:400 13px/1.5 var(--f-body)}
+.st-dorm-note a{color:#3f5bff;border-bottom:1px solid rgba(63,91,255,.35)}
+.st-dorm-note a:hover{color:#2e46e0;border-color:#2e46e0}
+
+.st-result-foot{background:#fff;border:1px solid var(--line);padding:20px;margin-top:12px}
+.st-result-links{display:flex;gap:10px;flex-wrap:wrap}
+.st-cta-main{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#111;color:#fff;font:600 13px/1 var(--f-body);border-radius:2px;transition:background-color .2s}
+.st-cta-main:hover{background:#2c2c2c}
+.st-cta-light{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #c9c9c9;background:#fff;color:#111;font:500 13px/1 var(--f-body);border-radius:2px;transition:border-color .2s}
+.st-cta-light:hover{border-color:#111}
+.st-cta-ai{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 13px/1 var(--f-body);cursor:pointer;border-radius:2px;transition:background-color .2s,border-color .2s}
+.st-cta-ai:hover{background:#2e46e0;border-color:#2e46e0}
+.st-disclaimer{margin:14px 0 0;font:400 11px/1.65 var(--f-mono);color:#8a8a8a}
+
+/* --- «частые ловушки» (тёмные карточки) --- */
+.st-traps-grid{margin-top:24px}
+.st-trap{border:1px solid var(--line-dark);background:#161616;padding:20px;display:flex;flex-direction:column;transition:border-color .2s}
+.st-trap:hover{border-color:#fff}
+.st-trap-num{font:600 11px var(--f-mono);color:var(--blue-soft);margin-bottom:12px}
+.st-trap h3{margin:0 0 8px;font:600 16px/1.3 var(--f-tight);letter-spacing:-.02em;color:#fff}
+.st-trap p{margin:0;font:400 13px/1.55 var(--f-body);color:rgba(255,255,255,.6)}
+.st-traps-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.st-traps-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #c9c9c9;background:#fff;font:500 13px/1 var(--f-body);color:#111;transition:border-color .2s}
+.st-traps-links a:hover{border-color:#111}
+
+/* --- пейволл-пометка (генерирует mvp-limits.js) --- */
+.mvp-note{max-width:920px;margin:44px 0 0;padding:14px 16px;border:1px dashed #c9c9c9;background:#fff;font:400 12px/1.6 var(--f-mono);color:#8a8a8a}
+.mvp-note b{color:#111;font-weight:600}
+.mvp-note span{display:block;margin-top:4px;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+
+/* --- адаптив --- */
+@media (max-width:640px){
+  .st-form{padding:4px 16px 16px}
+  .st-q{padding:16px 0 14px}
+  .st-verdict{padding:16px}
+  .st-result-links .st-cta-main,.st-result-links .st-cta-light,.st-result-links .st-cta-ai{flex:1 1 100%;justify-content:center}
+  .st-traps-links a{flex:1 1 100%;justify-content:center}
+}

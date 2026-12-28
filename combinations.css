@@ -1,0 +1,51 @@
+/* Направления по комбинациям ЕГЭ · страница в дизайн-системе baseline
+   Классы .subj-* / .combo-* / .card сохранены от оригинала (их читает combinations.js
+   и exam-combos.js), стили новые. */
+
+/* честная плашка о данных */
+.combo-note{margin:0;padding:18px 22px;border:1px solid var(--line);background:#fff;font:400 13px/1.65 var(--f-body);color:#444;max-width:920px}
+
+/* фильтр по предмету */
+.subj-filter{margin:24px 0;padding:18px 20px;background:#fff;border:1px solid var(--line)}
+.subj-filter-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.subj-filter-label{font:600 12px/1.3 var(--f-body);color:#111}
+.subj-filter-count{font:400 11px/1.4 var(--f-mono);color:#8a8a8a}
+.subj-filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.subj-chip{height:32px;padding:7px 13px;font:500 12.5px/1.3 var(--f-body);color:#3d3d3d;background:#fff;border:1px solid #c9c9c9;border-radius:999px;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.subj-chip:hover{border-color:#111}
+.subj-chip.is-active{background:#111;border-color:#111;color:#fff;font-weight:600}
+.subj-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* сетка карточек */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{border:1px solid var(--line);background:#fff;padding:18px 20px;transition:border-color .2s ease}
+.card:hover{border-color:#9c9c9c}
+.card h3{font:600 15.5px/1.3 var(--f-tight);letter-spacing:-.015em;margin:0 0 6px;color:#111}
+.card .muted{color:#8a8a8a;font:400 11px/1.4 var(--f-mono);margin:0 0 10px}
+.card ul{margin:0;padding-left:16px;font:400 13px/1.65 var(--f-body);color:#444}
+.card li{margin:0 0 3px;overflow-wrap:anywhere}
+.card li span{color:#8a8a8a}
+.combo-empty{grid-column:1/-1;padding:40px 18px;border:1px dashed #c9c9c9;background:#fff;color:#8a8a8a;font:500 14px/1.5 var(--f-tight);text-align:center}
+.combo-empty[hidden]{display:none}
+
+/* финальный CTA */
+.combo-cta{margin:26px 0 0;padding:18px 22px;border:1px solid rgba(63,91,255,.35);background:rgba(63,91,255,.06);display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.combo-cta p{margin:0;font:400 13.5px/1.55 var(--f-body);color:#444;max-width:620px}
+.combo-cta p b{color:#111}
+.combo-cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.combo-cta-actions a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font:600 13px/1 var(--f-body);text-decoration:none;text-align:center;transition:background-color .2s}
+.combo-cta-main{background:#111;color:#fff;border:1px solid #111}
+.combo-cta-main:hover{background:#2c2c2c}
+.combo-cta-light{background:#fff;color:#111;border:1px solid #c9c9c9}
+.combo-cta-light:hover{border-color:#111}
+.combo-cta-actions a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* адаптив */
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .subj-filter{padding:14px 16px}
+  .combo-cta{align-items:stretch}
+  .combo-cta-actions{flex-direction:column}
+  .combo-cta-actions a{width:100%}
+}
