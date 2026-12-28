@@ -23,6 +23,10 @@
   const btnOut = document.getElementById('ppmapZoomOut');
   const btnReset = document.getElementById('ppmapReset');
   const btnFind = document.getElementById('ppmapFindMe');
+  const searchInput = document.getElementById('ppmapSearch');
+  const searchList = document.getElementById('ppmapSearchList');
+  const searchClear = document.getElementById('ppmapSearchClear');
+  const searchEmpty = document.getElementById('ppmapSearchEmpty');
 
   const reduceMotion = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -52,6 +56,9 @@
   let hover = null;
   let tipPoint = null;
   let userMarker = null;
+  let searchIndex = [];
+  let searchResults = [];
+  let searchActive = -1;
 
   const keyOf = (p) => p.t + '|' + p.lon + '|' + p.lat + '|' + p.name;
 
@@ -83,6 +90,8 @@
     };
     add(data.vuz, 0);
     add(data.colleges, 1);
+    buildSearchIndex();
+    if (searchInput) searchInput.disabled = false;
     geojson = {
       type: 'FeatureCollection',
       features: allPoints.map((p) => ({
@@ -499,6 +508,174 @@
       announceMap('Рядом с центром карты нет точки');
     }
   }
+
+  /* ---------- поиск по карте ---------- */
+  const TRANSLIT = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+  function normSearch(v) {
+    return String(v || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+  }
+  function translitSearch(v) {
+    let out = '';
+    const src = String(v || '').toLowerCase();
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      out += (TRANSLIT[ch] !== undefined ? TRANSLIT[ch] : ch);
+    }
+    return normSearch(out);
+  }
+  const SEARCH_ALIASES = { 'Колледж Архитектуры, Дизайна и Реинжиниринга № 26': '26 КАДР КАДР 26' };
+  function buildSearchIndex() {
+    searchIndex = [];
+    for (let i = 0; i < allPoints.length; i++) {
+      const p = allPoints[i];
+      searchIndex.push({
+        p: p,
+        n: normSearch(p.name) + (SEARCH_ALIASES[p.name] ? ' ' + normSearch(SEARCH_ALIASES[p.name]) + ' ' + translitSearch(SEARCH_ALIASES[p.name]) : ''),
+        c: normSearch(p.city),
+        nl: translitSearch(p.name),
+        cl: translitSearch(p.city),
+        tn: p.t === 0 ? 'вуз вузы институт университет академия' : 'колледж колледжи техникум училище спо'
+      });
+    }
+  }
+  function scoreSearchItem(it, tokens, q) {
+    const hay = it.n + ' ' + it.c + ' ' + it.nl + ' ' + it.cl + ' ' + it.tn;
+    for (let i = 0; i < tokens.length; i++) {
+      if (hay.indexOf(tokens[i]) === -1) return 0;
+    }
+    let score = 1;
+    if (it.n === q) score += 120;
+    else if (it.nl === q) score += 110;
+    else if (it.n.indexOf(q) === 0 || it.nl.indexOf(q) === 0) score += 70;
+    else if ((' ' + it.n).indexOf(' ' + q) !== -1) score += 55;
+    else if (it.n.indexOf(q) !== -1) score += 30;
+    if (it.c === q || it.cl === q) score += 25;
+    else if (it.c.indexOf(q) === 0 || it.cl.indexOf(q) === 0) score += 18;
+    if (it.p.t === 0) score += 2;
+    score -= Math.min(20, it.p.name.length / 14);
+    return score;
+  }
+  function doSearch() {
+    if (!searchInput || !searchList) return;
+    const raw = searchInput.value.trim();
+    if (searchClear) searchClear.hidden = !raw;
+    if (!raw) { hideSearch(true); return; }
+    const q = normSearch(raw);
+    const tokens = q.split(' ').filter(Boolean);
+    if (!tokens.length) { hideSearch(true); return; }
+    const scored = [];
+    for (let i = 0; i < searchIndex.length; i++) {
+      const sc = scoreSearchItem(searchIndex[i], tokens, q);
+      if (sc > 0) scored.push([sc, searchIndex[i].p]);
+    }
+    scored.sort((a, b) => (b[0] - a[0]) || (a[1].name.length - b[1].name.length) || a[1].name.localeCompare(b[1].name, 'ru'));
+    searchResults = scored.slice(0, 8).map((x) => x[1]);
+    renderSearchResults();
+  }
+  function renderSearchResults() {
+    if (!searchList) return;
+    searchList.textContent = '';
+    searchActive = -1;
+    if (searchEmpty) searchEmpty.hidden = searchResults.length > 0 || !searchInput.value.trim();
+    if (!searchResults.length) {
+      searchList.hidden = true;
+      searchInput.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    searchResults.forEach((p, idx) => {
+      const li = document.createElement('li');
+      li.className = 'ppmap__sug';
+      li.id = 'ppmapSug' + idx;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ppmap__sugbtn';
+      btn.tabIndex = -1;
+      const dot = document.createElement('span');
+      dot.className = 'ppmap__sugdot ' + (p.t === 0 ? 'ppmap__sugdot--vuz' : 'ppmap__sugdot--col');
+      dot.setAttribute('aria-hidden', 'true');
+      const nm = document.createElement('span');
+      nm.className = 'ppmap__sugname';
+      nm.textContent = p.name;
+      const meta = document.createElement('span');
+      meta.className = 'ppmap__sugmeta';
+      meta.textContent = (p.city ? p.city + ' · ' : '') + (p.t === 0 ? 'вуз' : 'колледж');
+      btn.appendChild(dot); btn.appendChild(nm); btn.appendChild(meta);
+      li.appendChild(btn);
+      li.addEventListener('mouseenter', () => { setSearchActive(idx, true); });
+      btn.addEventListener('click', (ev) => { ev.preventDefault(); chooseSearchResult(idx); });
+      searchList.appendChild(li);
+    });
+    searchList.hidden = false;
+    searchInput.setAttribute('aria-expanded', 'true');
+  }
+  function setSearchActive(idx, preview) {
+    if (!searchResults.length) return;
+    idx = (idx + searchResults.length) % searchResults.length;
+    searchActive = idx;
+    const items = searchList ? searchList.querySelectorAll('.ppmap__sug') : [];
+    for (let i = 0; i < items.length; i++) items[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    if (searchInput) searchInput.setAttribute('aria-activedescendant', 'ppmapSug' + idx);
+    const el = items[idx];
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+    if (preview && map && loaded && searchResults[idx]) {
+      const p = searchResults[idx];
+      map.flyTo(flyOpts({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 9.5) }));
+    }
+  }
+  function chooseSearchResult(idx) {
+    const p = searchResults[idx];
+    if (!p || !map || !loaded) return;
+    selectPoint(p, false);
+    map.flyTo(flyOpts({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 10.5) }));
+    if (searchInput) searchInput.value = p.name;
+    hideSearch(true);
+    setHint('Нашли: ' + p.name + (p.city ? ' — ' + p.city : '') + '. Точка выделена на карте.');
+    if (window.innerWidth < 760 && container.scrollIntoView) {
+      try { container.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' }); } catch (err) { container.scrollIntoView(); }
+    }
+  }
+  function hideSearch(keepValue) {
+    if (searchList) searchList.hidden = true;
+    if (searchEmpty) searchEmpty.hidden = true;
+    if (searchInput) {
+      searchInput.setAttribute('aria-expanded', 'false');
+      searchInput.removeAttribute('aria-activedescendant');
+    }
+    searchActive = -1;
+    if (!keepValue && searchInput) searchInput.value = '';
+    if (searchClear) searchClear.hidden = !searchInput || !searchInput.value;
+  }
+  function bindSearch() {
+    if (!searchInput || !searchList) return;
+    searchInput.addEventListener('input', doSearch);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (searchResults.length) setSearchActive(searchActive + 1, true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (searchResults.length) setSearchActive(searchActive - 1, true);
+      } else if (e.key === 'Enter') {
+        if (searchResults.length) {
+          e.preventDefault();
+          chooseSearchResult(searchActive >= 0 ? searchActive : 0);
+        }
+      } else if (e.key === 'Escape') {
+        if (!searchList.hidden) { e.preventDefault(); hideSearch(true); }
+        else { hideSearch(false); }
+      }
+    });
+    searchInput.addEventListener('focus', () => { if (searchInput.value.trim()) doSearch(); });
+    if (searchClear) searchClear.addEventListener('click', () => { hideSearch(false); searchInput.focus(); });
+    document.addEventListener('click', (e) => {
+      const box = document.getElementById('ppmapSearchBox');
+      if (box && !box.contains(e.target) && !searchList.hidden) hideSearch(true);
+    });
+  }
+
+  bindSearch();
 
   /* ---------- ленивая загрузка ---------- */
   if ('IntersectionObserver' in window) {

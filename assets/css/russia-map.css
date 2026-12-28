@@ -373,3 +373,43 @@
   .ppmap__zoom button{width:44px;height:44px}
   .pp-footer__inner{font-size:13px}
 }
+
+/* ---------- поиск по карте (вуз/колледж/город) ---------- */
+.ppmap__search{ position: relative; max-width: 420px; margin: 0 0 18px; }
+.ppmap__searchbox{ position: relative; display: flex; align-items: center; }
+.ppmap__searchicon{ position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--pp-text-secondary); pointer-events: none; }
+.ppmap__searchinput{
+  width: 100%; height: 44px; padding: 0 38px 0 36px; border: 1px solid var(--pp-border-strong); border-radius: 10px;
+  background: var(--pp-surface); color: var(--pp-text);
+  font: 400 14px/1.3 "Google Sans", Arial, Helvetica, sans-serif; outline: none; appearance: none; -webkit-appearance: none;
+}
+.ppmap__searchinput::placeholder{ color: var(--pp-text-muted); }
+.ppmap__searchinput:hover{ border-color: var(--pp-text); }
+.ppmap__searchinput:focus{ border-color: var(--pp-accent); box-shadow: 0 0 0 2px rgba(126,149,255,.35); }
+.ppmap__searchinput::-webkit-search-cancel-button{ display: none; }
+.ppmap__searchinput:disabled{ opacity: .55; cursor: progress; }
+.ppmap__searchclear{
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--pp-text-secondary); font: 400 20px/1 Arial, sans-serif; cursor: pointer;
+}
+.ppmap__searchclear:hover{ background: var(--pp-surface-muted); color: var(--pp-text); }
+.ppmap__searchclear[hidden]{ display: none; }
+.ppmap__suggest{
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px; list-style: none;
+  background: #1c1c1c; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45);
+  max-height: 320px; overflow: auto;
+}
+.ppmap__suggest[hidden]{ display: none; }
+.ppmap__sug{ margin: 0; }
+.ppmap__sugbtn{
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: #fff; text-align: left; font: 400 13.5px/1.35 "Google Sans", Arial, Helvetica, sans-serif; cursor: pointer;
+}
+.ppmap__sugbtn:hover, .ppmap__sug[aria-selected="true"] .ppmap__sugbtn{ background: rgba(255,255,255,.09); }
+.ppmap__sugdot{ flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; margin-right: 2px; }
+.ppmap__sugdot--vuz{ background: #ff5f56; }
+.ppmap__sugdot--col{ background: #9aa0a6; }
+.ppmap__sugname{ font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+.ppmap__sugmeta{ flex-basis: 100%; padding-left: 16px; color: rgba(255,255,255,.55); font-size: 12px; }
+.ppmap__searcherror{ margin: 8px 0 0; font: 400 12.5px/1.45 "Google Sans", Arial, Helvetica, sans-serif; color: rgba(255,255,255,.55); }
+.ppmap__searcherror[hidden]{ display: none; }

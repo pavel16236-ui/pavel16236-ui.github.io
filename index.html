@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="stylesheet" href="/baseline.css">
-<link rel="stylesheet" href="/assets/css/russia-map.css?v=13">
+<link rel="stylesheet" href="/assets/css/russia-map.css?v=14">
 <link rel="stylesheet" href="/ai.css">
 </head>
 <body class="page">
@@ -306,6 +306,15 @@
             <span class="ppmap__kicker"><i aria-hidden="true"></i>Карта · вузы и колледжи</span>
             <h2 class="ppmap__title" id="ppmapTitle">1 660 вузов и 4 877 колледж — на одной карте</h2>
             <p class="ppmap__lead">От Калининграда до Чукотки: 1 595 города и населённых пункта.</p>
+            <div class="ppmap__search" id="ppmapSearchWrap">
+              <div class="ppmap__searchbox" id="ppmapSearchBox">
+                <svg class="ppmap__searchicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input id="ppmapSearch" class="ppmap__searchinput" type="search" placeholder="Найди вуз, колледж или город…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ppmapSearchList" aria-autocomplete="list" aria-label="Поиск по карте: вуз, колледж или город" disabled>
+                <button type="button" class="ppmap__searchclear" id="ppmapSearchClear" aria-label="Очистить поиск" hidden>×</button>
+                <ul class="ppmap__suggest" id="ppmapSearchList" role="listbox" aria-label="Найденные вузы и колледжи" hidden></ul>
+              </div>
+              <p class="ppmap__searcherror" id="ppmapSearchEmpty" hidden>Ничего не нашли — попробуй название короче или только город.</p>
+            </div>
             <div class="ppmap__stats">
               <div class="ppmap__stat">
                 <div class="ppmap__statnum"><span class="ppmap__dot ppmap__dot--vuz" aria-hidden="true"></span><b id="ppmapVuzCount">1 660</b></div>
