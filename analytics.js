@@ -331,7 +331,6 @@
       (l.official_sources || []).slice(0, 3).forEach(function (s) {
         if (s && s.url) links += '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Источник вуза ↗</a>';
       });
-      if (l.list_url) links += '<a href="' + esc(l.list_url) + '" target="_blank" rel="noopener noreferrer">Список на Поступашкине ↗</a>';
       links += '<button type="button" class="an-copy" data-copy-list="' + l.id + '">Скопировать ссылку</button>';
       var isOpen = !!state.openLists[l.id];
       return '<details class="an-group" data-list="' + l.id + '"' + (isOpen ? ' open' : '') + '>' +
