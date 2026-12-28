@@ -513,7 +513,8 @@ function render(){
     const srcUrl=PP_ORDER_URLS[v[0]]||SRCLINK[v[0]]||ADM[v[0]]||'';
     const ord=PP_ORDERS[v[0]];
     const srcLabel=ord?('приказ № '+ord):'приказ № не указан';
-    const srcBadge=v[7]?(srcUrl?'<a class="fc-src" href="'+esc(srcUrl)+'" target="_blank" rel="noopener noreferrer" title="Первоисточник вуза">'+esc(srcLabel)+' '+FC_ICON.external+'</a>':'<span class="fc-src">'+esc(srcLabel)+'</span>'):'';
+    const gosMin=v[7]&&v[19]&&String(v[19]).indexOf('Госуслуги, 2026')>=0;
+    const srcBadge=gosMin?'<span class="fc-src" title="Минимальный проходной балл по направлению из API Госуслуг; это не приказ о зачислении">Госуслуги · мин. балл по направлению</span>':(v[7]?(srcUrl?'<a class="fc-src" href="'+esc(srcUrl)+'" target="_blank" rel="noopener noreferrer" title="Первоисточник вуза">'+esc(srcLabel)+' '+FC_ICON.external+'</a>':'<span class="fc-src">'+esc(srcLabel)+'</span>'):'');
     const vpLink = VP[v[0]] ? '<a href="'+esc(VP[v[0]])+'">О вузе</a>' : '';
     const admLink = ADM[v[0]] ? '<a href="'+esc(ADM[v[0]])+'" target="_blank" rel="noopener">Сайт вуза '+FC_ICON.external+'</a>' : '';
     const years=[[v[4],'2023'],[v[5],'2024'],[v[6],'2025'],[v[7],'2026']].map(([s,y])=>'<span class="fc-year'+(y==='2026'?' fc-year-now':'')+'"><i>'+y+'</i><b>'+esc(fcVal(s))+'</b></span>').join('');
