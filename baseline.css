@@ -49,7 +49,7 @@ img{max-width:100%;display:block}
 /* ---------- fixed chrome ---------- */
 .chrome{position:fixed;inset:0 0 auto 0;height:0;z-index:100;color:#111;pointer-events:none;--cta:310px;--line:rgba(0,0,0,.14);--hover-line:rgba(0,0,0,.1)}
 .chrome>*{pointer-events:auto}
-.chrome::before{content:"";position:absolute;left:0;right:0;top:0;height:126px;background:var(--chrome-bg,#f4f4f2);opacity:0;transition:opacity .28s ease;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 76%,transparent 100%)}
+.chrome::before{content:"";position:absolute;left:0;right:0;top:0;height:126px;background:var(--chrome-bg,#f4f4f2);opacity:0;transition:opacity .28s ease,background-color .25s ease;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 76%,transparent 100%)}
 .chrome.is-scrolled::before{opacity:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .chrome.is-dark{color:#fff;--line:rgba(255,255,255,.17);--hover-line:rgba(255,255,255,.1);--chrome-bg:#131313}
 .chrome.is-dark .btn--solid{background:#fff;color:#111}
@@ -717,6 +717,5 @@ body.page:not(.is-inner) .chrome__clock{display:none}
   .hero__left{padding-top:clamp(290px,48vh,432px);padding-bottom:clamp(54px,9vh,100px)}
 }
 
-body.page:not(.is-inner) .chrome::before{display:none}
 
 body.page:not(.is-inner) .chrome:not(.is-dark) .chrome__ctas .btn--soft{background:#b9b9b9;color:#111}

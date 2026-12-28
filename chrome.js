@@ -12,6 +12,12 @@
   const footer = $("#footer");
   const clockEl = $("#clock");
   let ticking = false;
+  const sectionBg = new WeakMap();
+  function bgOf(s) {
+    let c = sectionBg.get(s);
+    if (c === undefined) { c = getComputedStyle(s).backgroundColor || ""; sectionBg.set(s, c); }
+    return c;
+  }
 
   function updateChrome() {
     ticking = false;
@@ -24,12 +30,22 @@
         if (cr.height > 0 && cr.top > 92) probe = Math.round(cr.top) + 2;
       }
     }
-    let theme = "light";
+    let theme = "light", bg = "", heroBg = "";
     for (const s of sections) {
-      if (s.id === "top" || s.classList.contains("hero")) continue;
       const r = s.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) { theme = s.dataset.theme || "light"; break; }
+      if (r.top <= probe && r.bottom > probe) {
+        const isHero = s.id === "top" || s.classList.contains("hero");
+        const c = bgOf(s);
+        const usable = c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent";
+        if (isHero) { if (usable) heroBg = c; continue; }
+        theme = s.dataset.theme || "light";
+        if (usable) bg = c;
+        break;
+      }
     }
+    if (!bg && heroBg) bg = heroBg;
+    if (!bg) bg = theme === "dark" ? "#131313" : "#f4f4f2";
+    chrome.style.setProperty("--chrome-bg", bg);
     chrome.classList.toggle("is-dark", theme === "dark");
     chrome.classList.toggle("is-scrolled", y > 80);
     if (footer) {
