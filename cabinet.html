@@ -66,15 +66,15 @@
   <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
 </div>
 
-<main class="pg pg--dark" id="main" data-theme="dark">
+<main class="pg" id="main">
   <div class="pg-head">
-    <p class="label label--light">(03 — Личный кабинет · приём-2027 · без регистрации)</p>
+    <p class="label label--dark">(03 — Личный кабинет · приём-2027 · без регистрации)</p>
     <h1>Мой маршрут поступления</h1>
     <p class="lead cab-lead">Слева — шаги пути, в центре — экзамены, баллы, города и форма обучения, справа — твой выбор и маршрут из 5 вузов. Всё сохраняется в этом браузере.</p>
     <div class="cab-head-actions">
-      <a class="btn btn--white" href="/catalog.html">Подобрать вуз <span aria-hidden="true">→</span></a>
-      <a class="btn btn--white-line" href="#cabPlanCard">Мой выбор</a>
-      <button type="button" class="btn btn--white-line" id="cabParentToggle">Я родитель</button>
+      <a class="btn btn--solid" href="/catalog.html">Подобрать вуз <span aria-hidden="true">→</span></a>
+      <a class="btn btn--soft" href="#cabPlanCard">Мой выбор</a>
+      <button type="button" class="btn btn--soft" id="cabParentToggle">Я родитель</button>
     </div>
     <div class="cab-hero-stats" aria-label="Сводка профиля">
       <div><b id="cabStatScore">—</b><span>баллов</span></div>
@@ -263,8 +263,8 @@
           <span id="cabBuildHint">Выбери параметры — и соберём маршрут из 5 вузов.</span>
         </div>
         <div class="cab-build-actions">
-          <button type="button" class="btn btn--white" id="cabBuildBtn" disabled>Собрать маршрут <span aria-hidden="true">→</span></button>
-          <button type="button" class="btn btn--white-line" id="cabResetBtn">Сбросить правки</button>
+          <button type="button" class="btn btn--solid" id="cabBuildBtn" disabled>Собрать маршрут <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn--soft" id="cabResetBtn">Сбросить правки</button>
         </div>
       </section>
     </section>
@@ -338,7 +338,7 @@
         <span class="cab-kicker">Следующий шаг</span>
         <h2 id="cabNextTitle">Подбери 5 вузов под свой набор ЕГЭ</h2>
         <p id="cabNextDesc">Проверь ориентиры проходных баллов 2026 года и распредели программы на надёжные, сбалансированные и амбициозные.</p>
-        <a class="btn btn--white" id="cabNextLink" href="/catalog.html">Открыть каталог <span aria-hidden="true">→</span></a>
+        <a class="btn btn--solid" id="cabNextLink" href="/catalog.html">Открыть каталог <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="cab-card cab-ready-card">
@@ -420,5 +420,7 @@
 <script src="/cabinet.js?v=20261222preview1" defer></script>
 <script src="/chance.js?v=20261222preview1" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
+<div class="cab-cursor" id="cabCursor" aria-hidden="true">↗</div>
+<script src="/cabinet-cursor.js?v=20261228a" defer></script>
 </body>
 </html>
