@@ -622,8 +622,9 @@ textarea.field{height:auto;min-height:96px;padding:10px 12px;line-height:1.5}
 .aud-card__tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:88px;height:88px;background:#111;color:#fff;margin-bottom:18px;flex:0 0 auto}
 .aud-card__tile b{font:600 28px/1 var(--f-tight);letter-spacing:-.05em}
 .aud-card__tile small{margin-top:5px;font:400 8px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.aud-card__tile--word b{font:italic 600 34px/1 var(--f-serif)}
-.aud-card__tile--word small{font:italic 400 11px/1 var(--f-serif);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.85)}
+.aud-card__tile--word{display:grid;grid-auto-flow:column;align-items:baseline;justify-content:center;align-content:center;padding:0 3px 1px}
+.aud-card__tile--word b{font:700 50px/.74 "Google Sans Display","Google Sans",Arial,sans-serif;letter-spacing:-.045em;margin-left:-.02em}
+.aud-card__tile--word small{font:500 12.8px/1 "Google Sans",Arial,sans-serif;letter-spacing:-.005em;text-transform:none;color:#fff;margin:0 0 0 -1.35em}
 .aud-card__title{display:block;font:600 19px/1.25 var(--f-tight);letter-spacing:-.02em;color:#111}
 .aud-card__desc{display:block;margin-top:8px;font:400 13.5px/1.55 var(--f-body);color:#555}
 .aud-card__go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:20px;font:600 13px/1 var(--f-body);color:#111;border-bottom:1px solid #bbb;padding-bottom:2px}
