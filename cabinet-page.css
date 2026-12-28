@@ -836,3 +836,9 @@ body.cab-page :focus-visible{outline:2px solid #111!important;outline-offset:2px
 .cab-app .cab-acc-item.is-current .cab-acc-head:hover .cab-acc-title{color:#111}
 .cab-app .cab-acc-item.is-current .cab-acc-now{background:#111;color:#fff;border:0;padding:3px 5px;font:600 7.5px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .cab-app .cab-acc-item.is-current .cab-acc-count{background:#fff;border-color:#bbb;color:#111}
+
+/* левая колонка с путём всегда видна при скролле середины */
+@media (min-width:901px){
+  .cab-app .cab-left{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding-right:2px}
+}
+.cab-mid .cab-panel{scroll-margin-top:92px}

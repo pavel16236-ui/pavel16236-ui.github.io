@@ -531,6 +531,21 @@
       window.__wizAccKey = view + ':' + currentAcc;
       accOpen = currentAcc;
       renderAccordion();
+      var leftBox = document.querySelector('.cab-left');
+      var curItem = leftBox && leftBox.querySelector('.cab-acc-item.is-current');
+      if (leftBox && curItem) {
+        var itTop = curItem.offsetTop - leftBox.offsetTop;
+        var itBottom = itTop + curItem.offsetHeight;
+        if (itTop < leftBox.scrollTop + 6) leftBox.scrollTop = Math.max(0, itTop - 8);
+        else if (itBottom > leftBox.scrollTop + leftBox.clientHeight - 6) leftBox.scrollTop = itBottom - leftBox.clientHeight + 8;
+      }
+    }
+  }
+
+  function focusWizardPanel() {
+    var el = document.querySelector('.cab-mid .cab-panel:not([hidden])');
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ behavior: (window.PP && PP.reduced && PP.reduced()) ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
     }
   }
 
@@ -2175,18 +2190,18 @@
     var wPrev = $('cabWizardPrev');
     if (wPrev) wPrev.addEventListener('click', function () {
       var i = WIZ_STEPS.indexOf(wizardStep());
-      if (i > 0) { state.focusStep = WIZ_STEPS[i - 1]; state.wizardView = 'step'; renderPath(); renderWizard(); renderRoute(); }
+      if (i > 0) { state.focusStep = WIZ_STEPS[i - 1]; state.wizardView = 'step'; renderPath(); renderWizard(); renderRoute(); focusWizardPanel(); }
     });
     var wNext = $('cabWizardNext');
     if (wNext) wNext.addEventListener('click', function () {
       var i = WIZ_STEPS.indexOf(wizardStep());
       if (i < WIZ_STEPS.length - 1) {
-        state.focusStep = WIZ_STEPS[i + 1]; state.wizardView = 'step'; renderPath(); renderWizard(); renderRoute();
+        state.focusStep = WIZ_STEPS[i + 1]; state.wizardView = 'step'; renderPath(); renderWizard(); renderRoute(); focusWizardPanel();
       } else { enterResult(); }
     });
     var wEdit = $('cabEditChoice');
     if (wEdit) wEdit.addEventListener('click', function () {
-      state.wizardView = 'step'; state.focusStep = wizardStep(); renderPath(); renderWizard(); renderRoute();
+      state.wizardView = 'step'; state.focusStep = wizardStep(); renderPath(); renderWizard(); renderRoute(); focusWizardPanel();
     });
     var buildBtn = $('cabBuildBtn');
     if (buildBtn) buildBtn.addEventListener('click', function () {
