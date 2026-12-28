@@ -664,3 +664,52 @@ textarea.field{height:auto;min-height:96px;padding:10px 12px;line-height:1.5}
 @media(max-width:599px){
   .ppmap__attr{font-size:8.5px;top:4px;right:5px}
 }
+
+/* ---------- типографика и переносы: правки аудита ---------- */
+/* Заголовок hero: держим 4 строки на десктопе без висячего «гарантий.» */
+@media (min-width:1181px){
+  .hero__title--slogan{font-size:clamp(42px,6.35vw,100px)}
+}
+@media (min-width:961px) and (max-width:1180px){
+  .hero__title--slogan{font-size:clamp(42px,5.9vw,70px)}
+}
+@media (min-width:901px) and (max-width:960px){
+  .hero__title--slogan{font-size:clamp(40px,5.35vw,52px)}
+}
+/* Ссылки в левой колонке не рвём по дефису и не оставляем стрелку на новой строке */
+.hero__left .hero__soft a{white-space:nowrap}
+/* Короткая высота окна (ноутбуки 1366×768, 1280×720): сайдбар и кнопки поднимаются,
+   статистика не наезжает на часы */
+@media (min-width:901px){
+  .chrome{--cta:calc(clamp(304px,calc(67.8vh - 178px),432px) - 122px)}
+  .hero__left{padding-top:clamp(304px,calc(67.8vh - 178px),432px);padding-bottom:clamp(76px,calc(66.7vh - 480px),120px)}
+}
+/* Кейсы: на 901–1080 px одна колонка, макеты не сжимаются в столбик по 2 буквы */
+@media (min-width:901px) and (max-width:1080px){
+  .cases{gap:78px;margin-top:64px}
+  .case{grid-template-columns:1fr;gap:24px}
+  .case__pin{position:static;gap:13px}
+  .case__desc{max-width:none}
+  .case__title{font-size:28px}
+}
+/* Строка «три шага — и всё ясно.» масштабируется по ширине контента и не обрезается */
+@media (min-width:901px){
+  .standout__content{container-type:inline-size}
+  .standout__serif{font-size:clamp(44px,9.2cqw,112px)}
+}
+/* Числа не разрываются и не переносятся внутри плиток */
+.viz-tile strong,.hero__stats strong,.facts strong,.case__stats strong,.ppmap__statnum b{white-space:nowrap}
+@media (max-width:599px){
+  .viz-tile strong{font-size:clamp(16px,5.2vw,21px)}
+}
+/* Висячие последние слова и короткие заголовки */
+p,li,.faq-item__body,.aud-card__desc,.case__desc,.step p,.principle p,.cta__note p,.faq-card p,.footer__phil p{text-wrap:pretty}
+h1,h2,h3,.faq-item summary{text-wrap:balance}
+
+/* Главная: убираем часы (перекрывали метрики) и не даём метрикам вылезать на низких экранах */
+body.page:not(.is-inner) .chrome__clock{display:none}
+@media (min-width:901px){
+  .hero__left{padding-top:clamp(290px,48vh,432px);padding-bottom:clamp(54px,9vh,100px)}
+}
+
+body.page:not(.is-inner) .chrome::before{display:none}
