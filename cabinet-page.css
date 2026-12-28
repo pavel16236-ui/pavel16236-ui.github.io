@@ -842,3 +842,9 @@ body.cab-page :focus-visible{outline:2px solid #111!important;outline-offset:2px
   .cab-app .cab-left{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding-right:2px}
 }
 .cab-mid .cab-panel{scroll-margin-top:92px}
+
+/* выбранная стратегия — чистый белый с чёрной рамкой, без холодного оттенка */
+.cab-app .cab-strategy button.on{background:#ffffff!important;border:2px solid #111!important;box-shadow:none!important;color:#111!important}
+.cab-app .cab-strategy button.on b{color:#111!important}
+.cab-app .cab-strategy button.on small{color:#555!important}
+body.cab-page .cab-app .cab-strategy button.on{background:#ffffff!important;border:2px solid #111!important}
