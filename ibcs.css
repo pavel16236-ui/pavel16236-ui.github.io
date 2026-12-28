@@ -1,0 +1,99 @@
+/* ============================================================
+   IBCS (International Business Communication Standards) · SUCCESS
+   Единая семантика для дашбордов 5×5:
+   - Факт (Actual)      — чёрный / основной тёмный
+   - Прошлый год (PY)   — серый
+   - План / ориентир    — светло-серый / пунктир
+   - Благоприятное Δ    — зелёный
+   - Неблагоприятное Δ  — красный
+   Принципы: Say (заголовок-вывод), Unify (одни цвета и единицы),
+   Condense (плотно, без украшений), Check (данные и единицы),
+   Express (тип графика по задаче), Simplify (меньше декора),
+   Structure (логичный порядок чтения).
+   ============================================================ */
+:root{
+  --ibcs-actual:#111;
+  --ibcs-accent:#3f5bff;
+  --ibcs-py:#8a8a8a;
+  --ibcs-plan:#c9c9c9;
+  --ibcs-pos:#1d6b3c;
+  --ibcs-neg:#b33a3a;
+  --ibcs-ink:#111;
+  --ibcs-muted:#666;
+  --ibcs-line:#e3e3e3;
+  --ibcs-bg:#fff;
+  --ibcs-panel:#fafafa;
+}
+.ibcs-legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;
+  margin:0 0 16px;padding:9px 12px;
+  border:1px solid var(--ibcs-line);background:var(--ibcs-panel);
+  font:400 10.5px/1.5 var(--f-mono);color:var(--ibcs-muted);
+}
+.ibcs-legend b{color:var(--ibcs-ink);font-weight:600}
+.ibcs-legend span{display:inline-flex;align-items:center;white-space:nowrap}
+.ibcs-legend i{
+  display:inline-block;width:10px;height:10px;margin-right:6px;
+  border:1px solid var(--ibcs-ink);background:var(--ibcs-ink);
+  flex:0 0 auto;
+}
+.ibcs-legend i.py{background:var(--ibcs-py);border-color:var(--ibcs-py)}
+.ibcs-legend i.plan{background:repeating-linear-gradient(135deg,#fff 0 2px,#c9c9c9 2px 4px);border-color:#aaa}
+.ibcs-legend i.pos{background:var(--ibcs-pos);border-color:var(--ibcs-pos)}
+.ibcs-legend i.neg{background:var(--ibcs-neg);border-color:var(--ibcs-neg)}
+.ibcs-stamp{
+  margin-left:auto;color:#888;font:400 10px/1.5 var(--f-mono);
+  white-space:nowrap;
+}
+
+/* --- Puls: график в светлой нотации IBCS (факт — тёмная линия, без градиентной заливки) --- */
+.puls-panel--chart{background:#fff!important;border-color:var(--ibcs-line)!important;color:var(--ibcs-ink)!important}
+.puls-panel--chart .puls-sec-sub{color:var(--ibcs-muted)!important}
+.puls-panel--chart .puls-tab{background:#fff;border-color:#c9c9c9;color:#333}
+.puls-panel--chart .puls-tab:hover{border-color:#111;color:#111}
+.puls-panel--chart .puls-tab.active{background:#111;color:#fff;border-color:#111}
+.puls-panel--chart .puls-peaks{color:#333}
+.puls-peak{border-color:#d6d6d6!important;background:#fafafa!important;color:#444!important}
+.puls-peak b{color:#111!important}
+.puls-peak.main,.puls-peak.priority{border-color:#111!important;color:#111!important}
+.puls-panel--chart .puls-chart-legend{color:#666}
+.puls-panel--chart .puls-lg-item{color:#666!important}
+.puls-panel--chart .puls-lg-line{background:#111!important}
+.puls-panel--chart .puls-lg-dash{border-color:#8a8a8a!important}
+.puls-panel--chart .puls-lg-dot{background:#111!important}
+.puls-panel--chart .puls-chart-note{color:var(--ibcs-muted)!important}
+.puls-panel--chart .puls-tip{background:#fff!important;border-color:#d0d0d0!important;color:#111!important;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.puls-panel--chart .puls-tip b{color:#111!important}
+.puls-panel--chart .puls-tab-label{color:#666}
+.puls-panel--chart .puls-toolbar,.puls-panel--chart .puls-level-tabs{color:#666}
+
+/* --- Cabinet: KPI-блок в нотации «Факт» + единицы --- */
+.cab-app .cab-hero-stats.ibcs-kpis>div{
+  position:relative;background:#fff;border:1px solid var(--ibcs-line);
+  border-top:2px solid var(--ibcs-actual);padding:14px 16px;
+}
+.cab-app .cab-hero-stats.ibcs-kpis>div::before{
+  content:"Факт · профиль";
+  display:block;margin-bottom:7px;
+  font:600 9px/1.2 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:#777;
+}
+.cab-app .cab-hero-stats.ibcs-kpis b{
+  display:block;font:700 30px/1 var(--f-tight);letter-spacing:-.04em;
+  color:var(--ibcs-actual);font-variant-numeric:tabular-nums;text-align:left;
+}
+.cab-app .cab-hero-stats.ibcs-kpis span{
+  display:block;margin-top:5px;font:400 11px/1.3 var(--f-body);color:#666;text-align:left;
+}
+.cab-app .cab-plan-item,.cab-app .cab-route-vuz{
+  border-left:2px solid var(--ibcs-actual);
+}
+.cab-app .cab-col-head b{color:var(--ibcs-actual)}
+
+/* --- Analytics: убираем декоративный синий с уровня, оставляем цвет только для смысла --- */
+.an-chip--level{border-color:#ddd!important;background:#fafafa!important;color:#555!important}
+.analytics-page .an-filters,.an-filters{background:#fff}
+
+@media (max-width:760px){
+  .ibcs-legend{gap:6px 12px;padding:8px 10px}
+  .ibcs-stamp{margin-left:0;flex-basis:100%;white-space:normal}
+}

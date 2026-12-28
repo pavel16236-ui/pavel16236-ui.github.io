@@ -248,7 +248,7 @@
     var w = Math.max(280, Math.floor(box.clientWidth || (box.parentNode && box.parentNode.clientWidth) || 680));
     var mobile = w < 520;
     var h = mobile ? 230 : 290;
-    var padL = mobile ? 48 : 56, padR = mobile ? 10 : 18, padT = 26, padB = 30;
+    var padL = mobile ? 48 : 56, padR = mobile ? 10 : 18, padT = 38, padB = 30;
     var plotW = w - padL - padR;
     var plotH = h - padT - padB;
     var maxV = 0;
@@ -263,22 +263,21 @@
 
     var parts = [];
     parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="График подачи согласий по датам">');
-    parts.push('<defs><linearGradient id="pulsArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e95ff" stop-opacity=".62"/><stop offset="1" stop-color="#7e95ff" stop-opacity=".06"/></linearGradient></defs>');
 
     // Горизонтальная сетка и подписи Y
     for (var t = 0; t <= ticks; t++) {
       var v = step * t;
       var yy = yOf(v);
-      parts.push('<line x1="' + padL + '" x2="' + (w - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (t === 0 ? 'rgba(255,255,255,.30)' : 'rgba(255,255,255,.12)') + '" stroke-width="1"/>');
-      parts.push('<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="' + (mobile ? 9.5 : 10.5) + '" fill="rgba(255,255,255,.55)">' + esc(fmtTick(v)) + '</text>');
+      parts.push('<line x1="' + padL + '" x2="' + (w - padR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + (t === 0 ? '#8a8a8a' : '#e8e8e8') + '" stroke-width="1"/>');
+      parts.push('<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="' + (mobile ? 9.5 : 10.5) + '" fill="#555">' + esc(fmtTick(v)) + '</text>');
     }
 
-    // Область и линия
+    parts.push('<text x="' + padL + '" y="14" font-size="' + (mobile ? 9 : 9.5) + '" fill="#666" font-family="Inter,Arial,sans-serif">заявлений с согласием, шт.</text>');
+
+    // Линия фактических значений (IBCS: без декоративной заливки)
     var line = '';
     for (var j = 0; j < n; j++) line += (j ? 'L' : 'M') + xOf(j).toFixed(1) + ' ' + yOf(series[j]).toFixed(1) + ' ';
-    var area = 'M' + xOf(0).toFixed(1) + ' ' + yOf(0).toFixed(1) + ' ' + line.replace(/^M/, 'L') + 'L' + xOf(n - 1).toFixed(1) + ' ' + yOf(0).toFixed(1) + ' Z';
-    parts.push('<path d="' + area + '" fill="url(#pulsArea)"/>');
-    parts.push('<path d="' + line + '" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    parts.push('<path d="' + line + '" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'); /* IBCS chart: actual line, no decorative area */
 
     // X-подписи
     var tickDates = mobile ? ['2026-06-20', '2026-07-15', '2026-08-31'] : ['2026-06-20', '2026-07-01', '2026-07-15', '2026-08-01', '2026-08-15', '2026-08-31'];
@@ -286,7 +285,7 @@
       var idx = dates.indexOf(ds);
       if (idx === -1) return;
       var anchor = idx === 0 ? 'start' : (idx === n - 1 ? 'end' : 'middle');
-      parts.push('<text x="' + xOf(idx).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="' + anchor + '" font-size="' + (mobile ? 9.5 : 10.5) + '" fill="rgba(255,255,255,.55)">' + esc(fmtDateShort(ds)) + '</text>');
+      parts.push('<text x="' + xOf(idx).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="' + anchor + '" font-size="' + (mobile ? 9.5 : 10.5) + '" fill="#555">' + esc(fmtDateShort(ds)) + '</text>');
     });
 
     // Дедлайны этапов
@@ -294,8 +293,8 @@
       var di = dates.indexOf(dl.date);
       if (di === -1) return;
       var dx = xOf(di);
-      parts.push('<line x1="' + dx.toFixed(1) + '" x2="' + dx.toFixed(1) + '" y1="' + (padT - 4) + '" y2="' + (padT + plotH) + '" stroke="#3f5bff" stroke-width="1.3" stroke-dasharray="4 4"/>');
-      parts.push('<circle cx="' + dx.toFixed(1) + '" cy="' + (padT - 5) + '" r="2.5" fill="#3f5bff"/>');
+      parts.push('<line x1="' + dx.toFixed(1) + '" x2="' + dx.toFixed(1) + '" y1="' + (padT - 4) + '" y2="' + (padT + plotH) + '" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 4"/>');
+      parts.push('<circle cx="' + dx.toFixed(1) + '" cy="' + (padT - 5) + '" r="2.5" fill="#8a8a8a"/>');
     });
 
     // Пики
@@ -307,12 +306,12 @@
       parts.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.2" fill="#ffffff" stroke="#131313" stroke-width="2"/>');
       var anchoredEnd = px > w - 95;
       var lx = anchoredEnd ? Math.min(px - 6, w - padR - 2) : Math.max(px, padL + 34);
-      parts.push('<text x="' + lx.toFixed(1) + '" y="' + Math.max(12, py - 10).toFixed(1) + '" text-anchor="' + (anchoredEnd ? 'end' : 'start') + '" font-size="' + (mobile ? 9.5 : 10.5) + '" font-weight="700" fill="#ffffff" stroke="#131313" stroke-width="3" paint-order="stroke">' + esc((pi === 0 || pk.stage === 'priority' ? 'пик ' : 'пик ') + fmtDateShort(pk.date)) + '</text>');
+      parts.push('<text x="' + lx.toFixed(1) + '" y="' + Math.max(12, py - 10).toFixed(1) + '" text-anchor="' + (anchoredEnd ? 'end' : 'start') + '" font-size="' + (mobile ? 9.5 : 10.5) + '" font-weight="700" fill="#111" stroke="#ffffff" stroke-width="3" paint-order="stroke">' + esc((pi === 0 || pk.stage === 'priority' ? 'пик ' : 'пик ') + fmtDateShort(pk.date)) + '</text>');
     });
 
     // Hover-слой
-    parts.push('<line id="pulsHoverLine" x1="0" x2="0" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="#ffffff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>');
-    parts.push('<circle id="pulsHoverDot" cx="0" cy="0" r="4.2" fill="#ffffff" stroke="#131313" stroke-width="2" visibility="hidden"/>');
+    parts.push('<line id="pulsHoverLine" x1="0" x2="0" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="#8a8a8a" stroke-opacity=".8" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>');
+    parts.push('<circle id="pulsHoverDot" cx="0" cy="0" r="4.2" fill="#3f5bff" stroke="#ffffff" stroke-width="2" visibility="hidden"/>');
     parts.push('<rect id="pulsHoverRect" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>');
     parts.push('</svg>');
     box.innerHTML = parts.join('');

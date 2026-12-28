@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/baseline.css">
 <link rel="stylesheet" href="/ai.css">
 <link rel="stylesheet" href="/puls.css?v=20261228uniq">
+<link rel="stylesheet" href="/ibcs.css?v=20261228a">
 <script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
@@ -73,6 +74,13 @@
 
   <div class="puls-note" id="pulsSourceNote">
     <b>Честно о данных.</b> Источник — публичный API Госуслуг «Поступление в вуз онлайн» (приём-2026): конкурсные списки, число мест и параметры программ. На графике — <b>уникальные заявления с согласием</b> в бюджетных списках (основные места и квоты; платные места не входят): один и тот же <code>idApplication</code> не суммируется в разных списках, при разных датах берётся самая ранняя. Даты вне окна «июнь–август 2026» отброшены. Топы — только по <b>основным бюджетным местам</b>; это срез 2026 года и не гарантия поступления в 2027-м.
+  </div>
+
+  <div class="ibcs-legend" aria-label="Нотация IBCS">
+    <span><i></i><b>Факт 2026</b> — тёмная линия</span>
+    <span><i class="plan"></i>дедлайны этапов — пунктир</span>
+    <span><i class="py"></i>пики — точки на линии</span>
+    <span class="ibcs-stamp">Данные: Госуслуги · приём 2026 · уникальные заявления, шт.</span>
   </div>
 
   <section class="puls-stats" aria-label="Сводка по конкурсу 2026">
@@ -212,7 +220,7 @@
 </footer>
 
 <script src="/product-motion.js?v=4" defer></script>
-<script src="/puls.js?v=20261228uniq" defer></script>
+<script src="/puls.js?v=20261228ibcs" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>
