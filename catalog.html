@@ -35,6 +35,8 @@
     <a href="/catalog.html" class="is-active">Каталог</a>
     <a href="/cabinet.html">Кабинет</a>
     <a href="/puls.html">Пульс</a>
+    <a href="/analytics.html">Аналитика</a>
+    <a href="/ai-podbor.html">ИИ-подбор</a>
     <a href="/#map-sec">Карта</a>
     <a href="/#faq">Вопросы</a>
   </nav>
@@ -53,6 +55,8 @@
     <a href="/catalog.html">Каталог</a>
     <a href="/cabinet.html">Кабинет</a>
     <a href="/puls.html">Пульс</a>
+    <a href="/analytics.html">Аналитика</a>
+    <a href="/ai-podbor.html">ИИ-подбор</a>
     <a href="/#map-sec">Карта</a>
     <a href="/#faq">Вопросы</a>
     <a href="/cabinet.html">Открыть кабинет ↗</a>
@@ -588,6 +592,7 @@ function render(){
         +'<div class="fc-foot fc-back-foot">'
           +'<button type="button" class="fc-back-plan'+(on?' on':'')+'" data-plan="'+esc(key)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'В плане 5×5':'В план 5×5')+'</button>'
           +'<button type="button" class="fc-back-ai" data-ai="1" aria-label="Спросить ИИ об этой программе" title="Спросить ИИ об этой программе">'+FC_ICON.spark+' ИИ</button>'
+          +'<a class="fc-back-analytics" href="/analytics.html?vuz='+encodeURIComponent(v[0])+'&code='+encodeURIComponent(v[3]||'')+'&program='+encodeURIComponent(v[2]||'')+'" title="Очищенный конкурс, факты и распределение">Аналитика ↗</a>'
           +'<button type="button" class="fc-back-btn" data-flip="close">'+FC_ICON.arrowLeft+' Назад</button>'
         +'</div>'
       +'</section>'

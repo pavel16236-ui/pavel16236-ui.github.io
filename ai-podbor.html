@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-подбор по каталогу 2026 — Пять на пять</title>
+<meta name="description" content="Опиши словами город, баллы и направление — ИИ-подбор вызывает поиск по каталогу 5×5 и показывает программы с фактами 2026 года. Без процентов вероятности.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyatnapyat.ru/ai-podbor.html">
+<meta property="og:title" content="ИИ-подбор по каталогу 2026 — Пять на пять">
+<meta property="og:description" content="Свободная форма запроса: ИИ ищет по каталогу и отвечает только фактами 2026 года.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://pyatnapyat.ru/ai-podbor.html">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo-5x5.svg">
+<link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/baseline.css">
+<link rel="stylesheet" href="/ai.css">
+<link rel="stylesheet" href="/ai-podbor.css?v=20261228a">
+<script src="/chrome.js" defer></script>
+<script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
+</head>
+<body class="page is-inner">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="chrome" id="chrome">
+  <a class="brand" href="/" aria-label="5×5 — на главную">
+    <img class="brand__logo" src="/assets/images/logo-5x5.svg" alt="" width="2304" height="988">
+  </a>
+  <div class="chrome__tag">(Честный трекер поступления)</div>
+  <div class="chrome__ctas">
+    <a class="btn btn--solid" href="/analytics.html">Аналитика <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--soft" href="/catalog.html">Каталог <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="chrome__status"><span class="dot" aria-hidden="true"></span>Приём-2027 · данные 2026</div>
+  <nav class="chrome__nav" aria-label="Основная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/analytics.html">Аналитика</a>
+    <a href="/ai-podbor.html" aria-current="page">ИИ-подбор</a>
+    <a href="/#map-sec">Карта</a>
+  </nav>
+  <a class="chrome__talk" href="/cabinet.html">Личный кабинет <span aria-hidden="true">↗</span></a>
+  <button type="button" class="chrome__menu" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+    <span class="chrome__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="chrome__hline" aria-hidden="true"></div>
+  <div class="chrome__vline" aria-hidden="true"></div>
+  <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
+  <div class="chrome__clock" id="clock">Москва, Россия</div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Мобильная навигация">
+    <a href="/catalog.html">Каталог</a>
+    <a href="/cabinet.html">Кабинет</a>
+    <a href="/puls.html">Пульс</a>
+    <a href="/analytics.html">Аналитика</a>
+    <a href="/ai-podbor.html">ИИ-подбор</a>
+    <a href="/#map-sec">Карта</a>
+    <a href="/cabinet.html">Открыть кабинет ↗</a>
+  </nav>
+  <p class="drawer__note">Приём-2027 · данные 2026<br>Только официальные источники</p>
+</div>
+
+<main class="pg" id="main">
+  <div class="pg-head">
+    <p class="label label--dark">(30 — ИИ-подбор по каталогу · приём 2026)</p>
+    <h1>Опиши, кого ищешь — покажем программы из каталога</h1>
+    <p class="lead">Город, баллы, направление, бюджет или платно — свободным текстом. ИИ сам вызывает поиск по каталогу 5×5, а затем отвечает только фактами 2026 года. Без процентов вероятности и гарантий зачисления.</p>
+  </div>
+
+  <section class="ap-panel" aria-labelledby="apFormTitle">
+    <h2 id="apFormTitle" class="ap-title">Ваш запрос</h2>
+    <form id="apForm" class="ap-form" novalidate>
+      <label class="ap-field">
+        <span>Что ищем</span>
+        <textarea id="apQuery" rows="3" maxlength="800" placeholder="Например: IT в Москве, 250 баллов, бюджет; или лечебное дело в Казани; или дизайн в Санкт-Петербурге до 230" autocomplete="off" spellcheck="false"></textarea>
+      </label>
+      <div class="ap-row">
+        <label class="ap-field ap-field--score"><span>Балл (необязательно)</span>
+          <input id="apScore" type="number" inputmode="numeric" min="0" max="400" step="1" placeholder="например, 250" autocomplete="off">
+        </label>
+        <label class="ap-field ap-field--city"><span>Город (необязательно)</span>
+          <input id="apCity" type="text" maxlength="80" placeholder="например, Москва" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="submit" class="btn btn--solid ap-submit" id="apSubmit">Подобрать программы <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+    <div class="ap-chips" id="apChips" aria-label="Примеры запросов">
+      <span>Примеры:</span>
+      <button type="button" data-q="IT в Москве, 250 баллов, бюджет">IT в Москве, 250</button>
+      <button type="button" data-q="Лечебное дело, Казань, 260 баллов">Лечебное дело, Казань</button>
+      <button type="button" data-q="Дизайн, бюджет, Санкт-Петербург, 230 баллов">Дизайн, СПб, 230</button>
+      <button type="button" data-q="Юриспруденция, 240 баллов, заочно">Юриспруденция, 240</button>
+      <button type="button" data-q="Педагогика, математика, бюджет, 220">Педагогика, 220</button>
+    </div>
+    <p class="ap-hint" id="apStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="ap-result" id="apResult" hidden aria-labelledby="apResultTitle">
+    <div class="ap-answer-wrap">
+      <div class="ap-answer-head">
+        <span class="ap-answer-tag" id="apModelTag">ответ ИИ</span>
+        <h2 id="apResultTitle">Что нашлось в каталоге</h2>
+      </div>
+      <div class="ap-answer" id="apAnswer"></div>
+      <p class="ap-disclaimer">ИИ отвечает по строкам каталога 5×5 (данные 2026 года). Если поля нет — он не должен его придумывать. Это не гарантия поступления и не замена правилам вуза.</p>
+    </div>
+    <div class="ap-cards" id="apCards"></div>
+    <div class="ap-actions">
+      <a class="btn btn--solid" href="/analytics.html" id="apAnalyticsLink">Открыть карточки в «Аналитике» <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--line" href="/catalog.html">В каталог <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <div class="panel panel--note ap-note" role="note">
+    <p><b>Как это работает.</b> Запрос превращается в вызов функции <code>search_catalog</code>: ИИ выбирает ключевые слова, город, уровень и балл, затем получает строки каталога и объясняет выбор. Мы не передаём ФИО, телефон или другие персональные данные и не считаем «шансы в процентах».</p>
+  </div>
+
+  <p class="ap-home"><a class="link-quiet" href="/">← На главную</a></p>
+</main>
+
+<footer class="footer" id="footer" data-theme="dark">
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h3>Сервисы</h3>
+      <ul>
+        <li><a href="/cabinet.html">Кабинет 5×5</a></li>
+        <li><a href="/catalog.html">Каталог вузов</a></li>
+        <li><a href="/analytics.html">Аналитика конкурса</a></li>
+        <li><a href="/ai-podbor.html">ИИ-подбор</a></li>
+        <li><a href="/puls.html">Пульс конкурса</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Данные</h3>
+      <ul>
+        <li><a href="/rules-2027.html">Правила приёма-2027</a></li>
+        <li><a href="/tselevoe.html">Целевое обучение</a></li>
+        <li><a href="/olimpiady.html">Олимпиады и БВИ</a></li>
+        <li><a href="/regions.html">Регионы</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>Родителям</h3>
+      <ul>
+        <li><a href="/semya.html">Семья 5×5</a></li>
+        <li><a href="/soglasie.html">Согласие на зачисление</a></li>
+        <li><a href="/obshchezhitie.html">Общежитие</a></li>
+        <li><a href="/kalkulyator.html">Калькулятор баллов</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3>О проекте</h3>
+      <ul>
+        <li><a href="/methodology.html">Методика и источники</a></li>
+        <li><a href="/openness.html">Открытость данных</a></li>
+        <li><a href="/porogi.html">Пороги и проходные</a></li>
+        <li><a href="/calendar.html">Календарь абитуриента</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__phil">
+      <h3>Философия</h3>
+      <p>Поступление — это не лотерея и не обещание. Это последовательность фактов: баллы, направления, приоритеты, согласие и даты. Мы показываем эти факты честно и понятно.</p>
+      <p class="footer__note">© 2026 5×5 · От пробников до приказа. Только официальные данные. Не заменяет правила приёма вуза.</p>
+    </div>
+    <div class="footer__logo" aria-hidden="true">5×5</div>
+  </div>
+</footer>
+
+<script src="/product-motion.js?v=4" defer></script>
+<script src="/ai-podbor.js?v=20261228a" defer></script>
+</body>
+</html>
