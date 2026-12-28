@@ -21,9 +21,8 @@
 <link rel="stylesheet" href="/baseline.css">
 <link rel="stylesheet" href="/assets/css/russia-map.css?v=14">
 <link rel="stylesheet" href="/ai.css">
-<link rel="stylesheet" href="/home.css?v=20261228a">
 </head>
-<body class="page home">
+<body class="page">
 <a class="skip" href="#main">К содержанию</a>
 
 <!-- Fixed chrome -->
@@ -51,17 +50,6 @@
   <div class="chrome__vline" aria-hidden="true"></div>
   <span class="chrome__cross" aria-hidden="true"><i></i><i></i></span>
   <div class="chrome__clock" id="clock">Москва, Россия</div>
-  <div class="home-rail" id="homeRail" aria-label="Статистика 5×5">
-    <div class="home-rail__copy">
-      <p>Ты уже готовишься к ЕГЭ, но до сих пор не знаешь, куда реально пройдёшь.</p>
-      <p>5×5 собирает официальные данные приёма и показывает, где бюджет реально твой, где риск, а где запасной путь.</p>
-    </div>
-    <div class="home-rail__stat">
-      <div class="hr-nav"><button type="button" id="hrPrev" aria-label="Предыдущий показатель">←</button><button type="button" id="hrNext" aria-label="Следующий показатель">→</button><span id="hrIdx">1 / 5</span></div>
-      <div class="hr-big" id="hrBig">1 660</div>
-      <div class="hr-cap" id="hrCap">вузов и филиалов на карте России</div>
-    </div>
-  </div>
 </header>
 
 <div class="drawer" id="drawer" hidden>
@@ -83,8 +71,7 @@
       <p class="hero__soft">Ты уже готовишься к ЕГЭ, но до сих пор не знаешь, куда реально пройдёшь.</p>
       <p class="hero__strong">5×5 собирает официальные данные приёма и показывает, где бюджет реально твой, где риск, а где запасной путь.</p>
       <a class="btn btn--solid hero__cta" href="/cabinet.html">Собрать маршрут <span aria-hidden="true">↗</span></a>
-      <p class="hero__lead">Не калькулятор шансов, а маршрут на бюджет. Реальные баллы зачисленных 2026, правила приёма-2027 и до 25 вариантов поступления: 5 вузов × 5 направлений.</p>
-      <p class="hero__links"><a href="/analytics.html">Аналитика конкурса 2026 →</a><a href="/ai-podbor.html">ИИ-подбор →</a></p>
+      <p class="hero__soft" style="margin-top:14px"><a href="/analytics.html" style="color:inherit;text-decoration:underline">Аналитика конкурса 2026 →</a> · <a href="/ai-podbor.html" style="color:inherit;text-decoration:underline">ИИ-подбор →</a></p>
       <div class="hero__stats">
         <div><strong>1 660</strong><span>вузов и филиалов</span></div>
         <div><strong>4 877</strong><span>колледжей и техникумов</span></div>
@@ -92,37 +79,41 @@
       </div>
     </div>
     <div class="hero__right">
-      <div class="hero__top">
-        <h1 class="hero__title hero__title--slogan"><span class="is-muted">От пробников до приказа —</span><br><span>без паники и выдуманных гарантий.</span></h1>
-      </div>
-      <div class="hero-show" id="heroShow" aria-hidden="true">
-        <div class="hs-slide hs-slide--dark is-active">
-          <div class="hs-kicker">Каталог 5×5 · приём 2026</div>
-          <div><div class="hs-big">27 941 <small>программа</small></div><div class="hs-bars"><i style="--w:92%"></i><i style="--w:74%"></i><i style="--w:58%"></i></div></div>
-          <div class="hs-row"><div class="hs-cap">1 660 вузов и филиалов · 4 877 колледжей и техникумов на карте России</div></div>
-        </div>
-        <div class="hs-slide hs-slide--paper">
-          <div class="hs-kicker">Очищенный конкурс</div>
-          <div><div class="hs-big">232 <small>места</small></div><div class="hs-mock"><div><span>квоты</span><b>16</b></div><div><span>после квот</span><b>216</b></div><div><span>БВИ</span><b>6</b></div></div></div>
-          <div class="hs-row"><div class="hs-cap">Места − квоты − БВИ. Только факты, без процентов вероятности.</div></div>
-        </div>
-        <div class="hs-slide hs-slide--blue">
-          <div class="hs-kicker">ИИ-подбор · поиск по каталогу</div>
-          <div><div class="hs-big" style="font-size:clamp(26px,3vw,42px);letter-spacing:-.04em">Куда с 250 баллами?</div><div class="hs-chat"><div class="hs-bubble hs-bubble--me">IT в Москве, 250 баллов, бюджет</div><div class="hs-bubble">4 программы из каталога · факты 2026 · без гарантий</div></div></div>
-          <div class="hs-row"><div class="hs-cap">Свободный запрос → поиск по каталогу → карточки с источниками</div></div>
-        </div>
-        <div class="hs-slide hs-slide--dark">
-          <div class="hs-kicker">Пульс конкурса 2026</div>
-          <div><div class="hs-big">547 956 <small>согласий</small></div><div class="hs-bars"><i style="--w:78%"></i><i style="--w:61%"></i><i style="--w:47%"></i></div></div>
-          <div class="hs-row"><div class="hs-cap">уникальных бюджетных согласий · 106 289 конкурсных списков</div></div>
-        </div>
-        <div class="hs-counter" id="heroShowIdx">01 / 04</div>
-      </div>
+      <h1 class="hero__title hero__title--slogan"><span class="is-muted">От пробников до приказа —</span><br><span>без паники и выдуманных гарантий.</span></h1>
+      <p class="hero__lead">Не калькулятор шансов, а маршрут на бюджет. Реальные баллы зачисленных 2026, правила приёма-2027 и до 25 вариантов поступления: 5 вузов × 5 направлений — с приоритетами, стратегией и дедлайнами.</p>
     </div>
   </div>
 </section>
 
 <main id="main">
+<!-- Entry points: три входа по группам (с живого сайта, тексты дословно) -->
+<section class="aud" id="start" data-theme="light" aria-labelledby="audTitle">
+  <div class="aud__inner">
+    <p class="label label--dark">(00 — С чего начать)</p>
+    <h2 class="aud__title" id="audTitle">Три входа — <span class="dim-dark">по своей ситуации.</span></h2>
+    <div class="aud__grid">
+      <a class="aud-card" href="/cabinet.html?grade=11">
+        <span class="aud-card__tile" aria-hidden="true"><b>11</b><small>класс</small></span>
+        <span class="aud-card__title">Баллы есть — куда подавать?</span>
+        <span class="aud-card__desc">Сравним твои баллы с зачисленными в 2026: где проходишь, где рискуешь и сколько не хватает.</span>
+        <span class="aud-card__go">Собрать маршрут <i aria-hidden="true">↗</i></span>
+      </a>
+      <a class="aud-card" href="/cabinet.html?grade=9">
+        <span class="aud-card__tile" aria-hidden="true"><b>8–9</b><small>класс</small></span>
+        <span class="aud-card__title">До ЕГЭ ещё далеко?</span>
+        <span class="aud-card__desc">Выберем предметы, олимпиады и направление без гонки.</span>
+        <span class="aud-card__go">Выбрать направление <i aria-hidden="true">↗</i></span>
+      </a>
+      <a class="aud-card" href="/cabinet.html?entry=parents">
+        <span class="aud-card__tile aud-card__tile--word" aria-hidden="true"><b>Р</b><small>одителям</small></span>
+        <span class="aud-card__title">Хватит ли баллов на бюджет?</span>
+        <span class="aud-card__desc">Покажем шансы ребёнка по данным 2026 и запасные варианты — без обещаний «гарантированно поступим».</span>
+        <span class="aud-card__go">Посмотреть шансы <i aria-hidden="true">↗</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- Dark story -->
 <section class="story" id="story" data-theme="dark">
   <div class="story__inner">
@@ -264,34 +255,6 @@
           </div>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- Entry points: три входа по группам (с живого сайта, тексты дословно) -->
-<section class="aud" id="start" data-theme="light" aria-labelledby="audTitle">
-  <div class="aud__inner">
-    <p class="label label--dark">(00 — С чего начать)</p>
-    <h2 class="aud__title" id="audTitle">Три входа — <span class="dim-dark">по своей ситуации.</span></h2>
-    <div class="aud__grid">
-      <a class="aud-card" href="/cabinet.html?grade=11">
-        <span class="aud-card__tile" aria-hidden="true"><b>11</b><small>класс</small></span>
-        <span class="aud-card__title">Баллы есть — куда подавать?</span>
-        <span class="aud-card__desc">Сравним твои баллы с зачисленными в 2026: где проходишь, где рискуешь и сколько не хватает.</span>
-        <span class="aud-card__go">Собрать маршрут <i aria-hidden="true">↗</i></span>
-      </a>
-      <a class="aud-card" href="/cabinet.html?grade=9">
-        <span class="aud-card__tile" aria-hidden="true"><b>8–9</b><small>класс</small></span>
-        <span class="aud-card__title">До ЕГЭ ещё далеко?</span>
-        <span class="aud-card__desc">Выберем предметы, олимпиады и направление без гонки.</span>
-        <span class="aud-card__go">Выбрать направление <i aria-hidden="true">↗</i></span>
-      </a>
-      <a class="aud-card" href="/cabinet.html?entry=parents">
-        <span class="aud-card__tile aud-card__tile--word" aria-hidden="true"><b>Р</b><small>одителям</small></span>
-        <span class="aud-card__title">Хватит ли баллов на бюджет?</span>
-        <span class="aud-card__desc">Покажем шансы ребёнка по данным 2026 и запасные варианты — без обещаний «гарантированно поступим».</span>
-        <span class="aud-card__go">Посмотреть шансы <i aria-hidden="true">↗</i></span>
-      </a>
     </div>
   </div>
 </section>
@@ -592,7 +555,6 @@
 </footer>
 
 <script src="/chrome.js" defer></script>
-<script src="/home.js?v=20261228a" defer></script>
 <script src="/product-motion.js?v=4" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js" defer></script>
 <script src="/map.js?v=1" defer></script>

@@ -120,7 +120,7 @@
 
   /* ---------- hero subtle scroll-out ---------- */
   const heroInner = $("#heroInner");
-  if (heroInner && !reduce.matches && !document.body.classList.contains("home")) {
+  if (heroInner && !reduce.matches) {
     let raf = false;
     const updateHero = () => {
       raf = false;
