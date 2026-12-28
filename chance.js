@@ -1,5 +1,5 @@
 /* «Проверка шанса»: если вуз не подходит на бюджет — три честных пути без paywall и курсов.
-   Альтернативы — по всем 1104 вузам каталога (из них 815 с проверенными баллами 2026). */
+   Альтернативы — по всем 1165 вузам каталога (из них 823 с проверенными баллами 2026). */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -144,7 +144,7 @@
         return '<div class="chance-row"><div class="cn"><b>' + esc(x.name) + '</b>' + (x.city && x.name.indexOf(x.city) === -1 ? ' · ' + esc(x.city) : '') + '<small>' + esc(shortName(x.p.n)) + ' · проходной 2026: ' + x.p.mn + '</small>' + (bvi ? '<small class="chance-bvi">В вузе: ' + esc(bvi) + '</small>' : '') + '</div><div class="cg ok">' + (d > 0 ? '+' + d : 'на уровне') + '<small>к проходному 2026</small></div></div>';
       }).join('') + '</div>';
     } else {
-      budgetHtml = '<div class="chance-note">Среди 815 вузов с проверенными баллами 2026 бюджетных направлений для этого балла не нашлось. Можно подтянуть баллы или посмотреть платные варианты ниже.</div>';
+      budgetHtml = '<div class="chance-note">Среди 823 вузов с проверенными баллами 2026 бюджетных направлений для этого балла не нашлось. Можно подтянуть баллы или посмотреть платные варианты ниже.</div>';
     }
     var paidOtherHtml = paidOther.length ? '<div class="chance-list">' + paidOther.map(function (x) {
       return '<div class="chance-row"><div class="cn"><b>' + esc(x.name) + '</b>' + (x.city && x.name.indexOf(x.city) === -1 ? ' · ' + esc(x.city) : '') + '<small>' + esc(shortName(x.p[0])) + (x.p[3] ? ' · ' + esc(x.p[3]) : '') + '</small></div><div class="cg ok">≤ ' + x.p[1] + '<small>платный проходной 2026</small></div></div>';
@@ -154,7 +154,7 @@
       '<div class="chance-path"><h4>Другие вузы на бюджет</h4>' + budgetHtml + '</div>' +
       '<div class="chance-path"><h4>Этот же вуз, платно</h4>' + sameVuzHtml + '</div>' +
       '<div class="chance-path"><h4>Другие вузы, платно</h4>' + paidOtherHtml + '</div>' +
-      '</div><p class="chance-note">Проверили 1 104 вуза каталога; баллы 2026 есть у 815. БВИ и квоты показаны там, где есть проверенные данные. Это не продажа курса и не paywall: сравнение с приказами 2026 — ориентир, а не гарантия.</p>';
+      '</div><p class="chance-note">Проверили 1 165 вузов каталога; баллы 2026 есть у 823. БВИ и квоты показаны там, где есть проверенные данные. Это не продажа курса и не paywall: сравнение с приказами 2026 — ориентир, а не гарантия.</p>';
   }
 
   async function renderVuzChance() {
