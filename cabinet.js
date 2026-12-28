@@ -427,14 +427,16 @@
   function renderAccordion() {
     var box = $('cabAccordion');
     if (!box) return;
+    var activeTarget = state.wizardView === 'result' ? 'route' : wizardStep();
     var html = ACC_STEPS.map(function (st) {
       var stats = accStepStats(st);
       var isDone = !st.season && stats.done === stats.total && stats.total > 0;
-      var isOpen = accOpen === st.id;
+      var isCurrent = st.target === activeTarget;
+      var isOpen = accOpen === st.id || isCurrent;
       var badge = st.season ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' : (isDone ? '✓' : st.num);
       var meta = st.season
         ? '<span class="cab-acc-season">сезон</span>'
-        : '<span class="cab-acc-count">' + stats.done + '/' + stats.total + '</span>';
+        : (isCurrent ? '<span class="cab-acc-now">вы здесь</span>' : '') + '<span class="cab-acc-count">' + stats.done + '/' + stats.total + '</span>';
       var tasks = st.tasks.map(function (t) {
         var auto = accAuto(t);
         var checked = auto || !!accState[t.id];
@@ -448,8 +450,8 @@
         return '<a class="cab-acc-link" href="' + esc(l.href) + '">' + esc(l.text) + '</a>';
       }).join('');
       var note = st.season ? '<p class="cab-hint" style="margin:0">Откроется с 27 июля — пока можно посмотреть инструменты:</p>' : '';
-      return '<div class="cab-acc-item' + (isOpen ? ' open' : '') + (isDone ? ' done' : '') + (st.season ? ' season' : '') + '">' +
-        '<button type="button" class="cab-acc-head" data-acc-step="' + esc(st.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+      return '<div class="cab-acc-item' + (isOpen ? ' open' : '') + (isDone ? ' done' : '') + (isCurrent ? ' is-current' : '') + (st.season ? ' season' : '') + '">' +
+        '<button type="button" class="cab-acc-head" data-acc-step="' + esc(st.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '"' + (isCurrent ? ' aria-current="step"' : '') + '>' +
         '<span class="cab-acc-badge">' + badge + '</span><span class="cab-acc-title">' + esc(st.title) + '</span>' +
         '<span class="cab-acc-meta">' + meta + '<span class="cab-acc-arrow">' + (isOpen ? '▴' : '▾') + '</span></span></button>' +
         '<div class="cab-acc-body' + (isOpen && accAnim === st.id ? ' anim' : '') + '"' + (isOpen ? '' : ' hidden') + '>' + note + tasks + (links ? '<div class="cab-acc-links">' + links + '</div>' : '') + '</div></div>';
@@ -524,6 +526,12 @@
     }
     var edit = $('cabEditChoice');
     if (edit) edit.hidden = view !== 'result';
+    var currentAcc = view === 'result' ? 'route' : step;
+    if (window.__wizAccKey !== view + ':' + currentAcc) {
+      window.__wizAccKey = view + ':' + currentAcc;
+      accOpen = currentAcc;
+      renderAccordion();
+    }
   }
 
   function enterResult() {
