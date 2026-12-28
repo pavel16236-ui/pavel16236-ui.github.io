@@ -752,3 +752,35 @@ body.cab-parent-mode .cab-app .cab-right{grid-column:auto}
 .cab-ai-tip{display:none!important}
 
 body.cab-page .chrome::before{display:none!important}
+
+/* без синего: IBCS-монохром — факт/выбор чёрный, статусы зелёный/красный */
+.cab-app .cab-progress{background:#e5e5e5}
+.cab-app .cab-progress i,.cab-app .cab-acc-task input:checked,.cab-app .cab-check input:checked,.cab-app .cab-subject-check input:checked,.cab-app .cab-acc-item.done .cab-acc-badge{background:#111;border-color:#111;color:#fff}
+.cab-app .cab-progress-label{background:transparent;color:#111}
+.cab-app .cab-acc-task.checked{color:#111;border-color:#111}
+.cab-app .cab-level-pill.active{background:#111;border-color:#111;color:#fff}
+.cab-app .cab-subject.on{border-color:#111;background:#f3f3f3}
+.cab-app .cab-strategy button.on{border-color:#111;background:#f3f3f3}
+.cab-app .cab-sel-chip{border-color:#111;background:#f3f3f3;color:#111}
+.cab-app .cab-sel-chip button:hover{color:#000}
+.cab-app .cab-link,.cab-app .cab-link-btn,.cab-app .cab-acc-link,.cab-app .cab-route-empty a,.cab-app .cab-footnote a,.cab-app .cab-route-links a,.cab-app .cab-nav-btn{color:#111;border-color:#999}
+.cab-app .cab-plan-add,.cab-app .cab-gen-miniadd,.cab-app .cab-gen-act,.cab-app .cab-gen-reset{color:#111;border-color:#aaa}
+.cab-app .cab-plan-add:hover,.cab-app .cab-gen-miniadd:hover,.cab-app .cab-gen-act:hover{background:#eee;color:#000}
+.cab-app .cab-plan-tag.prio{border-color:#111;color:#111}
+.cab-app .cab-live-bars i{background:#cfcfcf}
+.cab-app .cab-live-bars i.peak,.cab-app .cab-live-bars i.is-hot{background:#111}
+.cab-app .cab-live-bars i.deadline{background:#8a8a8a}
+.cab-app .cab-ready-ring{background:conic-gradient(#111 var(--p,0%),rgba(0,0,0,.08) 0)}
+.cab-app .cab-gen-wave i{background:#d0d0d0}
+.cab-app .cab-gen-wave i.hi{background:#888}
+.cab-app .cab-gen-wave i.peak{background:#111}
+.cab-app .cab-gen-item.accent{border-color:#111;background:#f5f5f5}
+.cab-app .cab-gen-bucket.on{border-color:#111;background:#f2f2f2}
+.cab-app .cab-gen-checksvg{background:#111;border-color:#111}
+.cab-app .cab-gen-value{color:#111}
+.cab-app .cab-gen-chip.is-active{color:#111;border-color:#111}
+.cab-app .cab-plan-add.in,.cab-app .cab-gen-miniadd.in{color:#1d6b3c;border-color:#1d6b3c}
+.cab-app .cab-field input:focus,.cab-app .cab-field select:focus,.cab-app .cab-subject-score:focus{outline-color:#111;border-color:#111}
+.cab-app .cab-status.good{color:#1d6b3c;border-color:#1d6b3c;background:#eef8f1}
+.cab-app .cab-status.muted{color:#777;border-color:#ccc}
+.cab-app .cab-status{color:#555;border-color:#ccc}

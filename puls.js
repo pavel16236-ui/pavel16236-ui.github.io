@@ -311,7 +311,7 @@
 
     // Hover-слой
     parts.push('<line id="pulsHoverLine" x1="0" x2="0" y1="' + padT + '" y2="' + (padT + plotH) + '" stroke="#8a8a8a" stroke-opacity=".8" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>');
-    parts.push('<circle id="pulsHoverDot" cx="0" cy="0" r="4.2" fill="#3f5bff" stroke="#ffffff" stroke-width="2" visibility="hidden"/>');
+    parts.push('<circle id="pulsHoverDot" cx="0" cy="0" r="4.2" fill="#111" stroke="#ffffff" stroke-width="2" visibility="hidden"/>');
     parts.push('<rect id="pulsHoverRect" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>');
     parts.push('</svg>');
     box.innerHTML = parts.join('');
