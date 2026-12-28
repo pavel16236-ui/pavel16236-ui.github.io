@@ -15,7 +15,7 @@
 <link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/baseline.css">
 <link rel="stylesheet" href="/ai.css">
-<link rel="stylesheet" href="/cabinet-page.css?v=20261228g">
+<link rel="stylesheet" href="/cabinet-page.css?v=20261228i">
 <link rel="stylesheet" href="/ibcs.css?v=20261228b">
 <script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
@@ -266,6 +266,12 @@
         </div>
       </section>
 
+      <div class="cab-wizard-nav" id="cabWizardNav">
+        <button type="button" class="cab-wizard-btn" id="cabWizardPrev" aria-label="Назад к предыдущему шагу">← Назад</button>
+        <span class="cab-wizard-count" id="cabWizardCount">Шаг 1 из 4</span>
+        <button type="button" class="cab-wizard-btn cab-wizard-btn--primary" id="cabWizardNext">Далее →</button>
+      </div>
+
       <section class="cab-card cab-buildbar">
         <div class="cab-build-info">
           <b id="cabLiveCount">Загружаем данные приказов…</b>
@@ -279,8 +285,16 @@
     </section>
 
     <aside class="cab-right" aria-label="Твой выбор и Generative UI">
-      <div class="cab-col-head"><b>Уже выбранные институты или колледжи</b><span>твой план 5×5 и маршрут</span></div>
-      <section class="cab-card cab-plan-card" id="cabPlanCard">
+      <div class="cab-col-head"><div><b>Уже выбранные институты или колледжи</b><span>твой план 5×5 и маршрут</span></div><button type="button" class="cab-wizard-edit" id="cabEditChoice" hidden>← Изменить выбор</button></div>
+      <section class="cab-card cab-route-card" id="cabRouteCard">
+        <div class="cab-card-head">
+          <div><span class="cab-kicker">Результат</span><h2>Маршрут 5×5</h2></div>
+          <span class="cab-status" id="cabRouteStatus">не собран</span>
+        </div>
+        <div id="cabRouteContent"></div>
+        <div class="cab-route-links"><a href="/spiski.html">Конкурсные списки →</a><a href="/soglasie.html">Согласие →</a><a href="/catalog.html">Все направления в каталоге →</a><button type="button" class="cab-link-btn" id="cabRebuildRoute">↻ Пересобрать маршрут</button></div>
+      </section>
+    <section class="cab-card cab-plan-card" id="cabPlanCard">
         <div class="cab-card-head">
           <div><span class="cab-kicker">Из плана 5×5</span><h2>Мой выбор и программы</h2></div>
           <span class="cab-status" id="cabPlanStatus">пусто</span>
@@ -340,15 +354,7 @@
         <ul class="cab-ready-list" id="cabReadyList"></ul>
       </section>
 
-      <section class="cab-card cab-route-card" id="cabRouteCard">
-        <div class="cab-card-head">
-          <div><span class="cab-kicker">Результат</span><h2>Маршрут 5×5</h2></div>
-          <span class="cab-status" id="cabRouteStatus">не собран</span>
-        </div>
-        <div id="cabRouteContent"></div>
-        <div class="cab-route-links"><a href="/spiski.html">Конкурсные списки →</a><a href="/soglasie.html">Согласие →</a><a href="/catalog.html">Все направления в каталоге →</a><button type="button" class="cab-link-btn" id="cabRebuildRoute">↻ Пересобрать маршрут</button></div>
-      </section>
-    </aside>
+      </aside>
   </div>
 
   </div><!-- /cab-app -->
@@ -409,7 +415,7 @@
 
 <script>(function(){try{var m=/[?&]entry=(11|9|parents)/.exec(location.search);if(m)document.documentElement.classList.add("vt-entry-"+m[1]);}catch(e){}})();</script>
 <script src="/product-motion.js?v=4" defer></script>
-<script src="/cabinet.js?v=20261222preview1" defer></script>
+<script src="/cabinet.js?v=20261228wiz" defer></script>
 <script src="/chance.js?v=20261222preview1" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 <div class="cab-cursor" id="cabCursor" aria-hidden="true">↗</div>

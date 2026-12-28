@@ -153,6 +153,7 @@
     parentMode: load('pp_cab_parent_v1', '') === '1',
     featureMap: null,
     focusStep: null,
+    wizardView: 'step',
     loading: true
   };
 
@@ -484,14 +485,75 @@
       }
     });
   }
-  function scrollToStep(step) {
-    state.focusStep = step;
-    renderPath();
-    var id = STEP_SECTION[step];
-    var el = id ? $(id) : null;
-    if (el && el.scrollIntoView) {
-      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  var WIZ_STEPS = ['profile', 'exams', 'cities', 'interests'];
+
+  function wizardStep() {
+    if (state.focusStep && WIZ_STEPS.indexOf(state.focusStep) >= 0) return state.focusStep;
+    for (var i = 0; i < WIZ_STEPS.length; i++) if (!stepDone(WIZ_STEPS[i])) return WIZ_STEPS[i];
+    return 'interests';
+  }
+
+  function syncLiveRoute() {
+    if (!state.data) return;
+    var sc = Number(state.score);
+    if (!isFinite(sc) || sc < 100) { state.route = null; return; }
+    state.route = buildRouteData(5);
+  }
+
+  function renderWizard() {
+    var app = document.querySelector('.cab-app');
+    if (!app) return;
+    var view = state.wizardView === 'result' ? 'result' : 'step';
+    var step = wizardStep();
+    app.classList.toggle('view-step', view === 'step');
+    app.classList.toggle('view-result', view === 'result');
+    var panels = document.querySelectorAll('.cab-mid .cab-panel[data-section]');
+    Array.prototype.forEach.call(panels, function (el) {
+      var vis = view === 'step' && el.getAttribute('data-section') === step;
+      el.hidden = !vis;
+    });
+    var prev = $('cabWizardPrev'), next = $('cabWizardNext'), count = $('cabWizardCount');
+    if (view === 'step') {
+      var idx = WIZ_STEPS.indexOf(step);
+      if (prev) prev.disabled = idx <= 0;
+      if (count) count.textContent = 'Шаг ' + (idx + 1) + ' из ' + WIZ_STEPS.length;
+      if (next) next.textContent = idx === WIZ_STEPS.length - 1 ? 'Далее · показать вузы →' : 'Далее →';
+      if (state.focusStep !== step) { state.focusStep = step; renderPath(); }
+    } else {
+      if (count) count.textContent = 'Результат';
     }
+    var edit = $('cabEditChoice');
+    if (edit) edit.hidden = view !== 'result';
+  }
+
+  function enterResult() {
+    var sc = Number(state.score);
+    if (!state.data || !isFinite(sc) || sc < 100) {
+      state.wizardView = 'step';
+      state.focusStep = 'exams';
+      renderPath(); renderWizard();
+      var el = $('cabScore'); if (el) { try { el.focus(); } catch (e) {} }
+      if (typeof showToast === 'function') showToast('Сначала укажи сумму баллов ЕГЭ + ИД — минимум 100');
+      return;
+    }
+    state.wizardView = 'result';
+    state.focusStep = 'route';
+    syncLiveRoute();
+    if (state.route) save('pp_route_v1', state.route);
+    renderRoute(); renderPath(); renderWizard();
+    var card = $('cabRouteCard');
+    if (card && card.scrollIntoView && window.innerWidth <= 900) {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+  }
+
+  function scrollToStep(step) {
+    if (step === 'route') { enterResult(); return; }
+    state.focusStep = step;
+    state.wizardView = 'step';
+    renderPath();
+    renderWizard();
+    renderRoute();
   }
 
   // --- рендер экзаменов ---
@@ -659,7 +721,7 @@
     var r = state.route;
     if (!r) {
       if (st) { st.textContent = 'не собран'; st.className = 'cab-status muted'; }
-      box.innerHTML = '<div class="cab-route-empty">Пока маршрут не собран. Заполни шаги слева и нажми «Собрать маршрут» — здесь появятся подходящие вузы и направления.</div>';
+      box.innerHTML = '<div class="cab-route-empty">Выбери параметры в средней колонке — подходящие вузы и направления появятся здесь автоматически.</div>';
       return;
     }
     if (!r.top5 || !r.top5.length) {
@@ -671,23 +733,26 @@
     }
     if (st) { st.textContent = 'собран'; st.className = 'cab-status good'; }
     var vuzTotal = Number(r.vuzCount) || r.top5.length;
+    var previewMode = state.wizardView !== 'result';
+    var fullList = r.top5 || [];
+    var shownList = previewMode ? fullList.slice(0, 3) : fullList;
     var summary = '<div class="cab-route-summary">' +
       '<span class="cab-mini-tag">' + esc(r.score) + ' баллов</span>' +
       '<span class="cab-mini-tag">' + esc(STRAT_LABEL[r.strategy] || 'Баланс') + '</span>' +
       '<span class="cab-mini-tag">' + esc((r.cities || []).length ? r.cities.join(', ') : 'Вся Россия') + '</span>' +
       '<span class="cab-mini-tag">' + esc(FORMS[r.form] || 'Любая') + '</span>' +
       '<span class="cab-mini-tag">' + esc(r.n || 0) + ' ' + plural(r.n || 0, ['направление', 'направления', 'направлений']) + '</span>' +
-      '<span class="cab-mini-tag">подходит ' + esc(vuzTotal) + ' ' + plural(vuzTotal, ['вуз', 'вуза', 'вузов']) + ' · показаны ' + esc(r.top5.length) + '</span>' +
+      '<span class="cab-mini-tag">подходит ' + esc(vuzTotal) + ' ' + plural(vuzTotal, ['вуз', 'вуза', 'вузов']) + ' · показаны ' + esc(shownList.length) + '</span>' +
       (r.unknownSubjects ? '<span class="cab-mini-tag">предметы не указаны: ' + esc(r.unknownSubjects) + '</span>' : '') +
       '</div>';
     var planKeys = {};
     readPlanItems().forEach(function (it) { planKeys[it.key] = true; });
-    var list = r.top5.map(function (g, i) {
+    var list = shownList.map(function (g, i) {
       var first = g.programs && g.programs[0];
       if (!first) return '';
       var s0 = statusOf(Number(r.score) || 0, first.mn, first.md);
       var cls0 = s0.k === 'ok' ? 'good' : (s0.k === 'real' ? 'mid' : 'risk');
-      var progs = (g.programs || []).map(function (p) {
+      var progs = (previewMode ? (g.programs || []).slice(0, 2) : (g.programs || [])).map(function (p) {
         var key = g.vuz.vuz + '|' + p.name + '|' + (g.vuz.city || '');
         var inPlan = !!planKeys[key];
         var s = statusOf(Number(r.score) || 0, p.mn, p.md);
@@ -702,7 +767,9 @@
         '<span class="cab-route-pill ' + cls0 + '">' + esc(s0.t) + '</span></div>' + progs + '</article>';
     }).join('');
     var more = '';
-    if (vuzTotal > r.top5.length) {
+    if (previewMode) {
+      more = '<div class="cab-route-more"><button type="button" class="cab-btn cab-btn-light" id="cabRouteOpenAll">Открыть все ' + esc(vuzTotal) + ' ' + plural(vuzTotal, ['вуз', 'вуза', 'вузов']) + ' →</button><span>показаны первые ' + esc(shownList.length) + '</span></div>';
+    } else if (vuzTotal > r.top5.length) {
       more = '<div class="cab-route-more"><button type="button" class="cab-btn cab-btn-light" id="cabRouteMore">Показать ещё 5 вузов</button><span>Показано ' + esc(r.top5.length) + ' из ' + esc(vuzTotal) + '</span></div>';
     } else if (r.top5.length > 5) {
       more = '<div class="cab-route-more"><span>Показаны все ' + esc(vuzTotal) + ' ' + plural(vuzTotal, ['вуз', 'вуза', 'вузов']) + '</span></div>';
@@ -1759,6 +1826,9 @@
     renderPlanInsights();
     renderNextStep();
     renderReadiness();
+    syncLiveRoute();
+    renderRoute();
+    renderWizard();
   }
   function buildAiSummary() {
     var subj = selectedSubjects().map(function (p) {
@@ -1966,13 +2036,15 @@
     if (routeBox) routeBox.addEventListener('click', function (e) {
       var add = e.target.closest ? e.target.closest('[data-plan-key]') : null;
       if (add) { togglePlanKey(add.getAttribute('data-plan-key')); return; }
+      var openAll = e.target.closest ? e.target.closest('#cabRouteOpenAll') : null;
+      if (openAll) { enterResult(); return; }
       var b = e.target.closest ? e.target.closest('#cabRouteMore') : null;
       if (!b) return;
       var cur = (state.route && state.route.top5) ? state.route.top5.length : 5;
       state.route = buildRouteData(cur + 5);
       save('pp_route_v1', state.route);
       renderRoute();
-      renderStatuses();
+      renderWizard();
     });
     var genForm = $('cabGenForm');
     if (genForm) genForm.addEventListener('submit', function (e) { e.preventDefault(); runGenUi(); });
@@ -2092,6 +2164,22 @@
         renderNextStep();
       });
     }
+    var wPrev = $('cabWizardPrev');
+    if (wPrev) wPrev.addEventListener('click', function () {
+      var i = WIZ_STEPS.indexOf(wizardStep());
+      if (i > 0) { state.focusStep = WIZ_STEPS[i - 1]; state.wizardView = 'step'; renderPath(); renderWizard(); renderRoute(); }
+    });
+    var wNext = $('cabWizardNext');
+    if (wNext) wNext.addEventListener('click', function () {
+      var i = WIZ_STEPS.indexOf(wizardStep());
+      if (i < WIZ_STEPS.length - 1) {
+        state.focusStep = WIZ_STEPS[i + 1]; state.wizardView = 'step'; renderPath(); renderWizard(); renderRoute();
+      } else { enterResult(); }
+    });
+    var wEdit = $('cabEditChoice');
+    if (wEdit) wEdit.addEventListener('click', function () {
+      state.wizardView = 'step'; state.focusStep = wizardStep(); renderPath(); renderWizard(); renderRoute();
+    });
     var buildBtn = $('cabBuildBtn');
     if (buildBtn) buildBtn.addEventListener('click', function () {
       if (!state.data) return;
@@ -2108,7 +2196,8 @@
       state.route = route;
       save('pp_route_v1', route);
       saveDraft();
-      state.focusStep = null;
+      state.focusStep = 'route';
+      state.wizardView = 'result';
       renderAll();
       var hint2 = $('cabBuildHint');
       if (hint2) hint2.textContent = route.top5.length ? 'Маршрут сохранён — смотри правую колонку.' : 'Под эти условия ничего не подошло — попробуй изменить стратегию или города.';
@@ -2153,7 +2242,8 @@
       if (scoreEl) scoreEl.value = '';
       if (idEl) idEl.value = '';
       if (citySearch) citySearch.value = '';
-      state.focusStep = null;
+      state.focusStep = 'route';
+      state.wizardView = 'result';
       renderAll();
       var hint = $('cabBuildHint');
       if (hint) hint.textContent = 'Правки сброшены. Начни с класса и цели.';
