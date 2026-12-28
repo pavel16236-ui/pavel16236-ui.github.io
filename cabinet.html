@@ -15,7 +15,7 @@
 <link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/baseline.css">
 <link rel="stylesheet" href="/ai.css">
-<link rel="stylesheet" href="/cabinet-page.css?v=20261228c">
+<link rel="stylesheet" href="/cabinet-page.css?v=20261228f">
 <script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
@@ -207,11 +207,7 @@
           <label class="cab-field cab-field-id"><span>Индивидуальные достижения</span><input type="number" id="cabId" min="0" max="10" step="1" placeholder="0–10" inputmode="numeric"></label>
         </div>
         <p class="cab-hint" id="cabScoreHint">Если впишешь баллы по предметам, сумма трёх лучших + ИД посчитается автоматически. Можно ввести общую сумму вручную.</p>
-        <div class="cab-ai-tip">
-          <div class="cab-ai-tip-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg></div>
-          <div><b>ИИ-подсказка по шагу</b><p id="cabAiTipText">Помогу разобраться, куда проходишь с твоими баллами, и собрать маршрут 5×5 под выбранные предметы.</p></div>
-          <button type="button" class="cab-ai-tip-btn" id="cabAiTipBtn">Спросить ИИ →</button>
-        </div>
+
         </div>
         <div id="cabAfter9" hidden>
           <p class="cab-hint"><b>После 9 класса</b> ЕГЭ не нужен: можно остаться в 10–11 классе или поступать в колледж по среднему баллу аттестата.</p>
@@ -292,26 +288,6 @@
         <div class="cab-choice" id="cabChoiceSummary"></div>
       </section>
 
-      <section class="cab-card cab-gen-studio" id="cabGenCard">
-        <div class="cab-card-head">
-          <div><span class="cab-kicker">Generative UI · ИИ-навигатор</span><h2>Живая панель действий</h2></div>
-          <span class="cab-status" id="cabGenStatus">персонально</span>
-        </div>
-        <form class="cab-gen-form" id="cabGenForm" autocomplete="off">
-          <input type="text" id="cabGenQuery" maxlength="300" placeholder="Например: IT в Москве, 245 баллов, с общежитием" aria-label="Запрос к генеративной ИИ-панели">
-          <button type="submit" id="cabGenBtn">Собрать UI</button>
-        </form>
-        <div class="cab-gen-presets" id="cabGenPresets" aria-label="Быстрые сценарии GenUI">
-          <button type="button" class="cab-gen-chip" data-gen-q="IT в Москве и Петербурге, 248 баллов, с общежитием">IT · 248 б. · общ.</button>
-          <button type="button" class="cab-gen-chip" data-gen-q="Проверь баланс моего плана 5×5: запас, норма и риск">Баланс 5×5</button>
-          <button type="button" class="cab-gen-chip" data-gen-q="Сравни бюджет, целевую квоту и платное в 2027 году">Бюджет / Целевое / Платное</button>
-          <button type="button" class="cab-gen-chip" data-gen-q="Покажи волну согласий 28 июля и 4 августа и чек-лист дедлайнов">Волна согласий</button>
-          <button type="button" class="cab-gen-chip" data-gen-q="Короткая сводка маршрута и шагов для родителя">Для родителя</button>
-        </div>
-        <div class="cab-gen-summary" id="cabGenSummary" hidden></div>
-        <div id="cabGenPanel"></div>
-        <p class="cab-gen-note">ИИ собирает интерактивные виджеты строго по твоему профилю и приказам 2026. Данные 2026 — ориентир, не гарантия поступления.</p>
-      </section>
 
       <section class="cab-card cab-live-card" id="cabLiveCard">
         <div class="cab-card-head">
