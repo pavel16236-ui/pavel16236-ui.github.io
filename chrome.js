@@ -16,7 +16,14 @@
   function updateChrome() {
     ticking = false;
     const y = window.scrollY || 0;
-    const probe = 92;
+    let probe = 92;
+    if (!document.body.classList.contains("is-inner")) {
+      const ctasEl = document.querySelector(".chrome__ctas");
+      if (ctasEl) {
+        const cr = ctasEl.getBoundingClientRect();
+        if (cr.height > 0 && cr.top > 92) probe = Math.round(cr.top) + 2;
+      }
+    }
     let theme = "light";
     for (const s of sections) {
       if (s.id === "top" || s.classList.contains("hero")) continue;

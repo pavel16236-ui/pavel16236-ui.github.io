@@ -691,6 +691,11 @@ textarea.field{height:auto;min-height:96px;padding:10px 12px;line-height:1.5}
   .case__pin{position:static;gap:13px}
   .case__desc{max-width:none}
   .case__title{font-size:28px}
+  .steps__grid{grid-template-columns:1fr;gap:14px;margin-top:44px}
+  .step{min-height:0}
+  .step__mock{margin-top:28px}
+  .faq__layout{grid-template-columns:1fr;gap:28px}
+  .faq-card{position:static}
 }
 /* Строка «три шага — и всё ясно.» масштабируется по ширине контента и не обрезается */
 @media (min-width:901px){
@@ -713,3 +718,5 @@ body.page:not(.is-inner) .chrome__clock{display:none}
 }
 
 body.page:not(.is-inner) .chrome::before{display:none}
+
+body.page:not(.is-inner) .chrome:not(.is-dark) .chrome__ctas .btn--soft{background:#b9b9b9;color:#111}
