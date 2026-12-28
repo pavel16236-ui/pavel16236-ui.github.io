@@ -113,3 +113,7 @@
   .puls-panel{padding:16px}
   .puls-note{padding:14px 16px}
 }
+
+.puls-vuz-stat{margin:10px 0 0;font:400 12px/1.55 var(--f-body);color:#555}
+.puls-vuz-stat b{color:#111;font-weight:600}
+.puls-vuz-stat:empty{display:none}

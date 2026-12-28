@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var DATA_URL = '/puls-data.json?v=20261220';
+  var DATA_URL = '/puls-data.json?v=20261228uniq';
   var RANK_LABELS = {
     mass: 'по заявлениям',
     competition: 'по конкурсу (10+ мест)',
@@ -131,7 +131,7 @@
     });
     levelSel.addEventListener('change', function () { state.level = this.value; state.limit = 10; clearSelection(); renderTop(); });
     $('pulsRegion').addEventListener('change', function () { state.region = this.value; state.limit = 10; clearSelection(); renderTop(); });
-    $('pulsVuz').addEventListener('change', function () { state.vuz = this.value; state.limit = 10; clearSelection(); renderTop(); });
+    $('pulsVuz').addEventListener('change', function () { state.vuz = this.value; state.limit = 10; clearSelection(); renderTop(); renderVuzStat(); });
     var searchTimer = null;
     $('pulsSearch').addEventListener('input', function () {
       var v = this.value;
@@ -148,6 +148,7 @@
       levelSel.value = ''; $('pulsRegion').value = ''; $('pulsVuz').value = ''; $('pulsSearch').value = '';
       clearSelection();
       renderTop();
+      renderVuzStat();
     });
     $('pulsMore').addEventListener('click', function () {
       state.limit += 10;
@@ -170,12 +171,42 @@
     renderPeaksNote();
     renderChart();
     renderTop();
+    renderVuzStat();
     var gen = String(m.generated_at || '').slice(0, 10);
     $('pulsMeta').textContent = 'Срез собран ' + (gen || '—') + ' · конкурсных списков: ' + nf.format(m.ratings_files || 0) +
       ' · программ с основным бюджетным набором: ' + nf.format(D.totals.main_budget_programs) +
       ' · основных бюджетных мест: ' + nf.format(D.totals.main_budget_places) +
       ' · уникальных заявлений с согласием (бюджет): ' + nf.format(D.totals.unique_budget_consents) +
       '. Источник — публичный API Госуслуг (2026).';
+  }
+
+  function renderVuzStat() {
+    var el = $('pulsVuzStat');
+    if (!el || !D) return;
+    if (state.vuz) {
+      var u = null;
+      var list = D.universities || [];
+      for (var i = 0; i < list.length; i++) if (list[i].name === state.vuz) { u = list[i]; break; }
+      if (u && typeof u.unique_consents === 'number') {
+        el.innerHTML = 'Вуз: <b>' + esc(u.name) + '</b> · уникальных заявлений с согласием в бюджетных списках: <b>' + nf.format(u.unique_consents) + '</b>' +
+          (typeof u.unique_online === 'number' ? ' (онлайн ' + nf.format(u.unique_online) + ' · офлайн ' + nf.format(u.unique_offline) + ')' : '') +
+          '. Повторы одного заявления по разным программам и спискам внутри вуза не суммируются.';
+      } else {
+        el.textContent = 'Уникальные согласия по этому вузу есть в файле puls-consents-by-vuz.json.';
+      }
+      return;
+    }
+    var t = D.totals || {};
+    var m = D.meta || {};
+    var parts = [];
+    if (typeof t.unique_budget_consents === 'number') {
+      parts.push('Всего уникальных заявлений с согласием по всем вузам: <b>' + nf.format(t.unique_budget_consents) + '</b>' +
+        (typeof t.online === 'number' ? ' (онлайн ' + nf.format(t.online) + ' · офлайн ' + nf.format(t.offline) + ')' : '') + '.');
+    }
+    if (typeof m.sum_over_vuz_unique_consents === 'number' && typeof m.multi_vuz_applications === 'number') {
+      parts.push('По вузам в сумме — ' + nf.format(m.sum_over_vuz_unique_consents) + ': ' + nf.format(m.multi_vuz_applications) + ' заявление встречается в списках нескольких вузов или филиалов и учитывается в каждом из них.');
+    }
+    el.innerHTML = parts.join(' ');
   }
 
   function renderPeaksNote() {

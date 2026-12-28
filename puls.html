@@ -15,7 +15,7 @@
 <link rel="preload" href="/fonts/baseline/inter-tight-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/baseline.css">
 <link rel="stylesheet" href="/ai.css">
-<link rel="stylesheet" href="/puls.css">
+<link rel="stylesheet" href="/puls.css?v=20261228uniq">
 <script src="/chrome.js" defer></script>
 <script>window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;if(r&&r.name==="InvalidStateError"&&/ViewTransition/i.test(String(r.message||"")))e.preventDefault();});</script>
 </head>
@@ -132,6 +132,7 @@
       <button type="button" class="puls-reset" id="pulsReset">Сбросить фильтры</button>
       <span class="puls-count" id="pulsCount" role="status" aria-live="polite"></span>
     </div>
+    <p class="puls-vuz-stat" id="pulsVuzStat" role="status" aria-live="polite"></p>
     <div id="pulsList" class="puls-list" aria-live="polite"></div>
     <div class="puls-more-wrap" id="pulsMoreWrap" hidden><button type="button" class="puls-more" id="pulsMore">Показать ещё</button></div>
     <input type="hidden" id="pulsAiSelection" value="">
@@ -209,7 +210,7 @@
 </footer>
 
 <script src="/product-motion.js?v=4" defer></script>
-<script src="/puls.js?v=20261220b1" defer></script>
+<script src="/puls.js?v=20261228uniq" defer></script>
 <script src="/ai-widget.js?v=20261222preview1" defer></script>
 </body>
 </html>
