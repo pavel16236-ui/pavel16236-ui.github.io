@@ -848,3 +848,298 @@ body.cab-page :focus-visible{outline:2px solid #111!important;outline-offset:2px
 .cab-app .cab-strategy button.on b{color:#111!important}
 .cab-app .cab-strategy button.on small{color:#555!important}
 body.cab-page .cab-app .cab-strategy button.on{background:#ffffff!important;border:2px solid #111!important}
+
+/* ============================================================
+   ЕДИНЫЙ СТИЛЬ С ГЛАВНОЙ (29.12.2026)
+   Кабинет возвращается в общий каркас внутренних страниц baseline:
+   фиксированная левая рейка, вертикальная и горизонтальная линии,
+   фон #f4f4f2, белые панели с рамкой 1px, Inter Tight + JetBrains Mono,
+   чёрный акцент. Классы .cab-* и вся логика cabinet.js сохранены.
+   ============================================================ */
+
+/* ---------- каркас: как у главной / каталога ---------- */
+body.cab-page{--side:clamp(330px,30.6vw,440px);--blue:#111;--blue-soft:#555;background:#f4f4f2;color:var(--ink)}
+body.cab-page .pg{padding:128px var(--pad-r) 96px calc(var(--side) + 32px)}
+body.cab-page .pg-head{max-width:1020px;margin:0 0 34px}
+body.cab-page .pg-head .lead{max-width:660px}
+body.cab-page .chrome{color:#111}
+body.cab-page .chrome::before{display:block!important}
+body.cab-page .chrome__clock{display:block}
+body.cab-page .chrome__ctas .btn--solid{background:#111;color:#fff}
+body.cab-page .chrome__ctas .btn--soft{background:rgba(0,0,0,.13);color:#111}
+body.cab-page .chrome__ctas .btn--soft:hover{background:rgba(0,0,0,.22)}
+@media (min-width:901px){
+  body.cab-page .brand{left:26px;top:24px}
+  body.cab-page .brand__logo{height:40px}
+  body.cab-page .chrome__tag{display:block}
+  body.cab-page .chrome__ctas{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px}
+  body.cab-page .chrome__nav{left:calc(var(--side) + 18px);right:auto;top:56px;flex-direction:row;gap:20px}
+  body.cab-page .chrome__nav a.is-active{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  body.cab-page .chrome__status{left:auto;right:236px;top:30px;opacity:1;visibility:visible;transform:none}
+  body.cab-page .chrome__talk{right:26px;top:26px}
+  body.cab-page .chrome__hline{left:var(--side);top:86px}
+  body.cab-page .chrome__vline{display:block}
+  body.cab-page .chrome__cross{display:block;top:79px}
+}
+@media (max-width:1100px) and (min-width:901px){
+  body.cab-page .pg{padding:112px var(--pad-r) 72px calc(var(--side) + 24px)}
+}
+@media (max-width:900px){
+  body.cab-page .pg{padding:96px 20px 56px}
+  body.cab-page .pg-head{margin-bottom:24px}
+  body.cab-page .pg-head h1{font-size:clamp(32px,8.5vw,44px)}
+  body.cab-page .chrome__ctas,body.cab-page .chrome__clock{display:none!important}
+}
+
+/* ---------- кнопки: как в baseline ---------- */
+body.cab-page .btn--solid:hover,body.cab-page .btn--solid:focus-visible{background:#2c2c2c;border-color:#2c2c2c;color:#fff}
+
+/* ---------- сводка профиля: строка «фактов» с хайрлайнами, без коробок ---------- */
+body.cab-page .cab-app{margin-top:0}
+body.cab-page .cab-app .cab-hero-stats.ibcs-kpis{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin:0;max-width:none;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+body.cab-page .cab-app .cab-hero-stats.ibcs-kpis>div{
+  display:flex;flex-direction:column;gap:6px;
+  padding:18px 24px 16px 0;
+  background:transparent!important;border:0!important;border-top:0!important;
+}
+body.cab-page .cab-app .cab-hero-stats.ibcs-kpis>div+div{
+  padding-left:24px;border-left:1px solid var(--line)!important;
+}
+body.cab-page .cab-app .cab-hero-stats.ibcs-kpis>div::before{
+  content:"Факт · профиль";display:block;margin:0 0 4px;
+  font:600 9px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#777;
+}
+body.cab-page .cab-app .cab-hero-stats.ibcs-kpis b{
+  display:block;font:600 36px/1 var(--f-tight);letter-spacing:-.045em;
+  color:#111;font-variant-numeric:tabular-nums;text-align:left;
+}
+body.cab-page .cab-app .cab-hero-stats.ibcs-kpis span{
+  display:block;margin-top:2px;font:400 12px/1.35 var(--f-body);color:#666;text-align:left;
+}
+body.cab-page .ibcs-legend{
+  margin:0;padding:10px 0;border:0;border-bottom:1px solid var(--line);
+  background:transparent;gap:8px 20px;
+  font:400 10px/1.5 var(--f-mono);color:#666;
+}
+body.cab-page .ibcs-legend .ibcs-stamp{color:#888}
+
+/* ---------- сетка: три колонки в редакционном стиле ---------- */
+body.cab-page .cab-app .cab-grid{
+  display:grid;
+  grid-template-columns:224px minmax(0,1fr) 252px;
+  gap:14px;
+  align-items:start;
+  margin-top:20px;
+  transition:grid-template-columns .38s cubic-bezier(.2,.7,.2,1);
+}
+body.cab-page .cab-app.view-result .cab-grid{grid-template-columns:224px minmax(0,1fr)}
+body.cab-page .cab-app.view-result .cab-mid{display:none!important}
+body.cab-page.cab-parent-mode .cab-app .cab-grid{grid-template-columns:224px minmax(0,1fr)}
+body.cab-page .cab-app .cab-left{
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  position:sticky;top:112px;align-self:start;
+  max-height:calc(100vh - 140px);overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:thin;padding-right:2px;
+}
+body.cab-page .cab-app .cab-mid,
+body.cab-page .cab-app .cab-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+body.cab-page .cab-app .cab-nav-card,
+body.cab-page .cab-app .cab-access-card{display:none!important}
+
+/* ---------- панели и заголовки ---------- */
+body.cab-page .cab-app .cab-card{
+  background:#fff!important;border:1px solid #d8d8d8!important;border-radius:0!important;
+  padding:22px 24px!important;box-shadow:none!important;color:#111;
+}
+body.cab-page .cab-app .cab-card-head{align-items:flex-start;margin-bottom:14px}
+body.cab-page .cab-app .cab-card-head h2,
+body.cab-page .cab-app .cab-card>h2{
+  margin:6px 0 0;font:600 21px/1.15 var(--f-tight);letter-spacing:-.03em;color:#111;
+}
+body.cab-page .cab-app .cab-card>p{font:400 13px/1.6 var(--f-body);color:#555}
+body.cab-page .cab-app .cab-kicker{
+  font:600 9.5px/1.3 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:#777;
+}
+body.cab-page .cab-app .cab-status{border-radius:0;font:600 9px/1 var(--f-mono);letter-spacing:.05em}
+body.cab-page .cab-app .cab-col-head{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  padding:0 0 10px;border-bottom:1px solid #d8d8d8;margin:0;
+}
+body.cab-page .cab-app .cab-col-head b{font:600 19px/1.15 var(--f-tight);letter-spacing:-.03em;color:#111}
+body.cab-page .cab-app .cab-col-head span{font:400 9.5px/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:#777}
+body.cab-page .cab-app .cab-wizard-edit{
+  height:34px;padding:0 12px;border:1px solid #c9c9c9;border-radius:2px;background:#fff;color:#111;
+  font:600 11px/1 var(--f-body);
+}
+body.cab-page .cab-app .cab-wizard-edit:hover{border-color:#111}
+
+/* ---------- левая колонка: маршрут как оглавление ---------- */
+body.cab-page .cab-app .cab-steps-card{padding:18px 18px 6px!important}
+body.cab-page .cab-app .cab-steps-card .cab-card-head{margin-bottom:10px}
+body.cab-page .cab-app .cab-steps-card .cab-card-head h2{font-size:20px}
+body.cab-page .cab-app .cab-progress{height:2px;background:#e3e3e3;margin:0 0 2px}
+body.cab-page .cab-app .cab-progress i{height:2px;background:#111}
+body.cab-page .cab-app .cab-progress-label{font:600 11px/1 var(--f-mono);color:#111;background:transparent}
+body.cab-page .cab-app .cab-acc{display:flex;flex-direction:column}
+body.cab-page .cab-app .cab-acc-item{
+  background:transparent!important;border:0!important;border-top:1px solid #e3e3e3!important;
+  box-shadow:none!important;margin:0!important;border-radius:0!important;
+}
+body.cab-page .cab-app .cab-acc-item:last-child{border-bottom:1px solid #e3e3e3!important}
+body.cab-page .cab-app .cab-acc-head{padding:10px 6px;min-height:44px;gap:9px}
+body.cab-page .cab-app .cab-acc-item.is-current{
+  background:#f4f4f2!important;box-shadow:inset 2px 0 0 #111!important;border-top-color:#111!important;
+}
+body.cab-page .cab-app .cab-acc-badge{
+  width:22px;height:22px;background:#fff;border:1px solid #bdbdbd;color:#555;border-radius:0;
+}
+body.cab-page .cab-app .cab-acc-item.is-current .cab-acc-badge,
+body.cab-page .cab-app .cab-acc-item.done .cab-acc-badge{background:#111!important;border-color:#111!important;color:#fff!important}
+body.cab-page .cab-app .cab-acc-title{font:600 12.5px/1.3 var(--f-tight);letter-spacing:-.01em;color:#333}
+body.cab-page .cab-app .cab-acc-meta{font:500 9px/1 var(--f-mono);color:#777;gap:6px}
+body.cab-page .cab-app .cab-acc-count,body.cab-page .cab-app .cab-acc-season{border-color:#ccc;color:#666}
+body.cab-page .cab-app .cab-acc-now{display:none!important}
+body.cab-page .cab-app .cab-acc-body{padding:2px 6px 12px;gap:0}
+body.cab-page .cab-app .cab-acc-task{
+  padding:8px 0;border:0!important;border-top:1px dashed #e3e3e3!important;background:transparent!important;
+  font:400 11.5px/1.45 var(--f-body);color:#555;border-radius:0;
+}
+body.cab-page .cab-app .cab-acc-task:first-child{border-top:0!important}
+body.cab-page .cab-app .cab-acc-task.checked{color:#111!important}
+body.cab-page .cab-app .cab-acc-task input{width:14px;height:14px;border-color:#111;background:#fff;border-radius:0}
+body.cab-page .cab-app .cab-acc-task input:checked{background:#111!important;border-color:#111!important}
+
+/* ---------- поля, чипсы, предметы, стратегия ---------- */
+body.cab-page .cab-app .cab-field>span{font:600 9.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d6d6d}
+body.cab-page .cab-app .cab-field input,
+body.cab-page .cab-app .cab-field select,
+body.cab-page .cab-app .cab-gen-form input{
+  height:44px;padding:0 12px;border:1px solid #c9c9c9!important;border-radius:2px!important;
+  background:#fff!important;color:#111!important;font:500 13.5px/1 var(--f-body)!important;
+}
+body.cab-page .cab-app .cab-field select{padding:0 8px}
+body.cab-page .cab-app .cab-field input::placeholder,
+body.cab-page .cab-app .cab-subject-score::placeholder,
+body.cab-page .cab-app .cab-gen-form input::placeholder{color:#8a8a8a!important}
+body.cab-page .cab-app .cab-field input:hover,
+body.cab-page .cab-app .cab-field select:hover,
+body.cab-page .cab-app .cab-subject-score:hover,
+body.cab-page .cab-app .cab-gen-form input:hover{border-color:#111!important}
+body.cab-page .cab-app .cab-field input:focus,
+body.cab-page .cab-app .cab-field select:focus,
+body.cab-page .cab-app .cab-subject-score:focus,
+body.cab-page .cab-app .cab-gen-form input:focus{outline:2px solid #111!important;outline-offset:1px;border-color:#111!important}
+body.cab-page .cab-app .cab-hint{font:400 11.5px/1.55 var(--f-body);color:#666}
+body.cab-page .cab-app .cab-hint b{color:#111}
+body.cab-page .cab-app .cab-subhead{margin:18px 0 10px;padding-top:14px;border-top:1px solid #d8d8d8}
+body.cab-page .cab-app .cab-subhead b{font:600 10px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#111}
+body.cab-page .cab-app .cab-subhead span{font:400 9.5px/1.2 var(--f-mono);color:#777}
+body.cab-page .cab-app .cab-level-pill,
+body.cab-page .cab-app .cab-chip{
+  height:34px;padding:0 14px;border:1px solid #c9c9c9;border-radius:2px;background:#fff;color:#333;
+  font:500 12.5px/1 var(--f-body);
+}
+body.cab-page .cab-app .cab-level-pill:hover,
+body.cab-page .cab-app .cab-chip:hover{border-color:#111;color:#111}
+body.cab-page .cab-app .cab-level-pill.active,
+body.cab-page .cab-app .cab-chip.on{background:#111!important;border-color:#111!important;color:#fff!important}
+body.cab-page .cab-app .cab-sel-chip{border:1px solid #111;background:#f4f4f2;color:#111;border-radius:2px;font:500 11px/1.3 var(--f-body)}
+body.cab-page .cab-app .cab-subjects{gap:8px;margin-top:6px}
+body.cab-page .cab-app .cab-subject{background:#fff!important;border:1px solid #e3e3e3!important;border-radius:0;padding:8px 8px;gap:5px}
+body.cab-page .cab-app .cab-subject.on{background:#f4f4f2!important;border-color:#111!important}
+body.cab-page .cab-app .cab-subject-check{gap:5px}
+body.cab-page .cab-app .cab-subject-check b{font:500 12px/1.25 var(--f-body);color:#222;min-width:0;white-space:normal;overflow-wrap:normal;hyphens:auto}
+body.cab-page .cab-app .cab-subject-check input{width:15px;height:15px;border:1px solid #111;background:#fff;border-radius:0}
+body.cab-page .cab-app .cab-subject-check input:checked{background:#111!important;border-color:#111!important}
+body.cab-page .cab-app .cab-subject-score{height:30px!important;width:40px!important;flex:0 0 40px!important;padding:0 5px!important;font:500 11px/1 var(--f-mono)!important}
+body.cab-page .cab-app .cab-check{font:500 12.5px/1.4 var(--f-body);color:#333}
+body.cab-page .cab-app .cab-check input{width:15px;height:15px;border:1px solid #111;background:#fff;border-radius:0}
+body.cab-page .cab-app .cab-check input:checked{background:#111!important;border-color:#111!important}
+body.cab-page .cab-app .cab-strategy{gap:10px}
+body.cab-page .cab-app .cab-strategy button{padding:13px 14px;border:1px solid #c9c9c9!important;background:#fff!important;border-radius:0}
+body.cab-page .cab-app .cab-strategy button:hover{border-color:#111!important}
+body.cab-page .cab-app .cab-strategy button b{font:600 13.5px/1.2 var(--f-tight);color:#111}
+body.cab-page .cab-app .cab-strategy button small{display:block;margin-top:5px;font:400 9.5px/1.35 var(--f-mono);color:#777}
+body.cab-page .cab-app .cab-strategy button.on{border:2px solid #111!important;padding:12px 13px!important;background:#fff!important;box-shadow:none!important}
+
+/* ---------- мастер: навигация ---------- */
+body.cab-page .cab-app .cab-wizard-nav{margin-top:16px;padding-top:14px;border-top:1px solid #d8d8d8}
+body.cab-page .cab-app .cab-wizard-count{font:500 10px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#777}
+body.cab-page .cab-app .cab-wizard-btn{
+  height:42px;padding:0 18px;border:1px solid #c9c9c9;border-radius:2px;background:#fff;color:#111;
+  font:600 13px/1 var(--f-body);transition:background-color .2s,border-color .2s,color .2s;
+}
+body.cab-page .cab-app .cab-wizard-btn:hover{border-color:#111}
+body.cab-page .cab-app .cab-wizard-btn--primary{background:#111!important;border-color:#111!important;color:#fff!important}
+body.cab-page .cab-app .cab-wizard-btn--primary:hover{background:#2c2c2c!important;border-color:#2c2c2c!important;color:#fff!important}
+
+/* ---------- правая колонка и сгенерированные карточки ---------- */
+body.cab-page .cab-app .cab-route-empty{padding:20px 18px;border:1px dashed #c9c9c9;background:#fafafa;color:#666;font:400 12.5px/1.6 var(--f-body)}
+body.cab-page .cab-app .cab-route-empty a{color:#111;border-bottom:1px solid #111}
+body.cab-page .cab-app .cab-route-vuz,
+body.cab-page .cab-app .cab-plan-item,
+body.cab-page .cab-app .cab-match-row,
+body.cab-page .cab-app .cab-insight{
+  background:transparent!important;border:0!important;border-top:1px solid #e3e3e3!important;
+  border-left:0!important;border-radius:0!important;padding:12px 0!important;
+}
+body.cab-page .cab-app .cab-plan-item:first-child{border-top:0!important}
+body.cab-page .cab-app .cab-route-vuz+.cab-route-vuz{margin-top:0}
+body.cab-page .cab-app .cab-plan-ctrls{top:12px;right:0}
+body.cab-page .cab-app .cab-plan-item>b{padding-right:76px}
+body.cab-page .cab-app .cab-route-links{margin-top:12px;padding-top:12px;border-top:1px solid #e3e3e3;gap:8px 16px}
+body.cab-page .cab-app .cab-route-links a,
+body.cab-page .cab-app .cab-link-btn{
+  padding:0;border:0;border-bottom:1px solid #111;background:none;color:#111!important;
+  font:500 11.5px/1.5 var(--f-body);text-decoration:none;
+}
+body.cab-page .cab-app .cab-route-links a:hover,
+body.cab-page .cab-app .cab-link-btn:hover{opacity:.55}
+body.cab-page .cab-app .cab-plan-add,
+body.cab-page .cab-app .cab-gen-miniadd,
+body.cab-page .cab-app .cab-gen-act,
+body.cab-page .cab-app .cab-gen-reset{border:1px solid #c9c9c9!important;border-radius:2px;background:#fff!important;color:#111!important;font:600 10px/1 var(--f-tight)}
+body.cab-page .cab-app .cab-plan-add:hover,
+body.cab-page .cab-app .cab-gen-miniadd:hover,
+body.cab-page .cab-app .cab-gen-act:hover{background:#f4f4f2!important;border-color:#111!important}
+body.cab-page .cab-app .cab-plan-add.in,
+body.cab-page .cab-app .cab-gen-miniadd.in{border-color:#1d6b3c!important;color:#1d6b3c!important}
+body.cab-page .cab-toast{background:#111;border-color:#111;color:#fff}
+body.cab-page .cab-footnote{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);max-width:880px;font:400 10px/1.8 var(--f-mono);color:#777}
+body.cab-page .cab-footnote a{color:#111;border-bottom:1px solid #111}
+body.cab-page .cab-footnote a:hover{opacity:.55}
+
+/* ---------- адаптив под рейку ---------- */
+@media (max-width:1399px){
+  body.cab-page .cab-app .cab-grid,
+  body.cab-page .cab-app.view-result .cab-grid,
+  body.cab-page.cab-parent-mode .cab-app .cab-grid{grid-template-columns:232px minmax(0,1fr);gap:12px}
+  body.cab-page .cab-app .cab-left{grid-row:1 / span 2}
+  body.cab-page .cab-app .cab-right{grid-column:2}
+  body.cab-page .cab-app.view-result .cab-right{grid-column:2;grid-row:1}
+}
+@media (max-width:1099px){
+  body.cab-page .cab-app .cab-grid,
+  body.cab-page .cab-app.view-result .cab-grid,
+  body.cab-page.cab-parent-mode .cab-app .cab-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  body.cab-page .cab-app .cab-left{position:static;max-height:none;overflow:visible;grid-row:auto;padding-right:0}
+  body.cab-page .cab-app .cab-right,
+  body.cab-page .cab-app.view-result .cab-right{grid-column:auto;grid-row:auto}
+}
+@media (max-width:900px){
+  body.cab-page .cab-app.view-step .cab-right{display:none}
+}
+@media (max-width:640px){
+  body.cab-page .cab-app .cab-hero-stats.ibcs-kpis b{font-size:24px}
+  body.cab-page .cab-app .cab-hero-stats.ibcs-kpis>div{padding:14px 12px 12px 0!important}
+  body.cab-page .cab-app .cab-hero-stats.ibcs-kpis>div+div{padding-left:12px!important}
+  body.cab-page .cab-app .cab-hero-stats.ibcs-kpis>div::before{font-size:8px;letter-spacing:.05em}
+  body.cab-page .cab-app .cab-hero-stats.ibcs-kpis span{font-size:11px}
+  body.cab-page .cab-app .cab-card{padding:16px 16px 14px!important}
+  body.cab-page .cab-app .cab-col-head b{font-size:17px}
+  body.cab-page .ibcs-legend{font-size:9.5px;gap:6px 12px}
+}
